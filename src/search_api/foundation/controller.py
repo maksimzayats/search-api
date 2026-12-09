@@ -2,11 +2,7 @@ from abc import ABC, abstractmethod
 
 
 class Controller[RegistryT](ABC):
-    """Role: HTTP layer. Registers routes and calls use cases.
-
-    Example:
-        class SearchController(Controller[APIRouter]): ...
-    """
+    """Role: HTTP layer. Registers routes and calls use cases."""
 
     __slots__ = ()
 

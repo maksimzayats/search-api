@@ -23,11 +23,7 @@ from search_api.foundation.use_case import UseCase
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class CreateClientCommand(Command):
-    """Input for creating a client.
-
-    Example:
-        CreateClientCommand(first_name="John", last_name="Doe", email="john@x.com")
-    """
+    """Input for creating a client."""
 
     first_name: FirstName
     last_name: LastName
@@ -37,22 +33,14 @@ class CreateClientCommand(Command):
 
 
 class CreateClientResult(Result):
-    """Output of creating a client.
-
-    Example:
-        CreateClientResult(client=client_dto)
-    """
+    """Output of creating a client."""
 
     client: ClientDTO
 
 
 @dataclass(kw_only=True, slots=True)
 class CreateClientUseCase(UseCase):
-    """Create and store a new client.
-
-    Example:
-        client = await use_case.execute(command=CreateClientCommand(...))
-    """
+    """Create and store a new client."""
 
     _client_repository: Injected[ClientRepository]
 

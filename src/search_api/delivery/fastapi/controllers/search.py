@@ -12,11 +12,7 @@ from search_api.foundation.controller import Controller
 
 @dataclass(kw_only=True, slots=True)
 class SearchController(Controller[APIRouter]):
-    """HTTP route for search across clients and documents.
-
-    Example:
-        controller.register(router)
-    """
+    """HTTP route for search across clients and documents."""
 
     _search_use_case: Injected[SearchUseCase]
 

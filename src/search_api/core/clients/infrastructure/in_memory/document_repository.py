@@ -7,11 +7,7 @@ from search_api.core.clients.repositories.document_repository import DocumentRep
 
 @dataclass(kw_only=True, slots=True)
 class InMemoryDocumentRepository(DocumentRepository):
-    """Document repository that keeps documents in process memory.
-
-    Example:
-        repository = InMemoryDocumentRepository()
-    """
+    """Document repository that keeps documents in process memory."""
 
     _documents: dict[DocumentId, DocumentEntity] = field(
         default_factory=dict[DocumentId, DocumentEntity],

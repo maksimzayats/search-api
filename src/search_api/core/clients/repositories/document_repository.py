@@ -5,11 +5,7 @@ from search_api.foundation.repository import Repository
 
 
 class DocumentRepository(Repository):
-    """Port for document storage.
-
-    Example:
-        await repository.add(document=document_entity)
-    """
+    """Port for document storage."""
 
     __slots__ = ()
 

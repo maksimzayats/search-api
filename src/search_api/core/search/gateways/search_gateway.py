@@ -6,11 +6,7 @@ from search_api.foundation.gateway import Gateway
 
 
 class SearchGateway(Gateway):
-    """Port for the search engine over clients and documents.
-
-    Example:
-        results = await gateway.search(text="NevisWealth")
-    """
+    """Port for the search engine over clients and documents."""
 
     __slots__ = ()
 

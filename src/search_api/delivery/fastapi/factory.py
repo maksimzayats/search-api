@@ -23,11 +23,7 @@ _REF_PREFIX = "#/components/schemas/"
 
 @dataclass(kw_only=True, slots=True)
 class FastAPIFactory(Factory):
-    """Build the FastAPI app and register all controllers.
-
-    Example:
-        app = app_factory.create()
-    """
+    """Build the FastAPI app and register all controllers."""
 
     _clients_controller: Injected[ClientsController]
     _search_controller: Injected[SearchController]

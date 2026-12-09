@@ -3,11 +3,7 @@ from search_api.foundation.error import Error
 
 
 class ClientNotFoundError(Error):
-    """Raised when a client with the given ID does not exist.
-
-    Example:
-        raise ClientNotFoundError(client_id=client_id)
-    """
+    """Raised when a client with the given ID does not exist."""
 
     def __init__(self, *, client_id: ClientId) -> None:
         """Store the missing client ID."""

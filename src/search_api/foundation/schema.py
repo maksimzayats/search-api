@@ -2,10 +2,6 @@ from pydantic import BaseModel, ConfigDict
 
 
 class Schema(BaseModel):
-    """Role: HTTP request or response body.
-
-    Example:
-        class ClientResponseSchema(Schema): ...
-    """
+    """Role: HTTP request or response body."""
 
     model_config = ConfigDict(extra="forbid")

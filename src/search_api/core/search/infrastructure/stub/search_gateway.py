@@ -7,11 +7,7 @@ from search_api.core.search.gateways.search_gateway import SearchGateway
 
 @dataclass(kw_only=True, slots=True)
 class StubSearchGateway(SearchGateway):
-    """Search gateway that finds nothing. Placeholder until real search exists.
-
-    Example:
-        await StubSearchGateway().search(text="anything")  # []
-    """
+    """Search gateway that finds nothing. Placeholder until real search exists."""
 
     async def search(self, *, text: SearchText) -> list[SearchHitDTO]:
         """Return no results."""

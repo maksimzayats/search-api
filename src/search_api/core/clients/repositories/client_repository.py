@@ -6,11 +6,7 @@ from search_api.foundation.repository import Repository
 
 
 class ClientRepository(Repository):
-    """Port for client storage.
-
-    Example:
-        await repository.add(client=client_entity)
-    """
+    """Port for client storage."""
 
     __slots__ = ()
 

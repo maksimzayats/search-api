@@ -6,10 +6,6 @@ class Result(BaseModel):
 
     Put fields straight on the Result. Use a DTO only for a shape needed a second time,
     and put collections in a field, for example `hits: list[SearchHitDTO]`.
-
-    Example:
-        class CreateClientResult(Result):
-            client: ClientDTO
     """
 
     model_config = ConfigDict(frozen=True, extra="forbid")

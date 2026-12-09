@@ -6,11 +6,7 @@ from search_api.foundation.schema import Schema
 
 
 class SearchHitResponseSchema(Schema):
-    """One item of the `GET /search` response.
-
-    Example:
-        SearchHitResponseSchema.from_dto(search_hit_dto)
-    """
+    """One item of the `GET /search` response."""
 
     type: SearchHitType
     id: SearchHitId

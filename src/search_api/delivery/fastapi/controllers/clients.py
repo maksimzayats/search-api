@@ -28,11 +28,7 @@ from search_api.foundation.controller import Controller
 
 @dataclass(kw_only=True, slots=True)
 class ClientsController(Controller[APIRouter]):
-    """HTTP routes for clients and their documents.
-
-    Example:
-        controller.register(router)
-    """
+    """HTTP routes for clients and their documents."""
 
     _create_client_use_case: Injected[CreateClientUseCase]
     _add_client_document_use_case: Injected[AddClientDocumentUseCase]

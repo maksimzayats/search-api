@@ -12,11 +12,7 @@ from search_api.foundation.entity import Entity
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class DocumentEntity(Entity):
-    """A document that belongs to a client.
-
-    Example:
-        DocumentEntity(id=uuid4(), client_id=client_id, title="Bill", content="...", created_at=now)
-    """
+    """A document that belongs to a client."""
 
     id: DocumentId
     client_id: ClientId

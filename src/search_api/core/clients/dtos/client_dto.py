@@ -15,11 +15,7 @@ from search_api.foundation.dto import DTO
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class ClientDTO(DTO):
-    """Client data returned by use cases.
-
-    Example:
-        ClientDTO.from_entity(client_entity)
-    """
+    """Client data returned by use cases."""
 
     id: ClientId
     first_name: FirstName

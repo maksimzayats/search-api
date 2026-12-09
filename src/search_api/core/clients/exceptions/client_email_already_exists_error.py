@@ -3,11 +3,7 @@ from search_api.foundation.error import Error
 
 
 class ClientEmailAlreadyExistsError(Error):
-    """Raised when another client already has this email (case-insensitive).
-
-    Example:
-        raise ClientEmailAlreadyExistsError(email="john@x.com")
-    """
+    """Raised when another client already has this email (case-insensitive)."""
 
     def __init__(self, *, email: Email) -> None:
         """Store the duplicate email."""

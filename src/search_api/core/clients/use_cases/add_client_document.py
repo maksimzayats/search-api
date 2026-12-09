@@ -22,11 +22,7 @@ from search_api.foundation.use_case import UseCase
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class AddClientDocumentCommand(Command):
-    """Input for adding a document to a client.
-
-    Example:
-        AddClientDocumentCommand(client_id=client_id, title="Bill", content="...")
-    """
+    """Input for adding a document to a client."""
 
     client_id: ClientId
     title: DocumentTitle
@@ -34,11 +30,7 @@ class AddClientDocumentCommand(Command):
 
 
 class AddClientDocumentResult(Result):
-    """Output of adding a document: the stored document.
-
-    Example:
-        AddClientDocumentResult(id=document_id, client_id=client_id, title="Bill", ...)
-    """
+    """Output of adding a document: the stored document."""
 
     id: DocumentId
     client_id: ClientId
@@ -49,11 +41,7 @@ class AddClientDocumentResult(Result):
 
 @dataclass(kw_only=True, slots=True)
 class AddClientDocumentUseCase(UseCase):
-    """Store a new document for an existing client.
-
-    Example:
-        document = await use_case.execute(command=AddClientDocumentCommand(...))
-    """
+    """Store a new document for an existing client."""
 
     _client_repository: Injected[ClientRepository]
     _document_repository: Injected[DocumentRepository]

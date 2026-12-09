@@ -7,11 +7,7 @@ from search_api.core.clients.repositories.client_repository import ClientReposit
 
 @dataclass(kw_only=True, slots=True)
 class InMemoryClientRepository(ClientRepository):
-    """Client repository that keeps clients in process memory.
-
-    Example:
-        repository = InMemoryClientRepository()
-    """
+    """Client repository that keeps clients in process memory."""
 
     _clients: dict[ClientId, ClientEntity] = field(
         default_factory=dict[ClientId, ClientEntity],

@@ -21,11 +21,7 @@ from search_api.foundation.schema import Schema
 
 
 class CreateClientRequestSchema(Schema):
-    """Body of `POST /clients`.
-
-    Example:
-        CreateClientRequestSchema(first_name="John", last_name="Doe", email="john@x.com")
-    """
+    """Body of `POST /clients`."""
 
     first_name: FirstName
     last_name: LastName
@@ -35,11 +31,7 @@ class CreateClientRequestSchema(Schema):
 
 
 class ClientResponseSchema(Schema):
-    """A client in HTTP responses.
-
-    Example:
-        ClientResponseSchema.from_dto(client_dto)
-    """
+    """A client in HTTP responses."""
 
     model_config = ConfigDict(title="Client")
 
@@ -67,22 +59,14 @@ class ClientResponseSchema(Schema):
 
 
 class CreateDocumentRequestSchema(Schema):
-    """Body of `POST /clients/{id}/documents`.
-
-    Example:
-        CreateDocumentRequestSchema(title="Utility bill", content="...")
-    """
+    """Body of `POST /clients/{id}/documents`."""
 
     title: DocumentTitle
     content: DocumentContent
 
 
 class DocumentResponseSchema(Schema):
-    """A document in HTTP responses.
-
-    Example:
-        DocumentResponseSchema.from_result(add_client_document_result)
-    """
+    """A document in HTTP responses."""
 
     model_config = ConfigDict(title="Document")
 

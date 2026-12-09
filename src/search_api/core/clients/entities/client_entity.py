@@ -13,11 +13,7 @@ from search_api.foundation.entity import Entity
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class ClientEntity(Entity):
-    """An advisor's client.
-
-    Example:
-        ClientEntity(id=uuid4(), first_name="John", last_name="Doe", email="john@x.com")
-    """
+    """An advisor's client."""
 
     id: ClientId
     first_name: FirstName

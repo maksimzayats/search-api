@@ -12,32 +12,20 @@ from search_api.foundation.use_case import UseCase
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class SearchQuery(Query):
-    """Input for a search across clients and documents.
-
-    Example:
-        SearchQuery(text="address proof")
-    """
+    """Input for a search across clients and documents."""
 
     text: SearchText
 
 
 class SearchResult(Result):
-    """Output of a search: the hits, best match first.
-
-    Example:
-        SearchResult(hits=[hit])
-    """
+    """Output of a search: the hits, best match first."""
 
     hits: list[SearchHitDTO]
 
 
 @dataclass(kw_only=True, slots=True)
 class SearchUseCase(UseCase):
-    """Search clients and documents.
-
-    Example:
-        results = await use_case.execute(query=SearchQuery(text="NevisWealth"))
-    """
+    """Search clients and documents."""
 
     _search_gateway: Injected[SearchGateway]
 
