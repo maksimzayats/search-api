@@ -24,6 +24,8 @@ In this project that means:
 - Migrations: `uv run alembic revision --autogenerate -m "..."` (review by hand),
   `uv run alembic upgrade head`, `uv run alembic check`
 - Tests need a running Docker (one Postgres testcontainer per session).
+- Tests marked `slow` (the real embedding model) are skipped by default. Run them with
+  `uv run pytest -m slow`; the first run downloads the model (about 130 MB).
 - Check everything before you commit:
   `uv run pytest && uv run ruff format --check . && uv run ruff check . && uv run mypy src tests`
 
@@ -85,7 +87,8 @@ before you change the test.
 - **Dependency injection** (`test_dependency_injection.py`): `ioc/container.py` registers every
   component explicitly and nothing else. It may call only `container.add(...)` and
   `container.add_context_manager(...)`. Use `add_context_manager` only for a resource that must be
-  closed (today: the Postgres engine), and always pass `provides=` explicitly. A class that needs
+  closed or that loads slowly on first use (today: the Postgres engine, the Anthropic client, the
+  fastembed model), and always pass `provides=` explicitly. A class that needs
   such a resource injects `AsyncProvider[T]` and awaits it on first use, never `Injected[T]`, so
   the app still resolves synchronously. Register a pydantic-settings class with
   `container.add(SettingsClass, dependencies={})`, so the container does not inject

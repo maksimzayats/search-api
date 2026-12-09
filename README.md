@@ -2,7 +2,9 @@
 
 Search across advisor clients and their documents. The task is in [TASK.md](TASK.md).
 
-Current state: clients and documents are stored in Postgres. Search always returns `[]` (stub).
+Current state: clients and documents are stored in Postgres. When a document is added, the API
+splits it into chunks, asks Claude for a short summary, and stores an embedding per chunk. Search
+always returns `[]` (stub) for now.
 
 ## Run
 
@@ -19,6 +21,13 @@ curl -X POST http://127.0.0.1:8000/clients -H 'content-type: application/json' \
   -d '{"first_name": "John", "last_name": "Doe", "email": "john.doe@neviswealth.com"}'
 ```
 
+Add a document to the client (use the `id` from the response above):
+
+```sh
+curl -X POST http://127.0.0.1:8000/clients/<client id>/documents -H 'content-type: application/json' \
+  -d '{"title": "Utility bill, March 2026", "content": "Electricity bill for 12 Baker Street, London."}'
+```
+
 `compose.yaml` starts three services: `postgres` (`pgvector/pgvector:pg18`, published on
 127.0.0.1:5433), `migrate` (runs `alembic upgrade head` once, then exits), and `api`.
 
@@ -30,6 +39,38 @@ uv run python -m search_api
 ```
 
 The API reads `SEARCH_API_POSTGRES_URL`; the default points at the compose Postgres on port 5433.
+
+## Document ingest
+
+`POST /clients/{id}/documents` does this:
+
+1. Checks that the client exists (404 if not).
+2. Splits the text into chunks of about 1200 characters, at paragraph and then sentence
+   borders, with up to 200 characters of overlap (`ChunkingService`).
+3. Asks Claude (`claude-haiku-5-5` by default) for 1-2 sentences: what the document is and what
+   an advisor uses it for, for example "usable as proof of address" (`SummaryGateway`).
+4. Embeds "title + summary + chunk" for every chunk with the local model
+   `BAAI/bge-small-en-v1.5` (fastembed, 384 dimensions, CPU) (`EmbeddingGateway`).
+5. Stores the document (with `summary`) and its chunks (`document_chunks`: text, generated
+   `tsvector` with a GIN index, `vector(384)` with an HNSW cosine index).
+
+The LLM and the embedding model run outside database transactions.
+
+**Summary key.** Put your Anthropic API key into a `.env` file in the project folder (git and
+Docker ignore it):
+
+```sh
+ANTHROPIC_API_KEY=sk-ant-...
+```
+
+`docker compose` and `uv run python -m search_api` both read it. Without a key, or if the
+Anthropic API call fails, the document is still stored and its `summary` is `null`. The key is
+never logged. Other settings: `SEARCH_API_SUMMARY_MODEL`, `SEARCH_API_SUMMARY_TIMEOUT_SECONDS`,
+`SEARCH_API_SUMMARY_MAX_RETRIES`.
+
+**Embedding model.** The model downloads (about 130 MB) on the first document and loads once per
+app process. In compose it lives in the `model-cache` volume, so it downloads only once. Outside
+Docker, set `SEARCH_API_FASTEMBED_CACHE_DIR` to keep it in a fixed folder.
 
 ## Database migrations
 
@@ -47,6 +88,7 @@ Tests need a running Docker: they start one Postgres testcontainer per test sess
 
 ```sh
 uv run pytest          # tests, including the role check (see below)
+uv run pytest -m slow  # tests with the real embedding model, skipped by default
 uv run ruff check .    # style
 uv run mypy src tests  # types
 ```
@@ -83,14 +125,15 @@ Request flow: controller -> use case -> port (repository or gateway) -> implemen
 dependencies as `Injected[...]` dataclass fields. Rules (`tests/architecture/test_dependency_injection.py`):
 
 - `ioc/container.py` registers every component with `container.add(...)`. A resource that must
-  be closed (the Postgres engine) uses `container.add_context_manager(..., provides=...)`; classes
+  be closed or that loads slowly on first use (the Postgres engine, the Anthropic client, the
+  fastembed model) uses `container.add_context_manager(..., provides=...)`; classes
   inject it as `AsyncProvider[T]` and await it on first use. No auto-registration: an
   unregistered class fails to resolve.
 - Settings classes (pydantic-settings) use `container.add(SettingsClass, dependencies={})`.
 - If an object needs more than a constructor (for example the FastAPI app), a `Factory` class
   builds it. Register the factory, inject it, and call `create()` explicitly.
 - Only the composition root `search_api/__main__.py` calls `container.resolve` and, in the app
-  lifespan at shutdown, `container.aclose()`, which disposes the engine.
+  lifespan at shutdown, `container.aclose()`, which closes these resources.
 
 ## Tests
 

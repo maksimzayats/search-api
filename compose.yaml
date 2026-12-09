@@ -32,8 +32,16 @@ services:
   api:
     build: .
     image: search-api:local
+    env_file:
+      # ANTHROPIC_API_KEY for document summaries. Optional: without it, summaries are null.
+      - path: .env
+        required: false
     environment:
       SEARCH_API_POSTGRES_URL: postgresql+asyncpg://search_api:search_api@postgres:5432/search_api
+      SEARCH_API_FASTEMBED_CACHE_DIR: /models
+    volumes:
+      # The embedding model (about 130 MB) downloads once, on the first document.
+      - model-cache:/models
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -42,3 +50,4 @@ services:
 
 volumes:
   postgres-data:
+  model-cache:
