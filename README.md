@@ -45,15 +45,20 @@ Request flow: controller -> use case -> port (repository or gateway) -> implemen
 ## Dependency injection
 
 [diwire](https://pypi.org/project/diwire/) builds every object. Classes declare their
-dependencies as `Injected[...]` dataclass fields. Only ports need an explicit binding in
-`ioc/container.py`. Concrete classes register themselves on first use.
+dependencies as `Injected[...]` dataclass fields. Rules (`tests/architecture/test_dependency_injection.py`):
+
+- `ioc/container.py` registers every component with `container.add(...)`. No other diwire
+  registration API, and no auto-registration: an unregistered class fails to resolve.
+- If an object needs more than a constructor (for example the FastAPI app), a `Factory` class
+  builds it. Register the factory, inject it, and call `create()` explicitly.
+- Only the composition root `delivery/fastapi/__main__.py` (and tests) call `container.resolve`.
 
 To replace any piece in a test, register an override before you build the app:
 
 ```python
 container = get_container()
 container.add_instance(FakeSearchGateway(...), provides=SearchGateway)
-client = TestClient(container.resolve(FastAPIFactory)())
+client = TestClient(container.resolve(FastAPIFactory).create())
 ```
 
 ## Field types
