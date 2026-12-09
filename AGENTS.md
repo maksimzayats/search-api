@@ -30,7 +30,9 @@ before you change the test.
   one role from `foundation/` and its name ends with that role's name:
   `CreateClientUseCase(UseCase)`, `ClientsController(Controller)`, `CreateClientResult(Result)`.
 - **Layers** (`test_imports.py`): imports go only foundation -> core -> delivery -> ioc ->
-  `__main__`. `foundation` and `core` never import fastapi, starlette, or uvicorn.
+  `__main__`. `foundation` and `core` never import fastapi, starlette, or uvicorn. Import
+  project code only as `from search_api.<module> import <Name>`: no plain
+  `import search_api...` and no relative imports, so the import checks have no blind spot.
 - **Use cases** (`test_use_cases.py`): the use case file defines its `Command` or `Query` and
   its `Result`, and every public method (`execute`) returns only that `Result`. Put fields
   straight on the Result; extract a `DTO` only for a shape needed a second time. Collections go
@@ -55,3 +57,26 @@ before you change the test.
   `container.add_instance(...)` first, then
   `async with api_client_factory.create() as api_client:` around the act line only, then assert
   after the block. Fakes live in the test file. No `TestClient`, no `client` fixture.
+- **No mocks, ever** (`test_test_style.py`): tests replace components only through DI. Write a
+  fake class that implements the port and register it before you open the API client. Forbidden:
+  `unittest.mock` (`Mock`, `MagicMock`, `AsyncMock`, `patch`), pytest-mock / `mocker`,
+  `monkeypatch`, `setattr`, and assigning to attributes of modules or objects. This is why every
+  component is a class wired through DI.
+
+  ```python
+  @dataclass(kw_only=True, slots=True)
+  class FakeSearchGateway(SearchGateway):
+      hits: list[SearchHitDTO]
+
+      async def search(self, *, text: SearchText) -> list[SearchHitDTO]:
+          return self.hits
+
+
+  async def test_search(self, container: Container, api_client_factory: ApiClientFactory) -> None:
+      container.add_instance(FakeSearchGateway(hits=[...]), provides=SearchGateway)
+
+      async with api_client_factory.create() as api_client:
+          response = await api_client.get("/search", params={"q": "NevisWealth"})
+
+      assert response.status_code == status.HTTP_200_OK
+  ```

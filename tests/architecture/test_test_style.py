@@ -44,6 +44,59 @@ def _is_forbidden_call(call: ast.Call, *, resolve_allowed: bool) -> bool:
     return False
 
 
+MOCK_MODULES = ("unittest.mock", "mock", "pytest_mock")
+MOCK_FIXTURES = {"monkeypatch", "mocker"}
+
+
+def _mock_imports(tree: ast.Module) -> list[str]:
+    found: list[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            found += [
+                f"import {alias.name} (line {node.lineno})"
+                for alias in node.names
+                if alias.name.startswith(MOCK_MODULES)
+            ]
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            imports_mock = node.module == "unittest" and "mock" in {a.name for a in node.names}
+            if node.module.startswith(MOCK_MODULES) or imports_mock:
+                found.append(f"from {node.module} import ... (line {node.lineno})")
+    return found
+
+
+def _mock_fixtures(tree: ast.Module) -> list[str]:
+    return [
+        f"fixture {arg.arg} (line {node.lineno})"
+        for node in ast.walk(tree)
+        if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef)
+        for arg in node.args.args + node.args.kwonlyargs
+        if arg.arg in MOCK_FIXTURES
+    ]
+
+
+def _patching(tree: ast.Module) -> list[str]:
+    """Return setattr/delattr calls and assignments to attributes of imported names."""
+    imported_names = {
+        (alias.asname or alias.name).split(".")[0]
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Import | ast.ImportFrom)
+        for alias in node.names
+    }
+    found: list[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and ast.unparse(node.func) in {"setattr", "delattr"}:
+            found.append(f"{ast.unparse(node.func)}() (line {node.lineno})")
+        elif isinstance(node, ast.Assign | ast.AugAssign | ast.AnnAssign):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            for target in targets:
+                root = target
+                while isinstance(root, ast.Attribute):
+                    root = root.value
+                if target is not root and isinstance(root, ast.Name) and root.id in imported_names:
+                    found.append(f"patching {ast.unparse(target)} (line {node.lineno})")
+    return found
+
+
 def _is_fixture(decorator: ast.expr) -> bool:
     target = decorator.func if isinstance(decorator, ast.Call) else decorator
     return ast.unparse(target) in {"pytest.fixture", "fixture"}
@@ -127,4 +180,15 @@ class TestTestStyle:
         assert not found, (
             f"{_id(path)} defines {found}: a Test* class without test_ methods; pytest tries "
             "to collect it. Rename it (for example Fake*)"
+        )
+
+    @pytest.mark.parametrize("path", TEST_FILES, ids=_id)
+    def test_no_mocks_or_patching(self, path: Path) -> None:
+        tree = _tree(path)
+        found = _mock_imports(tree) + _mock_fixtures(tree) + _patching(tree)
+
+        assert not found, (
+            f"{_id(path)} uses {found}; no mocks or patching. Write a fake class that "
+            "implements the port and register it with "
+            "container.add_instance(fake, provides=Port) before you open the API client"
         )

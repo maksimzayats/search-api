@@ -74,3 +74,24 @@ class TestImports:
         ]
 
         assert not found, f"{module} imports {found}; foundation and core never import fastapi"
+
+    @pytest.mark.parametrize("path", MODULES, ids=_id)
+    def test_project_imports_use_from_import(self, path: Path) -> None:
+        found: list[str] = []
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            if isinstance(node, ast.Import):
+                found += [
+                    f"import {alias.name} (line {node.lineno})"
+                    for alias in node.names
+                    if alias.name.split(".")[0] == PACKAGE
+                ]
+            elif isinstance(node, ast.ImportFrom) and node.level:
+                found.append(
+                    f"relative import from {'.' * node.level}{node.module or ''} "
+                    f"(line {node.lineno})"
+                )
+
+        assert not found, (
+            f"{_module_name(path)} uses {found}; import project code only as "
+            f"'from {PACKAGE}.<module> import <Name>' so the architecture tests can check it"
+        )
