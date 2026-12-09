@@ -46,7 +46,7 @@ class ClientResponseSchema(Schema):
     social_links: SocialLinks
 
     @classmethod
-    def from_dto(cls, dto: ClientDTO) -> Self:
+    def from_dto(cls, *, dto: ClientDTO) -> Self:
         """Build the response from a client DTO."""
         return cls(
             id=dto.id,
@@ -77,7 +77,7 @@ class DocumentResponseSchema(Schema):
     created_at: CreatedAt
 
     @classmethod
-    def from_result(cls, result: AddClientDocumentResult) -> Self:
+    def from_result(cls, *, result: AddClientDocumentResult) -> Self:
         """Build the response from the add-document result."""
         return cls(
             id=result.id,

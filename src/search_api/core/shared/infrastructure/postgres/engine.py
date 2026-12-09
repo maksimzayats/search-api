@@ -11,7 +11,7 @@ type PostgresEngine = AsyncEngine
 
 
 @asynccontextmanager
-async def postgres_engine(settings: PostgresSettings) -> AsyncIterator[PostgresEngine]:
+async def postgres_engine(*, settings: PostgresSettings) -> AsyncIterator[PostgresEngine]:
     """Create the engine, and dispose it when the container closes.
 
     Registered with `container.add_context_manager(...)`. Creating the engine opens no

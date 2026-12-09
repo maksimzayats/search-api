@@ -41,13 +41,16 @@ class PostgresTestDatabase:
     async def empty_tables(self) -> None:
         """Delete all rows from every table of the models."""
         table_names = ", ".join(PostgresModel.metadata.tables)
-        async with postgres_engine(self.settings()) as engine, engine.begin() as connection:
+        async with (
+            postgres_engine(settings=self.settings()) as engine,
+            engine.begin() as connection,
+        ):
             await connection.execute(text(f"TRUNCATE {table_names} CASCADE"))
 
     @asynccontextmanager
     async def open_transaction_factory(self) -> AsyncIterator[PostgresTransactionFactory]:
         """Yield the app's transaction factory on its own engine, for arrange and assert steps."""
-        async with postgres_engine(self.settings()) as engine:
+        async with postgres_engine(settings=self.settings()) as engine:
 
             async def provide_engine() -> PostgresEngine:
                 return engine

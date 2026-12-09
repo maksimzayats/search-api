@@ -57,14 +57,14 @@ class AddClientDocumentUseCase(UseCase):
         """
         async with self._transaction_factory.begin() as transaction:
             client = await self._client_repository.get(
-                command.client_id,
+                client_id=command.client_id,
                 transaction=transaction,
             )
             if client is None:
                 raise ClientNotFoundError(client_id=command.client_id)
 
             document = await self._document_repository.add(
-                DocumentEntity(
+                document=DocumentEntity(
                     id=uuid4(),
                     client_id=command.client_id,
                     title=command.title,

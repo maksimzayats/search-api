@@ -12,7 +12,7 @@ class TransactionFactory(Factory, ABC):
     and re-raises:
 
         async with self._transaction_factory.begin() as transaction:
-            client = await self._client_repository.add(client, transaction=transaction)
+            client = await self._client_repository.add(client=client, transaction=transaction)
     """
 
     __slots__ = ()

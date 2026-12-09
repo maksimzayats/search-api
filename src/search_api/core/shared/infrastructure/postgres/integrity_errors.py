@@ -2,7 +2,7 @@ from asyncpg.exceptions import IntegrityConstraintViolationError
 from sqlalchemy.exc import IntegrityError
 
 
-def violated_constraint(error: IntegrityError) -> str | None:
+def violated_constraint(*, error: IntegrityError) -> str | None:
     """Return the name of the index or constraint that Postgres rejected, or None.
 
     SQLAlchemy wraps the driver error: `error.orig` is SQLAlchemy's adapter error, and its

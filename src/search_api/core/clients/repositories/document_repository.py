@@ -11,5 +11,5 @@ class DocumentRepository(Repository):
     __slots__ = ()
 
     @abstractmethod
-    async def add(self, document: DocumentEntity, *, transaction: Transaction) -> DocumentEntity:
+    async def add(self, *, document: DocumentEntity, transaction: Transaction) -> DocumentEntity:
         """Store a new document and return it."""

@@ -16,7 +16,7 @@ class SearchController(Controller[APIRouter]):
 
     _search_use_case: Injected[SearchUseCase]
 
-    def register(self, registry: APIRouter) -> None:
+    def register(self, *, registry: APIRouter) -> None:
         """Register the search route."""
         registry.add_api_route(
             path="/search",
@@ -28,8 +28,9 @@ class SearchController(Controller[APIRouter]):
 
     async def search(
         self,
+        *,
         q: Annotated[SearchText, Query(description="Free-text search query.")],
     ) -> list[SearchHitResponseSchema]:
         """Search clients and documents."""
         result = await self._search_use_case.execute(query=SearchQuery(text=q))
-        return [SearchHitResponseSchema.from_dto(hit) for hit in result.hits]
+        return [SearchHitResponseSchema.from_dto(dto=hit) for hit in result.hits]

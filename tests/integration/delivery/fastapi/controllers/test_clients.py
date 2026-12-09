@@ -22,7 +22,7 @@ async def _add_client(
     transaction_factory: TransactionFactory,
 ) -> None:
     async with transaction_factory.begin() as transaction:
-        await PostgresClientRepository().add(client, transaction=transaction)
+        await PostgresClientRepository().add(client=client, transaction=transaction)
 
 
 class TestClientsController:
@@ -40,7 +40,7 @@ class TestClientsController:
         assert {key: response.json()[key] for key in body} == body
         async with transaction_factory.begin() as transaction:
             stored = await PostgresClientRepository().get(
-                UUID(response.json()["id"]),
+                client_id=UUID(response.json()["id"]),
                 transaction=transaction,
             )
         assert stored == ClientEntity(
@@ -93,7 +93,7 @@ class TestClientsController:
         assert response.json() == {"detail": "A client with this email already exists."}
         async with transaction_factory.begin() as transaction:
             stored = await PostgresClientRepository().get_by_email(
-                "john.doe@neviswealth.com",
+                email="john.doe@neviswealth.com",
                 transaction=transaction,
             )
         assert stored == existing
@@ -115,7 +115,7 @@ class TestClientsController:
         assert response.status_code == status.HTTP_201_CREATED
         assert response.json()["client_id"] == str(client.id)
         async with transaction_factory.begin() as transaction:
-            row = await postgres_session(transaction).get(
+            row = await postgres_session(transaction=transaction).get(
                 DocumentModel,
                 UUID(response.json()["id"]),
             )

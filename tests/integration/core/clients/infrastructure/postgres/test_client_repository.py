@@ -31,10 +31,10 @@ class TestPostgresClientRepository:
         repository = PostgresClientRepository()
         client = _client()
         async with transaction_factory.begin() as transaction:
-            await repository.add(client, transaction=transaction)
+            await repository.add(client=client, transaction=transaction)
 
         async with transaction_factory.begin() as transaction:
-            stored = await repository.get(client.id, transaction=transaction)
+            stored = await repository.get(client_id=client.id, transaction=transaction)
 
         assert stored == client
 
@@ -45,7 +45,7 @@ class TestPostgresClientRepository:
         repository = PostgresClientRepository()
 
         async with transaction_factory.begin() as transaction:
-            stored = await repository.get(uuid4(), transaction=transaction)
+            stored = await repository.get(client_id=uuid4(), transaction=transaction)
 
         assert stored is None
 
@@ -56,11 +56,11 @@ class TestPostgresClientRepository:
         repository = PostgresClientRepository()
         client = _client(email="john.doe@neviswealth.com")
         async with transaction_factory.begin() as transaction:
-            await repository.add(client, transaction=transaction)
+            await repository.add(client=client, transaction=transaction)
 
         async with transaction_factory.begin() as transaction:
             stored = await repository.get_by_email(
-                "John.Doe@NevisWealth.COM",
+                email="John.Doe@NevisWealth.COM",
                 transaction=transaction,
             )
 
@@ -72,12 +72,14 @@ class TestPostgresClientRepository:
     ) -> None:
         repository = PostgresClientRepository()
         async with transaction_factory.begin() as transaction:
-            await repository.add(_client(email="john.doe@neviswealth.com"), transaction=transaction)
+            await repository.add(
+                client=_client(email="john.doe@neviswealth.com"), transaction=transaction
+            )
 
         with pytest.raises(ClientEmailAlreadyExistsError) as error:
             async with transaction_factory.begin() as transaction:
                 await repository.add(
-                    _client(email="JOHN.DOE@neviswealth.com"),
+                    client=_client(email="JOHN.DOE@neviswealth.com"),
                     transaction=transaction,
                 )
 

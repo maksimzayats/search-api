@@ -55,14 +55,14 @@ class CreateClientUseCase(UseCase):
         """
         async with self._transaction_factory.begin() as transaction:
             existing = await self._client_repository.get_by_email(
-                command.email,
+                email=command.email,
                 transaction=transaction,
             )
             if existing is not None:
                 raise ClientEmailAlreadyExistsError(email=command.email)
 
             client = await self._client_repository.add(
-                ClientEntity(
+                client=ClientEntity(
                     id=uuid4(),
                     first_name=command.first_name,
                     last_name=command.last_name,
@@ -73,4 +73,4 @@ class CreateClientUseCase(UseCase):
                 transaction=transaction,
             )
 
-        return CreateClientResult(client=ClientDTO.from_entity(client))
+        return CreateClientResult(client=ClientDTO.from_entity(entity=client))

@@ -13,6 +13,6 @@ class SearchHitResponseSchema(Schema):
     score: SearchScore
 
     @classmethod
-    def from_dto(cls, dto: SearchHitDTO) -> Self:
+    def from_dto(cls, *, dto: SearchHitDTO) -> Self:
         """Build the response item from a search hit DTO."""
         return cls(type=dto.type, id=dto.id, score=dto.score)

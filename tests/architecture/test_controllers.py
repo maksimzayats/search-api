@@ -35,7 +35,7 @@ def _controllers(module: ModuleType) -> list[type[Controller[APIRouter]]]:
 def _declared_routes(cls: type[Controller[APIRouter]]) -> list[APIRoute]:
     """Return the routes that the controller registers on a bare router."""
     router = APIRouter()
-    get_container().resolve(cls).register(router)
+    get_container().resolve(cls).register(registry=router)
     return [route for route in router.routes if isinstance(route, APIRoute)]
 
 

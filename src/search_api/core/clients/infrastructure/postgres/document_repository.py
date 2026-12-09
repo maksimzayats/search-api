@@ -18,24 +18,24 @@ from search_api.foundation.transaction import Transaction
 class PostgresDocumentRepository(DocumentRepository):
     """Document repository on the Postgres `documents` table."""
 
-    async def add(self, document: DocumentEntity, *, transaction: Transaction) -> DocumentEntity:
+    async def add(self, *, document: DocumentEntity, transaction: Transaction) -> DocumentEntity:
         """Store a new document and return it.
 
         Raises:
             ClientNotFoundError: If the document's client does not exist.
 
         """
-        session = postgres_session(transaction)
-        session.add(self._to_model(document))
+        session = postgres_session(transaction=transaction)
+        session.add(self._to_model(document=document))
         try:
             await session.flush()  # Flush here, so a missing client fails here, not at commit.
         except IntegrityError as error:
-            if violated_constraint(error) == DOCUMENT_CLIENT_FOREIGN_KEY:
+            if violated_constraint(error=error) == DOCUMENT_CLIENT_FOREIGN_KEY:
                 raise ClientNotFoundError(client_id=document.client_id) from error
             raise
         return document
 
-    def _to_model(self, document: DocumentEntity) -> DocumentModel:
+    def _to_model(self, *, document: DocumentEntity) -> DocumentModel:
         return DocumentModel(
             id=document.id,
             client_id=document.client_id,

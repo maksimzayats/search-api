@@ -62,7 +62,20 @@ before you change the test.
 
   ```python
   async with self._transaction_factory.begin() as transaction:
-      client = await self._client_repository.add(client, transaction=transaction)
+      client = await self._client_repository.add(client=client, transaction=transaction)
+  ```
+- **Keyword-only parameters** (`test_keyword_only.py`): every function and method in
+  `src/search_api` and `tests/_support` takes only keyword-only parameters. Put `*` right after
+  `self`/`cls`, or first in a plain function. Pass every argument by keyword at the call site.
+  Dunder methods are allowed. If a framework calls a function positionally (today: the app
+  `lifespan(app)`), add it to `EXCEPTIONS` in the test with the reason.
+
+  ```python
+  async def get(self, *, client_id: ClientId, transaction: Transaction) -> ClientEntity | None:
+      """Return the client with the given ID, or None."""
+
+
+  client = await self._client_repository.get(client_id=command.client_id, transaction=transaction)
   ```
 - **Controllers** (`test_controllers.py`): one controller per file. Every public method is a
   route; helpers are private (`_name`). Each route declares its full path; no prefixes.

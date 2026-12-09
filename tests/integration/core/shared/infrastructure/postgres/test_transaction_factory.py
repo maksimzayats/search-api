@@ -34,7 +34,7 @@ async def _add_then_fail(
     transaction_factory: TransactionFactory,
 ) -> None:
     async with transaction_factory.begin() as transaction:
-        await PostgresClientRepository().add(client, transaction=transaction)
+        await PostgresClientRepository().add(client=client, transaction=transaction)
         raise FakeWriteError
 
 
@@ -47,10 +47,10 @@ class TestPostgresTransactionFactory:
         client = _client()
 
         async with transaction_factory.begin() as transaction:
-            await repository.add(client, transaction=transaction)
+            await repository.add(client=client, transaction=transaction)
 
         async with transaction_factory.begin() as transaction:
-            stored = await repository.get(client.id, transaction=transaction)
+            stored = await repository.get(client_id=client.id, transaction=transaction)
         assert stored == client
 
     async def test_rolls_back_on_error(
@@ -64,11 +64,11 @@ class TestPostgresTransactionFactory:
             await _add_then_fail(client, transaction_factory=transaction_factory)
 
         async with transaction_factory.begin() as transaction:
-            stored = await repository.get(client.id, transaction=transaction)
+            stored = await repository.get(client_id=client.id, transaction=transaction)
         assert stored is None
 
     async def test_postgres_repository_rejects_other_transactions(self) -> None:
         repository = PostgresClientRepository()
 
         with pytest.raises(TypeError, match="need a PostgresTransaction, got FakeTransaction"):
-            await repository.get(uuid4(), transaction=FakeTransaction())
+            await repository.get(client_id=uuid4(), transaction=FakeTransaction())

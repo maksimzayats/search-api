@@ -27,7 +27,7 @@ PUBLIC_METHODS = [
 RULE = (
     "every public repository method takes 'transaction: Transaction' as its last parameter, "
     "keyword-only, for example "
-    "'async def add(self, client: ClientEntity, *, transaction: Transaction) -> ClientEntity'"
+    "'async def add(self, *, client: ClientEntity, transaction: Transaction) -> ClientEntity'"
 )
 
 

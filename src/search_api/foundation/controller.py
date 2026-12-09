@@ -7,6 +7,6 @@ class Controller[RegistryT](ABC):
     __slots__ = ()
 
     @abstractmethod
-    def register(self, registry: RegistryT) -> None:
+    def register(self, *, registry: RegistryT) -> None:
         """Register this controller's routes on the given registry."""
         raise NotImplementedError

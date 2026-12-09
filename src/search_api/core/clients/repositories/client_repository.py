@@ -12,18 +12,18 @@ class ClientRepository(Repository):
     __slots__ = ()
 
     @abstractmethod
-    async def add(self, client: ClientEntity, *, transaction: Transaction) -> ClientEntity:
+    async def add(self, *, client: ClientEntity, transaction: Transaction) -> ClientEntity:
         """Store a new client and return it."""
 
     @abstractmethod
-    async def get(self, client_id: ClientId, *, transaction: Transaction) -> ClientEntity | None:
+    async def get(self, *, client_id: ClientId, transaction: Transaction) -> ClientEntity | None:
         """Return the client with the given ID, or None."""
 
     @abstractmethod
     async def get_by_email(
         self,
-        email: Email,
         *,
+        email: Email,
         transaction: Transaction,
     ) -> ClientEntity | None:
         """Return the client with this email, compared case-insensitively, or None."""

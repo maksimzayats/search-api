@@ -25,7 +25,7 @@ class ClientDTO(DTO):
     social_links: SocialLinks
 
     @classmethod
-    def from_entity(cls, entity: ClientEntity) -> Self:
+    def from_entity(cls, *, entity: ClientEntity) -> Self:
         """Build the DTO from a client entity."""
         return cls(
             id=entity.id,

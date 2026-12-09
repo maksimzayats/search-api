@@ -38,21 +38,21 @@ class FastAPIFactory(Factory):
         app = FastAPI(title="Search API", version="0.1.0", redoc_url=None, lifespan=lifespan)
 
         clients_router = APIRouter(tags=["clients"])
-        self._clients_controller.register(clients_router)
+        self._clients_controller.register(registry=clients_router)
         app.include_router(clients_router)
 
         search_router = APIRouter(tags=["search"])
-        self._search_controller.register(search_router)
+        self._search_controller.register(registry=search_router)
         app.include_router(search_router)
 
         # FastAPI returns a cached `openapi_schema` when it is set.
-        app.openapi_schema = self._rename_components(app.openapi())
+        app.openapi_schema = self._rename_components(node=app.openapi())
         return app
 
-    def _rename_components(self, node: Any) -> Any:  # noqa: ANN401
+    def _rename_components(self, *, node: Any) -> Any:  # noqa: ANN401
         """Rename components and every `$ref` to them, using OPENAPI_COMPONENT_NAMES."""
         if isinstance(node, list):
-            return [self._rename_components(item) for item in node]
+            return [self._rename_components(node=item) for item in node]
         if not isinstance(node, dict):
             return node
         renamed: dict[str, Any] = {}
@@ -62,9 +62,9 @@ class FastAPIFactory(Factory):
                 renamed[key] = _REF_PREFIX + OPENAPI_COMPONENT_NAMES.get(name, name)
             elif key == "schemas" and isinstance(value, dict):
                 renamed[key] = {
-                    OPENAPI_COMPONENT_NAMES.get(name, name): self._rename_components(schema)
+                    OPENAPI_COMPONENT_NAMES.get(name, name): self._rename_components(node=schema)
                     for name, schema in value.items()
                 }
             else:
-                renamed[key] = self._rename_components(value)
+                renamed[key] = self._rename_components(node=value)
         return renamed

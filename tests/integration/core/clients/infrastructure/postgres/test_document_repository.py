@@ -36,13 +36,13 @@ class TestPostgresDocumentRepository:
         client = ClientEntity(id=uuid4(), first_name="John", last_name="Doe", email="j@x.com")
         document = _document(client=client)
         async with transaction_factory.begin() as transaction:
-            await PostgresClientRepository().add(client, transaction=transaction)
+            await PostgresClientRepository().add(client=client, transaction=transaction)
 
         async with transaction_factory.begin() as transaction:
-            await PostgresDocumentRepository().add(document, transaction=transaction)
+            await PostgresDocumentRepository().add(document=document, transaction=transaction)
 
         async with transaction_factory.begin() as transaction:
-            row = await postgres_session(transaction).get(DocumentModel, document.id)
+            row = await postgres_session(transaction=transaction).get(DocumentModel, document.id)
         assert row is not None
         assert (row.client_id, row.title, row.content, row.created_at) == (
             document.client_id,
@@ -59,6 +59,6 @@ class TestPostgresDocumentRepository:
 
         with pytest.raises(ClientNotFoundError) as error:
             async with transaction_factory.begin() as transaction:
-                await PostgresDocumentRepository().add(document, transaction=transaction)
+                await PostgresDocumentRepository().add(document=document, transaction=transaction)
 
         assert error.value.client_id == document.client_id

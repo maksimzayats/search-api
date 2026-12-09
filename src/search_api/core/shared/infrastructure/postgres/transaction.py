@@ -20,7 +20,7 @@ class PostgresTransaction(Transaction):
         await self.session.rollback()
 
 
-def postgres_session(transaction: Transaction) -> AsyncSession:
+def postgres_session(*, transaction: Transaction) -> AsyncSession:
     """Return the session of a Postgres transaction.
 
     Postgres repositories call this first. Any other transaction is a wiring error.

@@ -33,7 +33,7 @@ class ClientsController(Controller[APIRouter]):
     _create_client_use_case: Injected[CreateClientUseCase]
     _add_client_document_use_case: Injected[AddClientDocumentUseCase]
 
-    def register(self, registry: APIRouter) -> None:
+    def register(self, *, registry: APIRouter) -> None:
         """Register the client routes."""
         registry.add_api_route(
             path="/clients",
@@ -56,7 +56,7 @@ class ClientsController(Controller[APIRouter]):
             responses={status.HTTP_404_NOT_FOUND: {"description": "Client not found"}},
         )
 
-    async def create_client(self, request: CreateClientRequestSchema) -> ClientResponseSchema:
+    async def create_client(self, *, request: CreateClientRequestSchema) -> ClientResponseSchema:
         """Create a client."""
         try:
             result = await self._create_client_use_case.execute(
@@ -73,10 +73,11 @@ class ClientsController(Controller[APIRouter]):
                 status_code=status.HTTP_409_CONFLICT,
                 detail="A client with this email already exists.",
             ) from error
-        return ClientResponseSchema.from_dto(result.client)
+        return ClientResponseSchema.from_dto(dto=result.client)
 
     async def add_client_document(
         self,
+        *,
         client_id: Annotated[ClientId, Path(alias="id", description="ID of the client.")],
         request: CreateDocumentRequestSchema,
     ) -> DocumentResponseSchema:
@@ -94,4 +95,4 @@ class ClientsController(Controller[APIRouter]):
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Client not found.",
             ) from error
-        return DocumentResponseSchema.from_result(result)
+        return DocumentResponseSchema.from_result(result=result)
