@@ -56,11 +56,12 @@ The API reads `SEARCH_API_POSTGRES_URL`; the default points at the compose Postg
 
 The LLM and the embedding model run outside database transactions.
 
-**Summary key.** Put your Anthropic API key into a `.env` file in the project folder (git and
-Docker ignore it):
+**Summary key.** Copy `.env.example` to `.env` (git and Docker ignore `.env`) and set your
+Anthropic API key. `.env.example` lists every setting with its default:
 
 ```sh
-ANTHROPIC_API_KEY=sk-ant-...
+cp .env.example .env
+# then edit: ANTHROPIC_API_KEY=sk-ant-...
 ```
 
 `docker compose` and `uv run python -m search_api` both read it. Without a key, or if the
