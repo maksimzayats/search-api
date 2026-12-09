@@ -2,17 +2,48 @@
 
 Search across advisor clients and their documents. The task is in [TASK.md](TASK.md).
 
-Current state: skeleton only. Data lives in memory, and search always returns `[]`.
+Current state: clients and documents are stored in Postgres. Search always returns `[]` (stub).
 
 ## Run
 
+With Docker, everything at once (Postgres, migrations, API):
+
 ```sh
+docker compose up --build
+```
+
+Then open Swagger at <http://127.0.0.1:8000/docs>. Try it:
+
+```sh
+curl -X POST http://127.0.0.1:8000/clients -H 'content-type: application/json' \
+  -d '{"first_name": "John", "last_name": "Doe", "email": "john.doe@neviswealth.com"}'
+```
+
+`compose.yaml` starts three services: `postgres` (`pgvector/pgvector:pg18`, published on
+127.0.0.1:5433), `migrate` (runs `alembic upgrade head` once, then exits), and `api`.
+
+Without the API container (Postgres from compose, API from your checkout):
+
+```sh
+docker compose up -d postgres migrate
 uv run python -m search_api
 ```
 
-Then open Swagger at <http://127.0.0.1:8000/docs>.
+The API reads `SEARCH_API_POSTGRES_URL`; the default points at the compose Postgres on port 5433.
+
+## Database migrations
+
+Alembic lives in `alembic.ini` and `migrations/`. After you change an ORM model:
+
+```sh
+uv run alembic revision --autogenerate -m "describe the change"  # review the file by hand
+uv run alembic upgrade head
+uv run alembic check   # fails if the models and the migrations differ
+```
 
 ## Checks
+
+Tests need a running Docker: they start one Postgres testcontainer per test session.
 
 ```sh
 uv run pytest          # tests, including the role check (see below)
@@ -24,7 +55,7 @@ uv run mypy src tests  # types
 
 Every class inherits exactly one **role** from `src/search_api/foundation/`, and its name ends
 with that role's name: `CreateClientUseCase(UseCase)`, `ClientsController(Controller)`,
-`InMemoryClientRepository(ClientRepository)`. `tests/architecture/test_roles.py` enforces this rule.
+`PostgresClientRepository(ClientRepository)`. `tests/architecture/test_roles.py` enforces this rule.
 
 ```text
 src/search_api/
@@ -33,12 +64,16 @@ src/search_api/
     use_cases/             one action per class, with its Command or Query
     repositories/          storage ports (abstract)
     gateways/              ports to external capabilities, for example search
-    infrastructure/<tech>/ implementations of the ports (in_memory, stub)
+    infrastructure/<tech>/ implementations of the ports (postgres, stub)
     field_types.py         one PEP 695 type alias per field (see below)
     entities/ dtos/ enums/ exceptions/
   delivery/fastapi/        controllers, schemas, and the app factory
   ioc/container.py         diwire container: binds each port to its implementation
+migrations/                Alembic migrations
 ```
+
+Only `*/infrastructure/postgres/` and `migrations/` import SQLAlchemy. ORM classes there use the
+`Model` role (`ClientModel`) and are not entities: repositories map rows to entities and back.
 
 Request flow: controller -> use case -> port (repository or gateway) -> implementation.
 
@@ -47,16 +82,25 @@ Request flow: controller -> use case -> port (repository or gateway) -> implemen
 [diwire](https://pypi.org/project/diwire/) builds every object. Classes declare their
 dependencies as `Injected[...]` dataclass fields. Rules (`tests/architecture/test_dependency_injection.py`):
 
-- `ioc/container.py` registers every component with `container.add(...)`. No other diwire
-  registration API, and no auto-registration: an unregistered class fails to resolve.
+- `ioc/container.py` registers every component with `container.add(...)`. A resource that must
+  be closed (the Postgres engine) uses `container.add_context_manager(..., provides=...)`; classes
+  inject it as `AsyncProvider[T]` and await it on first use. No auto-registration: an
+  unregistered class fails to resolve.
+- Settings classes (pydantic-settings) use `container.add(SettingsClass, dependencies={})`.
 - If an object needs more than a constructor (for example the FastAPI app), a `Factory` class
   builds it. Register the factory, inject it, and call `create()` explicitly.
-- Only the composition root `search_api/__main__.py` (and tests) call `container.resolve`.
+- Only the composition root `search_api/__main__.py` calls `container.resolve` and, in the app
+  lifespan at shutdown, `container.aclose()`, which disposes the engine.
 
 ## Tests
 
-HTTP tests use two fixtures from `tests/conftest.py`: `container` (a fresh app container) and
-`api_client_factory`. Register fakes on the container first, open the API client around the
+Repository and HTTP tests run on a real Postgres: one `pgvector/pgvector:pg18` testcontainer
+per test session, migrated once with Alembic, with all tables emptied before each test. Fakes
+replace only gateways (external systems).
+
+HTTP tests use fixtures from `tests/conftest.py`: `container` (a fresh app container on the test
+database), `api_client_factory`, and `transaction_factory` (to arrange and check stored data
+with the real repositories). Register fakes on the container first, open the API client around the
 act line only, and assert after the block:
 
 ```python

@@ -17,7 +17,13 @@ In this project that means:
 ## Commands
 
 - Install: `uv sync`
-- Run: `uv run python -m search_api` (Swagger at <http://127.0.0.1:8000/docs>)
+- Run everything (Postgres, migrations, API): `docker compose up --build`
+  (Swagger at <http://127.0.0.1:8000/docs>)
+- Run the API from the checkout: `docker compose up -d postgres migrate`, then
+  `uv run python -m search_api`
+- Migrations: `uv run alembic revision --autogenerate -m "..."` (review by hand),
+  `uv run alembic upgrade head`, `uv run alembic check`
+- Tests need a running Docker (one Postgres testcontainer per session).
 - Check everything before you commit:
   `uv run pytest && uv run ruff format --check . && uv run ruff check . && uv run mypy src tests`
 

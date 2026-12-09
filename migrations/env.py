@@ -5,6 +5,7 @@ otherwise from PostgresSettings (environment variable SEARCH_API_POSTGRES_URL).
 """
 
 import asyncio
+from logging.config import fileConfig
 
 from alembic import context
 from sqlalchemy import Connection, pool
@@ -14,6 +15,10 @@ from search_api.core.clients.infrastructure.postgres.client_model import ClientM
 from search_api.core.clients.infrastructure.postgres.document_model import DocumentModel
 from search_api.core.shared.infrastructure.postgres.postgres_model import PostgresModel
 from search_api.core.shared.infrastructure.postgres.postgres_settings import PostgresSettings
+
+# Log as configured in alembic.ini ("Running upgrade ..."), and keep the loggers of the caller.
+if context.config.config_file_name is not None:
+    fileConfig(context.config.config_file_name, disable_existing_loggers=False)
 
 # Every model must be imported here, so its table is in PostgresModel.metadata for autogenerate.
 MODELS = (ClientModel, DocumentModel)

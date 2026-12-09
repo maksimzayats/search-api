@@ -1,0 +1,44 @@
+# Run the API with Postgres: docker compose up --build
+# Swagger: http://127.0.0.1:8000/docs
+services:
+  postgres:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_USER: search_api
+      POSTGRES_PASSWORD: search_api
+      POSTGRES_DB: search_api
+    ports:
+      # 5433 on the host, so it does not clash with a local Postgres on 5432.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      # Postgres 18 images keep their data below /var/lib/postgresql.
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "search_api", "-d", "search_api"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  migrate:
+    build: .
+    image: search-api:local
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      SEARCH_API_POSTGRES_URL: postgresql+asyncpg://search_api:search_api@postgres:5432/search_api
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    build: .
+    image: search-api:local
+    environment:
+      SEARCH_API_POSTGRES_URL: postgresql+asyncpg://search_api:search_api@postgres:5432/search_api
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  postgres-data:
