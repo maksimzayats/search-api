@@ -1,10 +1,19 @@
-from datetime import datetime
 from typing import Self
-
-from pydantic import EmailStr, Field
 
 from search_api.core.clients.dtos.client_dto import ClientDTO
 from search_api.core.clients.dtos.document_dto import DocumentDTO
+from search_api.core.clients.field_types import (
+    ClientDescription,
+    ClientId,
+    CreatedAt,
+    DocumentContent,
+    DocumentId,
+    DocumentTitle,
+    Email,
+    FirstName,
+    LastName,
+    SocialLinks,
+)
 from search_api.foundation.schema import Schema
 
 
@@ -15,11 +24,11 @@ class CreateClientRequestSchema(Schema):
         CreateClientRequestSchema(first_name="John", last_name="Doe", email="john@x.com")
     """
 
-    first_name: str
-    last_name: str
-    email: EmailStr
-    description: str | None = None
-    social_links: list[str] = Field(default_factory=list)
+    first_name: FirstName
+    last_name: LastName
+    email: Email
+    description: ClientDescription = None
+    social_links: SocialLinks = ()
 
 
 class ClientResponseSchema(Schema):
@@ -29,12 +38,12 @@ class ClientResponseSchema(Schema):
         ClientResponseSchema.from_dto(client_dto)
     """
 
-    id: str
-    first_name: str
-    last_name: str
-    email: EmailStr
-    description: str | None
-    social_links: list[str]
+    id: ClientId
+    first_name: FirstName
+    last_name: LastName
+    email: Email
+    description: ClientDescription
+    social_links: SocialLinks
 
     @classmethod
     def from_dto(cls, dto: ClientDTO) -> Self:
@@ -45,7 +54,7 @@ class ClientResponseSchema(Schema):
             last_name=dto.last_name,
             email=dto.email,
             description=dto.description,
-            social_links=list(dto.social_links),
+            social_links=dto.social_links,
         )
 
 
@@ -56,8 +65,8 @@ class CreateDocumentRequestSchema(Schema):
         CreateDocumentRequestSchema(title="Utility bill", content="...")
     """
 
-    title: str
-    content: str
+    title: DocumentTitle
+    content: DocumentContent
 
 
 class DocumentResponseSchema(Schema):
@@ -67,11 +76,11 @@ class DocumentResponseSchema(Schema):
         DocumentResponseSchema.from_dto(document_dto)
     """
 
-    id: str
-    client_id: str
-    title: str
-    content: str
-    created_at: datetime
+    id: DocumentId
+    client_id: ClientId
+    title: DocumentTitle
+    content: DocumentContent
+    created_at: CreatedAt
 
     @classmethod
     def from_dto(cls, dto: DocumentDTO) -> Self:

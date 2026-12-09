@@ -7,6 +7,7 @@ from diwire import Injected
 from search_api.core.clients.dtos.document_dto import DocumentDTO
 from search_api.core.clients.entities.document_entity import DocumentEntity
 from search_api.core.clients.exceptions.client_not_found_error import ClientNotFoundError
+from search_api.core.clients.field_types import ClientId, DocumentContent, DocumentTitle
 from search_api.core.clients.repositories.client_repository import ClientRepository
 from search_api.core.clients.repositories.document_repository import DocumentRepository
 from search_api.foundation.command import Command
@@ -18,12 +19,12 @@ class AddClientDocumentCommand(Command):
     """Input for adding a document to a client.
 
     Example:
-        AddClientDocumentCommand(client_id="c1", title="Bill", content="...")
+        AddClientDocumentCommand(client_id=client_id, title="Bill", content="...")
     """
 
-    client_id: str
-    title: str
-    content: str
+    client_id: ClientId
+    title: DocumentTitle
+    content: DocumentContent
 
 
 @dataclass(kw_only=True, slots=True)
@@ -48,7 +49,7 @@ class AddClientDocumentUseCase(UseCase):
             raise ClientNotFoundError(client_id=command.client_id)
 
         document = DocumentEntity(
-            id=str(uuid4()),
+            id=uuid4(),
             client_id=command.client_id,
             title=command.title,
             content=command.content,

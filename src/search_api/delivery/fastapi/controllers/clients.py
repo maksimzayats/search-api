@@ -5,6 +5,7 @@ from diwire import Injected
 from fastapi import APIRouter, HTTPException, Path, status
 
 from search_api.core.clients.exceptions.client_not_found_error import ClientNotFoundError
+from search_api.core.clients.field_types import ClientId
 from search_api.core.clients.use_cases.add_client_document import (
     AddClientDocumentCommand,
     AddClientDocumentUseCase,
@@ -57,16 +58,16 @@ class ClientsController(Controller[APIRouter]):
             command=CreateClientCommand(
                 first_name=request.first_name,
                 last_name=request.last_name,
-                email=str(request.email),
+                email=request.email,
                 description=request.description,
-                social_links=tuple(request.social_links),
+                social_links=request.social_links,
             ),
         )
         return ClientResponseSchema.from_dto(client)
 
     async def add_client_document(
         self,
-        client_id: Annotated[str, Path(alias="id")],
+        client_id: Annotated[ClientId, Path(alias="id", description="ID of the client.")],
         request: CreateDocumentRequestSchema,
     ) -> DocumentResponseSchema:
         """Add a document to an existing client."""

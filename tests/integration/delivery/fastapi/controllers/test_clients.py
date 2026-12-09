@@ -1,3 +1,7 @@
+from typing import Any
+from uuid import uuid4
+
+import pytest
 from diwire import Container
 from fastapi import status
 from fastapi.testclient import TestClient
@@ -27,18 +31,52 @@ class TestClientsController:
         client = TestClient(container.resolve(FastAPIFactory)())
 
         response = client.post(
-            "/clients/unknown/documents",
+            f"/clients/{uuid4()}/documents",
             json={"title": "Utility bill", "content": "..."},
         )
 
         assert response.status_code == status.HTTP_404_NOT_FOUND
 
-    def test_invalid_email_returns_422(self, container: Container) -> None:
+    def test_malformed_client_id_returns_422(self, container: Container) -> None:
+        client = TestClient(container.resolve(FastAPIFactory)())
+
+        response = client.post(
+            "/clients/not-a-uuid/documents",
+            json={"title": "Utility bill", "content": "..."},
+        )
+
+        assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
+
+    @pytest.mark.parametrize(
+        ("field", "value"),
+        [
+            ("email", "not-an-email"),
+            ("first_name", "   "),
+            ("social_links", ["ftp://example.com"]),
+            ("social_links", ["https://example.com"] * 21),
+        ],
+        ids=["bad-email", "blank-first-name", "non-http-link", "too-many-links"],
+    )
+    def test_invalid_client_field_returns_422(
+        self,
+        container: Container,
+        field: str,
+        value: Any,  # noqa: ANN401
+    ) -> None:
+        client = TestClient(container.resolve(FastAPIFactory)())
+        body = {"first_name": "John", "last_name": "Doe", "email": "john@neviswealth.com"}
+
+        response = client.post("/clients", json={**body, field: value})
+
+        assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
+        assert response.json()["detail"][0]["loc"][:2] == ["body", field]
+
+    def test_strips_whitespace_from_names(self, container: Container) -> None:
         client = TestClient(container.resolve(FastAPIFactory)())
 
         response = client.post(
             "/clients",
-            json={"first_name": "John", "last_name": "Doe", "email": "not-an-email"},
+            json={"first_name": "  John ", "last_name": "Doe", "email": "john@neviswealth.com"},
         )
 
-        assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
+        assert response.json()["first_name"] == "John"

@@ -1,5 +1,13 @@
 from dataclasses import dataclass
 
+from search_api.core.clients.field_types import (
+    ClientDescription,
+    ClientId,
+    Email,
+    FirstName,
+    LastName,
+    SocialLinks,
+)
 from search_api.foundation.entity import Entity
 
 
@@ -8,12 +16,12 @@ class ClientEntity(Entity):
     """An advisor's client.
 
     Example:
-        ClientEntity(id="c1", first_name="John", last_name="Doe", email="john@x.com")
+        ClientEntity(id=uuid4(), first_name="John", last_name="Doe", email="john@x.com")
     """
 
-    id: str
-    first_name: str
-    last_name: str
-    email: str
-    description: str | None = None
-    social_links: tuple[str, ...] = ()
+    id: ClientId
+    first_name: FirstName
+    last_name: LastName
+    email: Email
+    description: ClientDescription = None
+    social_links: SocialLinks = ()

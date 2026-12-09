@@ -5,6 +5,13 @@ from diwire import Injected
 
 from search_api.core.clients.dtos.client_dto import ClientDTO
 from search_api.core.clients.entities.client_entity import ClientEntity
+from search_api.core.clients.field_types import (
+    ClientDescription,
+    Email,
+    FirstName,
+    LastName,
+    SocialLinks,
+)
 from search_api.core.clients.repositories.client_repository import ClientRepository
 from search_api.foundation.command import Command
 from search_api.foundation.use_case import UseCase
@@ -18,11 +25,11 @@ class CreateClientCommand(Command):
         CreateClientCommand(first_name="John", last_name="Doe", email="john@x.com")
     """
 
-    first_name: str
-    last_name: str
-    email: str
-    description: str | None = None
-    social_links: tuple[str, ...] = ()
+    first_name: FirstName
+    last_name: LastName
+    email: Email
+    description: ClientDescription = None
+    social_links: SocialLinks = ()
 
 
 @dataclass(kw_only=True, slots=True)
@@ -38,7 +45,7 @@ class CreateClientUseCase(UseCase):
     async def execute(self, *, command: CreateClientCommand) -> ClientDTO:
         """Create the client and return it."""
         client = ClientEntity(
-            id=str(uuid4()),
+            id=uuid4(),
             first_name=command.first_name,
             last_name=command.last_name,
             email=command.email,
