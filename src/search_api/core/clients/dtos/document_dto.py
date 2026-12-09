@@ -1,8 +1,14 @@
 from dataclasses import dataclass
-from datetime import datetime
 from typing import Self
 
 from search_api.core.clients.entities.document_entity import DocumentEntity
+from search_api.core.clients.field_types import (
+    ClientId,
+    CreatedAt,
+    DocumentContent,
+    DocumentId,
+    DocumentTitle,
+)
 from search_api.foundation.dto import DTO
 
 
@@ -14,11 +20,11 @@ class DocumentDTO(DTO):
         DocumentDTO.from_entity(document_entity)
     """
 
-    id: str
-    client_id: str
-    title: str
-    content: str
-    created_at: datetime
+    id: DocumentId
+    client_id: ClientId
+    title: DocumentTitle
+    content: DocumentContent
+    created_at: CreatedAt
 
     @classmethod
     def from_entity(cls, entity: DocumentEntity) -> Self:

@@ -1,0 +1,47 @@
+from typing import Any
+
+import pytest
+
+from search_api.delivery.fastapi.factory import FastAPIFactory
+from search_api.ioc.container import get_container
+
+OPENAPI: dict[str, Any] = get_container().resolve(FastAPIFactory)().openapi()
+COMPONENTS: dict[str, Any] = OPENAPI["components"]["schemas"]
+
+
+def _resolve(schema: dict[str, Any]) -> dict[str, Any]:
+    """Follow `$ref` chains (PEP 695 aliases become components). Outer keys win."""
+    merged: dict[str, Any] = {}
+    while True:
+        merged = {**{k: v for k, v in schema.items() if k != "$ref"}, **merged}
+        if "$ref" not in schema:
+            return merged
+        schema = COMPONENTS[schema["$ref"].rpartition("/")[2]]
+
+
+FIELDS = [
+    (f"{name}.{field}", schema)
+    for name, component in COMPONENTS.items()
+    if name.endswith("Schema")
+    for field, schema in component["properties"].items()
+]
+PARAMETERS = [
+    (f"{method.upper()} {path} {parameter['name']}", parameter)
+    for path, operations in OPENAPI["paths"].items()
+    for method, operation in operations.items()
+    for parameter in operation.get("parameters", [])
+]
+
+
+class TestOpenAPI:
+    @pytest.mark.parametrize(("name", "schema"), FIELDS, ids=[name for name, _ in FIELDS])
+    def test_schema_field_is_documented(self, name: str, schema: dict[str, Any]) -> None:
+        resolved = _resolve(schema)
+
+        assert resolved.get("description"), f"{name} has no description; use a field type"
+        assert resolved.get("examples"), f"{name} has no examples; use a field type"
+
+    @pytest.mark.parametrize(("name", "parameter"), PARAMETERS, ids=[n for n, _ in PARAMETERS])
+    def test_parameter_is_documented(self, name: str, parameter: dict[str, Any]) -> None:
+        assert parameter.get("description"), f"{name} has no description"
+        assert _resolve(parameter["schema"]).get("examples"), f"{name} has no examples"

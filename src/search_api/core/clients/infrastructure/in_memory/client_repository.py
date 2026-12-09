@@ -1,6 +1,7 @@
 from dataclasses import dataclass, field
 
 from search_api.core.clients.entities.client_entity import ClientEntity
+from search_api.core.clients.field_types import ClientId
 from search_api.core.clients.repositories.client_repository import ClientRepository
 
 
@@ -12,12 +13,14 @@ class InMemoryClientRepository(ClientRepository):
         repository = InMemoryClientRepository()
     """
 
-    _clients: dict[str, ClientEntity] = field(default_factory=dict[str, ClientEntity])
+    _clients: dict[ClientId, ClientEntity] = field(
+        default_factory=dict[ClientId, ClientEntity],
+    )
 
     async def add(self, *, client: ClientEntity) -> None:
         """Store a new client."""
         self._clients[client.id] = client
 
-    async def get(self, *, client_id: str) -> ClientEntity | None:
+    async def get(self, *, client_id: ClientId) -> ClientEntity | None:
         """Return the client with the given ID, or None."""
         return self._clients.get(client_id)

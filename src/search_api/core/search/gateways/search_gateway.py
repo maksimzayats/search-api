@@ -1,6 +1,7 @@
 from abc import abstractmethod
 
 from search_api.core.search.dtos.search_result_dto import SearchResultDTO
+from search_api.core.search.field_types import SearchText
 from search_api.foundation.gateway import Gateway
 
 
@@ -14,5 +15,5 @@ class SearchGateway(Gateway):
     __slots__ = ()
 
     @abstractmethod
-    async def search(self, *, text: str) -> list[SearchResultDTO]:
+    async def search(self, *, text: SearchText) -> list[SearchResultDTO]:
         """Return results that match the text, best match first."""

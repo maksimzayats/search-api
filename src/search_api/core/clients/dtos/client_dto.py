@@ -2,6 +2,14 @@ from dataclasses import dataclass
 from typing import Self
 
 from search_api.core.clients.entities.client_entity import ClientEntity
+from search_api.core.clients.field_types import (
+    ClientDescription,
+    ClientId,
+    Email,
+    FirstName,
+    LastName,
+    SocialLinks,
+)
 from search_api.foundation.dto import DTO
 
 
@@ -13,12 +21,12 @@ class ClientDTO(DTO):
         ClientDTO.from_entity(client_entity)
     """
 
-    id: str
-    first_name: str
-    last_name: str
-    email: str
-    description: str | None
-    social_links: tuple[str, ...]
+    id: ClientId
+    first_name: FirstName
+    last_name: LastName
+    email: Email
+    description: ClientDescription
+    social_links: SocialLinks
 
     @classmethod
     def from_entity(cls, entity: ClientEntity) -> Self:

@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from search_api.core.search.enums.search_result_type_enum import SearchResultTypeEnum
+from search_api.core.search.field_types import SearchResultId, SearchResultType, SearchScore
 from search_api.foundation.dto import DTO
 
 
@@ -9,9 +9,9 @@ class SearchResultDTO(DTO):
     """One search hit: a client or a document.
 
     Example:
-        SearchResultDTO(type=SearchResultTypeEnum.CLIENT, id="c1", score=0.9)
+        SearchResultDTO(type=SearchResultTypeEnum.CLIENT, id=client_id, score=0.9)
     """
 
-    type: SearchResultTypeEnum
-    id: str
-    score: float
+    type: SearchResultType
+    id: SearchResultId
+    score: SearchScore

@@ -34,6 +34,7 @@ src/search_api/
     repositories/          storage ports (abstract)
     gateways/              ports to external capabilities, for example search
     infrastructure/<tech>/ implementations of the ports (in_memory, stub)
+    field_types.py         one PEP 695 type alias per field (see below)
     entities/ dtos/ enums/ exceptions/
   delivery/fastapi/        controllers, schemas, and the app factory
   ioc/container.py         diwire container: binds each port to its implementation
@@ -54,3 +55,20 @@ container = get_container()
 container.add_instance(FakeSearchGateway(...), provides=SearchGateway)
 client = TestClient(container.resolve(FastAPIFactory)())
 ```
+
+## Field types
+
+Entities, DTOs, commands, and HTTP schemas do not use plain `str` or `list[str]`. Each field
+uses a type alias from `core/<scope>/field_types.py`:
+
+```python
+type FirstName = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=100),
+    Field(description="First name of the client.", examples=["John"]),
+]
+```
+
+Pydantic validates the value at the HTTP edge (a bad value gives 422) and puts the description,
+examples, and format into `/openapi.json`. `tests/architecture/test_openapi.py` fails if a schema
+field or parameter has no description or example.
