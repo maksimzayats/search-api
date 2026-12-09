@@ -1,9 +1,11 @@
 from dataclasses import dataclass
 
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
 from search_api.core.clients.entities.document_entity import DocumentEntity
 from search_api.core.clients.exceptions.client_not_found_error import ClientNotFoundError
+from search_api.core.clients.field_types import DocumentId
 from search_api.core.clients.infrastructure.postgres.document_model import (
     DOCUMENT_CLIENT_FOREIGN_KEY,
     DocumentModel,
@@ -35,6 +37,20 @@ class PostgresDocumentRepository(DocumentRepository):
             raise
         return document
 
+    async def get_many(
+        self,
+        *,
+        document_ids: list[DocumentId],
+        transaction: Transaction,
+    ) -> list[DocumentEntity]:
+        """Return the documents with the given IDs, in any order. Unknown IDs are skipped."""
+        if not document_ids:
+            return []
+        session = postgres_session(transaction=transaction)
+        statement = select(DocumentModel).where(DocumentModel.id.in_(document_ids))
+        models = await session.scalars(statement)
+        return [self._to_entity(model=model) for model in models]
+
     def _to_model(self, *, document: DocumentEntity) -> DocumentModel:
         return DocumentModel(
             id=document.id,
@@ -43,4 +59,14 @@ class PostgresDocumentRepository(DocumentRepository):
             content=document.content,
             summary=document.summary,
             created_at=document.created_at,
+        )
+
+    def _to_entity(self, *, model: DocumentModel) -> DocumentEntity:
+        return DocumentEntity(
+            id=model.id,
+            client_id=model.client_id,
+            title=model.title,
+            content=model.content,
+            summary=model.summary,
+            created_at=model.created_at,
         )

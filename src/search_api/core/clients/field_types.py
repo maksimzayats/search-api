@@ -10,6 +10,8 @@ from uuid import UUID
 
 from pydantic import EmailStr, Field, StringConstraints
 
+from search_api.core.clients.enums.client_matched_field_enum import ClientMatchedFieldEnum
+
 type ClientId = Annotated[
     UUID,
     Field(
@@ -110,5 +112,31 @@ type CreatedAt = Annotated[
     Field(
         description="Time when the document was created, in UTC.",
         examples=["2026-03-14T09:30:00Z"],
+    ),
+]
+type ClientMatchScore = Annotated[
+    float,
+    Field(
+        ge=0,
+        le=1,
+        description=(
+            "Trigram word similarity between the query and the best client field, from 0 to 1. "
+            "Typos still score high: 'NevisWelth' matches 'john.doe@neviswealth.com' at 0.64."
+        ),
+        examples=[1.0],
+    ),
+]
+type ClientMatchedField = Annotated[
+    ClientMatchedFieldEnum,
+    Field(description="Client field that matched the query best.", examples=["email"]),
+]
+type ChunkMatchScore = Annotated[
+    float,
+    Field(
+        description=(
+            "Raw score of one retriever for a chunk: full-text rank (ts_rank_cd) or cosine "
+            "similarity. Only the order within one retriever's list is meaningful."
+        ),
+        examples=[0.42],
     ),
 ]

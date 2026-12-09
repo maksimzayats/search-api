@@ -64,3 +64,21 @@ class TestPostgresDocumentRepository:
                 await PostgresDocumentRepository().add(document=document, transaction=transaction)
 
         assert error.value.client_id == document.client_id
+
+    async def test_get_many_returns_known_documents_only(
+        self,
+        transaction_factory: TransactionFactory,
+    ) -> None:
+        client = ClientEntity(id=uuid4(), first_name="John", last_name="Doe", email="j@x.com")
+        document = _document(client=client)
+        async with transaction_factory.begin() as transaction:
+            await PostgresClientRepository().add(client=client, transaction=transaction)
+            await PostgresDocumentRepository().add(document=document, transaction=transaction)
+
+        async with transaction_factory.begin() as transaction:
+            documents = await PostgresDocumentRepository().get_many(
+                document_ids=[document.id, uuid4()],
+                transaction=transaction,
+            )
+
+        assert documents == [document]

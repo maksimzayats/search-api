@@ -1,6 +1,7 @@
 from abc import abstractmethod
 
 from search_api.core.clients.entities.document_entity import DocumentEntity
+from search_api.core.clients.field_types import DocumentId
 from search_api.foundation.repository import Repository
 from search_api.foundation.transaction import Transaction
 
@@ -13,3 +14,12 @@ class DocumentRepository(Repository):
     @abstractmethod
     async def add(self, *, document: DocumentEntity, transaction: Transaction) -> DocumentEntity:
         """Store a new document and return it."""
+
+    @abstractmethod
+    async def get_many(
+        self,
+        *,
+        document_ids: list[DocumentId],
+        transaction: Transaction,
+    ) -> list[DocumentEntity]:
+        """Return the documents with the given IDs, in any order. Unknown IDs are skipped."""

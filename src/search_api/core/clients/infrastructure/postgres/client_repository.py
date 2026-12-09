@@ -1,18 +1,21 @@
 from dataclasses import dataclass
 
-from sqlalchemy import func, select
+from sqlalchemy import Float, func, select, type_coerce
 from sqlalchemy.exc import IntegrityError
 
+from search_api.core.clients.dtos.client_match_dto import ClientMatchDTO
 from search_api.core.clients.entities.client_entity import ClientEntity
+from search_api.core.clients.enums.client_matched_field_enum import ClientMatchedFieldEnum
 from search_api.core.clients.exceptions.client_email_already_exists_error import (
     ClientEmailAlreadyExistsError,
 )
-from search_api.core.clients.field_types import ClientId, Email
+from search_api.core.clients.field_types import ClientId, ClientMatchScore, Email
 from search_api.core.clients.infrastructure.postgres.client_model import (
     CLIENT_EMAIL_UNIQUE_INDEX,
     ClientModel,
 )
 from search_api.core.clients.repositories.client_repository import ClientRepository
+from search_api.core.search.field_types import SearchText
 from search_api.core.shared.infrastructure.postgres.integrity_errors import violated_constraint
 from search_api.core.shared.infrastructure.postgres.transaction import postgres_session
 from search_api.foundation.transaction import Transaction
@@ -60,6 +63,86 @@ class PostgresClientRepository(ClientRepository):
         if model is None:
             return None
         return self._to_entity(model=model)
+
+    async def get_many(
+        self,
+        *,
+        client_ids: list[ClientId],
+        transaction: Transaction,
+    ) -> list[ClientEntity]:
+        """Return the clients with the given IDs, in any order. Unknown IDs are skipped."""
+        if not client_ids:
+            return []
+        session = postgres_session(transaction=transaction)
+        statement = select(ClientModel).where(ClientModel.id.in_(client_ids))
+        models = await session.scalars(statement)
+        return [self._to_entity(model=model) for model in models]
+
+    async def search(
+        self,
+        *,
+        text: SearchText,
+        min_score: ClientMatchScore,
+        limit: int,
+        transaction: Transaction,
+    ) -> list[ClientMatchDTO]:
+        """Return clients whose name, email, or description matches the text, best first.
+
+        Uses pg_trgm `word_similarity(query, field)`: the similarity between the query and
+        the most similar part of the field, from 0 to 1, case-insensitive. So "NevisWealth"
+        matches "john.doe@neviswealth.com" at 1.0 and the typo "NevisWelth" at 0.64.
+        No index: every client is scored. Enough for one advisor's book of clients.
+        """
+        session = postgres_session(transaction=transaction)
+        name_score = type_coerce(
+            func.word_similarity(text, ClientModel.first_name + " " + ClientModel.last_name),
+            Float,
+        ).label("name_score")
+        email_score = type_coerce(func.word_similarity(text, ClientModel.email), Float).label(
+            "email_score",
+        )
+        description_score = type_coerce(
+            func.word_similarity(text, func.coalesce(ClientModel.description, "")),
+            Float,
+        ).label("description_score")
+        best_score = func.greatest(name_score, email_score, description_score)
+        statement = (
+            select(ClientModel, name_score, email_score, description_score)
+            .where(best_score >= min_score)
+            .order_by(best_score.desc(), ClientModel.id)
+            .limit(limit)
+        )
+        rows = await session.execute(statement)
+        return [
+            self._to_match(
+                model=model,
+                name_score=row_name_score,
+                email_score=row_email_score,
+                description_score=row_description_score,
+            )
+            for model, row_name_score, row_email_score, row_description_score in rows
+        ]
+
+    def _to_match(
+        self,
+        *,
+        model: ClientModel,
+        name_score: float,
+        email_score: float,
+        description_score: float,
+    ) -> ClientMatchDTO:
+        """Return the match with its best field. On a tie: name, then email, then description."""
+        field_scores = [
+            (ClientMatchedFieldEnum.NAME, name_score),
+            (ClientMatchedFieldEnum.EMAIL, email_score),
+            (ClientMatchedFieldEnum.DESCRIPTION, description_score),
+        ]
+        matched_field, score = max(field_scores, key=lambda field_score: field_score[1])
+        return ClientMatchDTO(
+            client=self._to_entity(model=model),
+            matched_field=matched_field,
+            score=min(1.0, max(0.0, score)),
+        )
 
     def _to_model(self, *, client: ClientEntity) -> ClientModel:
         return ClientModel(

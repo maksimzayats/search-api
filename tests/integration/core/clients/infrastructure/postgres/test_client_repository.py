@@ -3,6 +3,7 @@ from uuid import uuid4
 import pytest
 
 from search_api.core.clients.entities.client_entity import ClientEntity
+from search_api.core.clients.enums.client_matched_field_enum import ClientMatchedFieldEnum
 from search_api.core.clients.exceptions.client_email_already_exists_error import (
     ClientEmailAlreadyExistsError,
 )
@@ -84,3 +85,91 @@ class TestPostgresClientRepository:
                 )
 
         assert error.value.email == "JOHN.DOE@neviswealth.com"
+
+
+class TestPostgresClientRepositorySearch:
+    async def test_search_scores_the_best_field_and_skips_weak_matches(
+        self,
+        transaction_factory: TransactionFactory,
+    ) -> None:
+        repository = PostgresClientRepository()
+        john = _client(email="john.doe@neviswealth.com")
+        jane = ClientEntity(id=uuid4(), first_name="Jane", last_name="Roe", email="jr@example.com")
+        async with transaction_factory.begin() as transaction:
+            await repository.add(client=john, transaction=transaction)
+            await repository.add(client=jane, transaction=transaction)
+
+        async with transaction_factory.begin() as transaction:
+            matches = await repository.search(
+                text="NevisWealth",
+                min_score=0.5,
+                limit=10,
+                transaction=transaction,
+            )
+
+        assert [(match.client, match.matched_field, match.score) for match in matches] == [
+            (john, ClientMatchedFieldEnum.EMAIL, 1.0),
+        ]
+
+    @pytest.mark.parametrize(
+        ("text", "matched_field"),
+        [
+            pytest.param("Doe", ClientMatchedFieldEnum.NAME, id="name-wins-a-tie-with-email"),
+            pytest.param("low-risk ETFs", ClientMatchedFieldEnum.DESCRIPTION, id="description"),
+        ],
+    )
+    async def test_search_reports_the_matched_field(
+        self,
+        transaction_factory: TransactionFactory,
+        text: str,
+        matched_field: ClientMatchedFieldEnum,
+    ) -> None:
+        repository = PostgresClientRepository()
+        john = _client()
+        async with transaction_factory.begin() as transaction:
+            await repository.add(client=john, transaction=transaction)
+
+        async with transaction_factory.begin() as transaction:
+            matches = await repository.search(
+                text=text,
+                min_score=0.5,
+                limit=10,
+                transaction=transaction,
+            )
+
+        assert [match.matched_field for match in matches] == [matched_field]
+
+    async def test_search_returns_nothing_below_min_score(
+        self,
+        transaction_factory: TransactionFactory,
+    ) -> None:
+        repository = PostgresClientRepository()
+        async with transaction_factory.begin() as transaction:
+            await repository.add(client=_client(), transaction=transaction)
+
+        async with transaction_factory.begin() as transaction:
+            matches = await repository.search(
+                text="xqzv blorf",
+                min_score=0.5,
+                limit=10,
+                transaction=transaction,
+            )
+
+        assert matches == []
+
+    async def test_get_many_returns_known_clients_only(
+        self,
+        transaction_factory: TransactionFactory,
+    ) -> None:
+        repository = PostgresClientRepository()
+        john = _client()
+        async with transaction_factory.begin() as transaction:
+            await repository.add(client=john, transaction=transaction)
+
+        async with transaction_factory.begin() as transaction:
+            clients = await repository.get_many(
+                client_ids=[john.id, uuid4()],
+                transaction=transaction,
+            )
+
+        assert clients == [john]
