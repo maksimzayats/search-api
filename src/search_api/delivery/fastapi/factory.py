@@ -13,13 +13,13 @@ class FastAPIFactory(Factory):
     """Build the FastAPI app and register all controllers.
 
     Example:
-        app = container.resolve(FastAPIFactory)()
+        app = app_factory.create()
     """
 
     _clients_controller: Injected[ClientsController]
     _search_controller: Injected[SearchController]
 
-    def __call__(self) -> FastAPI:
+    def create(self) -> FastAPI:
         """Return a new FastAPI app."""
         app = FastAPI(title="Search API", version="0.1.0", redoc_url=None)
 

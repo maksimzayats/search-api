@@ -5,7 +5,7 @@ import pytest
 from search_api.delivery.fastapi.factory import FastAPIFactory
 from search_api.ioc.container import get_container
 
-OPENAPI: dict[str, Any] = get_container().resolve(FastAPIFactory)().openapi()
+OPENAPI: dict[str, Any] = get_container().resolve(FastAPIFactory).create().openapi()
 COMPONENTS: dict[str, Any] = OPENAPI["components"]["schemas"]
 
 

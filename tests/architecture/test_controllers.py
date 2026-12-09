@@ -85,7 +85,7 @@ class TestControllers:
 
     @pytest.mark.parametrize("cls", CONTROLLERS, ids=lambda cls: cls.__name__)
     def test_routes_are_served_at_declared_paths(self, cls: type[Controller[APIRouter]]) -> None:
-        app = get_container().resolve(FastAPIFactory)()
+        app = get_container().resolve(FastAPIFactory).create()
         declared = [route.path for route in _declared_routes(cls)]
         served = [
             app.url_path_for(route.name, **{name: f"{{{name}}}" for name in route.param_convertors})
