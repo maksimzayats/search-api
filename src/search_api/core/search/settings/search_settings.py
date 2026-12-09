@@ -1,0 +1,73 @@
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from search_api.foundation.settings import Settings
+
+
+class SearchSettings(BaseSettings, Settings):
+    """Switches and thresholds of `GET /search`, read from `SEARCH_API_SEARCH_*` variables.
+
+    The variables may also come from a `.env` file in the working directory. Evals compare
+    search variants by registering other values:
+    `container.add_instance(SearchSettings(reranker_enabled=False))`.
+    """
+
+    model_config = SettingsConfigDict(
+        env_prefix="SEARCH_API_SEARCH_",
+        env_file=".env",
+        extra="ignore",  # .env also holds variables of other settings classes.
+    )
+
+    client_search_enabled: bool = Field(
+        default=True,
+        description="Search clients by name, email, and description (pg_trgm).",
+    )
+    full_text_search_enabled: bool = Field(
+        default=True,
+        description="Retrieve document chunks with Postgres full-text search.",
+    )
+    vector_search_enabled: bool = Field(
+        default=True,
+        description="Retrieve document chunks by embedding similarity (pgvector).",
+    )
+    reranker_enabled: bool = Field(
+        default=True,
+        description=(
+            "Rerank the document candidates with the cross-encoder and drop weak ones. "
+            "Off: documents keep the RRF order and score, and nothing is dropped."
+        ),
+    )
+    min_client_score: float = Field(
+        default=0.5,
+        ge=0,
+        le=1,
+        description=(
+            "Minimum trigram word similarity of a client hit. The typo 'NevisWelth' scores "
+            "0.64 against 'neviswealth.com', 'Jon Doe' 0.55 against 'John Doe'."
+        ),
+    )
+    retriever_limit: int = Field(
+        default=20,
+        ge=1,
+        description="Number of chunks that each document retriever returns.",
+    )
+    rrf_k: int = Field(
+        default=60,
+        ge=1,
+        description="k of reciprocal rank fusion: score = sum of 1 / (k + rank).",
+    )
+    document_candidates: int = Field(
+        default=10,
+        ge=1,
+        description="Number of documents after fusion that go to the reranker.",
+    )
+    min_rerank_score: float = Field(
+        default=0.1,
+        ge=0,
+        le=1,
+        description=(
+            "Minimum reranker score of a document hit. bge-reranker-base gives a utility bill "
+            "with the summary 'usable as proof of address' 0.25 for 'address proof', a "
+            "passport 0.008, and nonsense 0.000."
+        ),
+    )

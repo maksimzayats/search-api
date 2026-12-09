@@ -26,8 +26,17 @@ from search_api.core.clients.repositories.document_repository import DocumentRep
 from search_api.core.clients.services.chunking_service import ChunkingService
 from search_api.core.clients.use_cases.add_client_document import AddClientDocumentUseCase
 from search_api.core.clients.use_cases.create_client import CreateClientUseCase
-from search_api.core.search.gateways.search_gateway import SearchGateway
-from search_api.core.search.infrastructure.stub.search_gateway import StubSearchGateway
+from search_api.core.search.gateways.rerank_gateway import RerankGateway
+from search_api.core.search.infrastructure.fastembed.rerank_gateway import (
+    FastembedRerankGateway,
+)
+from search_api.core.search.infrastructure.fastembed.rerank_model import (
+    FastembedRerankModel,
+    fastembed_rerank_model,
+)
+from search_api.core.search.infrastructure.fastembed.reranker_settings import RerankerSettings
+from search_api.core.search.services.rank_fusion_service import RankFusionService
+from search_api.core.search.settings.search_settings import SearchSettings
 from search_api.core.search.use_cases.search import SearchUseCase
 from search_api.core.shared.gateways.embedding_gateway import EmbeddingGateway
 from search_api.core.shared.infrastructure.fastembed.embedding_gateway import (
@@ -66,9 +75,12 @@ def get_container() -> Container:
     container.add(PostgresSettings, dependencies={})  # Reads the environment on first resolve.
     container.add(SummarySettings, dependencies={})
     container.add(FastembedSettings, dependencies={})
+    container.add(RerankerSettings, dependencies={})
+    container.add(SearchSettings, dependencies={})
     container.add_context_manager(postgres_engine, provides=PostgresEngine)
     container.add_context_manager(anthropic_client, provides=AnthropicClient)
     container.add_context_manager(fastembed_embedding_model, provides=FastembedEmbeddingModel)
+    container.add_context_manager(fastembed_rerank_model, provides=FastembedRerankModel)
 
     # Ports -> implementations.
     container.add(PostgresTransactionFactory, provides=TransactionFactory)
@@ -77,10 +89,11 @@ def get_container() -> Container:
     container.add(PostgresDocumentChunkRepository, provides=DocumentChunkRepository)
     container.add(AnthropicSummaryGateway, provides=SummaryGateway)
     container.add(FastembedEmbeddingGateway, provides=EmbeddingGateway)
-    container.add(StubSearchGateway, provides=SearchGateway)
+    container.add(FastembedRerankGateway, provides=RerankGateway)
 
     # Services.
     container.add(ChunkingService)
+    container.add(RankFusionService)
 
     # Use cases.
     container.add(CreateClientUseCase)

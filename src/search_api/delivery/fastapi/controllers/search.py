@@ -4,7 +4,7 @@ from typing import Annotated
 from diwire import Injected
 from fastapi import APIRouter, Query, status
 
-from search_api.core.search.field_types import SearchText
+from search_api.core.search.field_types import SearchLimit, SearchText
 from search_api.core.search.use_cases.search import SearchQuery, SearchUseCase
 from search_api.delivery.fastapi.schemas.search_schema import SearchHitResponseSchema
 from search_api.foundation.controller import Controller
@@ -24,13 +24,19 @@ class SearchController(Controller[APIRouter]):
             methods=["GET"],
             status_code=status.HTTP_200_OK,
             summary="Search clients and documents",
+            description=(
+                "Returns clients that match by name, email, or description (typos allowed), "
+                "and documents that match by content or meaning, in one list sorted by "
+                "`score`. Each document hit carries its owner in `client`. No match: `[]`."
+            ),
         )
 
     async def search(
         self,
         *,
         q: Annotated[SearchText, Query(description="Free-text search query.")],
+        limit: Annotated[SearchLimit, Query(description="Maximum number of hits.")] = 10,
     ) -> list[SearchHitResponseSchema]:
         """Search clients and documents."""
-        result = await self._search_use_case.execute(query=SearchQuery(text=q))
+        result = await self._search_use_case.execute(query=SearchQuery(text=q, limit=limit))
         return [SearchHitResponseSchema.from_dto(dto=hit) for hit in result.hits]
