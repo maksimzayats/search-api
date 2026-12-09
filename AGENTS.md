@@ -35,6 +35,14 @@ before you change the test.
   its `Result`, and every public method (`execute`) returns only that `Result`. Put fields
   straight on the Result; extract a `DTO` only for a shape needed a second time. Collections go
   into a Result field (`SearchResult.hits`), never a bare list return.
+- **Who calls whom** (`test_calls.py`, checked by imports):
+  - `UseCase` = one user action. It orchestrates `Repository`, `Gateway`, `Service`, and
+    `Factory`. It never imports another `UseCase` or a `Controller`.
+  - `Service` = logic reused by several use cases or worth testing on its own (for example a
+    future `RankingService`). No HTTP or FastAPI. It never imports a `UseCase` or a `Controller`.
+  - `Repository` / `Gateway` = ports to storage / external systems. They never import a
+    `UseCase`, a `Service`, or a `Controller`.
+  - `Controller` calls only use cases, never a `Repository`, `Gateway`, or `Service` directly.
 - **Controllers** (`test_controllers.py`): one controller per file. Every public method is a
   route; helpers are private (`_name`). Each route declares its full path; no prefixes.
 - **Dependency injection** (`test_dependency_injection.py`): `ioc/container.py` registers every
