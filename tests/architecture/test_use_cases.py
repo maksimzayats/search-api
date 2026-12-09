@@ -25,6 +25,10 @@ PUBLIC_METHODS = [
     if not name.startswith("_")
 ]
 
+PUBLIC_METHOD_CASES = [
+    pytest.param(cls, name, id=f"{cls.__name__}.{name}") for cls, name in PUBLIC_METHODS
+]
+
 
 class TestUseCases:
     def test_finds_use_cases(self) -> None:
@@ -33,8 +37,7 @@ class TestUseCases:
 
     @pytest.mark.parametrize(
         ("cls", "name"),
-        PUBLIC_METHODS,
-        ids=[f"{cls.__name__}.{name}" for cls, name in PUBLIC_METHODS],
+        PUBLIC_METHOD_CASES,
     )
     def test_public_method_returns_own_result(self, cls: type[UseCase], name: str) -> None:
         returned = typing.get_type_hints(getattr(cls, name)).get("return")

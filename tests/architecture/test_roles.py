@@ -25,13 +25,15 @@ def _classes(*, foundation: bool) -> list[type]:
 ROLES = _classes(foundation=True)
 APP_CLASSES = _classes(foundation=False)
 
+APP_CLASS_CASES = [pytest.param(cls, id=cls.__qualname__) for cls in APP_CLASSES]
+
 
 class TestRoles:
     def test_finds_roles_and_app_classes(self) -> None:
         assert ROLES
         assert APP_CLASSES
 
-    @pytest.mark.parametrize("cls", APP_CLASSES, ids=lambda cls: cls.__qualname__)
+    @pytest.mark.parametrize("cls", APP_CLASS_CASES)
     def test_class_has_one_role_and_its_suffix(self, cls: type) -> None:
         roles = [base.__name__ for base in cls.__mro__ if base in ROLES]
 

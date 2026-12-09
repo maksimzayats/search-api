@@ -17,7 +17,7 @@ OPENAPI: dict[str, Any] = (
 COMPONENTS: dict[str, Any] = OPENAPI["components"]["schemas"]
 
 
-def _resolve(schema: dict[str, Any]) -> dict[str, Any]:
+def _resolve(*, schema: dict[str, Any]) -> dict[str, Any]:
     """Follow `$ref` chains (PEP 695 aliases become components). Outer keys win."""
     merged: dict[str, Any] = {}
     while True:
@@ -40,16 +40,19 @@ PARAMETERS = [
     for parameter in operation.get("parameters", [])
 ]
 
+FIELD_CASES = [pytest.param(name, schema, id=name) for name, schema in FIELDS]
+PARAMETER_CASES = [pytest.param(name, parameter, id=name) for name, parameter in PARAMETERS]
+
 
 class TestOpenAPI:
-    @pytest.mark.parametrize(("name", "schema"), FIELDS, ids=[name for name, _ in FIELDS])
+    @pytest.mark.parametrize(("name", "schema"), FIELD_CASES)
     def test_schema_field_is_documented(self, name: str, schema: dict[str, Any]) -> None:
-        resolved = _resolve(schema)
+        resolved = _resolve(schema=schema)
 
         assert resolved.get("description"), f"{name} has no description; use a field type"
         assert resolved.get("examples"), f"{name} has no examples; use a field type"
 
-    @pytest.mark.parametrize(("name", "parameter"), PARAMETERS, ids=[n for n, _ in PARAMETERS])
+    @pytest.mark.parametrize(("name", "parameter"), PARAMETER_CASES)
     def test_parameter_is_documented(self, name: str, parameter: dict[str, Any]) -> None:
         assert parameter.get("description"), f"{name} has no description"
-        assert _resolve(parameter["schema"]).get("examples"), f"{name} has no examples"
+        assert _resolve(schema=parameter["schema"]).get("examples"), f"{name} has no examples"

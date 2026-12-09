@@ -30,6 +30,10 @@ RULE = (
     "'async def add(self, *, client: ClientEntity, transaction: Transaction) -> ClientEntity'"
 )
 
+PUBLIC_METHOD_CASES = [
+    pytest.param(cls, name, id=f"{cls.__name__}.{name}") for cls, name in PUBLIC_METHODS
+]
+
 
 class TestRepositories:
     def test_finds_repositories(self) -> None:
@@ -38,8 +42,7 @@ class TestRepositories:
 
     @pytest.mark.parametrize(
         ("cls", "name"),
-        PUBLIC_METHODS,
-        ids=[f"{cls.__name__}.{name}" for cls, name in PUBLIC_METHODS],
+        PUBLIC_METHOD_CASES,
     )
     def test_method_takes_transaction_last(self, cls: type[Repository], name: str) -> None:
         method = getattr(cls, name)

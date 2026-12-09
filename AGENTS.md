@@ -65,10 +65,13 @@ before you change the test.
       client = await self._client_repository.add(client=client, transaction=transaction)
   ```
 - **Keyword-only parameters** (`test_keyword_only.py`): every function and method in
-  `src/search_api` and `tests/_support` takes only keyword-only parameters. Put `*` right after
-  `self`/`cls`, or first in a plain function. Pass every argument by keyword at the call site.
-  Dunder methods are allowed. If a framework calls a function positionally (today: the app
-  `lifespan(app)`), add it to `EXCEPTIONS` in the test with the reason.
+  `src/search_api`, `tests`, and `migrations` takes only keyword-only parameters, private test
+  helpers too. Put `*` right after `self`/`cls`, or first in a plain function. Pass every
+  argument by keyword at the call site. Allowed without `*`: dunder methods, and pytest test
+  functions and fixtures (pytest passes fixtures by keyword). If a framework calls a function
+  positionally (today: the app `lifespan(app)` and the Alembic `run_sync` callback), add it to
+  `EXCEPTIONS` in the test with the reason. Give parametrized cases their IDs with
+  `pytest.param(..., id="...")`, never `ids=`, so no positional ID callback is needed.
 
   ```python
   async def get(self, *, client_id: ClientId, transaction: Transaction) -> ClientEntity | None:

@@ -42,7 +42,10 @@ class TestSearchController:
         assert response.json() == [{"type": "client", "id": str(client_id), "score": 0.9}]
         assert gateway.received_texts == ["NevisWealth"]
 
-    @pytest.mark.parametrize("params", [{}, {"q": "   "}], ids=["missing", "blank"])
+    @pytest.mark.parametrize(
+        "params",
+        [pytest.param({}, id="missing"), pytest.param({"q": "   "}, id="blank")],
+    )
     async def test_invalid_query_returns_422(
         self,
         api_client_factory: ApiClientFactory,

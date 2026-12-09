@@ -46,22 +46,22 @@ MODULES = [
 ]
 
 
-def _role(cls: type) -> type | None:
+def _role(*, cls: type) -> type | None:
     """Return the governed role of a class, or None."""
     return next((role for role in FORBIDDEN_IMPORTS if issubclass(cls, role)), None)
 
 
-def _defined_roles(module: ModuleType) -> set[type]:
+def _defined_roles(*, module: ModuleType) -> set[type]:
     return {
         role
         for cls in vars(module).values()
         if inspect.isclass(cls)
         and cls.__module__ == module.__name__
-        and (role := _role(cls)) is not None
+        and (role := _role(cls=cls)) is not None
     }
 
 
-def _imported_classes(module: ModuleType) -> list[tuple[type, int]]:
+def _imported_classes(*, module: ModuleType) -> list[tuple[type, int]]:
     """Return (class, line) for every project class imported anywhere in the module."""
     tree = ast.parse(Path(inspect.getfile(module)).read_text(encoding="utf-8"))
     found: list[tuple[type, int]] = []
@@ -79,19 +79,21 @@ def _imported_classes(module: ModuleType) -> list[tuple[type, int]]:
     return found
 
 
-CALLER_MODULES = [module for module in MODULES if _defined_roles(module)]
+CALLER_MODULES = [module for module in MODULES if _defined_roles(module=module)]
+
+CALLER_MODULE_CASES = [pytest.param(module, id=module.__name__) for module in CALLER_MODULES]
 
 
 class TestCalls:
     def test_finds_caller_modules(self) -> None:
         assert CALLER_MODULES
 
-    @pytest.mark.parametrize("module", CALLER_MODULES, ids=lambda module: module.__name__)
+    @pytest.mark.parametrize("module", CALLER_MODULE_CASES)
     def test_imports_follow_call_rules(self, module: ModuleType) -> None:
         found: list[str] = []
-        for role in _defined_roles(module):
-            for imported, line in _imported_classes(module):
-                imported_role = _role(imported)
+        for role in _defined_roles(module=module):
+            for imported, line in _imported_classes(module=module):
+                imported_role = _role(cls=imported)
                 if imported_role in FORBIDDEN_IMPORTS[role]:
                     found.append(
                         f"{module.__name__} ({role.__name__}) imports {imported.__name__} "

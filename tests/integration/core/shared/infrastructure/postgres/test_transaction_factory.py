@@ -29,8 +29,8 @@ def _client() -> ClientEntity:
 
 
 async def _add_then_fail(
-    client: ClientEntity,
     *,
+    client: ClientEntity,
     transaction_factory: TransactionFactory,
 ) -> None:
     async with transaction_factory.begin() as transaction:
@@ -61,7 +61,7 @@ class TestPostgresTransactionFactory:
         client = _client()
 
         with pytest.raises(FakeWriteError):
-            await _add_then_fail(client, transaction_factory=transaction_factory)
+            await _add_then_fail(client=client, transaction_factory=transaction_factory)
 
         async with transaction_factory.begin() as transaction:
             stored = await repository.get(client_id=client.id, transaction=transaction)

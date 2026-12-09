@@ -17,7 +17,7 @@ ALLOWED_CONTAINER_CALLS = {
 CONTAINER = re.compile(r"(^|[._])container(\(\))?$")  # container, self._container, get_container()
 
 
-def _container_calls(path: Path) -> list[tuple[str, int]]:
+def _container_calls(*, path: Path) -> list[tuple[str, int]]:
     """Return (method, line) for every `<container>.<method>(...)` call in the file."""
     return [
         (node.func.attr, node.lineno)
@@ -28,7 +28,7 @@ def _container_calls(path: Path) -> list[tuple[str, int]]:
     ]
 
 
-def _context_manager_calls_without_provides(path: Path) -> list[int]:
+def _context_manager_calls_without_provides(*, path: Path) -> list[int]:
     """Return the line of every `container.add_context_manager(...)` call without `provides=`."""
     return [
         node.lineno
@@ -41,8 +41,11 @@ def _context_manager_calls_without_provides(path: Path) -> list[int]:
     ]
 
 
-def _id(path: Path) -> str:
+def _id(*, path: Path) -> str:
     return str(path.relative_to(SOURCE_ROOT))
+
+
+MODULE_CASES = [pytest.param(path, id=_id(path=path)) for path in MODULES]
 
 
 class TestDependencyInjection:
@@ -50,25 +53,25 @@ class TestDependencyInjection:
         assert len(MODULES) > 1
         assert all(path.exists() for path in ALLOWED_CONTAINER_CALLS)
 
-    @pytest.mark.parametrize("path", MODULES, ids=_id)
+    @pytest.mark.parametrize("path", MODULE_CASES)
     def test_container_calls_only_in_composition_root(self, path: Path) -> None:
         allowed = ALLOWED_CONTAINER_CALLS.get(path, set())
         found = [
             f"container.{method} (line {line})"
-            for method, line in _container_calls(path)
+            for method, line in _container_calls(path=path)
             if method not in allowed
         ]
 
         assert not found, (
-            f"{_id(path)} calls {found}; only ioc/container.py may call container.add(...) and "
-            "container.add_context_manager(...), and only __main__.py may call "
+            f"{_id(path=path)} calls {found}; only ioc/container.py may call container.add(...) "
+            "and container.add_context_manager(...), and only __main__.py may call "
             "container.resolve(...) and container.aclose(). Inject dependencies instead"
         )
 
     def test_context_managers_declare_what_they_provide(self) -> None:
         path = SOURCE_ROOT / "search_api/ioc/container.py"
 
-        lines = _context_manager_calls_without_provides(path)
+        lines = _context_manager_calls_without_provides(path=path)
 
         assert not lines, (
             f"ioc/container.py calls container.add_context_manager(...) without provides= "

@@ -21,7 +21,7 @@ MODULES = [
 ]
 
 
-def _controllers(module: ModuleType) -> list[type[Controller[APIRouter]]]:
+def _controllers(*, module: ModuleType) -> list[type[Controller[APIRouter]]]:
     return [
         cls
         for cls in vars(module).values()
@@ -32,15 +32,15 @@ def _controllers(module: ModuleType) -> list[type[Controller[APIRouter]]]:
     ]
 
 
-def _declared_routes(cls: type[Controller[APIRouter]]) -> list[APIRoute]:
+def _declared_routes(*, cls: type[Controller[APIRouter]]) -> list[APIRoute]:
     """Return the routes that the controller registers on a bare router."""
     router = APIRouter()
     get_container().resolve(cls).register(registry=router)
     return [route for route in router.routes if isinstance(route, APIRoute)]
 
 
-CONTROLLER_MODULES = [module for module in MODULES if _controllers(module)]
-CONTROLLERS = [cls for module in CONTROLLER_MODULES for cls in _controllers(module)]
+CONTROLLER_MODULES = [module for module in MODULES if _controllers(module=module)]
+CONTROLLERS = [cls for module in CONTROLLER_MODULES for cls in _controllers(module=module)]
 PUBLIC_METHODS = [
     (cls, name)
     for cls in CONTROLLERS
@@ -51,14 +51,23 @@ DELIVERY_MODULES = [
     module for module in MODULES if module.__name__.startswith("search_api.delivery")
 ]
 
+CONTROLLER_MODULE_CASES = [
+    pytest.param(module, id=module.__name__) for module in CONTROLLER_MODULES
+]
+CONTROLLER_CASES = [pytest.param(cls, id=cls.__name__) for cls in CONTROLLERS]
+PUBLIC_METHOD_CASES = [
+    pytest.param(cls, name, id=f"{cls.__name__}.{name}") for cls, name in PUBLIC_METHODS
+]
+DELIVERY_MODULE_CASES = [pytest.param(module, id=module.__name__) for module in DELIVERY_MODULES]
+
 
 class TestControllers:
     def test_finds_controllers(self) -> None:
         assert CONTROLLERS
 
-    @pytest.mark.parametrize("module", CONTROLLER_MODULES, ids=lambda module: module.__name__)
+    @pytest.mark.parametrize("module", CONTROLLER_MODULE_CASES)
     def test_one_controller_per_module(self, module: ModuleType) -> None:
-        names = [cls.__name__ for cls in _controllers(module)]
+        names = [cls.__name__ for cls in _controllers(module=module)]
 
         assert len(names) == 1, (
             f"{module.__name__} defines {len(names)} controllers {names}; "
@@ -67,30 +76,31 @@ class TestControllers:
 
     @pytest.mark.parametrize(
         ("cls", "name"),
-        PUBLIC_METHODS,
-        ids=[f"{cls.__name__}.{name}" for cls, name in PUBLIC_METHODS],
+        PUBLIC_METHOD_CASES,
     )
     def test_public_method_is_endpoint(self, cls: type[Controller[APIRouter]], name: str) -> None:
-        endpoints = [route.endpoint.__name__ for route in _declared_routes(cls)]
+        endpoints = [route.endpoint.__name__ for route in _declared_routes(cls=cls)]
 
         assert name in endpoints, (
             f"{cls.__name__}.{name} is public but is not a route; "
             f"register it as a route or make it private (_{name})"
         )
 
-    @pytest.mark.parametrize("cls", CONTROLLERS, ids=lambda cls: cls.__name__)
+    @pytest.mark.parametrize("cls", CONTROLLER_CASES)
     def test_routes_declare_full_paths(self, cls: type[Controller[APIRouter]]) -> None:
-        relative = [route.path for route in _declared_routes(cls) if not route.path.startswith("/")]
+        relative = [
+            route.path for route in _declared_routes(cls=cls) if not route.path.startswith("/")
+        ]
 
         assert not relative, f"{cls.__name__} declares paths without a leading '/': {relative}"
 
-    @pytest.mark.parametrize("cls", CONTROLLERS, ids=lambda cls: cls.__name__)
+    @pytest.mark.parametrize("cls", CONTROLLER_CASES)
     def test_routes_are_served_at_declared_paths(self, cls: type[Controller[APIRouter]]) -> None:
         app = get_container().resolve(FastAPIFactory).create(lifespan=unstarted_app_lifespan)
-        declared = [route.path for route in _declared_routes(cls)]
+        declared = [route.path for route in _declared_routes(cls=cls)]
         served = [
             app.url_path_for(route.name, **{name: f"{{{name}}}" for name in route.param_convertors})
-            for route in _declared_routes(cls)
+            for route in _declared_routes(cls=cls)
         ]
 
         assert served == declared, (
@@ -98,7 +108,7 @@ class TestControllers:
             "do not use a router prefix"
         )
 
-    @pytest.mark.parametrize("module", DELIVERY_MODULES, ids=lambda module: module.__name__)
+    @pytest.mark.parametrize("module", DELIVERY_MODULE_CASES)
     def test_no_router_prefix(self, module: ModuleType) -> None:
         source = Path(inspect.getfile(module)).read_text(encoding="utf-8")
         lines = [

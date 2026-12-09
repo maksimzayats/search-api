@@ -17,8 +17,8 @@ VALID_CLIENT = {"first_name": "John", "last_name": "Doe", "email": "john.doe@nev
 
 
 async def _add_client(
-    client: ClientEntity,
     *,
+    client: ClientEntity,
     transaction_factory: TransactionFactory,
 ) -> None:
     async with transaction_factory.begin() as transaction:
@@ -83,7 +83,7 @@ class TestClientsController:
             last_name="Doe",
             email="john.doe@neviswealth.com",
         )
-        await _add_client(existing, transaction_factory=transaction_factory)
+        await _add_client(client=existing, transaction_factory=transaction_factory)
         body = {**VALID_CLIENT, "email": "John.Doe@NevisWealth.com"}
 
         async with api_client_factory.create() as api_client:
@@ -104,7 +104,7 @@ class TestClientsController:
         transaction_factory: TransactionFactory,
     ) -> None:
         client = ClientEntity(id=uuid4(), first_name="John", last_name="Doe", email="j@x.com")
-        await _add_client(client, transaction_factory=transaction_factory)
+        await _add_client(client=client, transaction_factory=transaction_factory)
 
         async with api_client_factory.create() as api_client:
             response = await api_client.post(
@@ -149,12 +149,11 @@ class TestClientsController:
     @pytest.mark.parametrize(
         ("field", "value"),
         [
-            ("email", "not-an-email"),
-            ("first_name", "   "),
-            ("social_links", ["ftp://example.com"]),
-            ("social_links", ["https://example.com"] * 21),
+            pytest.param("email", "not-an-email", id="bad-email"),
+            pytest.param("first_name", "   ", id="blank-first-name"),
+            pytest.param("social_links", ["ftp://example.com"], id="non-http-link"),
+            pytest.param("social_links", ["https://example.com"] * 21, id="too-many-links"),
         ],
-        ids=["bad-email", "blank-first-name", "non-http-link", "too-many-links"],
     )
     async def test_invalid_client_field_returns_422(
         self,
