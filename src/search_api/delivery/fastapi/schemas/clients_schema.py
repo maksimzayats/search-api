@@ -10,6 +10,7 @@ from search_api.core.clients.field_types import (
     CreatedAt,
     DocumentContent,
     DocumentId,
+    DocumentSummary,
     DocumentTitle,
     Email,
     FirstName,
@@ -74,6 +75,7 @@ class DocumentResponseSchema(Schema):
     client_id: ClientId
     title: DocumentTitle
     content: DocumentContent
+    summary: DocumentSummary
     created_at: CreatedAt
 
     @classmethod
@@ -84,5 +86,6 @@ class DocumentResponseSchema(Schema):
             client_id=result.client_id,
             title=result.title,
             content=result.content,
+            summary=result.summary,
             created_at=result.created_at,
         )

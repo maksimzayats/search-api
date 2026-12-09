@@ -1,0 +1,27 @@
+"""Typed fields shared by several scopes. See `core/clients/field_types.py` for the approach."""
+
+from typing import Annotated
+
+from pydantic import Field
+
+type Embedding = Annotated[
+    tuple[float, ...],
+    Field(
+        description="Embedding vector of a text: 384 floats, normalized to length 1.",
+        examples=[(0.012, -0.034, 0.051)],
+    ),
+]
+type EmbeddingModelName = Annotated[
+    str,
+    Field(
+        description="Name of the model that computed an embedding.",
+        examples=["BAAI/bge-small-en-v1.5"],
+    ),
+]
+type EmbeddingText = Annotated[
+    str,
+    Field(
+        description="Text to embed: a document passage or a search query.",
+        examples=["Utility bill, March 2026. Electricity bill for 12 Baker Street, London."],
+    ),
+]

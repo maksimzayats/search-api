@@ -1,18 +1,43 @@
 from diwire import Container, DependencyRegistrationPolicy, MissingPolicy
 
+from search_api.core.clients.gateways.summary_gateway import SummaryGateway
+from search_api.core.clients.infrastructure.anthropic.anthropic_client import (
+    AnthropicClient,
+    anthropic_client,
+)
+from search_api.core.clients.infrastructure.anthropic.summary_gateway import (
+    AnthropicSummaryGateway,
+)
+from search_api.core.clients.infrastructure.anthropic.summary_settings import SummarySettings
 from search_api.core.clients.infrastructure.postgres.client_repository import (
     PostgresClientRepository,
+)
+from search_api.core.clients.infrastructure.postgres.document_chunk_repository import (
+    PostgresDocumentChunkRepository,
 )
 from search_api.core.clients.infrastructure.postgres.document_repository import (
     PostgresDocumentRepository,
 )
 from search_api.core.clients.repositories.client_repository import ClientRepository
+from search_api.core.clients.repositories.document_chunk_repository import (
+    DocumentChunkRepository,
+)
 from search_api.core.clients.repositories.document_repository import DocumentRepository
+from search_api.core.clients.services.chunking_service import ChunkingService
 from search_api.core.clients.use_cases.add_client_document import AddClientDocumentUseCase
 from search_api.core.clients.use_cases.create_client import CreateClientUseCase
 from search_api.core.search.gateways.search_gateway import SearchGateway
 from search_api.core.search.infrastructure.stub.search_gateway import StubSearchGateway
 from search_api.core.search.use_cases.search import SearchUseCase
+from search_api.core.shared.gateways.embedding_gateway import EmbeddingGateway
+from search_api.core.shared.infrastructure.fastembed.embedding_gateway import (
+    FastembedEmbeddingGateway,
+)
+from search_api.core.shared.infrastructure.fastembed.embedding_model import (
+    FastembedEmbeddingModel,
+    fastembed_embedding_model,
+)
+from search_api.core.shared.infrastructure.fastembed.fastembed_settings import FastembedSettings
 from search_api.core.shared.infrastructure.postgres.engine import PostgresEngine, postgres_engine
 from search_api.core.shared.infrastructure.postgres.postgres_settings import PostgresSettings
 from search_api.core.shared.infrastructure.postgres.transaction_factory import (
@@ -39,13 +64,23 @@ def get_container() -> Container:
 
     # Settings and resources.
     container.add(PostgresSettings, dependencies={})  # Reads the environment on first resolve.
+    container.add(SummarySettings, dependencies={})
+    container.add(FastembedSettings, dependencies={})
     container.add_context_manager(postgres_engine, provides=PostgresEngine)
+    container.add_context_manager(anthropic_client, provides=AnthropicClient)
+    container.add_context_manager(fastembed_embedding_model, provides=FastembedEmbeddingModel)
 
     # Ports -> implementations.
     container.add(PostgresTransactionFactory, provides=TransactionFactory)
     container.add(PostgresClientRepository, provides=ClientRepository)
     container.add(PostgresDocumentRepository, provides=DocumentRepository)
+    container.add(PostgresDocumentChunkRepository, provides=DocumentChunkRepository)
+    container.add(AnthropicSummaryGateway, provides=SummaryGateway)
+    container.add(FastembedEmbeddingGateway, provides=EmbeddingGateway)
     container.add(StubSearchGateway, provides=SearchGateway)
+
+    # Services.
+    container.add(ChunkingService)
 
     # Use cases.
     container.add(CreateClientUseCase)
