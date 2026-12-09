@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 
 from search_api.core.clients.entities.client_entity import ClientEntity
-from search_api.core.clients.field_types import ClientId
+from search_api.core.clients.field_types import ClientId, Email
 from search_api.core.clients.repositories.client_repository import ClientRepository
 
 
@@ -24,3 +24,11 @@ class InMemoryClientRepository(ClientRepository):
     async def get(self, *, client_id: ClientId) -> ClientEntity | None:
         """Return the client with the given ID, or None."""
         return self._clients.get(client_id)
+
+    async def get_by_email(self, *, email: Email) -> ClientEntity | None:
+        """Return the client with this email, compared case-insensitively, or None."""
+        wanted = email.casefold()
+        return next(
+            (client for client in self._clients.values() if client.email.casefold() == wanted),
+            None,
+        )

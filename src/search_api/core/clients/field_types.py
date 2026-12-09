@@ -32,7 +32,8 @@ type Email = Annotated[
     Field(description="Email address of the client.", examples=["john.doe@neviswealth.com"]),
 ]
 type ClientDescription = Annotated[
-    Annotated[str, StringConstraints(strip_whitespace=True, max_length=2000)] | None,
+    str,
+    StringConstraints(strip_whitespace=True, max_length=2000),
     Field(
         description="Free-text notes about the client.",
         examples=["Retired engineer. Prefers low-risk ETFs."],

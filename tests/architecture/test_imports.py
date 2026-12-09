@@ -1,0 +1,76 @@
+import ast
+from pathlib import Path
+
+import pytest
+
+SOURCE_ROOT = Path(__file__).resolve().parents[2] / "src"
+PACKAGE = "search_api"
+MODULES = sorted((SOURCE_ROOT / PACKAGE).rglob("*.py"))
+# A layer may import only from itself and the layers before it.
+# Top-level modules such as `search_api.__main__` are the composition root (last layer).
+LAYERS = ["foundation", "core", "delivery", "ioc"]
+COMPOSITION_ROOT = len(LAYERS)
+WEB_FRAMEWORKS = {"fastapi", "starlette", "uvicorn"}
+FRAMEWORK_FREE_LAYERS = {"foundation", "core"}
+
+
+def _module_name(path: Path) -> str:
+    return ".".join(path.relative_to(SOURCE_ROOT).with_suffix("").parts).removesuffix(".__init__")
+
+
+def _layer(module: str) -> int:
+    parts = module.split(".")
+    return LAYERS.index(parts[1]) if len(parts) > 1 and parts[1] in LAYERS else COMPOSITION_ROOT
+
+
+FRAMEWORK_FREE_MODULES = [
+    path
+    for path in MODULES
+    if path.relative_to(SOURCE_ROOT / PACKAGE).parts[0] in FRAMEWORK_FREE_LAYERS
+]
+
+
+def _imports(path: Path) -> list[tuple[str, int]]:
+    """Return (imported module, line) for every absolute import in the file."""
+    found: list[tuple[str, int]] = []
+    for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+        if isinstance(node, ast.Import):
+            found += [(alias.name, node.lineno) for alias in node.names]
+        elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
+            found.append((node.module, node.lineno))
+    return found
+
+
+def _id(path: Path) -> str:
+    return str(path.relative_to(SOURCE_ROOT))
+
+
+class TestImports:
+    def test_finds_source_files(self) -> None:
+        assert len(MODULES) > 1
+        assert FRAMEWORK_FREE_MODULES
+
+    @pytest.mark.parametrize("path", MODULES, ids=_id)
+    def test_imports_follow_layer_order(self, path: Path) -> None:
+        module = _module_name(path)
+        found = [
+            f"{imported} (line {line})"
+            for imported, line in _imports(path)
+            if imported.split(".")[0] == PACKAGE and _layer(imported) > _layer(module)
+        ]
+
+        assert not found, (
+            f"{module} imports {found}; imports go only "
+            f"{' -> '.join(LAYERS)} -> __main__ (an outer layer may import an inner one)"
+        )
+
+    @pytest.mark.parametrize("path", FRAMEWORK_FREE_MODULES, ids=_id)
+    def test_inner_layers_do_not_import_web_frameworks(self, path: Path) -> None:
+        module = _module_name(path)
+        found = [
+            f"{imported} (line {line})"
+            for imported, line in _imports(path)
+            if imported.split(".")[0] in WEB_FRAMEWORKS
+        ]
+
+        assert not found, f"{module} imports {found}; foundation and core never import fastapi"

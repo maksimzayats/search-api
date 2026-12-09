@@ -1,11 +1,24 @@
 from dataclasses import dataclass
+from typing import Any
 
 from diwire import Injected
 from fastapi import APIRouter, FastAPI
 
 from search_api.delivery.fastapi.controllers.clients import ClientsController
 from search_api.delivery.fastapi.controllers.search import SearchController
+from search_api.delivery.fastapi.schemas.clients_schema import (
+    ClientResponseSchema,
+    DocumentResponseSchema,
+)
 from search_api.foundation.factory import Factory
+
+# OpenAPI component names from TASK.md. FastAPI names components after the Python class,
+# and our classes need the `Schema` suffix, so the factory renames them in the spec.
+OPENAPI_COMPONENT_NAMES = {
+    ClientResponseSchema.__name__: "Client",
+    DocumentResponseSchema.__name__: "Document",
+}
+_REF_PREFIX = "#/components/schemas/"
 
 
 @dataclass(kw_only=True, slots=True)
@@ -31,4 +44,26 @@ class FastAPIFactory(Factory):
         self._search_controller.register(search_router)
         app.include_router(search_router)
 
+        # FastAPI returns a cached `openapi_schema` when it is set.
+        app.openapi_schema = self._rename_components(app.openapi())
         return app
+
+    def _rename_components(self, node: Any) -> Any:  # noqa: ANN401
+        """Rename components and every `$ref` to them, using OPENAPI_COMPONENT_NAMES."""
+        if isinstance(node, list):
+            return [self._rename_components(item) for item in node]
+        if not isinstance(node, dict):
+            return node
+        renamed: dict[str, Any] = {}
+        for key, value in node.items():
+            if key == "$ref" and isinstance(value, str) and value.startswith(_REF_PREFIX):
+                name = value.removeprefix(_REF_PREFIX)
+                renamed[key] = _REF_PREFIX + OPENAPI_COMPONENT_NAMES.get(name, name)
+            elif key == "schemas" and isinstance(value, dict):
+                renamed[key] = {
+                    OPENAPI_COMPONENT_NAMES.get(name, name): self._rename_components(schema)
+                    for name, schema in value.items()
+                }
+            else:
+                renamed[key] = self._rename_components(value)
+        return renamed

@@ -1,5 +1,8 @@
 from typing import Self
 
+from pydantic import ConfigDict, Field
+from pydantic.json_schema import SkipJsonSchema
+
 from search_api.core.clients.dtos.client_dto import ClientDTO
 from search_api.core.clients.dtos.document_dto import DocumentDTO
 from search_api.core.clients.field_types import (
@@ -27,7 +30,7 @@ class CreateClientRequestSchema(Schema):
     first_name: FirstName
     last_name: LastName
     email: Email
-    description: ClientDescription = None
+    description: ClientDescription | SkipJsonSchema[None] = None
     social_links: SocialLinks = ()
 
 
@@ -38,11 +41,16 @@ class ClientResponseSchema(Schema):
         ClientResponseSchema.from_dto(client_dto)
     """
 
+    model_config = ConfigDict(title="Client")
+
     id: ClientId
     first_name: FirstName
     last_name: LastName
     email: Email
-    description: ClientDescription
+    description: ClientDescription | SkipJsonSchema[None] = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+    )
     social_links: SocialLinks
 
     @classmethod
@@ -75,6 +83,8 @@ class DocumentResponseSchema(Schema):
     Example:
         DocumentResponseSchema.from_dto(document_dto)
     """
+
+    model_config = ConfigDict(title="Document")
 
     id: DocumentId
     client_id: ClientId

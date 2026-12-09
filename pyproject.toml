@@ -26,6 +26,7 @@ warn_unreachable = true
 [tool.pytest.ini_options]
 addopts = "-vv --strict-config --strict-markers --import-mode=importlib"
 testpaths = ["tests"]
+anyio_mode = "auto"
 
 [tool.ruff]
 target-version = "py314"
@@ -52,6 +53,7 @@ ignore = [
 
 [dependency-groups]
 dev = [
+    "asgi-lifespan>=2.1.0",
     "httpx2>=2.18.1",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
