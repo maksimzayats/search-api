@@ -54,6 +54,7 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 "**/__init__.py" = ["D104"]
 "tests/**/*.py" = ["D101", "D102", "D103", "S101"]
+"migrations/**/*.py" = ["INP001"] # Alembic loads these files by path; they are not a package.
 
 [dependency-groups]
 dev = [
