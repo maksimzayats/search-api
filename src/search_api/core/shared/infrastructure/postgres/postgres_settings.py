@@ -5,12 +5,17 @@ from search_api.foundation.settings import Settings
 
 
 class PostgresSettings(BaseSettings, Settings):
-    """Connection settings for Postgres, read from `SEARCH_API_POSTGRES_*` environment variables.
+    """Connection settings for Postgres, read from `SEARCH_API_POSTGRES_*` variables.
 
-    The defaults match `compose.yaml`, which publishes Postgres on port 5433.
+    The variables may also come from a `.env` file in the working directory. The defaults match
+    `compose.yaml`, which publishes Postgres on port 5433.
     """
 
-    model_config = SettingsConfigDict(env_prefix="SEARCH_API_POSTGRES_")
+    model_config = SettingsConfigDict(
+        env_prefix="SEARCH_API_POSTGRES_",
+        env_file=".env",
+        extra="ignore",  # .env also holds variables of other settings classes.
+    )
 
     url: SecretStr = Field(
         default=SecretStr("postgresql+asyncpg://search_api:search_api@127.0.0.1:5433/search_api"),

@@ -5,9 +5,17 @@ from search_api.foundation.settings import Settings
 
 
 class FastembedSettings(BaseSettings, Settings):
-    """Settings of the local embedding model, read from `SEARCH_API_FASTEMBED_*` variables."""
+    """Settings of the local fastembed models, read from `SEARCH_API_FASTEMBED_*` variables.
 
-    model_config = SettingsConfigDict(env_prefix="SEARCH_API_FASTEMBED_")
+    The embedding model and the reranker use them. The variables may also come from a `.env`
+    file in the working directory.
+    """
+
+    model_config = SettingsConfigDict(
+        env_prefix="SEARCH_API_FASTEMBED_",
+        env_file=".env",
+        extra="ignore",  # .env also holds variables of other settings classes.
+    )
 
     cache_dir: str | None = Field(
         default=None,
