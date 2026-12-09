@@ -60,17 +60,19 @@ HTTP tests use two fixtures from `tests/conftest.py`: `container` (a fresh app c
 act line only, and assert after the block:
 
 ```python
-def test_search(self, container: Container, api_client_factory: ApiClientFactory) -> None:
+async def test_search(self, container: Container, api_client_factory: ApiClientFactory) -> None:
     gateway = FakeSearchGateway(results=[...], received_texts=[])
     container.add_instance(gateway, provides=SearchGateway)
 
-    with api_client_factory.create() as api_client:
-        response = api_client.get("/search", params={"q": "NevisWealth"})
+    async with api_client_factory.create() as api_client:
+        response = await api_client.get("/search", params={"q": "NevisWealth"})
 
     assert response.status_code == status.HTTP_200_OK
 ```
 
-Fakes live in the test file that uses them. `tests/architecture/test_test_style.py` enforces
+Tests are `async def` and run with the anyio pytest plugin in auto mode (no marker per test).
+`api_client_factory.create()` runs the app lifespan (asgi-lifespan) and calls the app in process
+through `httpx2.ASGITransport`. Fakes live in the test file that uses them. `tests/architecture/test_test_style.py` enforces
 the pattern.
 
 ## Field types

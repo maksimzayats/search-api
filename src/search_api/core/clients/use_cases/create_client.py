@@ -5,6 +5,9 @@ from diwire import Injected
 
 from search_api.core.clients.dtos.client_dto import ClientDTO
 from search_api.core.clients.entities.client_entity import ClientEntity
+from search_api.core.clients.exceptions.client_email_already_exists_error import (
+    ClientEmailAlreadyExistsError,
+)
 from search_api.core.clients.field_types import (
     ClientDescription,
     Email,
@@ -28,7 +31,7 @@ class CreateClientCommand(Command):
     first_name: FirstName
     last_name: LastName
     email: Email
-    description: ClientDescription = None
+    description: ClientDescription | None = None
     social_links: SocialLinks = ()
 
 
@@ -43,7 +46,15 @@ class CreateClientUseCase(UseCase):
     _client_repository: Injected[ClientRepository]
 
     async def execute(self, *, command: CreateClientCommand) -> ClientDTO:
-        """Create the client and return it."""
+        """Create the client and return it.
+
+        Raises:
+            ClientEmailAlreadyExistsError: If another client has the same email.
+
+        """
+        if await self._client_repository.get_by_email(email=command.email) is not None:
+            raise ClientEmailAlreadyExistsError(email=command.email)
+
         client = ClientEntity(
             id=uuid4(),
             first_name=command.first_name,

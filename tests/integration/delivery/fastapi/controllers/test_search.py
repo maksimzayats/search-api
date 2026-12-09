@@ -23,7 +23,7 @@ class FakeSearchGateway(SearchGateway):
 
 
 class TestSearchController:
-    def test_returns_results_from_overridden_gateway(
+    async def test_returns_results_from_overridden_gateway(
         self,
         container: Container,
         api_client_factory: ApiClientFactory,
@@ -35,20 +35,20 @@ class TestSearchController:
         )
         container.add_instance(gateway, provides=SearchGateway)
 
-        with api_client_factory.create() as api_client:
-            response = api_client.get("/search", params={"q": "  NevisWealth "})
+        async with api_client_factory.create() as api_client:
+            response = await api_client.get("/search", params={"q": "  NevisWealth "})
 
         assert response.status_code == status.HTTP_200_OK
         assert response.json() == [{"type": "client", "id": str(client_id), "score": 0.9}]
         assert gateway.received_texts == ["NevisWealth"]
 
     @pytest.mark.parametrize("params", [{}, {"q": "   "}], ids=["missing", "blank"])
-    def test_invalid_query_returns_422(
+    async def test_invalid_query_returns_422(
         self,
         api_client_factory: ApiClientFactory,
         params: dict[str, str],
     ) -> None:
-        with api_client_factory.create() as api_client:
-            response = api_client.get("/search", params=params)
+        async with api_client_factory.create() as api_client:
+            response = await api_client.get("/search", params=params)
 
         assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT

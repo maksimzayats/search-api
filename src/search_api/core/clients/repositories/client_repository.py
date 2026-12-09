@@ -1,7 +1,7 @@
 from abc import abstractmethod
 
 from search_api.core.clients.entities.client_entity import ClientEntity
-from search_api.core.clients.field_types import ClientId
+from search_api.core.clients.field_types import ClientId, Email
 from search_api.foundation.repository import Repository
 
 
@@ -21,3 +21,7 @@ class ClientRepository(Repository):
     @abstractmethod
     async def get(self, *, client_id: ClientId) -> ClientEntity | None:
         """Return the client with the given ID, or None."""
+
+    @abstractmethod
+    async def get_by_email(self, *, email: Email) -> ClientEntity | None:
+        """Return the client with this email, compared case-insensitively, or None."""

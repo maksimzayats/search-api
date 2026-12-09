@@ -25,7 +25,7 @@ class ClientDTO(DTO):
     first_name: FirstName
     last_name: LastName
     email: Email
-    description: ClientDescription
+    description: ClientDescription | None
     social_links: SocialLinks
 
     @classmethod

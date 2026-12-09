@@ -23,5 +23,5 @@ class ClientEntity(Entity):
     first_name: FirstName
     last_name: LastName
     email: Email
-    description: ClientDescription = None
+    description: ClientDescription | None = None
     social_links: SocialLinks = ()

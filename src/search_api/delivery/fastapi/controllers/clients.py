@@ -4,6 +4,9 @@ from typing import Annotated
 from diwire import Injected
 from fastapi import APIRouter, HTTPException, Path, status
 
+from search_api.core.clients.exceptions.client_email_already_exists_error import (
+    ClientEmailAlreadyExistsError,
+)
 from search_api.core.clients.exceptions.client_not_found_error import ClientNotFoundError
 from search_api.core.clients.field_types import ClientId
 from search_api.core.clients.use_cases.add_client_document import (
@@ -42,6 +45,11 @@ class ClientsController(Controller[APIRouter]):
             methods=["POST"],
             status_code=status.HTTP_201_CREATED,
             summary="Create a client",
+            responses={
+                status.HTTP_409_CONFLICT: {
+                    "description": "A client with this email already exists (case-insensitive)",
+                },
+            },
         )
         registry.add_api_route(
             path="/clients/{id}/documents",
@@ -54,15 +62,21 @@ class ClientsController(Controller[APIRouter]):
 
     async def create_client(self, request: CreateClientRequestSchema) -> ClientResponseSchema:
         """Create a client."""
-        client = await self._create_client_use_case.execute(
-            command=CreateClientCommand(
-                first_name=request.first_name,
-                last_name=request.last_name,
-                email=request.email,
-                description=request.description,
-                social_links=request.social_links,
-            ),
-        )
+        try:
+            client = await self._create_client_use_case.execute(
+                command=CreateClientCommand(
+                    first_name=request.first_name,
+                    last_name=request.last_name,
+                    email=request.email,
+                    description=request.description,
+                    social_links=request.social_links,
+                ),
+            )
+        except ClientEmailAlreadyExistsError as error:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="A client with this email already exists.",
+            ) from error
         return ClientResponseSchema.from_dto(client)
 
     async def add_client_document(
