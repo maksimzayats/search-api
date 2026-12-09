@@ -15,8 +15,7 @@ Then open Swagger at <http://127.0.0.1:8000/docs>.
 ## Checks
 
 ```sh
-uv run pytest          # tests
-uv run lint            # role check (see below)
+uv run pytest          # tests, including the role check (see below)
 uv run ruff check .    # style
 uv run mypy src tests  # types
 ```
@@ -25,7 +24,7 @@ uv run mypy src tests  # types
 
 Every class inherits exactly one **role** from `src/search_api/foundation/`, and its name ends
 with that role's name: `CreateClientUseCase(UseCase)`, `ClientsController(Controller)`,
-`InMemoryClientRepository(ClientRepository)`. `uv run lint` enforces this rule.
+`InMemoryClientRepository(ClientRepository)`. `tests/architecture/test_roles.py` enforces this rule.
 
 ```text
 src/search_api/
@@ -38,7 +37,6 @@ src/search_api/
     entities/ dtos/ enums/ exceptions/
   delivery/fastapi/        controllers, schemas, and the app factory
   ioc/container.py         diwire container: binds each port to its implementation
-src/role_lint/             the AST checker behind `uv run lint`
 ```
 
 Request flow: controller -> use case -> port (repository or gateway) -> implementation.
