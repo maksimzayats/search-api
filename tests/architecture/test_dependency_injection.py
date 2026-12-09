@@ -11,8 +11,8 @@ SOURCE_ROOT = Path(__file__).resolve().parents[2] / "src"
 MODULES = sorted((SOURCE_ROOT / "search_api").rglob("*.py"))
 # The only calls on a container that app code may make, per file.
 ALLOWED_CONTAINER_CALLS = {
-    SOURCE_ROOT / "search_api/ioc/container.py": {"add"},
-    SOURCE_ROOT / "search_api/__main__.py": {"resolve"},
+    SOURCE_ROOT / "search_api/ioc/container.py": {"add", "add_context_manager"},
+    SOURCE_ROOT / "search_api/__main__.py": {"resolve", "aclose"},
 }
 CONTAINER = re.compile(r"(^|[._])container(\(\))?$")  # container, self._container, get_container()
 
@@ -25,6 +25,19 @@ def _container_calls(path: Path) -> list[tuple[str, int]]:
         if isinstance(node, ast.Call)
         and isinstance(node.func, ast.Attribute)
         and CONTAINER.search(ast.unparse(node.func.value))
+    ]
+
+
+def _context_manager_calls_without_provides(path: Path) -> list[int]:
+    """Return the line of every `container.add_context_manager(...)` call without `provides=`."""
+    return [
+        node.lineno
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8")))
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "add_context_manager"
+        and CONTAINER.search(ast.unparse(node.func.value))
+        and not any(keyword.arg == "provides" for keyword in node.keywords)
     ]
 
 
@@ -47,8 +60,19 @@ class TestDependencyInjection:
         ]
 
         assert not found, (
-            f"{_id(path)} calls {found}; only ioc/container.py may call container.add(...) "
-            "and only __main__.py may call container.resolve(...). Inject dependencies instead"
+            f"{_id(path)} calls {found}; only ioc/container.py may call container.add(...) and "
+            "container.add_context_manager(...), and only __main__.py may call "
+            "container.resolve(...) and container.aclose(). Inject dependencies instead"
+        )
+
+    def test_context_managers_declare_what_they_provide(self) -> None:
+        path = SOURCE_ROOT / "search_api/ioc/container.py"
+
+        lines = _context_manager_calls_without_provides(path)
+
+        assert not lines, (
+            f"ioc/container.py calls container.add_context_manager(...) without provides= "
+            f"on lines {lines}; always say which type the resource provides"
         )
 
     def test_container_does_not_register_missing_classes(self) -> None:

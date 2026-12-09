@@ -16,6 +16,8 @@ from search_api.core.search.use_cases.search import SearchUseCase
 from search_api.core.shared.infrastructure.in_memory.transaction_factory import (
     InMemoryTransactionFactory,
 )
+from search_api.core.shared.infrastructure.postgres.engine import PostgresEngine, postgres_engine
+from search_api.core.shared.infrastructure.postgres.postgres_settings import PostgresSettings
 from search_api.core.shared.transactions.transaction_factory import TransactionFactory
 from search_api.delivery.fastapi.controllers.clients import ClientsController
 from search_api.delivery.fastapi.controllers.search import SearchController
@@ -25,15 +27,19 @@ from search_api.delivery.fastapi.factory import FastAPIFactory
 def get_container() -> Container:
     """Create the app container.
 
-    Every component is registered here with `container.add(...)`. The container does not
-    register anything on its own: resolving a class that is not listed here is an error.
-    Every resolved object lives as long as the container, so the in-memory repositories
-    keep their data between requests.
+    Every component is registered here with `container.add(...)`, and a resource that must be
+    closed with `container.add_context_manager(...)`. The container does not register anything
+    on its own: resolving a class that is not listed here is an error. Every resolved object
+    lives as long as the container. `container.aclose()` closes the resources.
     """
     container = Container(
         missing_policy=MissingPolicy.ERROR,
         dependency_registration_policy=DependencyRegistrationPolicy.IGNORE,
     )
+
+    # Settings and resources.
+    container.add(PostgresSettings, dependencies={})  # Reads the environment on first resolve.
+    container.add_context_manager(postgres_engine, provides=PostgresEngine)
 
     # Ports -> implementations.
     container.add(InMemoryClientRepository, provides=ClientRepository)

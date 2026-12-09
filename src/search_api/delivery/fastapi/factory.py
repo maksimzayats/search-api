@@ -1,3 +1,5 @@
+from collections.abc import Callable
+from contextlib import AbstractAsyncContextManager
 from dataclasses import dataclass
 from typing import Any
 
@@ -20,6 +22,9 @@ OPENAPI_COMPONENT_NAMES = {
 }
 _REF_PREFIX = "#/components/schemas/"
 
+# Runs around the app's life: code before `yield` at startup, code after it at shutdown.
+type Lifespan = Callable[[FastAPI], AbstractAsyncContextManager[None]]
+
 
 @dataclass(kw_only=True, slots=True)
 class FastAPIFactory(Factory):
@@ -28,9 +33,9 @@ class FastAPIFactory(Factory):
     _clients_controller: Injected[ClientsController]
     _search_controller: Injected[SearchController]
 
-    def create(self) -> FastAPI:
-        """Return a new FastAPI app."""
-        app = FastAPI(title="Search API", version="0.1.0", redoc_url=None)
+    def create(self, *, lifespan: Lifespan) -> FastAPI:
+        """Return a new FastAPI app that runs `lifespan` at startup and shutdown."""
+        app = FastAPI(title="Search API", version="0.1.0", redoc_url=None, lifespan=lifespan)
 
         clients_router = APIRouter(tags=["clients"])
         self._clients_controller.register(clients_router)

@@ -12,6 +12,8 @@ LAYERS = ["foundation", "core", "delivery", "ioc"]
 COMPOSITION_ROOT = len(LAYERS)
 WEB_FRAMEWORKS = {"fastapi", "starlette", "uvicorn"}
 FRAMEWORK_FREE_LAYERS = {"foundation", "core"}
+DATABASE_LIBRARIES = {"sqlalchemy", "asyncpg", "pgvector"}
+DATABASE_FOLDER = ("infrastructure", "postgres")
 
 
 def _module_name(path: Path) -> str:
@@ -28,6 +30,12 @@ FRAMEWORK_FREE_MODULES = [
     for path in MODULES
     if path.relative_to(SOURCE_ROOT / PACKAGE).parts[0] in FRAMEWORK_FREE_LAYERS
 ]
+
+
+def _in_database_folder(path: Path) -> bool:
+    """Return True if the file lies inside an `infrastructure/postgres` folder."""
+    parts = path.relative_to(SOURCE_ROOT).parts
+    return any(parts[i : i + 2] == DATABASE_FOLDER for i in range(len(parts) - 1))
 
 
 def _imports(path: Path) -> list[tuple[str, int]]:
@@ -49,6 +57,7 @@ class TestImports:
     def test_finds_source_files(self) -> None:
         assert len(MODULES) > 1
         assert FRAMEWORK_FREE_MODULES
+        assert any(_in_database_folder(path) for path in MODULES)
 
     @pytest.mark.parametrize("path", MODULES, ids=_id)
     def test_imports_follow_layer_order(self, path: Path) -> None:
@@ -74,6 +83,22 @@ class TestImports:
         ]
 
         assert not found, f"{module} imports {found}; foundation and core never import fastapi"
+
+    @pytest.mark.parametrize("path", MODULES, ids=_id)
+    def test_only_postgres_infrastructure_imports_database_libraries(self, path: Path) -> None:
+        module = _module_name(path)
+        found = [
+            f"{imported} (line {line})"
+            for imported, line in _imports(path)
+            if imported.split(".")[0] in DATABASE_LIBRARIES
+        ]
+        allowed = _in_database_folder(path)
+
+        assert allowed or not found, (
+            f"{module} imports {found}; only modules in */infrastructure/postgres/ (and "
+            "migrations/) may import sqlalchemy, asyncpg, or pgvector. Entities, use cases, "
+            "and ports stay free of the database library"
+        )
 
     @pytest.mark.parametrize("path", MODULES, ids=_id)
     def test_project_imports_use_from_import(self, path: Path) -> None:

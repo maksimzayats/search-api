@@ -33,6 +33,9 @@ before you change the test.
   `__main__`. `foundation` and `core` never import fastapi, starlette, or uvicorn. Import
   project code only as `from search_api.<module> import <Name>`: no plain
   `import search_api...` and no relative imports, so the import checks have no blind spot.
+  Only modules in `*/infrastructure/postgres/` (and `migrations/`) import sqlalchemy, asyncpg,
+  or pgvector. ORM classes there use the `Model` role (`ClientModel`) and stay separate from
+  entities; repositories map between the two.
 - **Use cases** (`test_use_cases.py`): the use case file defines its `Command` or `Query` and
   its `Result`, and every public method (`execute`) returns only that `Result`. Put fields
   straight on the Result; extract a `DTO` only for a shape needed a second time. Collections go
@@ -58,9 +61,16 @@ before you change the test.
 - **Controllers** (`test_controllers.py`): one controller per file. Every public method is a
   route; helpers are private (`_name`). Each route declares its full path; no prefixes.
 - **Dependency injection** (`test_dependency_injection.py`): `ioc/container.py` registers every
-  component with `container.add(...)` and nothing else. Only `search_api/__main__.py` calls
-  `container.resolve(...)`. If an object needs more than a constructor, write a `Factory`,
-  register it, inject it, and call `create()`.
+  component explicitly and nothing else. It may call only `container.add(...)` and
+  `container.add_context_manager(...)`. Use `add_context_manager` only for a resource that must be
+  closed (today: the Postgres engine), and always pass `provides=` explicitly. A class that needs
+  such a resource injects `AsyncProvider[T]` and awaits it on first use, never `Injected[T]`, so
+  the app still resolves synchronously. Register a pydantic-settings class with
+  `container.add(SettingsClass, dependencies={})`, so the container does not inject
+  `BaseSettings` parameters. Only `search_api/__main__.py` may call `container.resolve(...)` and
+  `container.aclose()`. It calls `aclose()` in the app lifespan when the app shuts down, and that
+  closes every resource. If an object needs more than a constructor, write a `Factory`, register
+  it, inject it, and call `create()`.
 - **API documentation** (`test_openapi.py`): schema fields and parameters use the type aliases in
   `core/<scope>/field_types.py`, so every field has a description and examples in `/openapi.json`.
 - **Test style** (`test_test_style.py`): HTTP tests are `async def`. Register fakes with

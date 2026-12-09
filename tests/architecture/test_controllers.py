@@ -13,6 +13,7 @@ import search_api
 from search_api.delivery.fastapi.factory import FastAPIFactory
 from search_api.foundation.controller import Controller
 from search_api.ioc.container import get_container
+from tests._support.unstarted_app_lifespan import unstarted_app_lifespan
 
 MODULES = [
     importlib.import_module(info.name)
@@ -85,7 +86,7 @@ class TestControllers:
 
     @pytest.mark.parametrize("cls", CONTROLLERS, ids=lambda cls: cls.__name__)
     def test_routes_are_served_at_declared_paths(self, cls: type[Controller[APIRouter]]) -> None:
-        app = get_container().resolve(FastAPIFactory).create()
+        app = get_container().resolve(FastAPIFactory).create(lifespan=unstarted_app_lifespan)
         declared = [route.path for route in _declared_routes(cls)]
         served = [
             app.url_path_for(route.name, **{name: f"{{{name}}}" for name in route.param_convertors})
