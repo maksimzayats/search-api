@@ -5,5 +5,5 @@ class Enum(StrEnum):
     """Role: closed set of string values.
 
     Example:
-        class SearchResultTypeEnum(Enum): ...
+        class SearchHitTypeEnum(Enum): ...
     """

@@ -63,7 +63,7 @@ class ClientsController(Controller[APIRouter]):
     async def create_client(self, request: CreateClientRequestSchema) -> ClientResponseSchema:
         """Create a client."""
         try:
-            client = await self._create_client_use_case.execute(
+            result = await self._create_client_use_case.execute(
                 command=CreateClientCommand(
                     first_name=request.first_name,
                     last_name=request.last_name,
@@ -77,7 +77,7 @@ class ClientsController(Controller[APIRouter]):
                 status_code=status.HTTP_409_CONFLICT,
                 detail="A client with this email already exists.",
             ) from error
-        return ClientResponseSchema.from_dto(client)
+        return ClientResponseSchema.from_dto(result.client)
 
     async def add_client_document(
         self,
@@ -86,7 +86,7 @@ class ClientsController(Controller[APIRouter]):
     ) -> DocumentResponseSchema:
         """Add a document to an existing client."""
         try:
-            document = await self._add_client_document_use_case.execute(
+            result = await self._add_client_document_use_case.execute(
                 command=AddClientDocumentCommand(
                     client_id=client_id,
                     title=request.title,
@@ -98,4 +98,4 @@ class ClientsController(Controller[APIRouter]):
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Client not found.",
             ) from error
-        return DocumentResponseSchema.from_dto(document)
+        return DocumentResponseSchema.from_result(result)

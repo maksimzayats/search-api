@@ -1,0 +1,49 @@
+# Agent Instructions
+
+## Main principle
+
+**More code, but explicit.** Prefer explicit, a bit verbose code over clever or implicit code.
+Goal: easy for people and for AI agents to read and review.
+
+In this project that means:
+
+- Explicit `container.add(...)` for every component, and an explicit `resolve` only at the
+  composition root. No auto-registration.
+- A `Result` per use case instead of reused or bare return shapes.
+- Full paths in controllers (`/clients/{id}/documents`), no router prefixes.
+- Type aliases with descriptions and examples (`FirstName`, `ClientId`) instead of plain `str`.
+- Tests that read like a book: arrange, act, assert, separated by blank lines.
+
+## Commands
+
+- Install: `uv sync`
+- Run: `uv run python -m search_api` (Swagger at <http://127.0.0.1:8000/docs>)
+- Check everything before you commit:
+  `uv run pytest && uv run ruff format --check . && uv run ruff check . && uv run mypy src tests`
+
+## Project rules
+
+Each rule has an architecture test in `tests/architecture/`. If a rule blocks you, discuss it
+before you change the test.
+
+- **Roles and suffixes** (`test_roles.py`): every class in `src/search_api` inherits exactly
+  one role from `foundation/` and its name ends with that role's name:
+  `CreateClientUseCase(UseCase)`, `ClientsController(Controller)`, `CreateClientResult(Result)`.
+- **Layers** (`test_imports.py`): imports go only foundation -> core -> delivery -> ioc ->
+  `__main__`. `foundation` and `core` never import fastapi, starlette, or uvicorn.
+- **Use cases** (`test_use_cases.py`): the use case file defines its `Command` or `Query` and
+  its `Result`, and every public method (`execute`) returns only that `Result`. Put fields
+  straight on the Result; extract a `DTO` only for a shape needed a second time. Collections go
+  into a Result field (`SearchResult.hits`), never a bare list return.
+- **Controllers** (`test_controllers.py`): one controller per file. Every public method is a
+  route; helpers are private (`_name`). Each route declares its full path; no prefixes.
+- **Dependency injection** (`test_dependency_injection.py`): `ioc/container.py` registers every
+  component with `container.add(...)` and nothing else. Only `search_api/__main__.py` calls
+  `container.resolve(...)`. If an object needs more than a constructor, write a `Factory`,
+  register it, inject it, and call `create()`.
+- **API documentation** (`test_openapi.py`): schema fields and parameters use the type aliases in
+  `core/<scope>/field_types.py`, so every field has a description and examples in `/openapi.json`.
+- **Test style** (`test_test_style.py`): HTTP tests are `async def`. Register fakes with
+  `container.add_instance(...)` first, then
+  `async with api_client_factory.create() as api_client:` around the act line only, then assert
+  after the block. Fakes live in the test file. No `TestClient`, no `client` fixture.

@@ -2,10 +2,11 @@ from dataclasses import dataclass
 
 from diwire import Injected
 
-from search_api.core.search.dtos.search_result_dto import SearchResultDTO
+from search_api.core.search.dtos.search_hit_dto import SearchHitDTO
 from search_api.core.search.field_types import SearchText
 from search_api.core.search.gateways.search_gateway import SearchGateway
 from search_api.foundation.query import Query
+from search_api.foundation.result import Result
 from search_api.foundation.use_case import UseCase
 
 
@@ -20,6 +21,16 @@ class SearchQuery(Query):
     text: SearchText
 
 
+class SearchResult(Result):
+    """Output of a search: the hits, best match first.
+
+    Example:
+        SearchResult(hits=[hit])
+    """
+
+    hits: list[SearchHitDTO]
+
+
 @dataclass(kw_only=True, slots=True)
 class SearchUseCase(UseCase):
     """Search clients and documents.
@@ -30,6 +41,7 @@ class SearchUseCase(UseCase):
 
     _search_gateway: Injected[SearchGateway]
 
-    async def execute(self, *, query: SearchQuery) -> list[SearchResultDTO]:
-        """Return search results for the query."""
-        return await self._search_gateway.search(text=query.text)
+    async def execute(self, *, query: SearchQuery) -> SearchResult:
+        """Return the search hits for the query."""
+        hits = await self._search_gateway.search(text=query.text)
+        return SearchResult(hits=hits)

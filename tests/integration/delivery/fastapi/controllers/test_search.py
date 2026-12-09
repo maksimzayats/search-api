@@ -5,8 +5,8 @@ import pytest
 from diwire import Container
 from fastapi import status
 
-from search_api.core.search.dtos.search_result_dto import SearchResultDTO
-from search_api.core.search.enums.search_result_type_enum import SearchResultTypeEnum
+from search_api.core.search.dtos.search_hit_dto import SearchHitDTO
+from search_api.core.search.enums.search_hit_type_enum import SearchHitTypeEnum
 from search_api.core.search.field_types import SearchText
 from search_api.core.search.gateways.search_gateway import SearchGateway
 from tests._support.api_client_factory import ApiClientFactory
@@ -14,10 +14,10 @@ from tests._support.api_client_factory import ApiClientFactory
 
 @dataclass(kw_only=True, slots=True)
 class FakeSearchGateway(SearchGateway):
-    results: list[SearchResultDTO]
+    results: list[SearchHitDTO]
     received_texts: list[SearchText]
 
-    async def search(self, *, text: SearchText) -> list[SearchResultDTO]:
+    async def search(self, *, text: SearchText) -> list[SearchHitDTO]:
         self.received_texts.append(text)
         return self.results
 
@@ -30,7 +30,7 @@ class TestSearchController:
     ) -> None:
         client_id = uuid4()
         gateway = FakeSearchGateway(
-            results=[SearchResultDTO(type=SearchResultTypeEnum.CLIENT, id=client_id, score=0.9)],
+            results=[SearchHitDTO(type=SearchHitTypeEnum.CLIENT, id=client_id, score=0.9)],
             received_texts=[],
         )
         container.add_instance(gateway, provides=SearchGateway)

@@ -6,7 +6,7 @@ from fastapi import APIRouter, Query, status
 
 from search_api.core.search.field_types import SearchText
 from search_api.core.search.use_cases.search import SearchQuery, SearchUseCase
-from search_api.delivery.fastapi.schemas.search_schema import SearchResultResponseSchema
+from search_api.delivery.fastapi.schemas.search_schema import SearchHitResponseSchema
 from search_api.foundation.controller import Controller
 
 
@@ -33,7 +33,7 @@ class SearchController(Controller[APIRouter]):
     async def search(
         self,
         q: Annotated[SearchText, Query(description="Free-text search query.")],
-    ) -> list[SearchResultResponseSchema]:
+    ) -> list[SearchHitResponseSchema]:
         """Search clients and documents."""
-        results = await self._search_use_case.execute(query=SearchQuery(text=q))
-        return [SearchResultResponseSchema.from_dto(result) for result in results]
+        result = await self._search_use_case.execute(query=SearchQuery(text=q))
+        return [SearchHitResponseSchema.from_dto(hit) for hit in result.hits]

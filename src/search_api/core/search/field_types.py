@@ -5,18 +5,18 @@ from uuid import UUID
 
 from pydantic import Field, StringConstraints
 
-from search_api.core.search.enums.search_result_type_enum import SearchResultTypeEnum
+from search_api.core.search.enums.search_hit_type_enum import SearchHitTypeEnum
 
 type SearchText = Annotated[
     str,
     StringConstraints(strip_whitespace=True, min_length=1, max_length=500),
     Field(description="Free-text search query.", examples=["NevisWealth", "address proof"]),
 ]
-type SearchResultType = Annotated[
-    SearchResultTypeEnum,
+type SearchHitType = Annotated[
+    SearchHitTypeEnum,
     Field(description="Kind of object that matched.", examples=["client"]),
 ]
-type SearchResultId = Annotated[
+type SearchHitId = Annotated[
     UUID,
     Field(
         description="ID of the matched client or document.",

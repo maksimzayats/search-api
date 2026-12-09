@@ -4,13 +4,19 @@ from uuid import uuid4
 
 from diwire import Injected
 
-from search_api.core.clients.dtos.document_dto import DocumentDTO
 from search_api.core.clients.entities.document_entity import DocumentEntity
 from search_api.core.clients.exceptions.client_not_found_error import ClientNotFoundError
-from search_api.core.clients.field_types import ClientId, DocumentContent, DocumentTitle
+from search_api.core.clients.field_types import (
+    ClientId,
+    CreatedAt,
+    DocumentContent,
+    DocumentId,
+    DocumentTitle,
+)
 from search_api.core.clients.repositories.client_repository import ClientRepository
 from search_api.core.clients.repositories.document_repository import DocumentRepository
 from search_api.foundation.command import Command
+from search_api.foundation.result import Result
 from search_api.foundation.use_case import UseCase
 
 
@@ -27,6 +33,20 @@ class AddClientDocumentCommand(Command):
     content: DocumentContent
 
 
+class AddClientDocumentResult(Result):
+    """Output of adding a document: the stored document.
+
+    Example:
+        AddClientDocumentResult(id=document_id, client_id=client_id, title="Bill", ...)
+    """
+
+    id: DocumentId
+    client_id: ClientId
+    title: DocumentTitle
+    content: DocumentContent
+    created_at: CreatedAt
+
+
 @dataclass(kw_only=True, slots=True)
 class AddClientDocumentUseCase(UseCase):
     """Store a new document for an existing client.
@@ -38,7 +58,7 @@ class AddClientDocumentUseCase(UseCase):
     _client_repository: Injected[ClientRepository]
     _document_repository: Injected[DocumentRepository]
 
-    async def execute(self, *, command: AddClientDocumentCommand) -> DocumentDTO:
+    async def execute(self, *, command: AddClientDocumentCommand) -> AddClientDocumentResult:
         """Create the document and return it.
 
         Raises:
@@ -56,4 +76,10 @@ class AddClientDocumentUseCase(UseCase):
             created_at=datetime.now(tz=UTC),
         )
         await self._document_repository.add(document=document)
-        return DocumentDTO.from_entity(document)
+        return AddClientDocumentResult(
+            id=document.id,
+            client_id=document.client_id,
+            title=document.title,
+            content=document.content,
+            created_at=document.created_at,
+        )

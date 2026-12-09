@@ -17,6 +17,7 @@ from search_api.core.clients.field_types import (
 )
 from search_api.core.clients.repositories.client_repository import ClientRepository
 from search_api.foundation.command import Command
+from search_api.foundation.result import Result
 from search_api.foundation.use_case import UseCase
 
 
@@ -35,6 +36,16 @@ class CreateClientCommand(Command):
     social_links: SocialLinks = ()
 
 
+class CreateClientResult(Result):
+    """Output of creating a client.
+
+    Example:
+        CreateClientResult(client=client_dto)
+    """
+
+    client: ClientDTO
+
+
 @dataclass(kw_only=True, slots=True)
 class CreateClientUseCase(UseCase):
     """Create and store a new client.
@@ -45,7 +56,7 @@ class CreateClientUseCase(UseCase):
 
     _client_repository: Injected[ClientRepository]
 
-    async def execute(self, *, command: CreateClientCommand) -> ClientDTO:
+    async def execute(self, *, command: CreateClientCommand) -> CreateClientResult:
         """Create the client and return it.
 
         Raises:
@@ -64,4 +75,4 @@ class CreateClientUseCase(UseCase):
             social_links=command.social_links,
         )
         await self._client_repository.add(client=client)
-        return ClientDTO.from_entity(client)
+        return CreateClientResult(client=ClientDTO.from_entity(client))

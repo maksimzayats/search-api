@@ -4,7 +4,6 @@ from pydantic import ConfigDict, Field
 from pydantic.json_schema import SkipJsonSchema
 
 from search_api.core.clients.dtos.client_dto import ClientDTO
-from search_api.core.clients.dtos.document_dto import DocumentDTO
 from search_api.core.clients.field_types import (
     ClientDescription,
     ClientId,
@@ -17,6 +16,7 @@ from search_api.core.clients.field_types import (
     LastName,
     SocialLinks,
 )
+from search_api.core.clients.use_cases.add_client_document import AddClientDocumentResult
 from search_api.foundation.schema import Schema
 
 
@@ -81,7 +81,7 @@ class DocumentResponseSchema(Schema):
     """A document in HTTP responses.
 
     Example:
-        DocumentResponseSchema.from_dto(document_dto)
+        DocumentResponseSchema.from_result(add_client_document_result)
     """
 
     model_config = ConfigDict(title="Document")
@@ -93,12 +93,12 @@ class DocumentResponseSchema(Schema):
     created_at: CreatedAt
 
     @classmethod
-    def from_dto(cls, dto: DocumentDTO) -> Self:
-        """Build the response from a document DTO."""
+    def from_result(cls, result: AddClientDocumentResult) -> Self:
+        """Build the response from the add-document result."""
         return cls(
-            id=dto.id,
-            client_id=dto.client_id,
-            title=dto.title,
-            content=dto.content,
-            created_at=dto.created_at,
+            id=result.id,
+            client_id=result.client_id,
+            title=result.title,
+            content=result.content,
+            created_at=result.created_at,
         )
