@@ -31,7 +31,11 @@ strict = true
 warn_unreachable = true
 
 [tool.pytest.ini_options]
-addopts = "-vv --strict-config --strict-markers --import-mode=importlib"
+# Slow tests are skipped by default. Run them with: uv run pytest -m slow
+addopts = "-vv --strict-config --strict-markers --import-mode=importlib -m 'not slow'"
+markers = [
+    "slow: needs the real embedding model (downloads about 130 MB on the first run)",
+]
 testpaths = ["tests"]
 anyio_mode = "auto"
 

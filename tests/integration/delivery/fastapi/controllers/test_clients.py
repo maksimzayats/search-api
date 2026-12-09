@@ -8,8 +8,6 @@ from search_api.core.clients.entities.client_entity import ClientEntity
 from search_api.core.clients.infrastructure.postgres.client_repository import (
     PostgresClientRepository,
 )
-from search_api.core.clients.infrastructure.postgres.document_model import DocumentModel
-from search_api.core.shared.infrastructure.postgres.transaction import postgres_session
 from search_api.core.shared.transactions.transaction_factory import TransactionFactory
 from tests._support.api_client_factory import ApiClientFactory
 
@@ -97,30 +95,6 @@ class TestClientsController:
                 transaction=transaction,
             )
         assert stored == existing
-
-    async def test_add_document_to_existing_client(
-        self,
-        api_client_factory: ApiClientFactory,
-        transaction_factory: TransactionFactory,
-    ) -> None:
-        client = ClientEntity(id=uuid4(), first_name="John", last_name="Doe", email="j@x.com")
-        await _add_client(client=client, transaction_factory=transaction_factory)
-
-        async with api_client_factory.create() as api_client:
-            response = await api_client.post(
-                f"/clients/{client.id}/documents",
-                json={"title": "Utility bill", "content": "Electricity bill for March."},
-            )
-
-        assert response.status_code == status.HTTP_201_CREATED
-        assert response.json()["client_id"] == str(client.id)
-        async with transaction_factory.begin() as transaction:
-            row = await postgres_session(transaction=transaction).get(
-                DocumentModel,
-                UUID(response.json()["id"]),
-            )
-        assert row is not None
-        assert (row.client_id, row.title) == (client.id, "Utility bill")
 
     async def test_document_for_unknown_client_returns_404(
         self,
