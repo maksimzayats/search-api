@@ -7,7 +7,7 @@ Current state: skeleton only. Data lives in memory, and search always returns `[
 ## Run
 
 ```sh
-uv run python -m search_api.delivery.fastapi
+uv run python -m search_api
 ```
 
 Then open Swagger at <http://127.0.0.1:8000/docs>.
@@ -51,7 +51,7 @@ dependencies as `Injected[...]` dataclass fields. Rules (`tests/architecture/tes
   registration API, and no auto-registration: an unregistered class fails to resolve.
 - If an object needs more than a constructor (for example the FastAPI app), a `Factory` class
   builds it. Register the factory, inject it, and call `create()` explicitly.
-- Only the composition root `delivery/fastapi/__main__.py` (and tests) call `container.resolve`.
+- Only the composition root `search_api/__main__.py` (and tests) call `container.resolve`.
 
 ## Tests
 

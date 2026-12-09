@@ -9,7 +9,7 @@ from search_api.ioc.container import get_container
 SOURCE_ROOT = Path("src")
 MODULES = sorted((SOURCE_ROOT / "search_api").rglob("*.py"))
 # Only the composition root may resolve from the container.
-RESOLVE_ALLOWED = {Path("src/search_api/delivery/fastapi/__main__.py")}
+RESOLVE_ALLOWED = {Path("src/search_api/__main__.py")}
 # diwire APIs that register, build, or inject in any way other than `container.add(...)`.
 FORBIDDEN = {
     "add_instance",
@@ -56,7 +56,7 @@ class TestDependencyInjection:
 
         assert not found, (
             f"{_id(path)} uses {found}; inject the dependency instead "
-            "(only delivery/fastapi/__main__.py may resolve)"
+            "(only search_api/__main__.py may resolve)"
         )
 
     def test_container_does_not_register_missing_classes(self) -> None:
