@@ -13,6 +13,10 @@ from search_api.core.clients.use_cases.create_client import CreateClientUseCase
 from search_api.core.search.gateways.search_gateway import SearchGateway
 from search_api.core.search.infrastructure.stub.search_gateway import StubSearchGateway
 from search_api.core.search.use_cases.search import SearchUseCase
+from search_api.core.shared.infrastructure.in_memory.transaction_factory import (
+    InMemoryTransactionFactory,
+)
+from search_api.core.shared.transactions.transaction_factory import TransactionFactory
 from search_api.delivery.fastapi.controllers.clients import ClientsController
 from search_api.delivery.fastapi.controllers.search import SearchController
 from search_api.delivery.fastapi.factory import FastAPIFactory
@@ -35,6 +39,7 @@ def get_container() -> Container:
     container.add(InMemoryClientRepository, provides=ClientRepository)
     container.add(InMemoryDocumentRepository, provides=DocumentRepository)
     container.add(StubSearchGateway, provides=SearchGateway)
+    container.add(InMemoryTransactionFactory, provides=TransactionFactory)
 
     # Use cases.
     container.add(CreateClientUseCase)

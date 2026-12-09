@@ -12,7 +12,11 @@ from search_api.core.clients.infrastructure.in_memory.client_repository import (
     InMemoryClientRepository,
 )
 from search_api.core.clients.repositories.client_repository import ClientRepository
+from search_api.core.shared.infrastructure.in_memory.transaction import InMemoryTransaction
+from search_api.core.shared.transactions.transaction_factory import TransactionFactory
+from search_api.foundation.transaction import Transaction
 from tests._support.api_client_factory import ApiClientFactory
+from tests._support.fake_transaction_factory import FakeTransactionFactory
 
 VALID_CLIENT = {"first_name": "John", "last_name": "Doe", "email": "john.doe@neviswealth.com"}
 
@@ -21,13 +25,22 @@ VALID_CLIENT = {"first_name": "John", "last_name": "Doe", "email": "john.doe@nev
 class FakeClientRepository(ClientRepository):
     clients: dict[ClientId, ClientEntity]
 
-    async def add(self, *, client: ClientEntity) -> None:
+    async def add(self, client: ClientEntity, *, transaction: Transaction) -> ClientEntity:
+        del transaction
         self.clients[client.id] = client
+        return client
 
-    async def get(self, *, client_id: ClientId) -> ClientEntity | None:
+    async def get(self, client_id: ClientId, *, transaction: Transaction) -> ClientEntity | None:
+        del transaction
         return self.clients.get(client_id)
 
-    async def get_by_email(self, *, email: Email) -> ClientEntity | None:
+    async def get_by_email(
+        self,
+        email: Email,
+        *,
+        transaction: Transaction,
+    ) -> ClientEntity | None:
+        del transaction
         return next((c for c in self.clients.values() if c.email == email), None)
 
 
@@ -46,6 +59,20 @@ class TestClientsController:
         assert response.status_code == status.HTTP_201_CREATED
         assert {key: response.json()[key] for key in VALID_CLIENT} == VALID_CLIENT
         assert [str(client_id) for client_id in repository.clients] == [response.json()["id"]]
+
+    async def test_create_client_commits_one_transaction(
+        self,
+        container: Container,
+        api_client_factory: ApiClientFactory,
+    ) -> None:
+        transaction_factory = FakeTransactionFactory()
+        container.add_instance(transaction_factory, provides=TransactionFactory)
+
+        async with api_client_factory.create() as api_client:
+            response = await api_client.post("/clients", json=VALID_CLIENT)
+
+        assert response.status_code == status.HTTP_201_CREATED
+        assert transaction_factory.events == ["begin", "commit"]
 
     async def test_create_client_omits_absent_description(
         self,
@@ -75,14 +102,17 @@ class TestClientsController:
     ) -> None:
         repository = InMemoryClientRepository()
         await repository.add(
-            client=ClientEntity(
+            ClientEntity(
                 id=uuid4(),
                 first_name="John",
                 last_name="Doe",
                 email="john.doe@neviswealth.com",
             ),
+            transaction=InMemoryTransaction(),
         )
         container.add_instance(repository, provides=ClientRepository)
+        transaction_factory = FakeTransactionFactory()
+        container.add_instance(transaction_factory, provides=TransactionFactory)
         body = {**VALID_CLIENT, "email": "John.Doe@NevisWealth.com"}
 
         async with api_client_factory.create() as api_client:
@@ -90,6 +120,7 @@ class TestClientsController:
 
         assert response.status_code == status.HTTP_409_CONFLICT
         assert response.json() == {"detail": "A client with this email already exists."}
+        assert transaction_factory.events == ["begin", "rollback"]
 
     async def test_add_document_to_existing_client(
         self,

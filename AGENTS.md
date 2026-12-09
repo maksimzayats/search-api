@@ -45,6 +45,16 @@ before you change the test.
   - `Repository` / `Gateway` = ports to storage / external systems. They never import a
     `UseCase`, a `Service`, or a `Controller`.
   - `Controller` calls only use cases, never a `Repository`, `Gateway`, or `Service` directly.
+- **Transactions** (`test_repositories.py`): every public `Repository` method (ports and
+  implementations, reads too) takes `transaction: Transaction` as its last, keyword-only
+  parameter. The use case opens the transaction explicitly and passes it to every repository
+  call. `begin()` commits on normal exit and rolls back on error. Network calls (gateways) stay
+  outside the `async with` block. Gateways never take a transaction.
+
+  ```python
+  async with self._transaction_factory.begin() as transaction:
+      client = await self._client_repository.add(client, transaction=transaction)
+  ```
 - **Controllers** (`test_controllers.py`): one controller per file. Every public method is a
   route; helpers are private (`_name`). Each route declares its full path; no prefixes.
 - **Dependency injection** (`test_dependency_injection.py`): `ioc/container.py` registers every
@@ -56,7 +66,9 @@ before you change the test.
 - **Test style** (`test_test_style.py`): HTTP tests are `async def`. Register fakes with
   `container.add_instance(...)` first, then
   `async with api_client_factory.create() as api_client:` around the act line only, then assert
-  after the block. Fakes live in the test file. No `TestClient`, no `client` fixture.
+  after the block. Fakes live in the test file that uses them; fakes shared by several
+  test files (for example `FakeTransactionFactory`) live in `tests/_support`. No `TestClient`,
+  no `client` fixture.
 - **No mocks, ever** (`test_test_style.py`): tests replace components only through DI. Write a
   fake class that implements the port and register it before you open the API client. Forbidden:
   `unittest.mock` (`Mock`, `MagicMock`, `AsyncMock`, `patch`), pytest-mock / `mocker`,

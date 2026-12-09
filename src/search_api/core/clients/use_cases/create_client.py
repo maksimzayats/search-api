@@ -16,6 +16,7 @@ from search_api.core.clients.field_types import (
     SocialLinks,
 )
 from search_api.core.clients.repositories.client_repository import ClientRepository
+from search_api.core.shared.transactions.transaction_factory import TransactionFactory
 from search_api.foundation.command import Command
 from search_api.foundation.result import Result
 from search_api.foundation.use_case import UseCase
@@ -43,6 +44,7 @@ class CreateClientUseCase(UseCase):
     """Create and store a new client."""
 
     _client_repository: Injected[ClientRepository]
+    _transaction_factory: Injected[TransactionFactory]
 
     async def execute(self, *, command: CreateClientCommand) -> CreateClientResult:
         """Create the client and return it.
@@ -51,16 +53,24 @@ class CreateClientUseCase(UseCase):
             ClientEmailAlreadyExistsError: If another client has the same email.
 
         """
-        if await self._client_repository.get_by_email(email=command.email) is not None:
-            raise ClientEmailAlreadyExistsError(email=command.email)
+        async with self._transaction_factory.begin() as transaction:
+            existing = await self._client_repository.get_by_email(
+                command.email,
+                transaction=transaction,
+            )
+            if existing is not None:
+                raise ClientEmailAlreadyExistsError(email=command.email)
 
-        client = ClientEntity(
-            id=uuid4(),
-            first_name=command.first_name,
-            last_name=command.last_name,
-            email=command.email,
-            description=command.description,
-            social_links=command.social_links,
-        )
-        await self._client_repository.add(client=client)
+            client = await self._client_repository.add(
+                ClientEntity(
+                    id=uuid4(),
+                    first_name=command.first_name,
+                    last_name=command.last_name,
+                    email=command.email,
+                    description=command.description,
+                    social_links=command.social_links,
+                ),
+                transaction=transaction,
+            )
+
         return CreateClientResult(client=ClientDTO.from_entity(client))
