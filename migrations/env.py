@@ -12,6 +12,9 @@ from sqlalchemy import Connection, pool
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from search_api.core.clients.infrastructure.postgres.client_model import ClientModel
+from search_api.core.clients.infrastructure.postgres.document_chunk_model import (
+    DocumentChunkModel,
+)
 from search_api.core.clients.infrastructure.postgres.document_model import DocumentModel
 from search_api.core.shared.infrastructure.postgres.postgres_model import PostgresModel
 from search_api.core.shared.infrastructure.postgres.postgres_settings import PostgresSettings
@@ -21,7 +24,7 @@ if context.config.config_file_name is not None:
     fileConfig(context.config.config_file_name, disable_existing_loggers=False)
 
 # Every model must be imported here, so its table is in PostgresModel.metadata for autogenerate.
-MODELS = (ClientModel, DocumentModel)
+MODELS = (ClientModel, DocumentModel, DocumentChunkModel)
 
 
 def _postgres_url() -> str:

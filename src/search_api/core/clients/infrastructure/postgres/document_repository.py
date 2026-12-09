@@ -41,5 +41,6 @@ class PostgresDocumentRepository(DocumentRepository):
             client_id=document.client_id,
             title=document.title,
             content=document.content,
+            summary=document.summary,
             created_at=document.created_at,
         )

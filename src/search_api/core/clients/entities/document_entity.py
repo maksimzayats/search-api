@@ -5,6 +5,7 @@ from search_api.core.clients.field_types import (
     CreatedAt,
     DocumentContent,
     DocumentId,
+    DocumentSummary,
     DocumentTitle,
 )
 from search_api.foundation.entity import Entity
@@ -18,4 +19,5 @@ class DocumentEntity(Entity):
     client_id: ClientId
     title: DocumentTitle
     content: DocumentContent
+    summary: DocumentSummary
     created_at: CreatedAt

@@ -24,6 +24,7 @@ def _document(*, client: ClientEntity | None) -> DocumentEntity:
         client_id=client.id if client is not None else uuid4(),
         title="Utility bill, March 2026",
         content="Electricity bill for 12 Baker Street, London. Amount due: 84.20 GBP.",
+        summary="Electricity bill for a London address; usable as proof of address.",
         created_at=datetime(2026, 3, 14, 9, 30, tzinfo=UTC),
     )
 
@@ -44,10 +45,11 @@ class TestPostgresDocumentRepository:
         async with transaction_factory.begin() as transaction:
             row = await postgres_session(transaction=transaction).get(DocumentModel, document.id)
         assert row is not None
-        assert (row.client_id, row.title, row.content, row.created_at) == (
+        assert (row.client_id, row.title, row.content, row.summary, row.created_at) == (
             document.client_id,
             document.title,
             document.content,
+            document.summary,
             document.created_at,
         )
 

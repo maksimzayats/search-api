@@ -76,6 +76,35 @@ type DocumentContent = Annotated[
         examples=["Electricity bill for 12 Baker Street, London. Amount due: 84.20 GBP."],
     ),
 ]
+type DocumentSummary = Annotated[
+    str | None,
+    Field(
+        description=(
+            "One or two sentences that say what the document is and what an advisor can use it "
+            "for. Written by an LLM when the document is added. Null if no summary is available "
+            "(no API key, or the LLM call failed)."
+        ),
+        examples=["Electricity bill for 12 Baker Street, London; usable as proof of address."],
+    ),
+]
+type DocumentChunkId = Annotated[
+    UUID,
+    Field(
+        description="Unique ID of a document chunk.",
+        examples=["0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0"],
+    ),
+]
+type ChunkIndex = Annotated[
+    int,
+    Field(ge=0, description="Position of the chunk in its document, from 0.", examples=[0]),
+]
+type ChunkContent = Annotated[
+    str,
+    Field(
+        description="Text of one chunk: about 1200 characters of the document.",
+        examples=["Electricity bill for 12 Baker Street, London."],
+    ),
+]
 type CreatedAt = Annotated[
     datetime,
     Field(
