@@ -76,9 +76,12 @@ before you change the test.
 - **Test style** (`test_test_style.py`): HTTP tests are `async def`. Register fakes with
   `container.add_instance(...)` first, then
   `async with api_client_factory.create() as api_client:` around the act line only, then assert
-  after the block. Fakes live in the test file that uses them; fakes shared by several
-  test files (for example `FakeTransactionFactory`) live in `tests/_support`. No `TestClient`,
-  no `client` fixture.
+  after the block. Fakes live in the test file that uses them; helpers shared by several
+  test files live in `tests/_support`. No `TestClient`, no `client` fixture.
+- **Tests run on real Postgres**: repositories and HTTP tests use the real Postgres
+  repositories on one testcontainer per test session (Docker must run). Every test starts with
+  empty tables. Arrange and assert stored data with the `transaction_factory` fixture and the
+  real repositories. Fake only gateways (external systems), never repositories.
 - **No mocks, ever** (`test_test_style.py`): tests replace components only through DI. Write a
   fake class that implements the port and register it before you open the API client. Forbidden:
   `unittest.mock` (`Mock`, `MagicMock`, `AsyncMock`, `patch`), pytest-mock / `mocker`,

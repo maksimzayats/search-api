@@ -1,78 +1,55 @@
-from dataclasses import dataclass
 from typing import Any
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
-from diwire import Container
 from fastapi import status
 
 from search_api.core.clients.entities.client_entity import ClientEntity
-from search_api.core.clients.field_types import ClientId, Email
-from search_api.core.clients.infrastructure.in_memory.client_repository import (
-    InMemoryClientRepository,
+from search_api.core.clients.infrastructure.postgres.client_repository import (
+    PostgresClientRepository,
 )
-from search_api.core.clients.repositories.client_repository import ClientRepository
-from search_api.core.shared.infrastructure.in_memory.transaction import InMemoryTransaction
+from search_api.core.clients.infrastructure.postgres.document_model import DocumentModel
+from search_api.core.shared.infrastructure.postgres.transaction import postgres_session
 from search_api.core.shared.transactions.transaction_factory import TransactionFactory
-from search_api.foundation.transaction import Transaction
 from tests._support.api_client_factory import ApiClientFactory
-from tests._support.fake_transaction_factory import FakeTransactionFactory
 
 VALID_CLIENT = {"first_name": "John", "last_name": "Doe", "email": "john.doe@neviswealth.com"}
 
 
-@dataclass(kw_only=True, slots=True)
-class FakeClientRepository(ClientRepository):
-    clients: dict[ClientId, ClientEntity]
-
-    async def add(self, client: ClientEntity, *, transaction: Transaction) -> ClientEntity:
-        del transaction
-        self.clients[client.id] = client
-        return client
-
-    async def get(self, client_id: ClientId, *, transaction: Transaction) -> ClientEntity | None:
-        del transaction
-        return self.clients.get(client_id)
-
-    async def get_by_email(
-        self,
-        email: Email,
-        *,
-        transaction: Transaction,
-    ) -> ClientEntity | None:
-        del transaction
-        return next((c for c in self.clients.values() if c.email == email), None)
+async def _add_client(
+    client: ClientEntity,
+    *,
+    transaction_factory: TransactionFactory,
+) -> None:
+    async with transaction_factory.begin() as transaction:
+        await PostgresClientRepository().add(client, transaction=transaction)
 
 
 class TestClientsController:
     async def test_create_client_stores_and_returns_client(
         self,
-        container: Container,
         api_client_factory: ApiClientFactory,
+        transaction_factory: TransactionFactory,
     ) -> None:
-        repository = FakeClientRepository(clients={})
-        container.add_instance(repository, provides=ClientRepository)
+        body = {**VALID_CLIENT, "social_links": ["https://www.linkedin.com/in/johndoe"]}
 
         async with api_client_factory.create() as api_client:
-            response = await api_client.post("/clients", json=VALID_CLIENT)
+            response = await api_client.post("/clients", json=body)
 
         assert response.status_code == status.HTTP_201_CREATED
-        assert {key: response.json()[key] for key in VALID_CLIENT} == VALID_CLIENT
-        assert [str(client_id) for client_id in repository.clients] == [response.json()["id"]]
-
-    async def test_create_client_commits_one_transaction(
-        self,
-        container: Container,
-        api_client_factory: ApiClientFactory,
-    ) -> None:
-        transaction_factory = FakeTransactionFactory()
-        container.add_instance(transaction_factory, provides=TransactionFactory)
-
-        async with api_client_factory.create() as api_client:
-            response = await api_client.post("/clients", json=VALID_CLIENT)
-
-        assert response.status_code == status.HTTP_201_CREATED
-        assert transaction_factory.events == ["begin", "commit"]
+        assert {key: response.json()[key] for key in body} == body
+        async with transaction_factory.begin() as transaction:
+            stored = await PostgresClientRepository().get(
+                UUID(response.json()["id"]),
+                transaction=transaction,
+            )
+        assert stored == ClientEntity(
+            id=UUID(response.json()["id"]),
+            first_name="John",
+            last_name="Doe",
+            email="john.doe@neviswealth.com",
+            social_links=("https://www.linkedin.com/in/johndoe",),
+        )
 
     async def test_create_client_omits_absent_description(
         self,
@@ -97,22 +74,16 @@ class TestClientsController:
 
     async def test_duplicate_email_in_other_case_returns_409(
         self,
-        container: Container,
         api_client_factory: ApiClientFactory,
+        transaction_factory: TransactionFactory,
     ) -> None:
-        repository = InMemoryClientRepository()
-        await repository.add(
-            ClientEntity(
-                id=uuid4(),
-                first_name="John",
-                last_name="Doe",
-                email="john.doe@neviswealth.com",
-            ),
-            transaction=InMemoryTransaction(),
+        existing = ClientEntity(
+            id=uuid4(),
+            first_name="John",
+            last_name="Doe",
+            email="john.doe@neviswealth.com",
         )
-        container.add_instance(repository, provides=ClientRepository)
-        transaction_factory = FakeTransactionFactory()
-        container.add_instance(transaction_factory, provides=TransactionFactory)
+        await _add_client(existing, transaction_factory=transaction_factory)
         body = {**VALID_CLIENT, "email": "John.Doe@NevisWealth.com"}
 
         async with api_client_factory.create() as api_client:
@@ -120,18 +91,20 @@ class TestClientsController:
 
         assert response.status_code == status.HTTP_409_CONFLICT
         assert response.json() == {"detail": "A client with this email already exists."}
-        assert transaction_factory.events == ["begin", "rollback"]
+        async with transaction_factory.begin() as transaction:
+            stored = await PostgresClientRepository().get_by_email(
+                "john.doe@neviswealth.com",
+                transaction=transaction,
+            )
+        assert stored == existing
 
     async def test_add_document_to_existing_client(
         self,
-        container: Container,
         api_client_factory: ApiClientFactory,
+        transaction_factory: TransactionFactory,
     ) -> None:
         client = ClientEntity(id=uuid4(), first_name="John", last_name="Doe", email="j@x.com")
-        container.add_instance(
-            FakeClientRepository(clients={client.id: client}),
-            provides=ClientRepository,
-        )
+        await _add_client(client, transaction_factory=transaction_factory)
 
         async with api_client_factory.create() as api_client:
             response = await api_client.post(
@@ -141,6 +114,13 @@ class TestClientsController:
 
         assert response.status_code == status.HTTP_201_CREATED
         assert response.json()["client_id"] == str(client.id)
+        async with transaction_factory.begin() as transaction:
+            row = await postgres_session(transaction).get(
+                DocumentModel,
+                UUID(response.json()["id"]),
+            )
+        assert row is not None
+        assert (row.client_id, row.title) == (client.id, "Utility bill")
 
     async def test_document_for_unknown_client_returns_404(
         self,

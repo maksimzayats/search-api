@@ -1,10 +1,10 @@
 from diwire import Container, DependencyRegistrationPolicy, MissingPolicy
 
-from search_api.core.clients.infrastructure.in_memory.client_repository import (
-    InMemoryClientRepository,
+from search_api.core.clients.infrastructure.postgres.client_repository import (
+    PostgresClientRepository,
 )
-from search_api.core.clients.infrastructure.in_memory.document_repository import (
-    InMemoryDocumentRepository,
+from search_api.core.clients.infrastructure.postgres.document_repository import (
+    PostgresDocumentRepository,
 )
 from search_api.core.clients.repositories.client_repository import ClientRepository
 from search_api.core.clients.repositories.document_repository import DocumentRepository
@@ -13,11 +13,11 @@ from search_api.core.clients.use_cases.create_client import CreateClientUseCase
 from search_api.core.search.gateways.search_gateway import SearchGateway
 from search_api.core.search.infrastructure.stub.search_gateway import StubSearchGateway
 from search_api.core.search.use_cases.search import SearchUseCase
-from search_api.core.shared.infrastructure.in_memory.transaction_factory import (
-    InMemoryTransactionFactory,
-)
 from search_api.core.shared.infrastructure.postgres.engine import PostgresEngine, postgres_engine
 from search_api.core.shared.infrastructure.postgres.postgres_settings import PostgresSettings
+from search_api.core.shared.infrastructure.postgres.transaction_factory import (
+    PostgresTransactionFactory,
+)
 from search_api.core.shared.transactions.transaction_factory import TransactionFactory
 from search_api.delivery.fastapi.controllers.clients import ClientsController
 from search_api.delivery.fastapi.controllers.search import SearchController
@@ -42,10 +42,10 @@ def get_container() -> Container:
     container.add_context_manager(postgres_engine, provides=PostgresEngine)
 
     # Ports -> implementations.
-    container.add(InMemoryClientRepository, provides=ClientRepository)
-    container.add(InMemoryDocumentRepository, provides=DocumentRepository)
+    container.add(PostgresTransactionFactory, provides=TransactionFactory)
+    container.add(PostgresClientRepository, provides=ClientRepository)
+    container.add(PostgresDocumentRepository, provides=DocumentRepository)
     container.add(StubSearchGateway, provides=SearchGateway)
-    container.add(InMemoryTransactionFactory, provides=TransactionFactory)
 
     # Use cases.
     container.add(CreateClientUseCase)
