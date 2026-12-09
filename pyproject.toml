@@ -1,0 +1,67 @@
+[project]
+name = "search-api"
+version = "0.1.0"
+description = "Search API across advisor clients and their documents."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "diwire>=1.5.0",
+    "fastapi>=0.166.0",
+    "pydantic[email]>=2.14.4",
+    "uvicorn>=0.56.0",
+]
+
+[project.scripts]
+lint = "role_lint.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.0,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = ["search_api", "role_lint"]
+
+[tool.role-lint]
+source-root = "src"
+package = "search_api"
+foundation-package = "search_api.foundation"
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+addopts = "-vv --strict-config --strict-markers --import-mode=importlib"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "COM812", # Conflicts with the formatter.
+    "D100",   # Missing docstring in a public module.
+    "D203",   # Incorrect blank line before class.
+    "D213",   # Multiline docstring summary on the second line.
+    "D413",   # Blank line after the last docstring section.
+    "CPY001", # Copyright notice.
+    "TC001",  # diwire and FastAPI read annotations at runtime,
+    "TC002",  # so imports used only in annotations must stay
+    "TC003",  # real imports.
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/__init__.py" = ["D104"]
+"tests/**/*.py" = ["D101", "D102", "D103", "S101"]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
