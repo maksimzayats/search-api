@@ -11,20 +11,12 @@ dependencies = [
     "uvicorn>=0.56.0",
 ]
 
-[project.scripts]
-lint = "role_lint.cli:main"
-
 [build-system]
 requires = ["uv_build>=0.11.0,<0.14.0"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
-module-name = ["search_api", "role_lint"]
-
-[tool.role-lint]
-source-root = "src"
-package = "search_api"
-foundation-package = "search_api.foundation"
+module-name = "search_api"
 
 [tool.mypy]
 python_version = "3.14"
