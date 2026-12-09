@@ -53,13 +53,25 @@ dependencies as `Injected[...]` dataclass fields. Rules (`tests/architecture/tes
   builds it. Register the factory, inject it, and call `create()` explicitly.
 - Only the composition root `delivery/fastapi/__main__.py` (and tests) call `container.resolve`.
 
-To replace any piece in a test, register an override before you build the app:
+## Tests
+
+HTTP tests use two fixtures from `tests/conftest.py`: `container` (a fresh app container) and
+`api_client_factory`. Register fakes on the container first, open the API client around the
+act line only, and assert after the block:
 
 ```python
-container = get_container()
-container.add_instance(FakeSearchGateway(...), provides=SearchGateway)
-client = TestClient(container.resolve(FastAPIFactory).create())
+def test_search(self, container: Container, api_client_factory: ApiClientFactory) -> None:
+    gateway = FakeSearchGateway(results=[...], received_texts=[])
+    container.add_instance(gateway, provides=SearchGateway)
+
+    with api_client_factory.create() as api_client:
+        response = api_client.get("/search", params={"q": "NevisWealth"})
+
+    assert response.status_code == status.HTTP_200_OK
 ```
+
+Fakes live in the test file that uses them. `tests/architecture/test_test_style.py` enforces
+the pattern.
 
 ## Field types
 
