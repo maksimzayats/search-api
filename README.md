@@ -3,8 +3,9 @@
 Search across advisor clients and their documents. The task is in [TASK.md](TASK.md).
 
 Current state: clients and documents are stored in Postgres. When a document is added, the API
-splits it into chunks, asks Claude for a short summary, and stores an embedding per chunk. Search
-always returns `[]` (stub) for now.
+splits it into chunks, asks Claude for a short summary, and stores an embedding per chunk.
+`GET /search` finds clients by name, email, or description (typos allowed) and documents by
+content or meaning, and reranks the documents with a local cross-encoder.
 
 ## Run
 
@@ -73,6 +74,50 @@ never logged. Other settings: `SEARCH_API_SUMMARY_MODEL`, `SEARCH_API_SUMMARY_TI
 app process. In compose it lives in the `model-cache` volume, so it downloads only once. Outside
 Docker, set `SEARCH_API_FASTEMBED_CACHE_DIR` to keep it in a fixed folder.
 
+## Search
+
+`GET /search?q=...&limit=10` returns one JSON array, sorted by `score` (0 to 1). No match: `[]`.
+
+```sh
+curl 'http://127.0.0.1:8000/search?q=NevisWealth'
+curl 'http://127.0.0.1:8000/search?q=address%20proof'
+```
+
+Each hit has `type` (`client` or `document`), `score`, `matched_by` (the retrievers that found
+it), `matched_field` (`name`, `email`, or `description` for clients; null for documents),
+`client` (the matched client, or the owner of the document), and `document` (`id`, `title`,
+`created_at`, `summary`, `snippet`; null for clients).
+
+How it works (`SearchUseCase`):
+
+1. **Clients:** pg_trgm `word_similarity` between the query and the name, the email, and the
+   description. The best field wins. "NevisWealth" matches `john.doe@neviswealth.com` at 1.0,
+   the typo "NevisWelth" at 0.64. Clients below `min_client_score` (0.5) are left out.
+2. **Documents, retrieval:** two lists of the top 20 chunks: Postgres full-text search on the
+   chunk text (query words OR-ed) and pgvector cosine similarity of the query embedding to the
+   chunk embeddings (which include the title and the summary).
+3. **Fusion:** reciprocal rank fusion (k=60) per document, so a document that both lists find
+   ranks higher. Each document keeps its best chunk. The top 10 documents are the candidates
+   (`RankFusionService`).
+4. **Reranking:** the local cross-encoder `BAAI/bge-reranker-base` (fastembed, CPU) scores
+   (query, title + summary + best chunk). The score is sigmoid(logit). Documents below
+   `min_rerank_score` (0.1) are dropped, so a nonsense query returns `[]`. The summary is what
+   makes "address proof" find a utility bill: the bill's text does not say "proof of address",
+   but its summary does.
+5. Clients and documents are merged, sorted by score, and cut at `limit` (at most 50).
+
+If the reranker does not answer within `SEARCH_API_RERANKER_TIMEOUT_SECONDS` (5 s), documents
+keep the RRF order and score (normalized to 0..1), and nothing is dropped. If the reranker model
+fails to load, the app loads `SEARCH_API_RERANKER_FALLBACK_MODEL`
+(`BAAI/bge-reranker-v2-m3-int8`). The reranker downloads (about 1 GB) and loads on the first
+search; that first search is slow. In compose it lives in the `model-cache` volume too.
+
+`SearchSettings` (`SEARCH_API_SEARCH_*`) switches each retriever and the reranker on or off and
+holds the thresholds, so evals can compare variants. `.env.example` lists every setting.
+
+Known limits: client search scores every client (no trigram index); full-text search covers the
+chunk text only, not the title or the summary; at most 10 documents per search.
+
 ## Database migrations
 
 Alembic lives in `alembic.ini` and `migrations/`. After you change an ORM model:
@@ -89,7 +134,7 @@ Tests need a running Docker: they start one Postgres testcontainer per test sess
 
 ```sh
 uv run pytest          # tests, including the role check (see below)
-uv run pytest -m slow  # tests with the real embedding model, skipped by default
+uv run pytest -m slow  # tests with the real local models, skipped by default (about 1.2 GB)
 uv run ruff check .    # style
 uv run mypy src tests  # types
 ```
@@ -106,8 +151,9 @@ src/search_api/
   core/<scope>/            business code, no FastAPI
     use_cases/             one action per class, with its Command or Query
     repositories/          storage ports (abstract)
-    gateways/              ports to external capabilities, for example search
-    infrastructure/<tech>/ implementations of the ports (postgres, stub)
+    gateways/              ports to external capabilities, for example the reranker
+    services/              logic reused by use cases or tested on its own (RankFusionService)
+    infrastructure/<tech>/ implementations of the ports (postgres, anthropic, fastembed)
     field_types.py         one PEP 695 type alias per field (see below)
     entities/ dtos/ enums/ exceptions/
   delivery/fastapi/        controllers, schemas, and the app factory
@@ -127,7 +173,7 @@ dependencies as `Injected[...]` dataclass fields. Rules (`tests/architecture/tes
 
 - `ioc/container.py` registers every component with `container.add(...)`. A resource that must
   be closed or that loads slowly on first use (the Postgres engine, the Anthropic client, the
-  fastembed model) uses `container.add_context_manager(..., provides=...)`; classes
+  fastembed embedding model and reranker) uses `container.add_context_manager(..., provides=...)`; classes
   inject it as `AsyncProvider[T]` and await it on first use. No auto-registration: an
   unregistered class fails to resolve.
 - Settings classes (pydantic-settings) use `container.add(SettingsClass, dependencies={})`.
@@ -149,11 +195,11 @@ act line only, and assert after the block:
 
 ```python
 async def test_search(self, container: Container, api_client_factory: ApiClientFactory) -> None:
-    gateway = FakeSearchGateway(results=[...], received_texts=[])
-    container.add_instance(gateway, provides=SearchGateway)
+    container.add_instance(FakeEmbeddingGateway(query_embedding=...), provides=EmbeddingGateway)
+    container.add_instance(FakeRerankGateway(scores_by_title={...}), provides=RerankGateway)
 
     async with api_client_factory.create() as api_client:
-        response = await api_client.get("/search", params={"q": "NevisWealth"})
+        response = await api_client.get("/search", params={"q": "address proof"})
 
     assert response.status_code == status.HTTP_200_OK
 ```

@@ -25,7 +25,7 @@ In this project that means:
   `uv run alembic upgrade head`, `uv run alembic check`
 - Tests need a running Docker (one Postgres testcontainer per session).
 - Tests marked `slow` (the real embedding model) are skipped by default. Run them with
-  `uv run pytest -m slow`; the first run downloads the model (about 130 MB).
+  `uv run pytest -m slow`; the first run downloads the models (about 1.2 GB).
 - Check everything before you commit:
   `uv run pytest && uv run ruff format --check . && uv run ruff check . && uv run mypy src tests`
 
@@ -88,7 +88,7 @@ before you change the test.
   component explicitly and nothing else. It may call only `container.add(...)` and
   `container.add_context_manager(...)`. Use `add_context_manager` only for a resource that must be
   closed or that loads slowly on first use (today: the Postgres engine, the Anthropic client, the
-  fastembed model), and always pass `provides=` explicitly. A class that needs
+  fastembed embedding model and reranker), and always pass `provides=` explicitly. A class that needs
   such a resource injects `AsyncProvider[T]` and awaits it on first use, never `Injected[T]`, so
   the app still resolves synchronously. Register a pydantic-settings class with
   `container.add(SettingsClass, dependencies={})`, so the container does not inject
@@ -115,18 +115,20 @@ before you change the test.
 
   ```python
   @dataclass(kw_only=True, slots=True)
-  class FakeSearchGateway(SearchGateway):
-      hits: list[SearchHitDTO]
+  class FakeRerankGateway(RerankGateway):
+      scores: list[RerankScore]
 
-      async def search(self, *, text: SearchText) -> list[SearchHitDTO]:
-          return self.hits
+      async def rerank(
+          self, *, query: SearchText, passages: list[RerankText]
+      ) -> list[RerankScore] | None:
+          return self.scores
 
 
   async def test_search(self, container: Container, api_client_factory: ApiClientFactory) -> None:
-      container.add_instance(FakeSearchGateway(hits=[...]), provides=SearchGateway)
+      container.add_instance(FakeRerankGateway(scores=[...]), provides=RerankGateway)
 
       async with api_client_factory.create() as api_client:
-          response = await api_client.get("/search", params={"q": "NevisWealth"})
+          response = await api_client.get("/search", params={"q": "address proof"})
 
       assert response.status_code == status.HTTP_200_OK
   ```
