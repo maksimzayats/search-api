@@ -30,7 +30,7 @@ class TestSearchController:
             received_texts=[],
         )
         container.add_instance(gateway, provides=SearchGateway)
-        client = TestClient(container.resolve(FastAPIFactory)())
+        client = TestClient(container.resolve(FastAPIFactory).create())
 
         response = client.get("/search", params={"q": "  NevisWealth "})
 
@@ -40,7 +40,7 @@ class TestSearchController:
 
     @pytest.mark.parametrize("params", [{}, {"q": "   "}], ids=["missing", "blank"])
     def test_invalid_query_returns_422(self, container: Container, params: dict[str, str]) -> None:
-        client = TestClient(container.resolve(FastAPIFactory)())
+        client = TestClient(container.resolve(FastAPIFactory).create())
 
         response = client.get("/search", params=params)
 
