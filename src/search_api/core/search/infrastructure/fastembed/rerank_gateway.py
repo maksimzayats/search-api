@@ -5,10 +5,11 @@ from dataclasses import dataclass
 
 from diwire import AsyncProvider, Injected
 
-from search_api.core.search.field_types import RerankScore, RerankText, SearchText
+from search_api.core.search.field_types import RerankScore, RerankText
 from search_api.core.search.gateways.rerank_gateway import RerankGateway
 from search_api.core.search.infrastructure.fastembed.rerank_model import FastembedRerankModel
 from search_api.core.search.infrastructure.fastembed.reranker_settings import RerankerSettings
+from search_api.core.shared.field_types import SearchText
 
 logger = logging.getLogger(__name__)
 

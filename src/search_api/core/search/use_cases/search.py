@@ -21,7 +21,6 @@ from search_api.core.search.field_types import (
     RerankText,
     SearchLimit,
     SearchScore,
-    SearchText,
     Snippet,
 )
 from search_api.core.search.gateways.rerank_gateway import RerankGateway
@@ -30,7 +29,7 @@ from search_api.core.search.services.rank_fusion_service import (
     RankFusionService,
 )
 from search_api.core.search.settings.search_settings import SearchSettings
-from search_api.core.shared.field_types import Embedding
+from search_api.core.shared.field_types import Embedding, SearchText
 from search_api.core.shared.gateways.embedding_gateway import EmbeddingGateway
 from search_api.core.shared.transactions.transaction_factory import TransactionFactory
 from search_api.foundation.query import Query

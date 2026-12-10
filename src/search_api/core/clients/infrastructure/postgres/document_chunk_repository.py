@@ -13,8 +13,7 @@ from search_api.core.clients.infrastructure.postgres.document_chunk_model import
 from search_api.core.clients.repositories.document_chunk_repository import (
     DocumentChunkRepository,
 )
-from search_api.core.search.field_types import SearchText
-from search_api.core.shared.field_types import Embedding
+from search_api.core.shared.field_types import Embedding, SearchText
 from search_api.core.shared.infrastructure.postgres.transaction import postgres_session
 from search_api.foundation.transaction import Transaction
 

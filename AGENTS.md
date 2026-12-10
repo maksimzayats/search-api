@@ -42,7 +42,10 @@ before you change the test.
   one role from `foundation/` and its name ends with that role's name:
   `CreateClientUseCase(UseCase)`, `ClientsController(Controller)`, `CreateClientResult(Result)`.
 - **Layers** (`test_imports.py`): imports go only foundation -> core -> delivery -> ioc ->
-  `__main__`. `foundation` and `core` never import fastapi, starlette, or uvicorn. Import
+  `__main__`. `foundation` and `core` never import fastapi, starlette, or uvicorn.
+  Inside `core`, scopes import only `shared` -> `clients` -> `search`: `clients` never
+  imports `search`, and `shared` imports neither. A type that two scopes need lives in
+  `core/shared/field_types.py` (`SearchText`). Import
   project code only as `from search_api.<module> import <Name>`: no plain
   `import search_api...` and no relative imports, so the import checks have no blind spot.
   Only modules in `*/infrastructure/postgres/` (and `migrations/`) import sqlalchemy, asyncpg,

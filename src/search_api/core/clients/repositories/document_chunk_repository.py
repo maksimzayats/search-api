@@ -2,8 +2,7 @@ from abc import abstractmethod
 
 from search_api.core.clients.dtos.document_chunk_match_dto import DocumentChunkMatchDTO
 from search_api.core.clients.entities.document_chunk_entity import DocumentChunkEntity
-from search_api.core.search.field_types import SearchText
-from search_api.core.shared.field_types import Embedding
+from search_api.core.shared.field_types import Embedding, SearchText
 from search_api.foundation.repository import Repository
 from search_api.foundation.transaction import Transaction
 

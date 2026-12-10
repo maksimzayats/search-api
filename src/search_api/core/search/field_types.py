@@ -2,17 +2,12 @@
 
 from typing import Annotated
 
-from pydantic import Field, StringConstraints
+from pydantic import Field
 
 from search_api.core.clients.enums.client_matched_field_enum import ClientMatchedFieldEnum
 from search_api.core.search.enums.search_hit_type_enum import SearchHitTypeEnum
 from search_api.core.search.enums.search_retriever_enum import SearchRetrieverEnum
 
-type SearchText = Annotated[
-    str,
-    StringConstraints(strip_whitespace=True, min_length=1, max_length=500),
-    Field(description="Free-text search query.", examples=["NevisWealth", "address proof"]),
-]
 type SearchLimit = Annotated[
     int,
     Field(

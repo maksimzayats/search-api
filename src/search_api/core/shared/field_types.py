@@ -2,8 +2,13 @@
 
 from typing import Annotated
 
-from pydantic import Field
+from pydantic import Field, StringConstraints
 
+type SearchText = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=500),
+    Field(description="Free-text search query.", examples=["NevisWealth", "address proof"]),
+]
 type Embedding = Annotated[
     tuple[float, ...],
     Field(

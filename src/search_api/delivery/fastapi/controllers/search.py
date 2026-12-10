@@ -4,8 +4,9 @@ from typing import Annotated
 from diwire import Injected
 from fastapi import APIRouter, Query, status
 
-from search_api.core.search.field_types import SearchLimit, SearchText
+from search_api.core.search.field_types import SearchLimit
 from search_api.core.search.use_cases.search import SearchQuery, SearchUseCase
+from search_api.core.shared.field_types import SearchText
 from search_api.delivery.fastapi.schemas.search_schema import SearchHitResponseSchema
 from search_api.foundation.controller import Controller
 

@@ -15,7 +15,7 @@ from search_api.core.clients.infrastructure.postgres.client_model import (
     ClientModel,
 )
 from search_api.core.clients.repositories.client_repository import ClientRepository
-from search_api.core.search.field_types import SearchText
+from search_api.core.shared.field_types import SearchText
 from search_api.core.shared.infrastructure.postgres.integrity_errors import violated_constraint
 from search_api.core.shared.infrastructure.postgres.transaction import postgres_session
 from search_api.foundation.transaction import Transaction

@@ -3,7 +3,7 @@ from abc import abstractmethod
 from search_api.core.clients.dtos.client_match_dto import ClientMatchDTO
 from search_api.core.clients.entities.client_entity import ClientEntity
 from search_api.core.clients.field_types import ClientId, ClientMatchScore, Email
-from search_api.core.search.field_types import SearchText
+from search_api.core.shared.field_types import SearchText
 from search_api.foundation.repository import Repository
 from search_api.foundation.transaction import Transaction
 

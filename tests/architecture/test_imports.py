@@ -10,6 +10,9 @@ MODULES = sorted((SOURCE_ROOT / PACKAGE).rglob("*.py"))
 # Top-level modules such as `search_api.__main__` are the composition root (last layer).
 LAYERS = ["foundation", "core", "delivery", "ioc"]
 COMPOSITION_ROOT = len(LAYERS)
+# A scope in core may import only from itself and the scopes before it, so no two scopes
+# depend on each other.
+SCOPES = ["shared", "clients", "search"]
 WEB_FRAMEWORKS = {"fastapi", "starlette", "uvicorn"}
 FRAMEWORK_FREE_LAYERS = {"foundation", "core"}
 DATABASE_LIBRARIES = {"sqlalchemy", "asyncpg", "pgvector"}
@@ -23,6 +26,17 @@ def _module_name(*, path: Path) -> str:
 def _layer(*, module: str) -> int:
     parts = module.split(".")
     return LAYERS.index(parts[1]) if len(parts) > 1 and parts[1] in LAYERS else COMPOSITION_ROOT
+
+
+def _scope(*, module: str) -> int | None:
+    """Return the index of the core scope of a module, or None outside core."""
+    parts = module.split(".")
+    if len(parts) < 3 or parts[1] != "core":  # noqa: PLR2004  search_api.core.<scope>
+        return None
+    return SCOPES.index(parts[2])
+
+
+CORE_MODULES = [path for path in MODULES if _scope(module=_module_name(path=path)) is not None]
 
 
 FRAMEWORK_FREE_MODULES = [
@@ -54,6 +68,7 @@ def _id(*, path: Path) -> str:
 
 
 MODULE_CASES = [pytest.param(path, id=_id(path=path)) for path in MODULES]
+CORE_MODULE_CASES = [pytest.param(path, id=_id(path=path)) for path in CORE_MODULES]
 FRAMEWORK_FREE_MODULE_CASES = [
     pytest.param(path, id=_id(path=path)) for path in FRAMEWORK_FREE_MODULES
 ]
@@ -64,6 +79,23 @@ class TestImports:
         assert len(MODULES) > 1
         assert FRAMEWORK_FREE_MODULES
         assert any(_in_database_folder(path=path) for path in MODULES)
+
+    @pytest.mark.parametrize("path", CORE_MODULE_CASES)
+    def test_core_scopes_import_only_earlier_scopes(self, path: Path) -> None:
+        module = _module_name(path=path)
+        scope = _scope(module=module)
+        found = [
+            f"{imported} (line {line})"
+            for imported, line in _imports(path=path)
+            if (imported_scope := _scope(module=imported)) is not None
+            and scope is not None
+            and imported_scope > scope
+        ]
+
+        assert not found, (
+            f"{module} imports {found}; core scopes import only "
+            f"{' <- '.join(SCOPES)} (a later scope may import an earlier one)"
+        )
 
     @pytest.mark.parametrize("path", MODULE_CASES)
     def test_imports_follow_layer_order(self, path: Path) -> None:

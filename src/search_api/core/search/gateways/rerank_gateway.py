@@ -1,6 +1,7 @@
 from abc import abstractmethod
 
-from search_api.core.search.field_types import RerankScore, RerankText, SearchText
+from search_api.core.search.field_types import RerankScore, RerankText
+from search_api.core.shared.field_types import SearchText
 from search_api.foundation.gateway import Gateway
 
 

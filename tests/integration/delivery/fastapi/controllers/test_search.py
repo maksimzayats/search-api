@@ -22,10 +22,15 @@ from search_api.core.clients.infrastructure.postgres.document_chunk_repository i
 from search_api.core.clients.infrastructure.postgres.document_repository import (
     PostgresDocumentRepository,
 )
-from search_api.core.search.field_types import RerankScore, RerankText, SearchText
+from search_api.core.search.field_types import RerankScore, RerankText
 from search_api.core.search.gateways.rerank_gateway import RerankGateway
 from search_api.core.search.settings.search_settings import SearchSettings
-from search_api.core.shared.field_types import Embedding, EmbeddingModelName, EmbeddingText
+from search_api.core.shared.field_types import (
+    Embedding,
+    EmbeddingModelName,
+    EmbeddingText,
+    SearchText,
+)
 from search_api.core.shared.gateways.embedding_gateway import EmbeddingGateway
 from search_api.core.shared.transactions.transaction_factory import TransactionFactory
 from tests._support.api_client_factory import ApiClientFactory
