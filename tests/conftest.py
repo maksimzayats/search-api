@@ -1,64 +1,59 @@
 from collections.abc import AsyncIterator, Iterator
 
 import pytest
-from alembic import command
-from alembic.config import Config
 from diwire import Container
-from sqlalchemy import text
 from testcontainers.community.postgres import PostgresContainer
 
-from search_api.container import create_container
-from search_api.database import Database
-from search_api.embedder import Embedder
-from search_api.repositories import ClientRepository, DocumentRepository
-from search_api.reranker import Reranker
-from search_api.settings import Settings
-from search_api.summarizer import Summarizer
-from tests.support import FakeEmbedder, FakeReranker, FakeSummarizer
+from search_api.core.shared.infrastructure.postgres.postgres_settings import PostgresSettings
+from search_api.core.shared.transactions.transaction_factory import TransactionFactory
+from search_api.ioc.container import create_container
+from tests._support.api_client_factory import ApiClientFactory
+from tests._support.postgres_test_database import PostgresTestDatabase
+
+# The same image as compose.yaml.
+POSTGRES_IMAGE = "pgvector/pgvector:pg18"
 
 
 @pytest.fixture(scope="session")
-def database_url() -> Iterator[str]:
-    """Start one Postgres for the whole test session and run the migrations. Needs Docker."""
-    with PostgresContainer("pgvector/pgvector:pg18", driver="asyncpg") as postgres:
-        url = postgres.get_connection_url()
-        config = Config("alembic.ini")
-        config.set_main_option("sqlalchemy.url", url)
-        command.upgrade(config, "head")
-        yield url
+def postgres_database() -> Iterator[PostgresTestDatabase]:
+    """Start one Postgres container for the whole test session and migrate it.
+
+    Needs a running Docker. Architecture tests do not use this fixture.
+    """
+    with PostgresContainer(POSTGRES_IMAGE, driver="asyncpg") as postgres:
+        database = PostgresTestDatabase(url=postgres.get_connection_url())
+        database.migrate()
+        yield database
 
 
 @pytest.fixture
-async def container(database_url: str) -> AsyncIterator[Container]:
-    """Return the app container on an empty database, with fakes for Claude and the models.
+async def empty_database(postgres_database: PostgresTestDatabase) -> PostgresTestDatabase:
+    """Return the session database with all tables emptied for this test."""
+    await postgres_database.empty_tables()
+    return postgres_database
 
-    A test that needs another fake registers it before it opens the API client:
-    `container.add_instance(FakeReranker(scores_by_title={...}), provides=Reranker)`.
+
+@pytest.fixture
+def container(empty_database: PostgresTestDatabase) -> Container:
+    """Return a fresh app container on the test database.
+
+    Tests add overrides before they open an API client.
     """
     container = create_container()
-    container.add_instance(
-        Settings(database_url=database_url, anthropic_api_key=None, model_cache_dir=None),
-    )
-    container.add_instance(FakeSummarizer(), provides=Summarizer)
-    container.add_instance(FakeEmbedder(), provides=Embedder)
-    container.add_instance(FakeReranker(), provides=Reranker)
-    database = container.resolve(Database)
-    async with database.transaction() as session:
-        await session.execute(text("TRUNCATE clients CASCADE"))
-    yield container
-    await database.close()
+    container.add_instance(empty_database.settings(), provides=PostgresSettings)
+    return container
 
 
 @pytest.fixture
-def database(container: Container) -> Database:
-    return container.resolve(Database)
+def api_client_factory(container: Container) -> ApiClientFactory:
+    """Return a factory that opens an HTTP client for the app built from `container`."""
+    return ApiClientFactory(container=container)
 
 
 @pytest.fixture
-def clients(container: Container) -> ClientRepository:
-    return container.resolve(ClientRepository)
-
-
-@pytest.fixture
-def documents(container: Container) -> DocumentRepository:
-    return container.resolve(DocumentRepository)
+async def transaction_factory(
+    empty_database: PostgresTestDatabase,
+) -> AsyncIterator[TransactionFactory]:
+    """Return the app's Postgres transaction factory, for arrange and assert steps."""
+    async with empty_database.open_transaction_factory() as transaction_factory:
+        yield transaction_factory

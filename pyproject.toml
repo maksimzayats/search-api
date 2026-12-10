@@ -52,7 +52,7 @@ explicit-preview-rules = true
 extend-select = ["PLR1702", "PLR0914"]
 ignore = [
     "COM812", # Conflicts with the formatter.
-    "D1",     # Missing docstring: a docstring is there only when it says more than the name.
+    "D100",   # Missing docstring in a public module.
     "D203",   # Incorrect blank line before class.
     "D213",   # Multiline docstring summary on the second line.
     "D413",   # Blank line after the last docstring section.
@@ -71,8 +71,10 @@ max-statements = 25
 max-complexity = 6
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**/*.py" = ["S101", "ARG002"] # Tests use assert; fakes ignore some arguments.
-"migrations/**/*.py" = ["INP001"]    # Alembic loads these files by path; they are not a package.
+"**/__init__.py" = ["D104"]
+"tests/**/*.py" = ["D101", "D102", "D103", "S101", "ARG002"] # ARG002: fakes ignore some port arguments.
+"migrations/**/*.py" = ["INP001"]
+"src/search_api/ioc/container.py" = ["PLR0915"] # One flat list of registrations. # Alembic loads these files by path; they are not a package.
 
 [dependency-groups]
 dev = [
