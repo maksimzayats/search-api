@@ -92,9 +92,10 @@ class Search:
             for chunk in chunks
         ]
         scores = await self._reranker.rerank(query=query, passages=passages)
-        score_of = {chunk.id: score for chunk, score in zip(chunks, scores, strict=True)}
-        matching = [chunk for chunk in chunks if score_of[chunk.id] >= MIN_RERANK_SCORE]
-        return sorted(matching, key=lambda chunk: score_of[chunk.id], reverse=True)
+        best_first = sorted(
+            zip(scores, chunks, strict=True), key=lambda pair: pair[0], reverse=True
+        )
+        return [chunk for score, chunk in best_first if score >= MIN_RERANK_SCORE]
 
     def _document_hit(self, *, chunk: ChunkRow) -> SearchHit:
         document = chunk.document

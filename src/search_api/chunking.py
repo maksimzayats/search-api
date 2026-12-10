@@ -11,14 +11,14 @@ SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 def split_into_chunks(*, text: str) -> list[str]:
     """Split a text into chunks of at most CHUNK_SIZE characters, made of whole sentences."""
     chunks: list[str] = []
-    sentences: list[str] = []  # The sentences of the chunk that is being filled.
+    current = ""
     for sentence in _sentences(text=text):
-        if sentences and len(" ".join([*sentences, sentence])) > CHUNK_SIZE:
-            chunks.append(" ".join(sentences))
-            sentences = []
-        sentences.append(sentence)
-    if sentences:
-        chunks.append(" ".join(sentences))
+        if current and len(current) + 1 + len(sentence) > CHUNK_SIZE:
+            chunks.append(current)
+            current = ""
+        current = f"{current} {sentence}".lstrip()
+    if current:
+        chunks.append(current)
     return chunks
 
 
