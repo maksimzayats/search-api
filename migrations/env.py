@@ -43,9 +43,11 @@ def _run_migrations(connection: Connection) -> None:
 
 async def _run_migrations_online() -> None:
     engine = create_async_engine(_postgres_url(), poolclass=pool.NullPool)
-    async with engine.connect() as connection:
-        await connection.run_sync(_run_migrations)
-    await engine.dispose()
+    try:
+        async with engine.connect() as connection:
+            await connection.run_sync(_run_migrations)
+    finally:
+        await engine.dispose()  # Also after a failed connect or migration.
 
 
 def _run_migrations_offline() -> None:

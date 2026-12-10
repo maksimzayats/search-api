@@ -9,10 +9,10 @@ from search_api.core.shared.infrastructure.fastembed.embedding_gateway import (
 )
 from search_api.core.shared.infrastructure.fastembed.embedding_model import (
     EMBEDDING_MODEL_NAME,
-    FastembedEmbeddingModel,
-    fastembed_embedding_model,
+    FastembedEmbeddingModelResource,
 )
 from search_api.core.shared.infrastructure.fastembed.fastembed_settings import FastembedSettings
+from tests._support.fixed_provider import FixedProvider
 
 UTILITY_BILL = (
     "Utility bill, March 2026\n\nElectricity bill for a London flat; usable as proof of "
@@ -32,12 +32,8 @@ def _cosine(*, first: Embedding, second: Embedding) -> float:
 @pytest.fixture(scope="module")
 async def embedding_gateway() -> AsyncIterator[FastembedEmbeddingGateway]:
     """Return the real gateway with the real model, loaded once for this module."""
-    async with fastembed_embedding_model(settings=FastembedSettings()) as model:
-
-        async def provide_model() -> FastembedEmbeddingModel:
-            return model
-
-        yield FastembedEmbeddingGateway(_model=provide_model)
+    async with FastembedEmbeddingModelResource(_settings=FastembedSettings()) as model:
+        yield FastembedEmbeddingGateway(_model=FixedProvider(value_to_provide=model))
 
 
 @pytest.mark.slow

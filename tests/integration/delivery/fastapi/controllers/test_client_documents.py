@@ -243,24 +243,24 @@ class TestAddClientDocument:
     ) -> None:
         client = await _add_client(transaction_factory=transaction_factory)
         api_key = "sk-ant-test-key-never-logged"
-        # Port 9 (discard) refuses connections: every request fails with a connection error.
-        unreachable_client = AsyncAnthropic(
-            api_key=api_key,
-            base_url="http://127.0.0.1:9",
-            max_retries=0,
-        )
         container.add_instance(SummarySettings.model_construct(api_key=SecretStr(api_key)))
-        container.add_instance(unreachable_client, provides=AnthropicClient)
         container.add_instance(FakeEmbeddingGateway(), provides=EmbeddingGateway)
         caplog.set_level(logging.WARNING)
 
-        async with api_client_factory.create() as api_client:
-            response = await api_client.post(
-                f"/clients/{client.id}/documents",
-                json={"title": TITLE, "content": SHORT_CONTENT},
-            )
+        # Port 9 (discard) refuses connections: every request fails with a connection error.
+        # The SDK context manager closes the client even if the request fails.
+        async with AsyncAnthropic(
+            api_key=api_key,
+            base_url="http://127.0.0.1:9",
+            max_retries=0,
+        ) as unreachable_client:
+            container.add_instance(unreachable_client, provides=AnthropicClient)
+            async with api_client_factory.create() as api_client:
+                response = await api_client.post(
+                    f"/clients/{client.id}/documents",
+                    json={"title": TITLE, "content": SHORT_CONTENT},
+                )
 
-        await unreachable_client.close()
         assert response.status_code == status.HTTP_201_CREATED
         assert response.json()["summary"] is None
         assert "Document summary failed: APIConnectionError" in caplog.text

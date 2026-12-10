@@ -196,7 +196,8 @@ dependencies as `Injected[...]` dataclass fields. Rules (`tests/architecture/tes
 
 - `ioc/container.py` registers every component with `container.add(...)`. A resource that must
   be closed or that loads slowly on first use (the Postgres engine, the Anthropic client, the
-  fastembed embedding model and reranker) uses `container.add_context_manager(..., provides=...)`; classes
+  fastembed embedding model and reranker) is a `Resource` class (`AnthropicClientResource`), registered
+  with `container.add_context_manager(..., provides=...)`; classes
   inject it as `AsyncProvider[T]` and await it on first use. No auto-registration: an
   unregistered class fails to resolve.
 - Settings classes (pydantic-settings) use `container.add(SettingsClass, dependencies={})`.

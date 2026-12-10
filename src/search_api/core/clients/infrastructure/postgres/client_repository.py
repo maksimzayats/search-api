@@ -16,7 +16,7 @@ from search_api.core.clients.infrastructure.postgres.client_model import (
 )
 from search_api.core.clients.repositories.client_repository import ClientRepository
 from search_api.core.shared.field_types import SearchText
-from search_api.core.shared.infrastructure.postgres.integrity_errors import violated_constraint
+from search_api.core.shared.infrastructure.postgres.integrity_errors import violated_constraint_name
 from search_api.core.shared.infrastructure.postgres.transaction import postgres_session
 from search_api.foundation.transaction import Transaction
 
@@ -37,7 +37,7 @@ class PostgresClientRepository(ClientRepository):
         try:
             await session.flush()  # Flush here, so a duplicate email fails here, not at commit.
         except IntegrityError as error:
-            if violated_constraint(error=error) == CLIENT_EMAIL_UNIQUE_INDEX:
+            if violated_constraint_name(error=error) == CLIENT_EMAIL_UNIQUE_INDEX:
                 raise ClientEmailAlreadyExistsError(email=client.email) from error
             raise
         return client

@@ -11,7 +11,9 @@ CLIENT_FACTORY_CLASS = "ApiClientFactory"
 CLIENT_BUILDERS = {"AsyncClient", "ASGITransport", "LifespanManager"}
 # Architecture tests inspect the container and app graph directly; they are not HTTP tests.
 RESOLVE_ALLOWED_DIR = TESTS_ROOT / "architecture"
-CONTAINER = re.compile(r"(^|[._])container(\(\))?$")  # container, self._container, get_container()
+CONTAINER = re.compile(
+    r"(^|[._])container(\(\))?$"
+)  # container, self._container, create_container()
 
 
 def _tree(*, path: Path) -> ast.Module:

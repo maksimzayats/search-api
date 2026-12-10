@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from diwire.exceptions import DIWireDependencyNotRegisteredError
 
-from search_api.ioc.container import get_container
+from search_api.ioc.container import create_container
 
 SOURCE_ROOT = Path(__file__).resolve().parents[2] / "src"
 MODULES = sorted((SOURCE_ROOT / "search_api").rglob("*.py"))
@@ -14,7 +14,9 @@ ALLOWED_CONTAINER_CALLS = {
     SOURCE_ROOT / "search_api/ioc/container.py": {"add", "add_context_manager"},
     SOURCE_ROOT / "search_api/__main__.py": {"resolve", "aclose"},
 }
-CONTAINER = re.compile(r"(^|[._])container(\(\))?$")  # container, self._container, get_container()
+CONTAINER = re.compile(
+    r"(^|[._])container(\(\))?$"
+)  # container, self._container, create_container()
 
 
 def _container_calls(*, path: Path) -> list[tuple[str, int]]:
@@ -38,6 +40,18 @@ def _context_manager_calls_without_provides(*, path: Path) -> list[int]:
         and node.func.attr == "add_context_manager"
         and CONTAINER.search(ast.unparse(node.func.value))
         and not any(keyword.arg == "provides" for keyword in node.keywords)
+    ]
+
+
+def _context_manager_providers(*, path: Path) -> list[tuple[str, int]]:
+    """Return (first argument, line) of every `container.add_context_manager(...)` call."""
+    return [
+        (ast.unparse(node.args[0]), node.lineno)
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8")))
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "add_context_manager"
+        and node.args
     ]
 
 
@@ -78,9 +92,23 @@ class TestDependencyInjection:
             f"on lines {lines}; always say which type the resource provides"
         )
 
+    def test_context_managers_are_resource_classes(self) -> None:
+        path = SOURCE_ROOT / "search_api/ioc/container.py"
+
+        providers = _context_manager_providers(path=path)
+
+        assert providers
+        found = [
+            f"{name} (line {line})" for name, line in providers if not name.endswith("Resource")
+        ]
+        assert not found, (
+            f"ioc/container.py registers {found} with add_context_manager(...); register only "
+            "Resource classes there (test_roles.py checks that they inherit the role)"
+        )
+
     def test_container_does_not_register_missing_classes(self) -> None:
         class NotRegistered:
             pass
 
         with pytest.raises(DIWireDependencyNotRegisteredError):
-            get_container().resolve(NotRegistered)
+            create_container().resolve(NotRegistered)

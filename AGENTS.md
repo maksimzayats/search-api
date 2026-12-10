@@ -51,7 +51,8 @@ before you change the test.
   Only modules in `*/infrastructure/postgres/` (and `migrations/`) import sqlalchemy, asyncpg,
   or pgvector. ORM classes there use the `Model` role (`ClientModel`) and stay separate from
   entities; repositories map between the two.
-- **Use cases** (`test_use_cases.py`): the use case file defines its `Command` or `Query` and
+- **Use cases** (`test_use_cases.py`): the use case file defines its `Command` or `Query` (a
+  use case without input, such as `LoadModelsUseCase`, takes none) and
   its `Result`, and every public method (`execute`) returns only that `Result`. Put fields
   straight on the Result; extract a `DTO` only for a shape needed a second time. Collections go
   into a Result field (`SearchResult.hits`), never a bare list return.
@@ -95,7 +96,9 @@ before you change the test.
   component explicitly and nothing else. It may call only `container.add(...)` and
   `container.add_context_manager(...)`. Use `add_context_manager` only for a resource that must be
   closed or that loads slowly on first use (today: the Postgres engine, the Anthropic client, the
-  fastembed embedding model and reranker), and always pass `provides=` explicitly. A class that needs
+  fastembed embedding model and reranker), and always pass `provides=` explicitly. A resource is
+  a `Resource` class (`PostgresEngineResource`): `__aenter__` opens the object, `__aexit__`
+  closes it, and the container calls both. A class that needs
   such a resource injects `AsyncProvider[T]` and awaits it on first use, never `Injected[T]`, so
   the app still resolves synchronously. Register a pydantic-settings class with
   `container.add(SettingsClass, dependencies={})`, so the container does not inject
@@ -103,6 +106,10 @@ before you change the test.
   `container.aclose()`. It calls `aclose()` in the app lifespan when the app shuts down, and that
   closes every resource. If an object needs more than a constructor, write a `Factory`, register
   it, inject it, and call `create()`.
+- **Classes, not functions** (`test_source_rules.py`): `src` has no module-level functions
+  except the four in `ALLOWED_FUNCTIONS` (the container builder, the app lifespan, and two pure
+  Postgres helpers). No `del`, at most 5 `noqa` comments, and no handwritten `__init__` outside
+  `exceptions/`: components are dataclasses whose constructors do no work.
 - **API documentation** (`test_openapi.py`): schema fields and parameters use the type aliases in
   `core/<scope>/field_types.py`, so every field has a description and examples in `/openapi.json`.
 - **Test style** (`test_test_style.py`): HTTP tests are `async def`. Register fakes with

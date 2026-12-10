@@ -8,11 +8,12 @@ from search_api.core.search.infrastructure.fastembed.rerank_gateway import (
 )
 from search_api.core.search.infrastructure.fastembed.rerank_model import (
     FastembedRerankModel,
-    fastembed_rerank_model,
+    FastembedRerankModelResource,
 )
 from search_api.core.search.infrastructure.fastembed.reranker_settings import RerankerSettings
 from search_api.core.search.settings.search_settings import SearchSettings
 from search_api.core.shared.infrastructure.fastembed.fastembed_settings import FastembedSettings
+from tests._support.fixed_provider import FixedProvider
 
 UTILITY_BILL = (
     "Utility bill, March 2026\n\nElectricity bill for a London flat; usable as proof of "
@@ -32,20 +33,17 @@ MIN_RERANK_SCORE = SearchSettings.model_construct().min_rerank_score
 @pytest.fixture(scope="module")
 async def rerank_model() -> AsyncIterator[FastembedRerankModel]:
     """Return the real default reranker, loaded once for this module (about 1 GB)."""
-    async with fastembed_rerank_model(
-        reranker_settings=RerankerSettings.model_construct(),
-        fastembed_settings=FastembedSettings.model_construct(),
+    async with FastembedRerankModelResource(
+        _reranker_settings=RerankerSettings.model_construct(),
+        _fastembed_settings=FastembedSettings.model_construct(),
     ) as model:
         yield model
 
 
 def _gateway(*, model: FastembedRerankModel, timeout_seconds: float) -> FastembedRerankGateway:
-    async def provide_model() -> FastembedRerankModel:
-        return model
-
     return FastembedRerankGateway(
         _settings=RerankerSettings.model_construct(timeout_seconds=timeout_seconds),
-        _model=provide_model,
+        _model=FixedProvider(value_to_provide=model),
     )
 
 
@@ -108,9 +106,9 @@ class TestFastembedRerankModel:
         )
         caplog.set_level(logging.WARNING)
 
-        async with fastembed_rerank_model(
-            reranker_settings=settings,
-            fastembed_settings=FastembedSettings.model_construct(),
+        async with FastembedRerankModelResource(
+            _reranker_settings=settings,
+            _fastembed_settings=FastembedSettings.model_construct(),
         ) as model:
             logits = list(model.rerank(query="address proof", documents=[UTILITY_BILL]))
 
@@ -124,8 +122,8 @@ class TestFastembedRerankModel:
         )
 
         with pytest.raises(ValueError, match="not-a-reranker"):
-            async with fastembed_rerank_model(
-                reranker_settings=settings,
-                fastembed_settings=FastembedSettings.model_construct(),
+            async with FastembedRerankModelResource(
+                _reranker_settings=settings,
+                _fastembed_settings=FastembedSettings.model_construct(),
             ):
                 pass

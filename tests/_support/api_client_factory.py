@@ -36,5 +36,7 @@ class ApiClientFactory:
     @asynccontextmanager
     async def _lifespan(self, _app: FastAPI) -> AsyncIterator[None]:
         """Close the container when the app stops, like `search_api/__main__.py` does."""
-        yield
-        await self.container.aclose()
+        try:
+            yield
+        finally:
+            await self.container.aclose()

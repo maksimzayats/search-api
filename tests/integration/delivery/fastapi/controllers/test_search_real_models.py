@@ -23,12 +23,12 @@ from search_api.core.shared.infrastructure.fastembed.embedding_gateway import (
     FastembedEmbeddingGateway,
 )
 from search_api.core.shared.infrastructure.fastembed.embedding_model import (
-    FastembedEmbeddingModel,
-    fastembed_embedding_model,
+    FastembedEmbeddingModelResource,
 )
 from search_api.core.shared.infrastructure.fastembed.fastembed_settings import FastembedSettings
 from search_api.core.shared.transactions.transaction_factory import TransactionFactory
 from tests._support.api_client_factory import ApiClientFactory
+from tests._support.fixed_provider import FixedProvider
 
 # (title, summary, content). Summaries are hand-written in the style of the summary prompt.
 DOCUMENTS = [
@@ -65,12 +65,10 @@ DOCUMENTS = [
 @pytest.fixture
 async def embedding_gateway() -> AsyncIterator[FastembedEmbeddingGateway]:
     """Return the real embedding gateway, to store real chunk embeddings in the arrange step."""
-    async with fastembed_embedding_model(settings=FastembedSettings.model_construct()) as model:
-
-        async def provide_model() -> FastembedEmbeddingModel:
-            return model
-
-        yield FastembedEmbeddingGateway(_model=provide_model)
+    async with FastembedEmbeddingModelResource(
+        _settings=FastembedSettings.model_construct(),
+    ) as model:
+        yield FastembedEmbeddingGateway(_model=FixedProvider(value_to_provide=model))
 
 
 @pytest.fixture

@@ -3,11 +3,11 @@ from typing import Any
 import pytest
 
 from search_api.delivery.fastapi.factory import FastAPIFactory
-from search_api.ioc.container import get_container
+from search_api.ioc.container import create_container
 from tests._support.unstarted_app_lifespan import unstarted_app_lifespan
 
 OPENAPI: dict[str, Any] = (
-    get_container()
+    create_container()
     .resolve(FastAPIFactory)
     .create(
         lifespan=unstarted_app_lifespan,

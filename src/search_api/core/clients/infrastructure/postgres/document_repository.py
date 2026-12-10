@@ -11,7 +11,7 @@ from search_api.core.clients.infrastructure.postgres.document_model import (
     DocumentModel,
 )
 from search_api.core.clients.repositories.document_repository import DocumentRepository
-from search_api.core.shared.infrastructure.postgres.integrity_errors import violated_constraint
+from search_api.core.shared.infrastructure.postgres.integrity_errors import violated_constraint_name
 from search_api.core.shared.infrastructure.postgres.transaction import postgres_session
 from search_api.foundation.transaction import Transaction
 
@@ -32,7 +32,7 @@ class PostgresDocumentRepository(DocumentRepository):
         try:
             await session.flush()  # Flush here, so a missing client fails here, not at commit.
         except IntegrityError as error:
-            if violated_constraint(error=error) == DOCUMENT_CLIENT_FOREIGN_KEY:
+            if violated_constraint_name(error=error) == DOCUMENT_CLIENT_FOREIGN_KEY:
                 raise ClientNotFoundError(client_id=document.client_id) from error
             raise
         return document

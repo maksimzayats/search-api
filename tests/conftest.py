@@ -6,7 +6,7 @@ from testcontainers.community.postgres import PostgresContainer
 
 from search_api.core.shared.infrastructure.postgres.postgres_settings import PostgresSettings
 from search_api.core.shared.transactions.transaction_factory import TransactionFactory
-from search_api.ioc.container import get_container
+from search_api.ioc.container import create_container
 from tests._support.api_client_factory import ApiClientFactory
 from tests._support.postgres_test_database import PostgresTestDatabase
 
@@ -39,7 +39,7 @@ def container(empty_database: PostgresTestDatabase) -> Container:
 
     Tests add overrides before they open an API client.
     """
-    container = get_container()
+    container = create_container()
     container.add_instance(empty_database.settings(), provides=PostgresSettings)
     return container
 

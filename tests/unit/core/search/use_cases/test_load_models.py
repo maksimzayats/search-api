@@ -5,11 +5,7 @@ import pytest
 from search_api.core.search.field_types import RerankScore, RerankText
 from search_api.core.search.gateways.rerank_gateway import RerankGateway
 from search_api.core.search.settings.search_settings import SearchSettings
-from search_api.core.search.use_cases.load_models import (
-    LoadModelsCommand,
-    LoadModelsResult,
-    LoadModelsUseCase,
-)
+from search_api.core.search.use_cases.load_models import LoadModelsResult, LoadModelsUseCase
 from search_api.core.shared.field_types import (
     Embedding,
     EmbeddingModelName,
@@ -72,10 +68,10 @@ class TestLoadModelsUseCase:
             _rerank_gateway=rerank_gateway,
         )
 
-        result = await use_case.execute(command=LoadModelsCommand())
+        result = await use_case.execute()
 
         assert result == LoadModelsResult(
-            embedding_model_loaded=True,
+            embedding_model="fake-embedding-model",
             reranker_loaded=reranker_enabled,
         )
         assert embedding_gateway.loaded is True

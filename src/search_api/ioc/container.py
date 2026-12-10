@@ -3,7 +3,7 @@ from diwire import Container, DependencyRegistrationPolicy, MissingPolicy
 from search_api.core.clients.gateways.summary_gateway import SummaryGateway
 from search_api.core.clients.infrastructure.anthropic.anthropic_client import (
     AnthropicClient,
-    anthropic_client,
+    AnthropicClientResource,
 )
 from search_api.core.clients.infrastructure.anthropic.summary_gateway import (
     AnthropicSummaryGateway,
@@ -34,7 +34,7 @@ from search_api.core.search.infrastructure.fastembed.rerank_gateway import (
 )
 from search_api.core.search.infrastructure.fastembed.rerank_model import (
     FastembedRerankModel,
-    fastembed_rerank_model,
+    FastembedRerankModelResource,
 )
 from search_api.core.search.infrastructure.fastembed.reranker_settings import RerankerSettings
 from search_api.core.search.services.rank_fusion_service import RankFusionService
@@ -47,10 +47,13 @@ from search_api.core.shared.infrastructure.fastembed.embedding_gateway import (
 )
 from search_api.core.shared.infrastructure.fastembed.embedding_model import (
     FastembedEmbeddingModel,
-    fastembed_embedding_model,
+    FastembedEmbeddingModelResource,
 )
 from search_api.core.shared.infrastructure.fastembed.fastembed_settings import FastembedSettings
-from search_api.core.shared.infrastructure.postgres.engine import PostgresEngine, postgres_engine
+from search_api.core.shared.infrastructure.postgres.engine import (
+    PostgresEngine,
+    PostgresEngineResource,
+)
 from search_api.core.shared.infrastructure.postgres.postgres_settings import PostgresSettings
 from search_api.core.shared.infrastructure.postgres.transaction_factory import (
     PostgresTransactionFactory,
@@ -61,7 +64,7 @@ from search_api.delivery.fastapi.controllers.search import SearchController
 from search_api.delivery.fastapi.factory import FastAPIFactory
 
 
-def get_container() -> Container:
+def create_container() -> Container:
     """Create the app container.
 
     Every component is registered here with `container.add(...)`, and a resource that must be
@@ -80,10 +83,13 @@ def get_container() -> Container:
     container.add(FastembedSettings, dependencies={})
     container.add(RerankerSettings, dependencies={})
     container.add(SearchSettings, dependencies={})
-    container.add_context_manager(postgres_engine, provides=PostgresEngine)
-    container.add_context_manager(anthropic_client, provides=AnthropicClient)
-    container.add_context_manager(fastembed_embedding_model, provides=FastembedEmbeddingModel)
-    container.add_context_manager(fastembed_rerank_model, provides=FastembedRerankModel)
+    container.add_context_manager(PostgresEngineResource, provides=PostgresEngine)
+    container.add_context_manager(AnthropicClientResource, provides=AnthropicClient)
+    container.add_context_manager(
+        FastembedEmbeddingModelResource,
+        provides=FastembedEmbeddingModel,
+    )
+    container.add_context_manager(FastembedRerankModelResource, provides=FastembedRerankModel)
 
     # Ports -> implementations.
     container.add(PostgresTransactionFactory, provides=TransactionFactory)

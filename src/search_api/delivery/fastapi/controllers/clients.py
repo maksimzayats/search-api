@@ -32,19 +32,6 @@ from search_api.delivery.fastapi.schemas.clients_schema import (
 from search_api.foundation.controller import Controller
 
 
-def _created_response(*, description: str, location_example: str) -> dict[str, Any]:
-    """Return the OpenAPI entry of a 201 response with its `Location` header."""
-    return {
-        "description": description,
-        "headers": {
-            "Location": {
-                "description": "Path of the new resource. GET it to read the resource again.",
-                "schema": {"type": "string", "examples": [location_example]},
-            },
-        },
-    }
-
-
 @dataclass(kw_only=True, slots=True)
 class ClientsController(Controller[APIRouter]):
     """HTTP routes for clients and their documents."""
@@ -63,7 +50,7 @@ class ClientsController(Controller[APIRouter]):
             status_code=status.HTTP_201_CREATED,
             summary="Create a client",
             responses={
-                status.HTTP_201_CREATED: _created_response(
+                status.HTTP_201_CREATED: self._created_response_spec(
                     description="The client is created.",
                     location_example="/clients/8d0c1a52-4b6e-4f2a-9d43-1c2f3e4a5b6c",
                 ),
@@ -91,7 +78,7 @@ class ClientsController(Controller[APIRouter]):
                 "Claude writes a short `summary` of the document first."
             ),
             responses={
-                status.HTTP_201_CREATED: _created_response(
+                status.HTTP_201_CREATED: self._created_response_spec(
                     description="The document is stored, with its summary.",
                     location_example=(
                         "/clients/8d0c1a52-4b6e-4f2a-9d43-1c2f3e4a5b6c"
@@ -199,3 +186,20 @@ class ClientsController(Controller[APIRouter]):
                 detail="Document not found.",
             ) from error
         return DocumentResponseSchema.from_dto(dto=result.document)
+
+    def _created_response_spec(
+        self,
+        *,
+        description: str,
+        location_example: str,
+    ) -> dict[str, Any]:
+        """Return the OpenAPI entry of a 201 response with its `Location` header."""
+        return {
+            "description": description,
+            "headers": {
+                "Location": {
+                    "description": "Path of the new resource. GET it to read the resource again.",
+                    "schema": {"type": "string", "examples": [location_example]},
+                },
+            },
+        }

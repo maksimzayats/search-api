@@ -8,12 +8,13 @@ from alembic.config import Config
 from pydantic import SecretStr
 from sqlalchemy import text
 
-from search_api.core.shared.infrastructure.postgres.engine import PostgresEngine, postgres_engine
+from search_api.core.shared.infrastructure.postgres.engine import PostgresEngineResource
 from search_api.core.shared.infrastructure.postgres.postgres_model import PostgresModel
 from search_api.core.shared.infrastructure.postgres.postgres_settings import PostgresSettings
 from search_api.core.shared.infrastructure.postgres.transaction_factory import (
     PostgresTransactionFactory,
 )
+from tests._support.fixed_provider import FixedProvider
 
 ALEMBIC_INI = Path(__file__).resolve().parents[2] / "alembic.ini"
 
@@ -42,7 +43,7 @@ class PostgresTestDatabase:
         """Delete all rows from every table of the models."""
         table_names = ", ".join(PostgresModel.metadata.tables)
         async with (
-            postgres_engine(settings=self.settings()) as engine,
+            PostgresEngineResource(_settings=self.settings()) as engine,
             engine.begin() as connection,
         ):
             await connection.execute(text(f"TRUNCATE {table_names} CASCADE"))
@@ -50,9 +51,5 @@ class PostgresTestDatabase:
     @asynccontextmanager
     async def open_transaction_factory(self) -> AsyncIterator[PostgresTransactionFactory]:
         """Yield the app's transaction factory on its own engine, for arrange and assert steps."""
-        async with postgres_engine(settings=self.settings()) as engine:
-
-            async def provide_engine() -> PostgresEngine:
-                return engine
-
-            yield PostgresTransactionFactory(_engine=provide_engine)
+        async with PostgresEngineResource(_settings=self.settings()) as engine:
+            yield PostgresTransactionFactory(_engine=FixedProvider(value_to_provide=engine))

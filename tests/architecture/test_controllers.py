@@ -9,7 +9,7 @@ from fastapi.routing import APIRoute
 
 from search_api.delivery.fastapi.factory import FastAPIFactory
 from search_api.foundation.controller import Controller
-from search_api.ioc.container import get_container
+from search_api.ioc.container import create_container
 from tests._support.app_modules import app_modules, defined_classes
 from tests._support.unstarted_app_lifespan import unstarted_app_lifespan
 
@@ -27,7 +27,7 @@ def _controllers(*, module: ModuleType) -> list[type[Controller[APIRouter]]]:
 def _declared_routes(*, cls: type[Controller[APIRouter]]) -> list[APIRoute]:
     """Return the routes that the controller registers on a bare router."""
     router = APIRouter()
-    get_container().resolve(cls).register(registry=router)
+    create_container().resolve(cls).register(registry=router)
     return [route for route in router.routes if isinstance(route, APIRoute)]
 
 
@@ -88,7 +88,7 @@ class TestControllers:
 
     @pytest.mark.parametrize("cls", CONTROLLER_CASES)
     def test_routes_are_served_at_declared_paths(self, cls: type[Controller[APIRouter]]) -> None:
-        app = get_container().resolve(FastAPIFactory).create(lifespan=unstarted_app_lifespan)
+        app = create_container().resolve(FastAPIFactory).create(lifespan=unstarted_app_lifespan)
         declared = [route.path for route in _declared_routes(cls=cls)]
         served = [
             app.url_path_for(route.name, **{name: f"{{{name}}}" for name in route.param_convertors})
