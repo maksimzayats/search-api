@@ -61,6 +61,9 @@ class FakeEmbeddingGateway(EmbeddingGateway):
     query_embedding: Embedding
     received_queries: list[EmbeddingText] = field(default_factory=list)
 
+    async def load_model(self) -> None:
+        return None
+
     def model_name(self) -> EmbeddingModelName:
         return "fake-embedding-model"
 
@@ -79,6 +82,9 @@ class FakeRerankGateway(RerankGateway):
     scores_by_title: dict[str, RerankScore] = field(default_factory=dict)
     timed_out: bool = False
     received_passages: list[RerankText] = field(default_factory=list)
+
+    async def load_model(self) -> None:
+        return None
 
     async def rerank(
         self,

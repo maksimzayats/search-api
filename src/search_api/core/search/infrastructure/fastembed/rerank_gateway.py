@@ -24,6 +24,10 @@ class FastembedRerankGateway(RerankGateway):
     _settings: Injected[RerankerSettings]
     _model: Injected[AsyncProvider[FastembedRerankModel]]
 
+    async def load_model(self) -> None:
+        """Load the model now (the first run also downloads it), so searches do not wait."""
+        await self._model()
+
     async def rerank(
         self,
         *,

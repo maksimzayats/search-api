@@ -25,6 +25,10 @@ class FastembedEmbeddingGateway(EmbeddingGateway):
 
     _model: Injected[AsyncProvider[FastembedEmbeddingModel]]
 
+    async def load_model(self) -> None:
+        """Load the model now (the first run also downloads it), so requests do not wait."""
+        await self._model()
+
     def model_name(self) -> EmbeddingModelName:
         """Return the name of the model, stored next to every embedding."""
         return EMBEDDING_MODEL_NAME

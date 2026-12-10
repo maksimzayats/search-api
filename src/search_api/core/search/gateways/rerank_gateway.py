@@ -13,6 +13,10 @@ class RerankGateway(Gateway):
     __slots__ = ()
 
     @abstractmethod
+    async def load_model(self) -> None:
+        """Load the model now, so that the first search does not wait for it."""
+
+    @abstractmethod
     async def rerank(
         self,
         *,

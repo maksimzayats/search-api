@@ -12,8 +12,12 @@ content or meaning, and reranks the documents with a local cross-encoder.
 With Docker, everything at once (Postgres, migrations, API):
 
 ```sh
-docker compose up --build
+docker compose up --build --wait
 ```
+
+`--wait` returns when the API is ready. At startup the API loads two local models (an embedding
+model and a reranker). The first start downloads them (about 1.2 GB), so it takes a few
+minutes; later starts take about 10 seconds. Watch it with `docker compose logs -f api`.
 
 Then open Swagger at <http://127.0.0.1:8000/docs>. Try it:
 
@@ -83,8 +87,8 @@ Anthropic API call fails, the document is still stored and its `summary` is `nul
 never logged. Other settings: `SEARCH_API_SUMMARY_MODEL`, `SEARCH_API_SUMMARY_TIMEOUT_SECONDS`,
 `SEARCH_API_SUMMARY_MAX_RETRIES`.
 
-**Embedding model.** The model downloads (about 130 MB) on the first document and loads once per
-app process. In compose it lives in the `model-cache` volume, so it downloads only once. Outside
+**Embedding model.** The model downloads (about 130 MB) on the first start and loads once, when
+the app starts (`LoadModelsUseCase`), so no request waits for it. In compose it lives in the `model-cache` volume, so it downloads only once. Outside
 Docker, set `SEARCH_API_FASTEMBED_CACHE_DIR` to keep it in a fixed folder.
 
 ## Search
@@ -119,11 +123,17 @@ How it works (`SearchUseCase`):
    but its summary does.
 5. Clients and documents are merged, sorted by score, and cut at `limit` (at most 50).
 
-If the reranker does not answer within `SEARCH_API_RERANKER_TIMEOUT_SECONDS` (5 s), documents
+If the reranker does not answer within `SEARCH_API_RERANKER_TIMEOUT_SECONDS` (15 s), documents
 keep the RRF order and score (normalized to 0..1), and nothing is dropped. If the reranker model
 fails to load, the app loads `SEARCH_API_RERANKER_FALLBACK_MODEL`
-(`BAAI/bge-reranker-v2-m3-int8`). The reranker downloads (about 1 GB) and loads on the first
-search; that first search is slow. In compose it lives in the `model-cache` volume too.
+(`BAAI/bge-reranker-v2-m3-int8`). The reranker downloads (about 1 GB) on the first start and
+loads when the app starts. In compose it lives in the `model-cache` volume too.
+
+The reranker runs on the CPU. It scores 10 candidates of full chunk size in about 2-3 s on an
+Apple M-series CPU, and slower in Docker (6 s on a busy machine), so the timeout is 15 s.
+Smaller fastembed rerankers (`jinaai/jina-reranker-v1-turbo-en`,
+`Xenova/ms-marco-MiniLM-L-12-v2`) are 4-5 times faster, but on our test documents they scored
+nonsense queries almost as high as real matches, so they cannot filter with one threshold.
 
 `SearchSettings` (`SEARCH_API_SEARCH_*`) switches each retriever and the reranker on or off and
 holds the thresholds, so evals can compare variants. `.env.example` lists every setting.

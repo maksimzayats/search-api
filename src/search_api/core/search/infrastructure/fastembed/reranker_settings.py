@@ -30,10 +30,10 @@ class RerankerSettings(BaseSettings, Settings):
         ),
     )
     timeout_seconds: float = Field(
-        default=5.0,
+        default=15.0,
         gt=0,
         description=(
             "Time limit for scoring the candidates of one search. On timeout, documents keep "
-            "their RRF order. Loading the model on the first search does not count."
+            "their RRF order. 10 full-size candidates take about 2-6 s on a CPU."
         ),
     )

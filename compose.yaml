@@ -1,4 +1,4 @@
-# Run the API with Postgres: docker compose up --build
+# Run the API with Postgres: docker compose up --build --wait
 # Swagger: http://127.0.0.1:8000/docs
 services:
   postgres:
@@ -40,10 +40,18 @@ services:
       SEARCH_API_POSTGRES_URL: postgresql+asyncpg://search_api:search_api@postgres:5432/search_api
       SEARCH_API_FASTEMBED_CACHE_DIR: /models
     volumes:
-      # The embedding model (about 130 MB) downloads once, on the first document.
+      # The models (about 1.2 GB) download once, on the first start.
       - model-cache:/models
     ports:
       - "127.0.0.1:8000:8000"
+    healthcheck:
+      # Healthy once the app has loaded its models and takes requests. The first start
+      # downloads the models (about 1.2 GB), so it may take a few minutes.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/openapi.json')"]
+      interval: 10s
+      timeout: 5s
+      start_period: 15m
+      start_interval: 2s
     depends_on:
       migrate:
         condition: service_completed_successfully

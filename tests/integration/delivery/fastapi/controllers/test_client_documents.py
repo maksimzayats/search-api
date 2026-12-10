@@ -64,6 +64,9 @@ class FakeSummaryGateway(SummaryGateway):
 class FakeEmbeddingGateway(EmbeddingGateway):
     received_texts: list[EmbeddingText] = field(default_factory=list)
 
+    async def load_model(self) -> None:
+        return None
+
     def model_name(self) -> EmbeddingModelName:
         return "fake-embedding-model"
 

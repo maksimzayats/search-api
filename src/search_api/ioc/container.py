@@ -39,6 +39,7 @@ from search_api.core.search.infrastructure.fastembed.rerank_model import (
 from search_api.core.search.infrastructure.fastembed.reranker_settings import RerankerSettings
 from search_api.core.search.services.rank_fusion_service import RankFusionService
 from search_api.core.search.settings.search_settings import SearchSettings
+from search_api.core.search.use_cases.load_models import LoadModelsUseCase
 from search_api.core.search.use_cases.search import SearchUseCase
 from search_api.core.shared.gateways.embedding_gateway import EmbeddingGateway
 from search_api.core.shared.infrastructure.fastembed.embedding_gateway import (
@@ -103,6 +104,7 @@ def get_container() -> Container:
     container.add(AddClientDocumentUseCase)
     container.add(GetClientDocumentUseCase)
     container.add(SearchUseCase)
+    container.add(LoadModelsUseCase)
 
     # HTTP delivery.
     container.add(ClientsController)

@@ -14,6 +14,10 @@ class EmbeddingGateway(Gateway):
     __slots__ = ()
 
     @abstractmethod
+    async def load_model(self) -> None:
+        """Load the model now, so that the first request does not wait for it."""
+
+    @abstractmethod
     def model_name(self) -> EmbeddingModelName:
         """Return the name of the model, stored next to every embedding."""
 

@@ -17,7 +17,7 @@ In this project that means:
 ## Commands
 
 - Install: `uv sync`
-- Run everything (Postgres, migrations, API): `docker compose up --build`
+- Run everything (Postgres, migrations, API): `docker compose up --build --wait`
   (Swagger at <http://127.0.0.1:8000/docs>)
 - Run the API from the checkout: `docker compose up -d postgres migrate`, then
   `uv run python -m search_api`
