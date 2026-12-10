@@ -12,7 +12,6 @@ from search_api.core.clients.field_types import (
     ChunkContent,
     ClientId,
     DocumentContent,
-    DocumentSummary,
     DocumentTitle,
 )
 from search_api.core.clients.gateways.summary_gateway import SummaryGateway
@@ -22,7 +21,8 @@ from search_api.core.clients.repositories.document_chunk_repository import (
 )
 from search_api.core.clients.repositories.document_repository import DocumentRepository
 from search_api.core.clients.services.chunking_service import ChunkingService
-from search_api.core.shared.field_types import Embedding, EmbeddingText
+from search_api.core.clients.services.document_passage_service import DocumentPassageService
+from search_api.core.shared.field_types import Embedding
 from search_api.core.shared.gateways.embedding_gateway import EmbeddingGateway
 from search_api.core.shared.transactions.transaction_factory import TransactionFactory
 from search_api.foundation.command import Command
@@ -60,6 +60,7 @@ class AddClientDocumentUseCase(UseCase):
     _document_chunk_repository: Injected[DocumentChunkRepository]
     _transaction_factory: Injected[TransactionFactory]
     _chunking_service: Injected[ChunkingService]
+    _document_passage_service: Injected[DocumentPassageService]
     _summary_gateway: Injected[SummaryGateway]
     _embedding_gateway: Injected[EmbeddingGateway]
 
@@ -86,7 +87,11 @@ class AddClientDocumentUseCase(UseCase):
         )
         embeddings = await self._embedding_gateway.embed_passages(
             texts=[
-                self._embedding_text(title=command.title, summary=summary, chunk=chunk)
+                self._document_passage_service.build(
+                    title=command.title,
+                    summary=summary,
+                    chunk=chunk,
+                )
                 for chunk in chunk_contents
             ],
         )
@@ -136,18 +141,3 @@ class AddClientDocumentUseCase(UseCase):
                 zip(chunk_contents, embeddings, strict=True),
             )
         ]
-
-    def _embedding_text(
-        self,
-        *,
-        title: DocumentTitle,
-        summary: DocumentSummary,
-        chunk: ChunkContent,
-    ) -> EmbeddingText:
-        """Return the text to embed for one chunk: title, summary (if any), and chunk.
-
-        The summary says what the document is for ("proof of address"), so a chunk matches
-        queries that its own words do not contain.
-        """
-        parts = [title, summary, chunk] if summary is not None else [title, chunk]
-        return "\n\n".join(parts)

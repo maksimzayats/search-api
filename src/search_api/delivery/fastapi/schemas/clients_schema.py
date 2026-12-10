@@ -42,7 +42,7 @@ class ClientResponseSchema(Schema):
     email: Email
     description: ClientDescription | SkipJsonSchema[None] = Field(
         default=None,
-        exclude_if=lambda value: value is None,
+        exclude_if=lambda description: description is None,
     )
     social_links: SocialLinks
 

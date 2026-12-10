@@ -110,6 +110,10 @@ before you change the test.
   except the four in `ALLOWED_FUNCTIONS` (the container builder, the app lifespan, and two pure
   Postgres helpers). No `del`, at most 5 `noqa` comments, and no handwritten `__init__` outside
   `exceptions/`: components are dataclasses whose constructors do no work.
+- **Names** (`test_source_rules.py`): no vague names (`data`, `value`, `item`, `info`, ...)
+  and no one-letter names except `k` (RRF) and `q` (TASK.md). One thing has one name in code,
+  settings, and API: the retrievers are `trigram`, `full_text`, and `vector`
+  (`search_by_full_text`), and the cross-encoder is the `reranker` (`RerankerGateway`).
 - **API documentation** (`test_openapi.py`): schema fields and parameters use the type aliases in
   `core/<scope>/field_types.py`, so every field has a description and examples in `/openapi.json`.
 - **Test style** (`test_test_style.py`): HTTP tests are `async def`. Register fakes with

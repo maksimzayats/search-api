@@ -18,6 +18,7 @@ from search_api.core.clients.infrastructure.postgres.document_chunk_repository i
 from search_api.core.clients.infrastructure.postgres.document_repository import (
     PostgresDocumentRepository,
 )
+from search_api.core.clients.services.document_passage_service import DocumentPassageService
 from search_api.core.search.settings.search_settings import SearchSettings
 from search_api.core.shared.infrastructure.fastembed.embedding_gateway import (
     FastembedEmbeddingGateway,
@@ -84,7 +85,10 @@ async def john_with_documents(
         email="john.doe@neviswealth.com",
     )
     embeddings = await embedding_gateway.embed_passages(
-        texts=[f"{title}\n\n{summary}\n\n{content}" for title, summary, content in DOCUMENTS],
+        texts=[
+            DocumentPassageService().build(title=title, summary=summary, chunk=content)
+            for title, summary, content in DOCUMENTS
+        ],
     )
     async with transaction_factory.begin() as transaction:
         await PostgresClientRepository().add(client=client, transaction=transaction)

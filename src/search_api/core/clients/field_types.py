@@ -72,9 +72,11 @@ type DocumentTitle = Annotated[
 ]
 type DocumentContent = Annotated[
     str,
-    StringConstraints(min_length=1, max_length=100_000),
+    # At least one non-space character: a blank text has nothing to search. The text is
+    # kept as sent (no strip), so chunk borders match the original.
+    StringConstraints(min_length=1, max_length=100_000, pattern=r"\S"),
     Field(
-        description="Full text of the document.",
+        description="Full text of the document. Must contain a non-space character.",
         examples=["Electricity bill for 12 Baker Street, London. Amount due: 84.20 GBP."],
     ),
 ]
@@ -105,6 +107,16 @@ type ChunkContent = Annotated[
     Field(
         description="Text of one chunk: about 1200 characters of the document.",
         examples=["Electricity bill for 12 Baker Street, London."],
+    ),
+]
+type DocumentPassage = Annotated[
+    str,
+    Field(
+        description=(
+            "Title, summary (if any), and one chunk of a document, separated by blank lines: "
+            "the text that the embedding model and the reranker read for that chunk."
+        ),
+        examples=["Utility bill, March 2026\n\nUsable as proof of address.\n\nElectricity bill."],
     ),
 ]
 type CreatedAt = Annotated[

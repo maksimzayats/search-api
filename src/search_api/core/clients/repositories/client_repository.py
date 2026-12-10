@@ -2,7 +2,7 @@ from abc import abstractmethod
 
 from search_api.core.clients.dtos.client_match_dto import ClientMatchDTO
 from search_api.core.clients.entities.client_entity import ClientEntity
-from search_api.core.clients.field_types import ClientId, ClientMatchScore, Email
+from search_api.core.clients.field_types import ClientId, ClientMatchScore
 from search_api.core.shared.field_types import SearchText
 from search_api.foundation.repository import Repository
 from search_api.foundation.transaction import Transaction
@@ -20,15 +20,6 @@ class ClientRepository(Repository):
     @abstractmethod
     async def get(self, *, client_id: ClientId, transaction: Transaction) -> ClientEntity | None:
         """Return the client with the given ID, or None."""
-
-    @abstractmethod
-    async def get_by_email(
-        self,
-        *,
-        email: Email,
-        transaction: Transaction,
-    ) -> ClientEntity | None:
-        """Return the client with this email, compared case-insensitively, or None."""
 
     @abstractmethod
     async def get_many(

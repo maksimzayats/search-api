@@ -9,7 +9,7 @@ from search_api.core.clients.enums.client_matched_field_enum import ClientMatche
 from search_api.core.clients.exceptions.client_email_already_exists_error import (
     ClientEmailAlreadyExistsError,
 )
-from search_api.core.clients.field_types import ClientId, ClientMatchScore, Email
+from search_api.core.clients.field_types import ClientId, ClientMatchScore
 from search_api.core.clients.infrastructure.postgres.client_model import (
     CLIENT_EMAIL_UNIQUE_INDEX,
     ClientModel,
@@ -46,20 +46,6 @@ class PostgresClientRepository(ClientRepository):
         """Return the client with the given ID, or None."""
         session = postgres_session(transaction=transaction)
         model = await session.get(ClientModel, client_id)
-        if model is None:
-            return None
-        return self._to_entity(model=model)
-
-    async def get_by_email(
-        self,
-        *,
-        email: Email,
-        transaction: Transaction,
-    ) -> ClientEntity | None:
-        """Return the client with this email, compared case-insensitively, or None."""
-        session = postgres_session(transaction=transaction)
-        statement = select(ClientModel).where(func.lower(ClientModel.email) == email.lower())
-        model = await session.scalar(statement)
         if model is None:
             return None
         return self._to_entity(model=model)

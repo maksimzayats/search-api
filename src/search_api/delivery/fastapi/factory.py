@@ -1,7 +1,6 @@
 from collections.abc import Callable
 from contextlib import AbstractAsyncContextManager
 from dataclasses import dataclass
-from typing import Any
 
 from diwire import Injected
 from fastapi import APIRouter, FastAPI
@@ -21,6 +20,9 @@ OPENAPI_COMPONENT_NAMES = {
     DocumentResponseSchema.__name__: "Document",
 }
 _REF_PREFIX = "#/components/schemas/"
+
+# A node of the OpenAPI document (parsed JSON).
+type OpenApiNode = dict[str, OpenApiNode] | list[OpenApiNode] | str | int | float | bool | None
 
 # Runs around the app's life: code before `yield` at startup, code after it at shutdown.
 type Lifespan = Callable[[FastAPI], AbstractAsyncContextManager[None]]
@@ -45,26 +47,34 @@ class FastAPIFactory(Factory):
         self._search_controller.register(registry=search_router)
         app.include_router(search_router)
 
+        spec = app.openapi()
+        spec["components"]["schemas"] = {
+            self._component_name(name=name): schema
+            for name, schema in spec["components"]["schemas"].items()
+        }
         # FastAPI returns a cached `openapi_schema` when it is set.
-        app.openapi_schema = self._rename_components(node=app.openapi())
+        app.openapi_schema = {key: self._rename_refs(node=child) for key, child in spec.items()}
         return app
 
-    def _rename_components(self, *, node: Any) -> Any:  # noqa: ANN401
-        """Rename components and every `$ref` to them, using OPENAPI_COMPONENT_NAMES."""
+    def _rename_refs(self, *, node: OpenApiNode) -> OpenApiNode:
+        """Return the node with every `$ref` to a renamed component updated, at any depth."""
         if isinstance(node, list):
-            return [self._rename_components(node=item) for item in node]
+            return [self._rename_refs(node=element) for element in node]
         if not isinstance(node, dict):
             return node
-        renamed: dict[str, Any] = {}
-        for key, value in node.items():
-            if key == "$ref" and isinstance(value, str) and value.startswith(_REF_PREFIX):
-                name = value.removeprefix(_REF_PREFIX)
-                renamed[key] = _REF_PREFIX + OPENAPI_COMPONENT_NAMES.get(name, name)
-            elif key == "schemas" and isinstance(value, dict):
-                renamed[key] = {
-                    OPENAPI_COMPONENT_NAMES.get(name, name): self._rename_components(node=schema)
-                    for name, schema in value.items()
-                }
-            else:
-                renamed[key] = self._rename_components(node=value)
-        return renamed
+        return {
+            key: self._renamed_ref(ref=child)
+            if key == "$ref" and isinstance(child, str)
+            else self._rename_refs(node=child)
+            for key, child in node.items()
+        }
+
+    def _renamed_ref(self, *, ref: str) -> str:
+        """Return the `$ref` with the new component name, if it points to a component."""
+        if not ref.startswith(_REF_PREFIX):
+            return ref
+        return _REF_PREFIX + self._component_name(name=ref.removeprefix(_REF_PREFIX))
+
+    def _component_name(self, *, name: str) -> str:
+        """Return the published name of a component: the TASK.md name, or the class name."""
+        return OPENAPI_COMPONENT_NAMES.get(name, name)

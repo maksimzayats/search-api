@@ -27,11 +27,14 @@ def _resolve(*, schema: dict[str, Any]) -> dict[str, Any]:
         schema = COMPONENTS[schema["$ref"].rpartition("/")[2]]
 
 
+# FastAPI's own error schemas. Every other object schema is ours, whatever its name: the
+# factory publishes ClientResponseSchema as `Client`, for example.
+FRAMEWORK_SCHEMAS = {"HTTPValidationError", "ValidationError"}
 FIELDS = [
     (f"{name}.{field}", schema)
     for name, component in COMPONENTS.items()
-    if name.endswith("Schema")
-    for field, schema in component["properties"].items()
+    if name not in FRAMEWORK_SCHEMAS
+    for field, schema in component.get("properties", {}).items()
 ]
 PARAMETERS = [
     (f"{method.upper()} {path} {parameter['name']}", parameter)
@@ -45,6 +48,11 @@ PARAMETER_CASES = [pytest.param(name, parameter, id=name) for name, parameter in
 
 
 class TestOpenAPI:
+    def test_checks_the_public_components_from_the_task(self) -> None:
+        names = {name for name, _ in FIELDS}
+
+        assert {"Client.email", "Document.summary", "SearchHitResponseSchema.score"} <= names
+
     @pytest.mark.parametrize(("name", "schema"), FIELD_CASES)
     def test_schema_field_is_documented(self, name: str, schema: dict[str, Any]) -> None:
         resolved = _resolve(schema=schema)

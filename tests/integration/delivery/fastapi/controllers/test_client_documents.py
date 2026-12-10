@@ -310,6 +310,53 @@ class TestAddClientDocument:
         assert fetched.status_code == status.HTTP_200_OK
         assert fetched.json() == created.json()
 
+    @pytest.mark.parametrize(
+        "content",
+        [
+            pytest.param("", id="empty"),
+            pytest.param(" \n\t ", id="whitespace-only"),
+        ],
+    )
+    async def test_blank_content_returns_422_before_summary_and_embeddings(
+        self,
+        container: Container,
+        api_client_factory: ApiClientFactory,
+        transaction_factory: TransactionFactory,
+        content: str,
+    ) -> None:
+        client = await _add_client(transaction_factory=transaction_factory)
+        summary_gateway = FakeSummaryGateway(summary=SUMMARY)
+        container.add_instance(summary_gateway, provides=SummaryGateway)
+        container.add_instance(FakeEmbeddingGateway(), provides=EmbeddingGateway)
+
+        async with api_client_factory.create() as api_client:
+            response = await api_client.post(
+                f"/clients/{client.id}/documents",
+                json={"title": TITLE, "content": content},
+            )
+
+        assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
+        assert summary_gateway.received_titles == []
+
+    async def test_content_keeps_surrounding_whitespace(
+        self,
+        container: Container,
+        api_client_factory: ApiClientFactory,
+        transaction_factory: TransactionFactory,
+    ) -> None:
+        client = await _add_client(transaction_factory=transaction_factory)
+        container.add_instance(FakeSummaryGateway(summary=SUMMARY), provides=SummaryGateway)
+        container.add_instance(FakeEmbeddingGateway(), provides=EmbeddingGateway)
+
+        async with api_client_factory.create() as api_client:
+            response = await api_client.post(
+                f"/clients/{client.id}/documents",
+                json={"title": TITLE, "content": f"  {SHORT_CONTENT}\n"},
+            )
+
+        assert response.status_code == status.HTTP_201_CREATED
+        assert response.json()["content"] == f"  {SHORT_CONTENT}\n"
+
 
 class TestGetClientDocument:
     async def test_returns_the_document_with_its_summary(

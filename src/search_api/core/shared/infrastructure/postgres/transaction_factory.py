@@ -21,11 +21,6 @@ class PostgresTransactionFactory(TransactionFactory):
     async def begin(self) -> AsyncIterator[Transaction]:
         """Open a transaction. Commit on normal exit, roll back on error."""
         engine = await self._engine()  # The same engine every time; created on the first call.
-        async with AsyncSession(engine, expire_on_commit=False, autoflush=False) as session:
-            transaction = PostgresTransaction(session=session)
-            try:
-                yield transaction
-            except BaseException:
-                await transaction.rollback()
-                raise
-            await transaction.commit()
+        session = AsyncSession(engine, expire_on_commit=False, autoflush=False)
+        async with session, session.begin():  # Commits on normal exit, rolls back on an error.
+            yield PostgresTransaction(session=session)

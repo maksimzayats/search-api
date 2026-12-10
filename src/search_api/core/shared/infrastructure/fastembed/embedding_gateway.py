@@ -57,4 +57,4 @@ class FastembedEmbeddingGateway(EmbeddingGateway):
         texts: list[EmbeddingText],
     ) -> list[Embedding]:
         """Run the model (blocking). fastembed normalizes bge vectors to length 1."""
-        return [tuple(float(value) for value in vector) for vector in model.embed(texts)]
+        return [tuple(float(component) for component in vector) for vector in model.embed(texts)]

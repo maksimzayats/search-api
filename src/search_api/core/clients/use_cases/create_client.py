@@ -5,9 +5,6 @@ from diwire import Injected
 
 from search_api.core.clients.dtos.client_dto import ClientDTO
 from search_api.core.clients.entities.client_entity import ClientEntity
-from search_api.core.clients.exceptions.client_email_already_exists_error import (
-    ClientEmailAlreadyExistsError,
-)
 from search_api.core.clients.field_types import (
     ClientDescription,
     Email,
@@ -50,17 +47,12 @@ class CreateClientUseCase(UseCase):
         """Create the client and return it.
 
         Raises:
-            ClientEmailAlreadyExistsError: If another client has the same email.
+            ClientEmailAlreadyExistsError: If another client has the same email (any case).
+                The repository raises it from the unique index, so two requests at once
+                cannot both pass.
 
         """
         async with self._transaction_factory.begin() as transaction:
-            existing = await self._client_repository.get_by_email(
-                email=command.email,
-                transaction=transaction,
-            )
-            if existing is not None:
-                raise ClientEmailAlreadyExistsError(email=command.email)
-
             client = await self._client_repository.add(
                 client=ClientEntity(
                     id=uuid4(),

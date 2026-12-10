@@ -141,8 +141,8 @@ class TestClientsController:
         assert response.status_code == status.HTTP_409_CONFLICT
         assert response.json() == {"detail": "A client with this email already exists."}
         async with transaction_factory.begin() as transaction:
-            stored = await PostgresClientRepository().get_by_email(
-                email="john.doe@neviswealth.com",
+            stored = await PostgresClientRepository().get(
+                client_id=existing.id,
                 transaction=transaction,
             )
         assert stored == existing

@@ -25,6 +25,7 @@ from search_api.core.clients.repositories.document_chunk_repository import (
 )
 from search_api.core.clients.repositories.document_repository import DocumentRepository
 from search_api.core.clients.services.chunking_service import ChunkingService
+from search_api.core.clients.services.document_passage_service import DocumentPassageService
 from search_api.core.clients.use_cases.add_client_document import AddClientDocumentUseCase
 from search_api.core.clients.use_cases.create_client import CreateClientUseCase
 from search_api.core.clients.use_cases.get_client import GetClientUseCase
@@ -104,6 +105,7 @@ def create_container() -> Container:
 
     # Services.
     container.add(ChunkingService)
+    container.add(DocumentPassageService)
     container.add(RankFusionService)
 
     # Use cases.

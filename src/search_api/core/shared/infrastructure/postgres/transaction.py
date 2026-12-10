@@ -11,14 +11,6 @@ class PostgresTransaction(Transaction):
 
     session: AsyncSession
 
-    async def commit(self) -> None:
-        """Commit the session."""
-        await self.session.commit()
-
-    async def rollback(self) -> None:
-        """Roll back the session."""
-        await self.session.rollback()
-
 
 def postgres_session(*, transaction: Transaction) -> AsyncSession:
     """Return the session of a Postgres transaction.

@@ -3,13 +3,13 @@ from dataclasses import dataclass
 from diwire import Injected
 
 from search_api.core.clients.dtos.client_match_dto import ClientMatchDTO
-from search_api.core.clients.entities.document_entity import DocumentEntity
 from search_api.core.clients.field_types import ChunkContent
 from search_api.core.clients.repositories.client_repository import ClientRepository
 from search_api.core.clients.repositories.document_chunk_repository import (
     DocumentChunkRepository,
 )
 from search_api.core.clients.repositories.document_repository import DocumentRepository
+from search_api.core.clients.services.document_passage_service import DocumentPassageService
 from search_api.core.search.dtos.document_candidate_dto import DocumentCandidateDTO
 from search_api.core.search.dtos.search_hit_client_dto import SearchHitClientDTO
 from search_api.core.search.dtos.search_hit_document_dto import SearchHitDocumentDTO
@@ -18,7 +18,6 @@ from search_api.core.search.enums.search_hit_type_enum import SearchHitTypeEnum
 from search_api.core.search.enums.search_retriever_enum import SearchRetrieverEnum
 from search_api.core.search.field_types import (
     RerankScore,
-    RerankText,
     SearchLimit,
     SearchScore,
     Snippet,
@@ -78,6 +77,7 @@ class SearchUseCase(UseCase):
     _embedding_gateway: Injected[EmbeddingGateway]
     _reranker_gateway: Injected[RerankerGateway]
     _rank_fusion_service: Injected[RankFusionService]
+    _document_passage_service: Injected[DocumentPassageService]
 
     async def execute(self, *, query: SearchQuery) -> SearchResult:
         """Return the search hits for the query, best first."""
@@ -226,22 +226,14 @@ class SearchUseCase(UseCase):
         return await self._reranker_gateway.rerank(
             query=text,
             passages=[
-                self._rerank_text(
-                    document=candidate.document,
+                self._document_passage_service.build(
+                    title=candidate.document.title,
+                    summary=candidate.document.summary,
                     chunk=candidate.fused_document.best_chunk.content,
                 )
                 for candidate in candidates
             ],
         )
-
-    def _rerank_text(self, *, document: DocumentEntity, chunk: ChunkContent) -> RerankText:
-        """Return the reranker passage: title, summary (if any), and the best chunk.
-
-        The summary says what the document is for ("usable as proof of address"), so the
-        reranker matches queries that the chunk's own words do not contain.
-        """
-        parts = [document.title, document.summary, chunk]
-        return "\n\n".join(part for part in parts if part is not None)
 
     def _client_hit(self, *, match: ClientMatchDTO) -> SearchHitDTO:
         return SearchHitDTO(

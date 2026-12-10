@@ -1,3 +1,4 @@
+import asyncio
 from uuid import uuid4
 
 import pytest
@@ -22,6 +23,15 @@ def _client(*, email: str = "john.doe@neviswealth.com") -> ClientEntity:
         description="Retired engineer. Prefers low-risk ETFs.",
         social_links=("https://www.linkedin.com/in/johndoe",),
     )
+
+
+async def _add_in_own_transaction(
+    *,
+    client: ClientEntity,
+    transaction_factory: TransactionFactory,
+) -> ClientEntity:
+    async with transaction_factory.begin() as transaction:
+        return await PostgresClientRepository().add(client=client, transaction=transaction)
 
 
 class TestPostgresClientRepository:
@@ -50,22 +60,23 @@ class TestPostgresClientRepository:
 
         assert stored is None
 
-    async def test_get_by_email_ignores_case(
+    async def test_concurrent_adds_with_the_same_email_store_one_client(
         self,
         transaction_factory: TransactionFactory,
     ) -> None:
-        repository = PostgresClientRepository()
-        client = _client(email="john.doe@neviswealth.com")
-        async with transaction_factory.begin() as transaction:
-            await repository.add(client=client, transaction=transaction)
+        first = _client(email="john.doe@neviswealth.com")
+        second = _client(email="John.Doe@NevisWealth.com")
 
-        async with transaction_factory.begin() as transaction:
-            stored = await repository.get_by_email(
-                email="John.Doe@NevisWealth.COM",
-                transaction=transaction,
-            )
+        outcomes = await asyncio.gather(
+            _add_in_own_transaction(client=first, transaction_factory=transaction_factory),
+            _add_in_own_transaction(client=second, transaction_factory=transaction_factory),
+            return_exceptions=True,
+        )
 
-        assert stored == client
+        assert sorted(type(outcome).__name__ for outcome in outcomes) == [
+            "ClientEmailAlreadyExistsError",
+            "ClientEntity",
+        ]
 
     async def test_add_with_same_email_in_other_case_raises_email_exists(
         self,

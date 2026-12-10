@@ -18,6 +18,17 @@ ALLOWED_FUNCTIONS = {
     "search_api/core/shared/infrastructure/postgres/integrity_errors.py::"
     "violated_constraint_name": "Pure function without dependencies.",
 }
+# Names that say nothing about the thing (wemake-python-styleguide WPS110). `result` and
+# `content` stay allowed: they are words of this project (a use case Result, DocumentContent).
+VAGUE_NAMES = {
+    "data", "value", "values", "item", "items", "obj", "info", "handle", "handler",
+    "tmp", "temp", "val", "param", "params",
+}  # fmt: skip
+# One-letter names that are the standard name of the thing.
+SHORT_NAMES = {
+    "k": "The RRF constant: named so in the RRF paper and in SEARCH_API_SEARCH_RRF_K.",
+    "q": "The search query parameter, named so in TASK.md.",
+}
 # At most this many noqa comments in src: a new one needs a conscious decision.
 NOQA_BUDGET = 5
 # Only errors may write their own constructor (to keep the IDs they report).
@@ -39,6 +50,19 @@ def _module_functions(*, path: Path) -> list[str]:
         for node in _tree(path=path).body
         if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef)
     ]
+
+
+def _bound_names(*, path: Path) -> list[tuple[str, int]]:
+    """Return (name, line) of every variable, parameter, and function defined in the file."""
+    found: list[tuple[str, int]] = []
+    for node in ast.walk(_tree(path=path)):
+        if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
+            found.append((node.id, node.lineno))
+        elif isinstance(node, ast.arg):
+            found.append((node.arg, node.lineno))
+        elif isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef):
+            found.append((node.name, node.lineno))
+    return found
 
 
 def _handwritten_constructors(*, path: Path) -> list[str]:
@@ -74,6 +98,19 @@ class TestSourceRules:
         stale = sorted(set(ALLOWED_FUNCTIONS) - existing)
 
         assert not stale, f"ALLOWED_FUNCTIONS lists functions that no longer exist: {stale}"
+
+    @pytest.mark.parametrize("path", MODULE_CASES)
+    def test_names_say_what_they_hold(self, path: Path) -> None:
+        found = [
+            f"{name} (line {line})"
+            for name, line in _bound_names(path=path)
+            if name.lstrip("_") in VAGUE_NAMES or (len(name) == 1 and name not in SHORT_NAMES)
+        ]
+
+        assert not found, (
+            f"{_id(path=path)} names {found}. Say what the thing is (`description`, "
+            "`element`, `child`); see VAGUE_NAMES and SHORT_NAMES"
+        )
 
     @pytest.mark.parametrize("path", MODULE_CASES)
     def test_no_del_statements(self, path: Path) -> None:
