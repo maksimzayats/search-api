@@ -49,6 +49,57 @@ class TestClientsController:
             social_links=("https://www.linkedin.com/in/johndoe",),
         )
 
+    async def test_create_client_location_header_points_to_the_new_client(
+        self,
+        api_client_factory: ApiClientFactory,
+    ) -> None:
+        async with api_client_factory.create() as api_client:
+            created = await api_client.post("/clients", json=VALID_CLIENT)
+            fetched = await api_client.get(created.headers["location"])
+
+        assert created.status_code == status.HTTP_201_CREATED
+        assert created.headers["location"] == f"/clients/{created.json()['id']}"
+        assert fetched.status_code == status.HTTP_200_OK
+        assert fetched.json() == created.json()
+
+    async def test_get_client_returns_the_client(
+        self,
+        api_client_factory: ApiClientFactory,
+        transaction_factory: TransactionFactory,
+    ) -> None:
+        client = ClientEntity(
+            id=uuid4(),
+            first_name="John",
+            last_name="Doe",
+            email="john.doe@neviswealth.com",
+            description="Prefers low-risk ETFs.",
+            social_links=("https://www.linkedin.com/in/johndoe",),
+        )
+        await _add_client(client=client, transaction_factory=transaction_factory)
+
+        async with api_client_factory.create() as api_client:
+            response = await api_client.get(f"/clients/{client.id}")
+
+        assert response.status_code == status.HTTP_200_OK
+        assert response.json() == {
+            "id": str(client.id),
+            "first_name": "John",
+            "last_name": "Doe",
+            "email": "john.doe@neviswealth.com",
+            "description": "Prefers low-risk ETFs.",
+            "social_links": ["https://www.linkedin.com/in/johndoe"],
+        }
+
+    async def test_get_unknown_client_returns_404(
+        self,
+        api_client_factory: ApiClientFactory,
+    ) -> None:
+        async with api_client_factory.create() as api_client:
+            response = await api_client.get(f"/clients/{uuid4()}")
+
+        assert response.status_code == status.HTTP_404_NOT_FOUND
+        assert response.json() == {"detail": "Client not found."}
+
     async def test_create_client_omits_absent_description(
         self,
         api_client_factory: ApiClientFactory,

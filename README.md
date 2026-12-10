@@ -41,6 +41,19 @@ uv run python -m search_api
 
 The API reads `SEARCH_API_POSTGRES_URL`; the default points at the compose Postgres on port 5433.
 
+## Endpoints
+
+| Method and path | What it does | Codes |
+|---|---|---|
+| `POST /clients` | Create a client | 201 (with `Location`), 409 email taken, 422 |
+| `GET /clients/{id}` | Read a client | 200, 404 |
+| `POST /clients/{id}/documents` | Add a document; Claude writes its `summary` | 201 (with `Location`), 404 client, 422 |
+| `GET /clients/{id}/documents/{document_id}` | Read a document with its summary | 200, 404 |
+| `GET /search?q=...&limit=10` | Search clients and documents | 200, 422 |
+
+422 means the request does not match the schema (for example a bad email, an empty `q`, or a
+malformed ID). Swagger at `/docs` shows every field with a description and an example.
+
 ## Document ingest
 
 `POST /clients/{id}/documents` does this:

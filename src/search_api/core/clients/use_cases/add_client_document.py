@@ -4,15 +4,14 @@ from uuid import uuid4
 
 from diwire import Injected
 
+from search_api.core.clients.dtos.document_dto import DocumentDTO
 from search_api.core.clients.entities.document_chunk_entity import DocumentChunkEntity
 from search_api.core.clients.entities.document_entity import DocumentEntity
 from search_api.core.clients.exceptions.client_not_found_error import ClientNotFoundError
 from search_api.core.clients.field_types import (
     ChunkContent,
     ClientId,
-    CreatedAt,
     DocumentContent,
-    DocumentId,
     DocumentSummary,
     DocumentTitle,
 )
@@ -43,12 +42,7 @@ class AddClientDocumentCommand(Command):
 class AddClientDocumentResult(Result):
     """Output of adding a document: the stored document."""
 
-    id: DocumentId
-    client_id: ClientId
-    title: DocumentTitle
-    content: DocumentContent
-    summary: DocumentSummary
-    created_at: CreatedAt
+    document: DocumentDTO
 
 
 @dataclass(kw_only=True, slots=True)
@@ -126,14 +120,7 @@ class AddClientDocumentUseCase(UseCase):
                 transaction=transaction,
             )
 
-        return AddClientDocumentResult(
-            id=document.id,
-            client_id=document.client_id,
-            title=document.title,
-            content=document.content,
-            summary=document.summary,
-            created_at=document.created_at,
-        )
+        return AddClientDocumentResult(document=DocumentDTO.from_entity(entity=document))
 
     def _embedding_text(
         self,

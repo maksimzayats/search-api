@@ -26,6 +26,8 @@ from search_api.core.clients.repositories.document_repository import DocumentRep
 from search_api.core.clients.services.chunking_service import ChunkingService
 from search_api.core.clients.use_cases.add_client_document import AddClientDocumentUseCase
 from search_api.core.clients.use_cases.create_client import CreateClientUseCase
+from search_api.core.clients.use_cases.get_client import GetClientUseCase
+from search_api.core.clients.use_cases.get_client_document import GetClientDocumentUseCase
 from search_api.core.search.gateways.rerank_gateway import RerankGateway
 from search_api.core.search.infrastructure.fastembed.rerank_gateway import (
     FastembedRerankGateway,
@@ -97,7 +99,9 @@ def get_container() -> Container:
 
     # Use cases.
     container.add(CreateClientUseCase)
+    container.add(GetClientUseCase)
     container.add(AddClientDocumentUseCase)
+    container.add(GetClientDocumentUseCase)
     container.add(SearchUseCase)
 
     # HTTP delivery.

@@ -16,6 +16,15 @@ class DocumentRepository(Repository):
         """Store a new document and return it."""
 
     @abstractmethod
+    async def get(
+        self,
+        *,
+        document_id: DocumentId,
+        transaction: Transaction,
+    ) -> DocumentEntity | None:
+        """Return the document with the given ID, or None."""
+
+    @abstractmethod
     async def get_many(
         self,
         *,

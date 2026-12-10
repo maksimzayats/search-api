@@ -37,6 +37,19 @@ class PostgresDocumentRepository(DocumentRepository):
             raise
         return document
 
+    async def get(
+        self,
+        *,
+        document_id: DocumentId,
+        transaction: Transaction,
+    ) -> DocumentEntity | None:
+        """Return the document with the given ID, or None."""
+        session = postgres_session(transaction=transaction)
+        model = await session.get(DocumentModel, document_id)
+        if model is None:
+            return None
+        return self._to_entity(model=model)
+
     async def get_many(
         self,
         *,

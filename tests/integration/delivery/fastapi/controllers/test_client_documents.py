@@ -1,5 +1,6 @@
 import logging
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
 import pytest
@@ -10,6 +11,7 @@ from pydantic import SecretStr
 from sqlalchemy import select
 
 from search_api.core.clients.entities.client_entity import ClientEntity
+from search_api.core.clients.entities.document_entity import DocumentEntity
 from search_api.core.clients.field_types import DocumentContent, DocumentSummary, DocumentTitle
 from search_api.core.clients.gateways.summary_gateway import SummaryGateway
 from search_api.core.clients.infrastructure.anthropic.anthropic_client import AnthropicClient
@@ -22,6 +24,9 @@ from search_api.core.clients.infrastructure.postgres.document_chunk_model import
     DocumentChunkModel,
 )
 from search_api.core.clients.infrastructure.postgres.document_model import DocumentModel
+from search_api.core.clients.infrastructure.postgres.document_repository import (
+    PostgresDocumentRepository,
+)
 from search_api.core.clients.services.chunking_service import ChunkingService
 from search_api.core.shared.field_types import Embedding, EmbeddingModelName, EmbeddingText
 from search_api.core.shared.gateways.embedding_gateway import EmbeddingGateway
@@ -81,6 +86,24 @@ async def _add_client(*, transaction_factory: TransactionFactory) -> ClientEntit
     async with transaction_factory.begin() as transaction:
         await PostgresClientRepository().add(client=client, transaction=transaction)
     return client
+
+
+async def _add_document(
+    *,
+    client: ClientEntity,
+    transaction_factory: TransactionFactory,
+) -> DocumentEntity:
+    document = DocumentEntity(
+        id=uuid4(),
+        client_id=client.id,
+        title=TITLE,
+        content=SHORT_CONTENT,
+        summary=SUMMARY,
+        created_at=datetime(2026, 3, 14, 9, 30, tzinfo=UTC),
+    )
+    async with transaction_factory.begin() as transaction:
+        await PostgresDocumentRepository().add(document=document, transaction=transaction)
+    return document
 
 
 async def _stored_document(
@@ -259,3 +282,88 @@ class TestAddClientDocument:
         assert response.status_code == status.HTTP_404_NOT_FOUND
         assert summary_gateway.received_titles == []
         assert embedding_gateway.received_texts == []
+
+    async def test_location_header_points_to_the_new_document(
+        self,
+        container: Container,
+        api_client_factory: ApiClientFactory,
+        transaction_factory: TransactionFactory,
+    ) -> None:
+        client = await _add_client(transaction_factory=transaction_factory)
+        container.add_instance(FakeSummaryGateway(summary=SUMMARY), provides=SummaryGateway)
+        container.add_instance(FakeEmbeddingGateway(), provides=EmbeddingGateway)
+
+        async with api_client_factory.create() as api_client:
+            created = await api_client.post(
+                f"/clients/{client.id}/documents",
+                json={"title": TITLE, "content": SHORT_CONTENT},
+            )
+            fetched = await api_client.get(created.headers["location"])
+
+        assert created.status_code == status.HTTP_201_CREATED
+        assert created.headers["location"] == (
+            f"/clients/{client.id}/documents/{created.json()['id']}"
+        )
+        assert fetched.status_code == status.HTTP_200_OK
+        assert fetched.json() == created.json()
+
+
+class TestGetClientDocument:
+    async def test_returns_the_document_with_its_summary(
+        self,
+        api_client_factory: ApiClientFactory,
+        transaction_factory: TransactionFactory,
+    ) -> None:
+        client = await _add_client(transaction_factory=transaction_factory)
+        document = await _add_document(client=client, transaction_factory=transaction_factory)
+
+        async with api_client_factory.create() as api_client:
+            response = await api_client.get(f"/clients/{client.id}/documents/{document.id}")
+
+        assert response.status_code == status.HTTP_200_OK
+        assert response.json() == {
+            "id": str(document.id),
+            "client_id": str(client.id),
+            "title": TITLE,
+            "content": SHORT_CONTENT,
+            "summary": SUMMARY,
+            "created_at": "2026-03-14T09:30:00Z",
+        }
+
+    async def test_unknown_document_returns_404(
+        self,
+        api_client_factory: ApiClientFactory,
+        transaction_factory: TransactionFactory,
+    ) -> None:
+        client = await _add_client(transaction_factory=transaction_factory)
+
+        async with api_client_factory.create() as api_client:
+            response = await api_client.get(f"/clients/{client.id}/documents/{uuid4()}")
+
+        assert response.status_code == status.HTTP_404_NOT_FOUND
+        assert response.json() == {"detail": "Document not found."}
+
+    async def test_document_of_another_client_returns_404(
+        self,
+        api_client_factory: ApiClientFactory,
+        transaction_factory: TransactionFactory,
+    ) -> None:
+        owner = await _add_client(transaction_factory=transaction_factory)
+        document = await _add_document(client=owner, transaction_factory=transaction_factory)
+        other = ClientEntity(id=uuid4(), first_name="Maria", last_name="Garcia", email="m@x.com")
+        async with transaction_factory.begin() as transaction:
+            await PostgresClientRepository().add(client=other, transaction=transaction)
+
+        async with api_client_factory.create() as api_client:
+            response = await api_client.get(f"/clients/{other.id}/documents/{document.id}")
+
+        assert response.status_code == status.HTTP_404_NOT_FOUND
+
+    async def test_unknown_client_returns_404(
+        self,
+        api_client_factory: ApiClientFactory,
+    ) -> None:
+        async with api_client_factory.create() as api_client:
+            response = await api_client.get(f"/clients/{uuid4()}/documents/{uuid4()}")
+
+        assert response.status_code == status.HTTP_404_NOT_FOUND
