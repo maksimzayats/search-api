@@ -11,65 +11,52 @@ from search_api.reranker import FastembedReranker, Reranker
 from search_api.summarizer import Summarizer
 from tests.support import open_api_client
 
-# Title -> (summary in the style of the summary prompt, content).
-DOCUMENTS = {
+CONTENTS = {
     "Scan 2026-03-14": (
-        (
-            "Electricity bill from British Gas for 12 Baker Street, London, for March 2026; "
-            "usable as proof of address."
-        ),
-        (
-            "British Gas utility bill for electricity. Account holder: John Doe. Supply address: "
-            "12 Baker Street, London NW1 6XE. Period: 1-31 March 2026. Amount due: 84.20 GBP."
-        ),
+        "British Gas utility bill for electricity. Account holder: John Doe. Supply address: "
+        "12 Baker Street, London NW1 6XE. Period: 1-31 March 2026. Amount due: 84.20 GBP."
     ),
     "Portfolio review 2026": (
-        (
-            "Annual review of the client's investment portfolio; shows asset allocation and "
-            "returns, needed for the risk profile."
-        ),
-        (
-            "The portfolio holds 60% equities and 40% bonds. Return this year: 6.1%. "
-            "We recommend no change to the allocation."
-        ),
+        "The portfolio holds 60% equities and 40% bonds. Return this year: 6.1%. "
+        "We recommend no change to the allocation."
     ),
     "Meeting notes, January": (
-        "Notes from a client meeting about retirement plans; useful for financial planning.",
-        "John plans to retire in 2030 and wants a steady income. He asked about annuities.",
+        "John plans to retire in 2030 and wants a steady income. He asked about annuities."
+    ),
+}
+# Written by hand in the style of the summary prompt.
+SUMMARIES = {
+    "Scan 2026-03-14": (
+        "Electricity bill from British Gas for 12 Baker Street, London, for March 2026; "
+        "usable as proof of address."
+    ),
+    "Portfolio review 2026": (
+        "Annual review of the client's investment portfolio; shows asset allocation and "
+        "returns, needed for the risk profile."
+    ),
+    "Meeting notes, January": (
+        "Notes from a client meeting about retirement plans; useful for financial planning."
     ),
 }
 
 
 @dataclass(kw_only=True, slots=True)
-class SummarizerByTitle(Summarizer):
-    """Stands in for Claude: returns the summary of DOCUMENTS."""
+class HandWrittenSummarizer(Summarizer):
+    """Stands in for Claude."""
 
     async def summarize(self, *, title: str, content: str) -> str | None:
-        return DOCUMENTS[title][0]
+        return SUMMARIES[title]
 
 
 @pytest.mark.slow
 class TestSearchWithRealModels:
-    @pytest.mark.parametrize(
-        ("query", "expected"),
-        [
-            pytest.param("address proof", [("document", "Scan 2026-03-14")], id="address-proof"),
-            pytest.param("NevisWealth", [("client", None)], id="neviswealth"),
-            pytest.param("xqzv blorf", [], id="nonsense"),
-        ],
-    )
-    async def test_search(
-        self,
-        container: Container,
-        query: str,
-        expected: list[tuple[str, str | None]],
-    ) -> None:
+    async def test_the_examples_of_the_task(self, container: Container) -> None:
         container.add(FastembedEmbedder, provides=Embedder)
         container.add(FastembedReranker, provides=Reranker)
-        container.add_instance(SummarizerByTitle(), provides=Summarizer)
+        container.add_instance(HandWrittenSummarizer(), provides=Summarizer)
 
         async with open_api_client(container=container) as api_client:
-            created = await api_client.post(
+            client = await api_client.post(
                 "/clients",
                 json={
                     "first_name": "John",
@@ -77,15 +64,19 @@ class TestSearchWithRealModels:
                     "email": "john.doe@neviswealth.com",
                 },
             )
-            for title, (_, content) in DOCUMENTS.items():
+            documents = [
                 await api_client.post(
-                    f"/clients/{created.json()['id']}/documents",
+                    f"/clients/{client.json()['id']}/documents",
                     json={"title": title, "content": content},
                 )
-            response = await api_client.get("/search", params={"q": query})
+                for title, content in CONTENTS.items()
+            ]
+            by_email = await api_client.get("/search", params={"q": "NevisWealth"})
+            by_meaning = await api_client.get("/search", params={"q": "address proof"})
+            nonsense = await api_client.get("/search", params={"q": "xqzv blorf"})
 
-        assert response.status_code == status.HTTP_200_OK
-        assert [
-            (hit["type"], hit["document"]["title"] if hit["document"] else None)
-            for hit in response.json()
-        ] == expected
+        created = [client, *documents]
+        assert {response.status_code for response in created} == {status.HTTP_201_CREATED}
+        assert [hit["client"]["email"] for hit in by_email.json()] == ["john.doe@neviswealth.com"]
+        assert [hit["document"]["title"] for hit in by_meaning.json()] == ["Scan 2026-03-14"]
+        assert nonsense.json() == []

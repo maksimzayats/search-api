@@ -60,8 +60,8 @@ class ClaudeSummarizer(Summarizer):
                 model=MODEL,
                 max_tokens=400,  # Enough for two sentences.
                 system=SYSTEM_PROMPT,
-                thinking={"type": "disabled"},
-                output_config={"effort": "low"},
+                thinking={"type": "disabled"},  # Two sentences need no thinking,
+                output_config={"effort": "low"},  # and no long answer.
                 messages=[
                     {
                         "role": "user",
@@ -74,5 +74,6 @@ class ClaudeSummarizer(Summarizer):
             logger.warning("Document summary failed: %s", type(error).__name__)
             return None
         if message.stop_reason != "end_turn":  # A refusal, or a summary cut in the middle.
+            logger.warning("Document summary stopped early: %s", message.stop_reason)
             return None
         return "".join(block.text for block in message.content if block.type == "text") or None

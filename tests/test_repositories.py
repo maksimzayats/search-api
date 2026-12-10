@@ -53,12 +53,10 @@ class TestClientRepository:
             return_exceptions=True,
         )
 
-        assert sorted(type(outcome) is EmailAlreadyExistsError for outcome in outcomes) == [
-            False,
-            True,
-        ]
+        errors = [outcome for outcome in outcomes if isinstance(outcome, EmailAlreadyExistsError)]
+        assert len(errors) == 1
 
-    async def test_search_scores_the_best_field_and_skips_weak_matches(
+    async def test_search_skips_clients_that_do_not_match(
         self,
         clients: ClientRepository,
     ) -> None:
@@ -67,9 +65,9 @@ class TestClientRepository:
             clients=clients, first_name="Jane", last_name="Roe", email="jr@example.com"
         )
 
-        matches = await clients.search(query="NevisWealth", limit=10)
+        found = await clients.search(query="NevisWealth", limit=10)
 
-        assert [(client.id, similarity) for client, similarity in matches] == [(john.id, 1.0)]
+        assert [client.id for client in found] == [john.id]
 
     @pytest.mark.parametrize(
         "query",
@@ -86,17 +84,20 @@ class TestClientRepository:
     ) -> None:
         john = await add_client(clients=clients, description="Retired. Prefers low-risk ETFs.")
 
-        matches = await clients.search(query=query, limit=10)
+        found = await clients.search(query=query, limit=10)
 
-        assert [(client.id, similarity) for client, similarity in matches] == [(john.id, 1.0)]
+        assert [client.id for client in found] == [john.id]
 
-    async def test_search_returns_at_most_the_limit(self, clients: ClientRepository) -> None:
-        await add_client(clients=clients, email="john.doe@neviswealth.com")
-        await add_client(clients=clients, email="jane.doe@neviswealth.com")
+    async def test_search_returns_the_best_matches_up_to_the_limit(
+        self,
+        clients: ClientRepository,
+    ) -> None:
+        await add_client(clients=clients, email="jane.roe@neviswelth.com")
+        exact = await add_client(clients=clients, email="john.doe@neviswealth.com")
 
-        matches = await clients.search(query="NevisWealth", limit=1)
+        found = await clients.search(query="NevisWealth", limit=1)
 
-        assert len(matches) == 1
+        assert [client.id for client in found] == [exact.id]
 
 
 class TestDocumentRepository:

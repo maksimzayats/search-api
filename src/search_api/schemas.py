@@ -13,7 +13,7 @@ class ClientCreate(BaseModel):
     first_name: str = Field(min_length=1, max_length=100, examples=["John"])
     last_name: str = Field(min_length=1, max_length=100, examples=["Doe"])
     email: EmailStr = Field(
-        description="Unique among clients, without letter case.",
+        description="Unique among clients, case-insensitive.",
         examples=["john.doe@neviswealth.com"],
     )
     description: str | None = Field(
@@ -29,10 +29,15 @@ class ClientCreate(BaseModel):
     )
 
 
-class Client(ClientCreate):
+class Client(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: UUID
+    first_name: str
+    last_name: str
+    email: str
+    description: str | None
+    social_links: list[str]
 
 
 class DocumentCreate(BaseModel):
@@ -47,11 +52,13 @@ class DocumentCreate(BaseModel):
     )
 
 
-class Document(DocumentCreate):
+class Document(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: UUID
     client_id: UUID
+    title: str
+    content: str
     summary: str | None = Field(
         description=(
             "One or two sentences: what the document is and what an advisor can use it for. "
@@ -76,12 +83,5 @@ class SearchHit(BaseModel):
     """One search result: a client, or a document with the client who owns it."""
 
     type: Literal["client", "document"]
-    score: float = Field(
-        description=(
-            "Relevance from 0 to 1. Hits are sorted by it, best first. Clients and documents "
-            "are scored in different ways, so compare scores within one type."
-        ),
-        examples=[0.87],
-    )
     client: Client = Field(description="The matched client, or the owner of the document.")
     document: SearchHitDocument | None = Field(description="Null for a client hit.")

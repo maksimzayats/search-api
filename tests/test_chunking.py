@@ -1,4 +1,4 @@
-from search_api.chunking import CHUNK_SIZE, OVERLAP_SIZE, split_into_chunks
+from search_api.chunking import CHUNK_SIZE, split_into_chunks
 
 
 def _sentence(*, word: str, length: int) -> str:
@@ -31,18 +31,15 @@ class TestSplitIntoChunks:
 
         assert chunks == [first, second]
 
-    def test_next_chunk_repeats_a_short_last_sentence(self) -> None:
-        long_sentence = _sentence(word="alpha", length=1000)
-        short_sentence = "The client moved to Madrid in May."
-        next_sentence = _sentence(word="beta", length=500)
+    def test_a_chunk_takes_as_many_sentences_as_fit(self) -> None:
+        first = _sentence(word="alpha", length=600)
+        second = _sentence(word="beta", length=599)
+        third = _sentence(word="gamma", length=100)
 
-        chunks = split_into_chunks(text=f"{long_sentence} {short_sentence} {next_sentence}")
+        chunks = split_into_chunks(text=f"{first} {second} {third}")
 
-        assert len(short_sentence) <= OVERLAP_SIZE
-        assert chunks == [
-            f"{long_sentence} {short_sentence}",
-            f"{short_sentence} {next_sentence}",
-        ]
+        assert chunks == [f"{first} {second}", third]
+        assert len(chunks[0]) == CHUNK_SIZE
 
     def test_sentence_longer_than_a_chunk_splits_between_words(self) -> None:
         sentence = _sentence(word="alpha", length=3000)

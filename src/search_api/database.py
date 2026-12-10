@@ -20,7 +20,7 @@ class Row(DeclarativeBase):
 
 class ClientRow(Row):
     __tablename__ = "clients"
-    # One client per email, compared without letter case.
+    # One client per email, case-insensitive.
     __table_args__ = (Index("uq_clients_email", text("lower(email)"), unique=True),)
 
     id: Mapped[UUID] = mapped_column(primary_key=True)

@@ -19,30 +19,32 @@ MAX_DOCUMENTS = 10
 CHUNKS_PER_RETRIEVER = 20
 # The usual constant of reciprocal rank fusion.
 RRF_K = 60
-# Documents below this reranker score are not a match. bge-reranker-base gives a utility
-# bill about 0.25 for "address proof", a passport 0.008, and a nonsense query 0.000.
+# Documents below this reranker score are not a match. For "address proof", bge-reranker-base
+# gives a utility bill 0.36 if its summary says "proof of address", and 0.001 without the
+# summary. A nonsense query gets 0.000.
 MIN_RERANK_SCORE = 0.1
 SNIPPET_SIZE = 300
 
 
 def fuse(*, ranked_lists: list[list[ChunkRow]]) -> list[ChunkRow]:
-    """Merge ranked chunk lists into one list: the best chunk of every document, best first.
+    """Merge ranked chunk lists into one list of documents, best first.
 
-    Reciprocal rank fusion: a chunk gets 1 / (RRF_K + rank) from every list that contains it.
-    So a chunk that both retrievers find ranks above a chunk that only one of them finds, and
-    the scores of the two retrievers never need to be compared.
+    Reciprocal rank fusion: a document gets 1 / (RRF_K + rank) from every list that contains
+    it, where rank is its place among the documents of that list. So a document that both
+    retrievers find ranks above a document that only one of them finds, and the scores of the
+    two retrievers never need to be compared. The result holds the best chunk of each document.
     """
     scores: dict[UUID, float] = defaultdict(float)
-    chunks: dict[UUID, ChunkRow] = {}
+    best_chunks: dict[UUID, ChunkRow] = {}
     for ranked_chunks in ranked_lists:
-        for rank, chunk in enumerate(ranked_chunks, start=1):
-            scores[chunk.id] += 1 / (RRF_K + rank)
-            chunks[chunk.id] = chunk
-
-    best_chunk_of_document: dict[UUID, ChunkRow] = {}
-    for chunk in sorted(chunks.values(), key=lambda chunk: scores[chunk.id], reverse=True):
-        best_chunk_of_document.setdefault(chunk.document_id, chunk)
-    return list(best_chunk_of_document.values())
+        # A list is best first, so the first chunk of a document is its best chunk.
+        document_ids = dict.fromkeys(chunk.document_id for chunk in ranked_chunks)
+        for rank, document_id in enumerate(document_ids, start=1):
+            scores[document_id] += 1 / (RRF_K + rank)
+        for chunk in ranked_chunks:
+            best_chunks.setdefault(chunk.document_id, chunk)
+    best_first = sorted(scores, key=lambda document_id: scores[document_id], reverse=True)
+    return [best_chunks[document_id] for document_id in best_first]
 
 
 @dataclass(kw_only=True, slots=True)
@@ -55,67 +57,50 @@ class Search:
     _reranker: Injected[Reranker]
 
     async def execute(self, *, query: str) -> list[SearchHit]:
-        """Return the matching clients and documents in one list, best first."""
-        hits = [
-            *await self._search_clients(query=query),
-            *await self._search_documents(query=query),
+        """Return the matching clients, then the matching documents. Each group is best first."""
+        clients = await self._clients.search(query=query, limit=MAX_CLIENTS)
+        chunks = await self._search_documents(query=query)
+        client_hits = [
+            SearchHit(type="client", client=Client.model_validate(client), document=None)
+            for client in clients
         ]
-        return sorted(hits, key=lambda hit: hit.score, reverse=True)
+        document_hits = [self._document_hit(chunk=chunk) for chunk in chunks]
+        return client_hits + document_hits
 
-    async def _search_clients(self, *, query: str) -> list[SearchHit]:
-        """Find clients by name, email, or description. The score is the trigram similarity."""
-        matches = await self._clients.search(query=query, limit=MAX_CLIENTS)
-        return [
-            SearchHit(
-                type="client",
-                score=similarity,
-                client=Client.model_validate(client),
-                document=None,
-            )
-            for client, similarity in matches
-        ]
-
-    async def _search_documents(self, *, query: str) -> list[SearchHit]:
-        """Find documents by their words or by their meaning. The score is the reranker score.
+    async def _search_documents(self, *, query: str) -> list[ChunkRow]:
+        """Return the best chunk of every matching document, best document first.
 
         1. Two retrievers find chunks: full-text search by words, vector search by meaning.
-        2. Rank fusion merges the two lists and keeps the best chunk of every document.
+        2. Rank fusion merges the two lists into one list of documents.
         3. The reranker scores the top documents against the query. Weak ones are dropped.
         """
+        embedding = await self._embedder.embed_query(text=query)
         full_text_chunks = await self._documents.search_by_full_text(
             query=query,
             limit=CHUNKS_PER_RETRIEVER,
         )
         vector_chunks = await self._documents.search_by_vector(
-            embedding=await self._embedder.embed_query(text=query),
+            embedding=embedding,
             limit=CHUNKS_PER_RETRIEVER,
         )
         chunks = fuse(ranked_lists=[full_text_chunks, vector_chunks])[:MAX_DOCUMENTS]
         if not chunks:
             return []
 
-        scores = await self._reranker.rerank(
-            query=query,
-            passages=[
-                passage(
-                    title=chunk.document.title,
-                    summary=chunk.document.summary,
-                    chunk=chunk.content,
-                )
-                for chunk in chunks
-            ],
-        )
-        return [
-            self._document_hit(chunk=chunk, score=score)
-            for chunk, score in zip(chunks, scores, strict=True)
-            if score >= MIN_RERANK_SCORE
+        passages = [
+            passage(title=chunk.document.title, summary=chunk.document.summary, chunk=chunk.content)
+            for chunk in chunks
         ]
+        scores = await self._reranker.rerank(query=query, passages=passages)
+        best_first = sorted(
+            zip(scores, chunks, strict=True), key=lambda pair: pair[0], reverse=True
+        )
+        return [chunk for score, chunk in best_first if score >= MIN_RERANK_SCORE]
 
-    def _document_hit(self, *, chunk: ChunkRow, score: float) -> SearchHit:
+    def _document_hit(self, *, chunk: ChunkRow) -> SearchHit:
         document = chunk.document
         return SearchHit(
             type="document",
-            score=score,
             client=Client.model_validate(document.client),
             document=SearchHitDocument(
                 id=document.id,

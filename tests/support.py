@@ -81,24 +81,14 @@ class FakeEmbedder(Embedder):
 
 @dataclass(kw_only=True, slots=True)
 class FakeReranker(Reranker):
-    """Scores a passage by the document title it starts with. Unknown titles score 0."""
+    """Scores a passage by its first part, the document title. Unknown titles score 0."""
 
     scores_by_title: dict[str, float] = field(default_factory=dict)
     received_passages: list[str] = field(default_factory=list)
 
     async def rerank(self, *, query: str, passages: list[str]) -> list[float]:
         self.received_passages.extend(passages)
-        return [
-            next(
-                (
-                    score
-                    for title, score in self.scores_by_title.items()
-                    if passage.startswith(title)
-                ),
-                0.0,
-            )
-            for passage in passages
-        ]
+        return [self.scores_by_title.get(passage.split("\n\n")[0], 0.0) for passage in passages]
 
 
 async def add_client(

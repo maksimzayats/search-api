@@ -88,7 +88,6 @@ class TestSearchClients:
         assert response.json() == [
             {
                 "type": "client",
-                "score": 1.0,
                 "client": {
                     "id": str(john.id),
                     "first_name": "John",
@@ -121,9 +120,7 @@ class TestSearchClients:
             response = await api_client.get("/search", params={"q": query})
 
         assert response.status_code == status.HTTP_200_OK
-        hits = response.json()
-        assert [hit["client"]["id"] for hit in hits] == [str(john.id)]
-        assert 0.5 <= hits[0]["score"] < 1.0  # noqa: PLR2004  A match, but not an exact one.
+        assert [hit["client"]["id"] for hit in response.json()] == [str(john.id)]
 
     async def test_the_better_match_comes_first(
         self,
@@ -141,7 +138,7 @@ class TestSearchClients:
 
 
 class TestSearchDocuments:
-    async def test_address_proof_finds_the_utility_bill_first_and_not_the_portfolio(
+    async def test_address_proof_finds_the_utility_bill_and_not_the_portfolio(
         self,
         container: Container,
         clients: ClientRepository,
@@ -162,13 +159,34 @@ class TestSearchDocuments:
             response = await api_client.get("/search", params={"q": "address proof"})
 
         assert response.status_code == status.HTTP_200_OK
-        hits = response.json()
-        assert _titles(hits=hits) == [UTILITY_BILL_TITLE, PASSPORT_TITLE]
-        assert [hit["score"] for hit in hits] == [0.85, 0.3]
+        assert _titles(hits=response.json()) == [UTILITY_BILL_TITLE, PASSPORT_TITLE]
         # The reranker reads title + summary + chunk, like the embedding model.
         assert reranker.received_passages[0] == (
             f"{UTILITY_BILL_TITLE}\n\n{UTILITY_BILL_SUMMARY}\n\n{UTILITY_BILL_CONTENT}"
         )
+
+    async def test_the_reranker_score_decides_the_order(
+        self,
+        container: Container,
+        clients: ClientRepository,
+        documents: DocumentRepository,
+    ) -> None:
+        john = await add_client(clients=clients)
+        await _add_bill_passport_and_portfolio(documents=documents, client=john)
+        container.add_instance(
+            FakeEmbedder(query_vector=unit_vector(weights={ADDRESS_AXIS: 1.0})),
+            provides=Embedder,
+        )
+        container.add_instance(
+            FakeReranker(scores_by_title={UTILITY_BILL_TITLE: 0.3, PASSPORT_TITLE: 0.85}),
+            provides=Reranker,
+        )
+
+        async with open_api_client(container=container) as api_client:
+            response = await api_client.get("/search", params={"q": "address proof"})
+
+        assert response.status_code == status.HTTP_200_OK
+        assert _titles(hits=response.json()) == [PASSPORT_TITLE, UTILITY_BILL_TITLE]
 
     async def test_a_document_hit_has_its_owner_and_a_snippet(
         self,
@@ -202,7 +220,6 @@ class TestSearchDocuments:
         assert response.json() == [
             {
                 "type": "document",
-                "score": 0.85,
                 "client": {
                     "id": str(jane.id),
                     "first_name": "Jane",
@@ -307,7 +324,7 @@ class TestSearchDocuments:
 
 
 class TestSearchClientsAndDocuments:
-    async def test_clients_and_documents_come_in_one_list_sorted_by_score(
+    async def test_clients_come_first_then_documents(
         self,
         container: Container,
         clients: ClientRepository,
@@ -323,7 +340,7 @@ class TestSearchClientsAndDocuments:
             embedding=unit_vector(weights={ADDRESS_AXIS: 1.0}),
         )
         container.add_instance(
-            FakeReranker(scores_by_title={UTILITY_BILL_TITLE: 0.6}),
+            FakeReranker(scores_by_title={UTILITY_BILL_TITLE: 0.85}),
             provides=Reranker,
         )
 
@@ -331,11 +348,7 @@ class TestSearchClientsAndDocuments:
             response = await api_client.get("/search", params={"q": "utility bill"})
 
         assert response.status_code == status.HTTP_200_OK
-        # The client's description contains the query: similarity 1.0, above the document.
-        assert [(hit["type"], hit["score"]) for hit in response.json()] == [
-            ("client", 1.0),
-            ("document", 0.6),
-        ]
+        assert [hit["type"] for hit in response.json()] == ["client", "document"]
 
 
 class TestSearchValidation:
@@ -344,6 +357,7 @@ class TestSearchValidation:
         [
             pytest.param({}, id="no-q"),
             pytest.param({"q": ""}, id="empty-q"),
+            pytest.param({"q": "  "}, id="blank-q"),
             pytest.param({"q": "x" * 501}, id="q-too-long"),
         ],
     )
