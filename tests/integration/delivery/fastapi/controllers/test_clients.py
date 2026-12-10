@@ -10,17 +10,9 @@ from search_api.core.clients.infrastructure.postgres.client_repository import (
 )
 from search_api.core.shared.transactions.transaction_factory import TransactionFactory
 from tests._support.api_client_factory import ApiClientFactory
+from tests._support.stored_data import add_client
 
 VALID_CLIENT = {"first_name": "John", "last_name": "Doe", "email": "john.doe@neviswealth.com"}
-
-
-async def _add_client(
-    *,
-    client: ClientEntity,
-    transaction_factory: TransactionFactory,
-) -> None:
-    async with transaction_factory.begin() as transaction:
-        await PostgresClientRepository().add(client=client, transaction=transaction)
 
 
 class TestClientsController:
@@ -67,15 +59,11 @@ class TestClientsController:
         api_client_factory: ApiClientFactory,
         transaction_factory: TransactionFactory,
     ) -> None:
-        client = ClientEntity(
-            id=uuid4(),
-            first_name="John",
-            last_name="Doe",
-            email="john.doe@neviswealth.com",
+        client = await add_client(
+            transaction_factory=transaction_factory,
             description="Prefers low-risk ETFs.",
             social_links=("https://www.linkedin.com/in/johndoe",),
         )
-        await _add_client(client=client, transaction_factory=transaction_factory)
 
         async with api_client_factory.create() as api_client:
             response = await api_client.get(f"/clients/{client.id}")
@@ -126,13 +114,7 @@ class TestClientsController:
         api_client_factory: ApiClientFactory,
         transaction_factory: TransactionFactory,
     ) -> None:
-        existing = ClientEntity(
-            id=uuid4(),
-            first_name="John",
-            last_name="Doe",
-            email="john.doe@neviswealth.com",
-        )
-        await _add_client(client=existing, transaction_factory=transaction_factory)
+        existing = await add_client(transaction_factory=transaction_factory)
         body = {**VALID_CLIENT, "email": "John.Doe@NevisWealth.com"}
 
         async with api_client_factory.create() as api_client:
@@ -146,30 +128,6 @@ class TestClientsController:
                 transaction=transaction,
             )
         assert stored == existing
-
-    async def test_document_for_unknown_client_returns_404(
-        self,
-        api_client_factory: ApiClientFactory,
-    ) -> None:
-        async with api_client_factory.create() as api_client:
-            response = await api_client.post(
-                f"/clients/{uuid4()}/documents",
-                json={"title": "Utility bill", "content": "..."},
-            )
-
-        assert response.status_code == status.HTTP_404_NOT_FOUND
-
-    async def test_malformed_client_id_returns_422(
-        self,
-        api_client_factory: ApiClientFactory,
-    ) -> None:
-        async with api_client_factory.create() as api_client:
-            response = await api_client.post(
-                "/clients/not-a-uuid/documents",
-                json={"title": "Utility bill", "content": "..."},
-            )
-
-        assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
 
     @pytest.mark.parametrize(
         ("field", "value"),

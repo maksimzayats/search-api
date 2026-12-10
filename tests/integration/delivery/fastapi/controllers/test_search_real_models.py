@@ -133,15 +133,14 @@ class TestSearchWithRealModels:
             pytest.param("xqzv blorf", [], id="nonsense"),
         ],
     )
+    @pytest.mark.usefixtures("john_with_documents")  # John Doe and three documents.
     async def test_search(
         self,
         container: Container,
         api_client_factory: ApiClientFactory,
-        john_with_documents: ClientEntity,
         text: str,
         expected: list[tuple[str, str | None]],
     ) -> None:
-        del john_with_documents  # Arranged by the fixture: John Doe and three documents.
         container.add_instance(SearchSettings.model_construct())
 
         async with api_client_factory.create() as api_client:

@@ -1,4 +1,3 @@
-import math
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from uuid import uuid4
@@ -10,12 +9,6 @@ from fastapi import status
 from search_api.core.clients.entities.client_entity import ClientEntity
 from search_api.core.clients.entities.document_chunk_entity import DocumentChunkEntity
 from search_api.core.clients.entities.document_entity import DocumentEntity
-from search_api.core.clients.infrastructure.postgres.client_repository import (
-    PostgresClientRepository,
-)
-from search_api.core.clients.infrastructure.postgres.document_chunk_model import (
-    EMBEDDING_DIMENSIONS,
-)
 from search_api.core.clients.infrastructure.postgres.document_chunk_repository import (
     PostgresDocumentChunkRepository,
 )
@@ -24,7 +17,6 @@ from search_api.core.clients.infrastructure.postgres.document_repository import 
 )
 from search_api.core.search.field_types import RerankScore, RerankText
 from search_api.core.search.gateways.reranker_gateway import RerankerGateway
-from search_api.core.search.settings.search_settings import SearchSettings
 from search_api.core.shared.field_types import (
     Embedding,
     EmbeddingModelName,
@@ -34,6 +26,7 @@ from search_api.core.shared.field_types import (
 from search_api.core.shared.gateways.embedding_gateway import EmbeddingGateway
 from search_api.core.shared.transactions.transaction_factory import TransactionFactory
 from tests._support.api_client_factory import ApiClientFactory
+from tests._support.stored_data import add_client, default_search_settings, unit_vector
 
 K = 60
 # Axes of the fake embedding space. A document's vector mixes them; the query uses one.
@@ -41,6 +34,8 @@ ADDRESS_AXIS = 0
 INVESTMENT_AXIS = 1
 OTHER_AXIS = 2
 CREATED_AT = datetime(2026, 3, 14, 9, 30, tzinfo=UTC)
+# A query embedding far from every stored document: for tests about client search.
+NO_DOCUMENT_MATCH = unit_vector(weights={OTHER_AXIS: 1.0})
 
 UTILITY_BILL_TITLE = "Utility bill, March 2026"
 UTILITY_BILL_SUMMARY = "Electricity bill for a London flat; usable as proof of address."
@@ -53,12 +48,6 @@ PASSPORT_CONTENT = "Passport number 123456789. Name: John Doe. Nationality: Brit
 PORTFOLIO_TITLE = "Portfolio review 2026"
 PORTFOLIO_SUMMARY = "Annual review of the client's investments; needed for the risk profile."
 PORTFOLIO_CONTENT = "The portfolio holds 60% equities and 40% bonds. Return this year: 6.1%."
-
-
-def _vector(*, weights: dict[int, float]) -> Embedding:
-    """Return a 384-dimension unit vector with the given weights on the given axes."""
-    length = math.sqrt(sum(weight * weight for weight in weights.values()))
-    return tuple(weights.get(axis, 0.0) / length for axis in range(EMBEDDING_DIMENSIONS))
 
 
 @dataclass(kw_only=True, slots=True)
@@ -97,7 +86,6 @@ class FakeRerankerGateway(RerankerGateway):
         query: SearchText,
         passages: list[RerankText],
     ) -> list[RerankScore] | None:
-        del query
         self.received_passages.extend(passages)
         if self.timed_out:
             return None
@@ -108,26 +96,6 @@ class FakeRerankerGateway(RerankerGateway):
             if passage.startswith(title):
                 return score
         return 0.0
-
-
-async def _add_client(
-    *,
-    transaction_factory: TransactionFactory,
-    first_name: str = "John",
-    last_name: str = "Doe",
-    email: str = "john.doe@neviswealth.com",
-    description: str | None = None,
-) -> ClientEntity:
-    client = ClientEntity(
-        id=uuid4(),
-        first_name=first_name,
-        last_name=last_name,
-        email=email,
-        description=description,
-    )
-    async with transaction_factory.begin() as transaction:
-        await PostgresClientRepository().add(client=client, transaction=transaction)
-    return client
 
 
 async def _add_document(  # noqa: PLR0913  One keyword per stored field reads best here.
@@ -163,7 +131,7 @@ async def _add_document(  # noqa: PLR0913  One keyword per stored field reads be
     return document
 
 
-async def _add_identity_documents(
+async def _store_bill_passport_and_portfolio(
     *,
     transaction_factory: TransactionFactory,
     client: ClientEntity,
@@ -175,7 +143,7 @@ async def _add_identity_documents(
         title=UTILITY_BILL_TITLE,
         summary=UTILITY_BILL_SUMMARY,
         content=UTILITY_BILL_CONTENT,
-        embedding=_vector(weights={ADDRESS_AXIS: 1.0}),
+        embedding=unit_vector(weights={ADDRESS_AXIS: 1.0}),
     )
     await _add_document(
         transaction_factory=transaction_factory,
@@ -183,7 +151,7 @@ async def _add_identity_documents(
         title=PASSPORT_TITLE,
         summary=PASSPORT_SUMMARY,
         content=PASSPORT_CONTENT,
-        embedding=_vector(weights={ADDRESS_AXIS: 0.5, OTHER_AXIS: 1.0}),
+        embedding=unit_vector(weights={ADDRESS_AXIS: 0.5, OTHER_AXIS: 1.0}),
     )
     await _add_document(
         transaction_factory=transaction_factory,
@@ -191,7 +159,7 @@ async def _add_identity_documents(
         title=PORTFOLIO_TITLE,
         summary=PORTFOLIO_SUMMARY,
         content=PORTFOLIO_CONTENT,
-        embedding=_vector(weights={INVESTMENT_AXIS: 1.0}),
+        embedding=unit_vector(weights={INVESTMENT_AXIS: 1.0}),
     )
 
 
@@ -206,16 +174,16 @@ class TestSearchClients:
         api_client_factory: ApiClientFactory,
         transaction_factory: TransactionFactory,
     ) -> None:
-        john = await _add_client(transaction_factory=transaction_factory)
-        await _add_client(
+        john = await add_client(transaction_factory=transaction_factory)
+        await add_client(
             transaction_factory=transaction_factory,
             first_name="Jane",
             last_name="Roe",
             email="jane.roe@example.com",
         )
-        container.add_instance(SearchSettings.model_construct())
+        container.add_instance(default_search_settings())
         container.add_instance(
-            FakeEmbeddingGateway(query_embedding=_vector(weights={OTHER_AXIS: 1.0})),
+            FakeEmbeddingGateway(query_embedding=NO_DOCUMENT_MATCH),
             provides=EmbeddingGateway,
         )
         container.add_instance(FakeRerankerGateway(), provides=RerankerGateway)
@@ -256,13 +224,13 @@ class TestSearchClients:
         text: str,
         matched_field: str,
     ) -> None:
-        john = await _add_client(
+        john = await add_client(
             transaction_factory=transaction_factory,
             description="Retired engineer. Prefers low-risk ETFs.",
         )
-        container.add_instance(SearchSettings.model_construct())
+        container.add_instance(default_search_settings())
         container.add_instance(
-            FakeEmbeddingGateway(query_embedding=_vector(weights={OTHER_AXIS: 1.0})),
+            FakeEmbeddingGateway(query_embedding=NO_DOCUMENT_MATCH),
             provides=EmbeddingGateway,
         )
         container.add_instance(FakeRerankerGateway(), provides=RerankerGateway)
@@ -282,16 +250,16 @@ class TestSearchClients:
         api_client_factory: ApiClientFactory,
         transaction_factory: TransactionFactory,
     ) -> None:
-        exact = await _add_client(transaction_factory=transaction_factory)
-        await _add_client(
+        exact = await add_client(transaction_factory=transaction_factory)
+        await add_client(
             transaction_factory=transaction_factory,
             first_name="Jane",
             last_name="Roe",
             email="jane.roe@neviswelth.com",
         )
-        container.add_instance(SearchSettings.model_construct())
+        container.add_instance(default_search_settings())
         container.add_instance(
-            FakeEmbeddingGateway(query_embedding=_vector(weights={OTHER_AXIS: 1.0})),
+            FakeEmbeddingGateway(query_embedding=NO_DOCUMENT_MATCH),
             provides=EmbeddingGateway,
         )
         container.add_instance(FakeRerankerGateway(), provides=RerankerGateway)
@@ -310,14 +278,16 @@ class TestSearchDocuments:
         api_client_factory: ApiClientFactory,
         transaction_factory: TransactionFactory,
     ) -> None:
-        john = await _add_client(transaction_factory=transaction_factory)
-        await _add_identity_documents(transaction_factory=transaction_factory, client=john)
+        john = await add_client(transaction_factory=transaction_factory)
+        await _store_bill_passport_and_portfolio(
+            transaction_factory=transaction_factory, client=john
+        )
         reranker_gateway = FakeRerankerGateway(
             scores_by_title={UTILITY_BILL_TITLE: 0.85, PASSPORT_TITLE: 0.3, PORTFOLIO_TITLE: 0.01},
         )
-        container.add_instance(SearchSettings.model_construct())
+        container.add_instance(default_search_settings())
         container.add_instance(
-            FakeEmbeddingGateway(query_embedding=_vector(weights={ADDRESS_AXIS: 1.0})),
+            FakeEmbeddingGateway(query_embedding=unit_vector(weights={ADDRESS_AXIS: 1.0})),
             provides=EmbeddingGateway,
         )
         container.add_instance(reranker_gateway, provides=RerankerGateway)
@@ -341,7 +311,7 @@ class TestSearchDocuments:
         api_client_factory: ApiClientFactory,
         transaction_factory: TransactionFactory,
     ) -> None:
-        john = await _add_client(transaction_factory=transaction_factory)
+        john = await add_client(transaction_factory=transaction_factory)
         # Vector rank 1, no full-text match.
         await _add_document(
             transaction_factory=transaction_factory,
@@ -349,7 +319,7 @@ class TestSearchDocuments:
             title="Payout notice",
             summary=None,
             content="Quarterly payout of 1,200 GBP to the client's account.",
-            embedding=_vector(weights={INVESTMENT_AXIS: 1.0}),
+            embedding=unit_vector(weights={INVESTMENT_AXIS: 1.0}),
         )
         # Vector rank 2 and full-text rank 1.
         await _add_document(
@@ -358,11 +328,11 @@ class TestSearchDocuments:
             title="Dividend statement",
             summary=None,
             content="Dividend paid on the client's equities in March.",
-            embedding=_vector(weights={INVESTMENT_AXIS: 0.6, OTHER_AXIS: 0.8}),
+            embedding=unit_vector(weights={INVESTMENT_AXIS: 0.6, OTHER_AXIS: 0.8}),
         )
-        container.add_instance(SearchSettings.model_construct(reranker_enabled=False))
+        container.add_instance(default_search_settings(reranker_enabled=False))
         container.add_instance(
-            FakeEmbeddingGateway(query_embedding=_vector(weights={INVESTMENT_AXIS: 1.0})),
+            FakeEmbeddingGateway(query_embedding=unit_vector(weights={INVESTMENT_AXIS: 1.0})),
             provides=EmbeddingGateway,
         )
         container.add_instance(FakeRerankerGateway(), provides=RerankerGateway)
@@ -383,12 +353,14 @@ class TestSearchDocuments:
         api_client_factory: ApiClientFactory,
         transaction_factory: TransactionFactory,
     ) -> None:
-        john = await _add_client(transaction_factory=transaction_factory)
-        await _add_identity_documents(transaction_factory=transaction_factory, client=john)
+        john = await add_client(transaction_factory=transaction_factory)
+        await _store_bill_passport_and_portfolio(
+            transaction_factory=transaction_factory, client=john
+        )
         reranker_gateway = FakeRerankerGateway()  # The reranker gives every passage 0.
-        container.add_instance(SearchSettings.model_construct())
+        container.add_instance(default_search_settings())
         container.add_instance(
-            FakeEmbeddingGateway(query_embedding=_vector(weights={OTHER_AXIS: 1.0})),
+            FakeEmbeddingGateway(query_embedding=NO_DOCUMENT_MATCH),
             provides=EmbeddingGateway,
         )
         container.add_instance(reranker_gateway, provides=RerankerGateway)
@@ -415,11 +387,13 @@ class TestSearchDocuments:
         min_rerank_score: float,
         expected_titles: list[str],
     ) -> None:
-        john = await _add_client(transaction_factory=transaction_factory)
-        await _add_identity_documents(transaction_factory=transaction_factory, client=john)
-        container.add_instance(SearchSettings.model_construct(min_rerank_score=min_rerank_score))
+        john = await add_client(transaction_factory=transaction_factory)
+        await _store_bill_passport_and_portfolio(
+            transaction_factory=transaction_factory, client=john
+        )
+        container.add_instance(default_search_settings(min_rerank_score=min_rerank_score))
         container.add_instance(
-            FakeEmbeddingGateway(query_embedding=_vector(weights={ADDRESS_AXIS: 1.0})),
+            FakeEmbeddingGateway(query_embedding=unit_vector(weights={ADDRESS_AXIS: 1.0})),
             provides=EmbeddingGateway,
         )
         container.add_instance(
@@ -439,11 +413,13 @@ class TestSearchDocuments:
         api_client_factory: ApiClientFactory,
         transaction_factory: TransactionFactory,
     ) -> None:
-        john = await _add_client(transaction_factory=transaction_factory)
-        await _add_identity_documents(transaction_factory=transaction_factory, client=john)
-        container.add_instance(SearchSettings.model_construct())
+        john = await add_client(transaction_factory=transaction_factory)
+        await _store_bill_passport_and_portfolio(
+            transaction_factory=transaction_factory, client=john
+        )
+        container.add_instance(default_search_settings())
         container.add_instance(
-            FakeEmbeddingGateway(query_embedding=_vector(weights={ADDRESS_AXIS: 1.0})),
+            FakeEmbeddingGateway(query_embedding=unit_vector(weights={ADDRESS_AXIS: 1.0})),
             provides=EmbeddingGateway,
         )
         container.add_instance(FakeRerankerGateway(timed_out=True), provides=RerankerGateway)
@@ -470,7 +446,7 @@ class TestSearchDocuments:
         api_client_factory: ApiClientFactory,
         transaction_factory: TransactionFactory,
     ) -> None:
-        jane = await _add_client(
+        jane = await add_client(
             transaction_factory=transaction_factory,
             first_name="Jane",
             last_name="Roe",
@@ -482,11 +458,11 @@ class TestSearchDocuments:
             title=UTILITY_BILL_TITLE,
             summary=UTILITY_BILL_SUMMARY,
             content=UTILITY_BILL_CONTENT,
-            embedding=_vector(weights={ADDRESS_AXIS: 1.0}),
+            embedding=unit_vector(weights={ADDRESS_AXIS: 1.0}),
         )
-        container.add_instance(SearchSettings.model_construct())
+        container.add_instance(default_search_settings())
         container.add_instance(
-            FakeEmbeddingGateway(query_embedding=_vector(weights={ADDRESS_AXIS: 1.0})),
+            FakeEmbeddingGateway(query_embedding=unit_vector(weights={ADDRESS_AXIS: 1.0})),
             provides=EmbeddingGateway,
         )
         container.add_instance(
@@ -526,7 +502,7 @@ class TestSearchDocuments:
         api_client_factory: ApiClientFactory,
         transaction_factory: TransactionFactory,
     ) -> None:
-        john = await _add_client(transaction_factory=transaction_factory)
+        john = await add_client(transaction_factory=transaction_factory)
         content = "Electricity used at 12 Baker Street,\nLondon. " * 20
         await _add_document(
             transaction_factory=transaction_factory,
@@ -534,11 +510,11 @@ class TestSearchDocuments:
             title=UTILITY_BILL_TITLE,
             summary=None,
             content=content,
-            embedding=_vector(weights={ADDRESS_AXIS: 1.0}),
+            embedding=unit_vector(weights={ADDRESS_AXIS: 1.0}),
         )
-        container.add_instance(SearchSettings.model_construct(reranker_enabled=False))
+        container.add_instance(default_search_settings(reranker_enabled=False))
         container.add_instance(
-            FakeEmbeddingGateway(query_embedding=_vector(weights={ADDRESS_AXIS: 1.0})),
+            FakeEmbeddingGateway(query_embedding=unit_vector(weights={ADDRESS_AXIS: 1.0})),
             provides=EmbeddingGateway,
         )
         container.add_instance(FakeRerankerGateway(), provides=RerankerGateway)
@@ -559,11 +535,15 @@ class TestSearchDocuments:
         api_client_factory: ApiClientFactory,
         transaction_factory: TransactionFactory,
     ) -> None:
-        john = await _add_client(transaction_factory=transaction_factory)
-        await _add_identity_documents(transaction_factory=transaction_factory, client=john)
-        embedding_gateway = FakeEmbeddingGateway(query_embedding=_vector(weights={0: 1.0}))
+        john = await add_client(transaction_factory=transaction_factory)
+        await _store_bill_passport_and_portfolio(
+            transaction_factory=transaction_factory, client=john
+        )
+        embedding_gateway = FakeEmbeddingGateway(
+            query_embedding=unit_vector(weights={ADDRESS_AXIS: 1.0})
+        )
         container.add_instance(
-            SearchSettings.model_construct(vector_search_enabled=False, reranker_enabled=False),
+            default_search_settings(vector_search_enabled=False, reranker_enabled=False),
         )
         container.add_instance(embedding_gateway, provides=EmbeddingGateway)
         container.add_instance(FakeRerankerGateway(), provides=RerankerGateway)

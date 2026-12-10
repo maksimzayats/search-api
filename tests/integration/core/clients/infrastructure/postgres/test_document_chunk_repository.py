@@ -1,4 +1,3 @@
-import math
 from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
@@ -10,9 +9,6 @@ from search_api.core.clients.entities.document_entity import DocumentEntity
 from search_api.core.clients.infrastructure.postgres.client_repository import (
     PostgresClientRepository,
 )
-from search_api.core.clients.infrastructure.postgres.document_chunk_model import (
-    EMBEDDING_DIMENSIONS,
-)
 from search_api.core.clients.infrastructure.postgres.document_chunk_repository import (
     PostgresDocumentChunkRepository,
 )
@@ -21,12 +17,7 @@ from search_api.core.clients.infrastructure.postgres.document_repository import 
 )
 from search_api.core.shared.field_types import Embedding
 from search_api.core.shared.transactions.transaction_factory import TransactionFactory
-
-
-def _vector(*, weights: dict[int, float]) -> Embedding:
-    """Return a 384-dimension unit vector with the given weights on the given axes."""
-    length = math.sqrt(sum(weight * weight for weight in weights.values()))
-    return tuple(weights.get(axis, 0.0) / length for axis in range(EMBEDDING_DIMENSIONS))
+from tests._support.stored_data import unit_vector
 
 
 async def _add_chunks(
@@ -71,9 +62,9 @@ class TestPostgresDocumentChunkRepositorySearch:
         both_words, one_word, no_word = await _add_chunks(
             transaction_factory=transaction_factory,
             contents_and_embeddings=[
-                ("Proof of address: utility bills.", _vector(weights={0: 1.0})),
-                ("Billing address: 12 Baker Street.", _vector(weights={0: 1.0})),
-                ("Portfolio of equities and bonds.", _vector(weights={0: 1.0})),
+                ("Proof of address: utility bills.", unit_vector(weights={0: 1.0})),
+                ("Billing address: 12 Baker Street.", unit_vector(weights={0: 1.0})),
+                ("Portfolio of equities and bonds.", unit_vector(weights={0: 1.0})),
             ],
         )
 
@@ -99,7 +90,7 @@ class TestPostgresDocumentChunkRepositorySearch:
     ) -> None:
         await _add_chunks(
             transaction_factory=transaction_factory,
-            contents_and_embeddings=[("The proof of the address.", _vector(weights={0: 1.0}))],
+            contents_and_embeddings=[("The proof of the address.", unit_vector(weights={0: 1.0}))],
         )
 
         async with transaction_factory.begin() as transaction:
@@ -118,15 +109,15 @@ class TestPostgresDocumentChunkRepositorySearch:
         far, close, closest = await _add_chunks(
             transaction_factory=transaction_factory,
             contents_and_embeddings=[
-                ("Far.", _vector(weights={1: 1.0})),
-                ("Close.", _vector(weights={0: 0.6, 1: 0.8})),
-                ("Closest.", _vector(weights={0: 1.0})),
+                ("Far.", unit_vector(weights={1: 1.0})),
+                ("Close.", unit_vector(weights={0: 0.6, 1: 0.8})),
+                ("Closest.", unit_vector(weights={0: 1.0})),
             ],
         )
 
         async with transaction_factory.begin() as transaction:
             matches = await PostgresDocumentChunkRepository().search_by_vector(
-                embedding=_vector(weights={0: 1.0}),
+                embedding=unit_vector(weights={0: 1.0}),
                 limit=2,
                 transaction=transaction,
             )

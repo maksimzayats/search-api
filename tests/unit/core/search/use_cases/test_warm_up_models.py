@@ -4,7 +4,6 @@ import pytest
 
 from search_api.core.search.field_types import RerankScore, RerankText
 from search_api.core.search.gateways.reranker_gateway import RerankerGateway
-from search_api.core.search.settings.search_settings import SearchSettings
 from search_api.core.search.use_cases.warm_up_models import WarmUpModelsResult, WarmUpModelsUseCase
 from search_api.core.shared.field_types import (
     Embedding,
@@ -13,6 +12,7 @@ from search_api.core.shared.field_types import (
     SearchText,
 )
 from search_api.core.shared.gateways.embedding_gateway import EmbeddingGateway
+from tests._support.stored_data import default_search_settings
 
 
 @dataclass(kw_only=True, slots=True)
@@ -63,7 +63,7 @@ class TestWarmUpModelsUseCase:
         embedding_gateway = FakeEmbeddingGateway()
         reranker_gateway = FakeRerankerGateway()
         use_case = WarmUpModelsUseCase(
-            _settings=SearchSettings.model_construct(reranker_enabled=reranker_enabled),
+            _settings=default_search_settings(reranker_enabled=reranker_enabled),
             _embedding_gateway=embedding_gateway,
             _reranker_gateway=reranker_gateway,
         )

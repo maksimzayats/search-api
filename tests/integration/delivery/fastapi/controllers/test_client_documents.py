@@ -16,23 +16,19 @@ from search_api.core.clients.field_types import DocumentContent, DocumentSummary
 from search_api.core.clients.gateways.summary_gateway import SummaryGateway
 from search_api.core.clients.infrastructure.anthropic.anthropic_client import AnthropicClient
 from search_api.core.clients.infrastructure.anthropic.anthropic_settings import AnthropicSettings
-from search_api.core.clients.infrastructure.postgres.client_repository import (
-    PostgresClientRepository,
-)
 from search_api.core.clients.infrastructure.postgres.document_chunk_model import (
     EMBEDDING_DIMENSIONS,
     DocumentChunkModel,
 )
-from search_api.core.clients.infrastructure.postgres.document_model import DocumentModel
 from search_api.core.clients.infrastructure.postgres.document_repository import (
     PostgresDocumentRepository,
 )
-from search_api.core.clients.services.chunking_service import ChunkingService
 from search_api.core.shared.field_types import Embedding, EmbeddingModelName, EmbeddingText
 from search_api.core.shared.gateways.embedding_gateway import EmbeddingGateway
 from search_api.core.shared.infrastructure.postgres.transaction import postgres_session
 from search_api.core.shared.transactions.transaction_factory import TransactionFactory
 from tests._support.api_client_factory import ApiClientFactory
+from tests._support.stored_data import add_client
 
 TITLE = "Utility bill, March 2026"
 SUMMARY = "Electricity bill for a London flat; usable as proof of address."
@@ -55,7 +51,6 @@ class FakeSummaryGateway(SummaryGateway):
         title: DocumentTitle,
         content: DocumentContent,
     ) -> DocumentSummary:
-        del content
         self.received_titles.append(title)
         return self.summary
 
@@ -84,13 +79,6 @@ def _fake_vector(*, text: str) -> Embedding:
     return tuple(((seed + position) % 8) / 8 for position in range(EMBEDDING_DIMENSIONS))
 
 
-async def _add_client(*, transaction_factory: TransactionFactory) -> ClientEntity:
-    client = ClientEntity(id=uuid4(), first_name="John", last_name="Doe", email="j@x.com")
-    async with transaction_factory.begin() as transaction:
-        await PostgresClientRepository().add(client=client, transaction=transaction)
-    return client
-
-
 async def _add_document(
     *,
     client: ClientEntity,
@@ -113,9 +101,12 @@ async def _stored_document(
     *,
     document_id: UUID,
     transaction_factory: TransactionFactory,
-) -> DocumentModel | None:
+) -> DocumentEntity | None:
     async with transaction_factory.begin() as transaction:
-        return await postgres_session(transaction=transaction).get(DocumentModel, document_id)
+        return await PostgresDocumentRepository().get(
+            document_id=document_id,
+            transaction=transaction,
+        )
 
 
 async def _stored_chunks(
@@ -140,7 +131,7 @@ class TestAddClientDocument:
         api_client_factory: ApiClientFactory,
         transaction_factory: TransactionFactory,
     ) -> None:
-        client = await _add_client(transaction_factory=transaction_factory)
+        client = await add_client(transaction_factory=transaction_factory)
         summary_gateway = FakeSummaryGateway(summary=SUMMARY)
         embedding_gateway = FakeEmbeddingGateway()
         container.add_instance(summary_gateway, provides=SummaryGateway)
@@ -165,8 +156,9 @@ class TestAddClientDocument:
             TITLE,
             SUMMARY,
         )
-        expected_contents = ChunkingService().split(text=LONG_CONTENT)
-        assert len(expected_contents) == 3  # noqa: PLR2004
+        # Each paragraph is one chunk: two paragraphs do not fit into one chunk, and the
+        # overlap (at most 200 characters, whole sentences) is too short for a sentence here.
+        expected_contents = [paragraph.strip() for paragraph in LONG_CONTENT.split("\n\n")]
         chunks = await _stored_chunks(
             document_id=document_id,
             transaction_factory=transaction_factory,
@@ -188,7 +180,7 @@ class TestAddClientDocument:
         api_client_factory: ApiClientFactory,
         transaction_factory: TransactionFactory,
     ) -> None:
-        client = await _add_client(transaction_factory=transaction_factory)
+        client = await add_client(transaction_factory=transaction_factory)
         embedding_gateway = FakeEmbeddingGateway()
         container.add_instance(FakeSummaryGateway(summary=None), provides=SummaryGateway)
         container.add_instance(embedding_gateway, provides=EmbeddingGateway)
@@ -221,7 +213,7 @@ class TestAddClientDocument:
         api_client_factory: ApiClientFactory,
         transaction_factory: TransactionFactory,
     ) -> None:
-        client = await _add_client(transaction_factory=transaction_factory)
+        client = await add_client(transaction_factory=transaction_factory)
         container.add_instance(AnthropicSettings.model_construct(api_key=None))
         container.add_instance(FakeEmbeddingGateway(), provides=EmbeddingGateway)
 
@@ -241,7 +233,7 @@ class TestAddClientDocument:
         transaction_factory: TransactionFactory,
         caplog: pytest.LogCaptureFixture,
     ) -> None:
-        client = await _add_client(transaction_factory=transaction_factory)
+        client = await add_client(transaction_factory=transaction_factory)
         api_key = "sk-ant-test-key-never-logged"
         container.add_instance(AnthropicSettings.model_construct(api_key=SecretStr(api_key)))
         container.add_instance(FakeEmbeddingGateway(), provides=EmbeddingGateway)
@@ -292,7 +284,7 @@ class TestAddClientDocument:
         api_client_factory: ApiClientFactory,
         transaction_factory: TransactionFactory,
     ) -> None:
-        client = await _add_client(transaction_factory=transaction_factory)
+        client = await add_client(transaction_factory=transaction_factory)
         container.add_instance(FakeSummaryGateway(summary=SUMMARY), provides=SummaryGateway)
         container.add_instance(FakeEmbeddingGateway(), provides=EmbeddingGateway)
 
@@ -324,7 +316,7 @@ class TestAddClientDocument:
         transaction_factory: TransactionFactory,
         content: str,
     ) -> None:
-        client = await _add_client(transaction_factory=transaction_factory)
+        client = await add_client(transaction_factory=transaction_factory)
         summary_gateway = FakeSummaryGateway(summary=SUMMARY)
         container.add_instance(summary_gateway, provides=SummaryGateway)
         container.add_instance(FakeEmbeddingGateway(), provides=EmbeddingGateway)
@@ -344,7 +336,7 @@ class TestAddClientDocument:
         api_client_factory: ApiClientFactory,
         transaction_factory: TransactionFactory,
     ) -> None:
-        client = await _add_client(transaction_factory=transaction_factory)
+        client = await add_client(transaction_factory=transaction_factory)
         container.add_instance(FakeSummaryGateway(summary=SUMMARY), provides=SummaryGateway)
         container.add_instance(FakeEmbeddingGateway(), provides=EmbeddingGateway)
 
@@ -357,6 +349,18 @@ class TestAddClientDocument:
         assert response.status_code == status.HTTP_201_CREATED
         assert response.json()["content"] == f"  {SHORT_CONTENT}\n"
 
+    async def test_malformed_client_id_returns_422(
+        self,
+        api_client_factory: ApiClientFactory,
+    ) -> None:
+        async with api_client_factory.create() as api_client:
+            response = await api_client.post(
+                "/clients/not-a-uuid/documents",
+                json={"title": "Utility bill", "content": "..."},
+            )
+
+        assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
+
 
 class TestGetClientDocument:
     async def test_returns_the_document_with_its_summary(
@@ -364,7 +368,7 @@ class TestGetClientDocument:
         api_client_factory: ApiClientFactory,
         transaction_factory: TransactionFactory,
     ) -> None:
-        client = await _add_client(transaction_factory=transaction_factory)
+        client = await add_client(transaction_factory=transaction_factory)
         document = await _add_document(client=client, transaction_factory=transaction_factory)
 
         async with api_client_factory.create() as api_client:
@@ -385,7 +389,7 @@ class TestGetClientDocument:
         api_client_factory: ApiClientFactory,
         transaction_factory: TransactionFactory,
     ) -> None:
-        client = await _add_client(transaction_factory=transaction_factory)
+        client = await add_client(transaction_factory=transaction_factory)
 
         async with api_client_factory.create() as api_client:
             response = await api_client.get(f"/clients/{client.id}/documents/{uuid4()}")
@@ -398,11 +402,14 @@ class TestGetClientDocument:
         api_client_factory: ApiClientFactory,
         transaction_factory: TransactionFactory,
     ) -> None:
-        owner = await _add_client(transaction_factory=transaction_factory)
+        owner = await add_client(transaction_factory=transaction_factory)
         document = await _add_document(client=owner, transaction_factory=transaction_factory)
-        other = ClientEntity(id=uuid4(), first_name="Maria", last_name="Garcia", email="m@x.com")
-        async with transaction_factory.begin() as transaction:
-            await PostgresClientRepository().add(client=other, transaction=transaction)
+        other = await add_client(
+            transaction_factory=transaction_factory,
+            first_name="Maria",
+            last_name="Garcia",
+            email="maria.garcia@example.com",
+        )
 
         async with api_client_factory.create() as api_client:
             response = await api_client.get(f"/clients/{other.id}/documents/{document.id}")

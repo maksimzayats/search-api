@@ -72,7 +72,7 @@ max-complexity = 6
 
 [tool.ruff.lint.per-file-ignores]
 "**/__init__.py" = ["D104"]
-"tests/**/*.py" = ["D101", "D102", "D103", "S101"]
+"tests/**/*.py" = ["D101", "D102", "D103", "S101", "ARG002"] # ARG002: fakes ignore some port arguments.
 "migrations/**/*.py" = ["INP001"]
 "src/search_api/ioc/container.py" = ["PLR0915"] # One flat list of registrations. # Alembic loads these files by path; they are not a package.
 
