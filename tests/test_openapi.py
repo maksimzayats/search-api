@@ -43,7 +43,7 @@ class TestOpenAPI:
                 {"id", "client_id", "title", "content", "summary", "created_at"},
                 id="document",
             ),
-            pytest.param("SearchHit", {"type", "client", "document"}, id="search-hit"),
+            pytest.param("SearchHit", {"type", "score", "client", "document"}, id="search-hit"),
         ],
     )
     async def test_response_model_has_its_fields(

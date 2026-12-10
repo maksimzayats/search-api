@@ -11,7 +11,7 @@ layer, a setting, or a helper, check that the code is worse without it.
 - Run everything (Postgres, migrations, API): `docker compose up --build --wait`
   (Swagger at <http://127.0.0.1:8000/docs>)
 - Run the API from the checkout: `docker compose up -d postgres migrate`, then
-  `uv run uvicorn search_api.main:app`
+  `uv run python -m search_api`
 - Migrations: `uv run alembic revision --autogenerate -m "..."` (review by hand),
   `uv run alembic upgrade head`, `uv run alembic check`
 - Tests need a running Docker (one Postgres testcontainer per session).

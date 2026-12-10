@@ -6,16 +6,12 @@ from uuid import UUID, uuid4
 
 from diwire import Injected
 from fastapi import FastAPI, HTTPException, Path, Query, status
-from pydantic import StringConstraints
 
 from search_api.database import ClientRow, Database
 from search_api.documents import AddDocument, ClientNotFoundError
 from search_api.repositories import ClientRepository, EmailAlreadyExistsError
 from search_api.schemas import Client, ClientCreate, Document, DocumentCreate, SearchHit
 from search_api.search import Search
-
-EMAIL_ALREADY_EXISTS = "A client with this email already exists."
-CLIENT_NOT_FOUND = "Client not found."
 
 
 @dataclass(kw_only=True, slots=True)
@@ -34,14 +30,14 @@ class Api:
             self.create_client,
             methods=["POST"],
             status_code=status.HTTP_201_CREATED,
-            responses={status.HTTP_409_CONFLICT: {"description": EMAIL_ALREADY_EXISTS}},
+            responses={409: {"description": "A client with this email already exists."}},
         )
         app.add_api_route(
             "/clients/{id}/documents",
             self.add_document,
             methods=["POST"],
             status_code=status.HTTP_201_CREATED,
-            responses={status.HTTP_404_NOT_FOUND: {"description": CLIENT_NOT_FOUND}},
+            responses={404: {"description": "Client not found."}},
         )
         app.add_api_route("/search", self.search, methods=["GET"])
         return app
@@ -59,7 +55,9 @@ class Api:
         try:
             await self._clients.add(client=client)
         except EmailAlreadyExistsError as error:
-            raise HTTPException(status.HTTP_409_CONFLICT, EMAIL_ALREADY_EXISTS) from error
+            raise HTTPException(
+                status.HTTP_409_CONFLICT, "A client with this email already exists."
+            ) from error
         return Client.model_validate(client)
 
     async def add_document(
@@ -78,7 +76,7 @@ class Api:
                 client_id=client_id, title=body.title, content=body.content
             )
         except ClientNotFoundError as error:
-            raise HTTPException(status.HTTP_404_NOT_FOUND, CLIENT_NOT_FOUND) from error
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "Client not found.") from error
         return Document.model_validate(document)
 
     async def search(
@@ -86,15 +84,14 @@ class Api:
         *,
         q: Annotated[
             str,
-            StringConstraints(strip_whitespace=True, min_length=1, max_length=500),
-            Query(examples=["NevisWealth", "address proof"]),
+            Query(min_length=1, max_length=500, examples=["NevisWealth", "address proof"]),
         ],
     ) -> list[SearchHit]:
         """Search clients and documents.
 
-        Returns the clients that match by name, email, or description (typos allowed), then
-        the documents that match by their words or by their meaning. Each group has its best
-        match first and at most 10 hits. No match: `[]`.
+        Returns the clients that match by name, email, or description (typos allowed), and
+        the documents that match by their words or by their meaning, in one list sorted by
+        `score`. At most 10 clients and 10 documents. No match: `[]`.
         """
         return await self._search.execute(query=q)
 

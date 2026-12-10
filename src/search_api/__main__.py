@@ -1,6 +1,8 @@
-"""The app. Run it with `uvicorn search_api.main:app`."""
+"""The app. Run it with `python -m search_api` or `uvicorn search_api.__main__:app`."""
 
 import logging
+
+import uvicorn
 
 from search_api.api import Api
 from search_api.container import create_container
@@ -10,3 +12,6 @@ logging.getLogger(__name__).info("Loading the local models. The first start down
 
 # Creating the app also loads the two local models, so no request waits for them.
 app = create_container().resolve(Api).create_app()
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="127.0.0.1", port=8000)

@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from uuid import UUID
 
 from diwire import Injected
-from sqlalchemy import Text, cast, func, select
+from sqlalchemy import Float, Text, cast, func, select, type_coerce
 from sqlalchemy.dialects.postgresql import TSQUERY
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import selectinload
@@ -29,7 +29,7 @@ class ClientRepository:
         """Store a new client.
 
         Raises:
-            EmailAlreadyExistsError: If another client has the same email (case-insensitive).
+            EmailAlreadyExistsError: If another client has the same email, in any letter case.
 
         """
         try:
@@ -42,13 +42,13 @@ class ClientRepository:
         async with self._database.transaction() as session:
             return await session.get(ClientRow, client_id) is not None
 
-    async def search(self, *, query: str, limit: int) -> list[ClientRow]:
-        """Return the clients that match the query, best first.
+    async def search(self, *, query: str, limit: int) -> list[tuple[ClientRow, float]]:
+        """Return the clients that match the query, each with its similarity, best first.
 
-        pg_trgm `word_similarity` says how well the query matches the most similar part of
-        the name, the email, or the description, from 0 to 1, case-insensitive. "NevisWealth"
-        matches "john.doe@neviswealth.com" at 1.0, and a typo still matches. No index: every
-        client is scored, which is fine for one advisor's clients.
+        The similarity is pg_trgm `word_similarity`: how well the query matches the most
+        similar part of the name, the email, or the description, from 0 to 1, without letter
+        case. "NevisWealth" matches "john.doe@neviswealth.com" at 1.0, and a typo still
+        matches. No index: every client is scored, which is fine for one advisor's clients.
         """
         similarity = func.greatest(
             func.word_similarity(query, ClientRow.first_name + " " + ClientRow.last_name),
@@ -56,13 +56,13 @@ class ClientRepository:
             func.word_similarity(query, func.coalesce(ClientRow.description, "")),
         )
         statement = (
-            select(ClientRow)
+            select(ClientRow, type_coerce(similarity, Float))
             .where(similarity >= MIN_CLIENT_SIMILARITY)
             .order_by(similarity.desc(), ClientRow.id)
             .limit(limit)
         )
         async with self._database.transaction() as session:
-            return list(await session.scalars(statement))
+            return [(client, score) for client, score in await session.execute(statement)]
 
 
 @dataclass(kw_only=True, slots=True)
@@ -78,11 +78,11 @@ class DocumentRepository:
         """Return the chunks that contain a word of the query, best first.
 
         `plainto_tsquery` stems the words and drops stop words, but joins them with AND.
-        Replacing " & " with " | " makes it OR, so "address proof" also finds a chunk that has
-        only "address". `ts_rank_cd` puts chunks with more and closer matches first.
+        Replacing "&" with "|" makes it OR, so "address proof" also finds a chunk that has only
+        "address". `ts_rank_cd` puts chunks with more and closer matches first.
         """
         and_query = func.plainto_tsquery("english", query)
-        or_query = cast(func.replace(cast(and_query, Text), " & ", " | "), TSQUERY)
+        or_query = cast(func.replace(cast(and_query, Text), "&", "|"), TSQUERY)
         statement = (
             select(ChunkRow)
             .options(WITH_DOCUMENT_AND_CLIENT)
