@@ -84,11 +84,11 @@ cp .env.example .env
 
 `docker compose` and `uv run python -m search_api` both read it. Without a key, or if the
 Anthropic API call fails, the document is still stored and its `summary` is `null`. The key is
-never logged. Other settings: `SEARCH_API_SUMMARY_MODEL`, `SEARCH_API_SUMMARY_TIMEOUT_SECONDS`,
-`SEARCH_API_SUMMARY_MAX_RETRIES`.
+never logged. Other settings: `SEARCH_API_SUMMARY_MODEL`, `SEARCH_API_ANTHROPIC_TIMEOUT_SECONDS`,
+`SEARCH_API_ANTHROPIC_MAX_RETRIES`.
 
 **Embedding model.** The model downloads (about 130 MB) on the first start and loads once, when
-the app starts (`LoadModelsUseCase`), so no request waits for it. In compose it lives in the `model-cache` volume, so it downloads only once. Outside
+the app starts (`WarmUpModelsUseCase`), so no request waits for it. In compose it lives in the `model-cache` volume, so it downloads only once. Outside
 Docker, set `SEARCH_API_FASTEMBED_CACHE_DIR` to keep it in a fixed folder.
 
 ## Search
@@ -220,7 +220,7 @@ act line only, and assert after the block:
 ```python
 async def test_search(self, container: Container, api_client_factory: ApiClientFactory) -> None:
     container.add_instance(FakeEmbeddingGateway(query_embedding=...), provides=EmbeddingGateway)
-    container.add_instance(FakeRerankGateway(scores_by_title={...}), provides=RerankGateway)
+    container.add_instance(FakeRerankerGateway(scores_by_title={...}), provides=RerankerGateway)
 
     async with api_client_factory.create() as api_client:
         response = await api_client.get("/search", params={"q": "address proof"})

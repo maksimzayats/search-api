@@ -23,7 +23,7 @@ from search_api.core.search.field_types import (
     SearchScore,
     Snippet,
 )
-from search_api.core.search.gateways.rerank_gateway import RerankGateway
+from search_api.core.search.gateways.reranker_gateway import RerankerGateway
 from search_api.core.search.services.rank_fusion_service import (
     RankedChunkLists,
     RankFusionService,
@@ -76,7 +76,7 @@ class SearchUseCase(UseCase):
     _document_repository: Injected[DocumentRepository]
     _document_chunk_repository: Injected[DocumentChunkRepository]
     _embedding_gateway: Injected[EmbeddingGateway]
-    _rerank_gateway: Injected[RerankGateway]
+    _reranker_gateway: Injected[RerankerGateway]
     _rank_fusion_service: Injected[RankFusionService]
 
     async def execute(self, *, query: SearchQuery) -> SearchResult:
@@ -113,7 +113,7 @@ class SearchUseCase(UseCase):
         """Return the clients that match the query, or [] if client search is off."""
         if not self._settings.client_search_enabled:
             return []
-        return await self._client_repository.search(
+        return await self._client_repository.search_by_trigram(
             text=query.text,
             min_score=self._settings.min_client_score,
             limit=query.limit,
@@ -140,7 +140,7 @@ class SearchUseCase(UseCase):
         fused_documents = self._rank_fusion_service.fuse(
             ranked_lists=ranked_lists,
             k=self._settings.rrf_k,
-            limit=self._settings.document_candidates,
+            limit=self._settings.document_candidate_limit,
         )
         documents = await self._document_repository.get_many(
             document_ids=[fused.document_id for fused in fused_documents],
@@ -173,14 +173,14 @@ class SearchUseCase(UseCase):
         """Return the ranked chunk list of every active document retriever."""
         ranked_lists: RankedChunkLists = {}
         if self._settings.full_text_search_enabled:
-            full_text_chunks = await self._document_chunk_repository.search_by_keywords(
+            full_text_chunks = await self._document_chunk_repository.search_by_full_text(
                 text=text,
                 limit=self._settings.retriever_limit,
                 transaction=transaction,
             )
             ranked_lists[SearchRetrieverEnum.FULL_TEXT] = full_text_chunks
         if query_embedding is not None:
-            vector_chunks = await self._document_chunk_repository.search_by_embedding(
+            vector_chunks = await self._document_chunk_repository.search_by_vector(
                 embedding=query_embedding,
                 limit=self._settings.retriever_limit,
                 transaction=transaction,
@@ -203,7 +203,9 @@ class SearchUseCase(UseCase):
         rerank_scores = await self._rerank(text=text, candidates=candidates)
         if rerank_scores is None:
             return [
-                self._document_hit(candidate=candidate, score=candidate.fused_document.score)
+                self._document_hit(
+                    candidate=candidate, score=candidate.fused_document.normalized_rrf_score
+                )
                 for candidate in candidates
             ]
         return [
@@ -221,7 +223,7 @@ class SearchUseCase(UseCase):
         """Return one reranker score per candidate, or None if the reranker is off or late."""
         if not self._settings.reranker_enabled or not candidates:
             return None
-        return await self._rerank_gateway.rerank(
+        return await self._reranker_gateway.rerank(
             query=text,
             passages=[
                 self._rerank_text(

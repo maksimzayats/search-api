@@ -15,5 +15,5 @@ class FusedDocumentDTO(DTO):
     best_chunk: DocumentChunkMatchDTO
     rrf_score: RrfScore
     # rrf_score divided by its maximum (rank 1 in every list), so it lies in 0..1.
-    score: SearchScore
+    normalized_rrf_score: SearchScore
     matched_by: MatchedBy

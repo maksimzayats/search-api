@@ -5,7 +5,7 @@ from search_api.core.shared.field_types import SearchText
 from search_api.foundation.gateway import Gateway
 
 
-class RerankGateway(Gateway):
+class RerankerGateway(Gateway):
     """Port to a reranker (cross-encoder) that scores passages against a query.
 
     Never call it inside a transaction.
@@ -14,7 +14,7 @@ class RerankGateway(Gateway):
     __slots__ = ()
 
     @abstractmethod
-    async def load_model(self) -> None:
+    async def warm_up(self) -> None:
         """Load the model now, so that the first search does not wait for it."""
 
     @abstractmethod

@@ -4,7 +4,7 @@ from types import TracebackType
 from anthropic import AsyncAnthropic
 from diwire import Injected
 
-from search_api.core.clients.infrastructure.anthropic.summary_settings import SummarySettings
+from search_api.core.clients.infrastructure.anthropic.anthropic_settings import AnthropicSettings
 from search_api.foundation.resource import Resource
 
 # The app's Anthropic client (it holds an HTTP connection pool). The container provides it
@@ -19,7 +19,7 @@ class AnthropicClientResource(Resource[AnthropicClient]):
     AnthropicSummaryGateway asks for the client only when an API key is set.
     """
 
-    _settings: Injected[SummarySettings]
+    _settings: Injected[AnthropicSettings]
     _client: AnthropicClient | None = field(init=False, default=None)
 
     async def __aenter__(self) -> AnthropicClient:

@@ -6,8 +6,8 @@ from dataclasses import dataclass
 from diwire import AsyncProvider, Injected
 
 from search_api.core.search.field_types import RerankScore, RerankText
-from search_api.core.search.gateways.rerank_gateway import RerankGateway
-from search_api.core.search.infrastructure.fastembed.rerank_model import FastembedRerankModel
+from search_api.core.search.gateways.reranker_gateway import RerankerGateway
+from search_api.core.search.infrastructure.fastembed.reranker_model import FastembedRerankerModel
 from search_api.core.search.infrastructure.fastembed.reranker_settings import RerankerSettings
 from search_api.core.shared.field_types import SearchText
 
@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 
 
 @dataclass(kw_only=True, slots=True)
-class FastembedRerankGateway(RerankGateway):
+class FastembedRerankerGateway(RerankerGateway):
     """Scores from a local cross-encoder (BAAI/bge-reranker-base), run on the CPU.
 
     The model computes in a worker thread, so requests do not block the event loop. The
@@ -23,9 +23,9 @@ class FastembedRerankGateway(RerankGateway):
     """
 
     _settings: Injected[RerankerSettings]
-    _model: Injected[AsyncProvider[FastembedRerankModel]]
+    _model: Injected[AsyncProvider[FastembedRerankerModel]]
 
-    async def load_model(self) -> None:
+    async def warm_up(self) -> None:
         """Load the model now (the first run also downloads it), so searches do not wait."""
         await self._model()
 
@@ -41,7 +41,9 @@ class FastembedRerankGateway(RerankGateway):
         model = await self._model()  # The same model every time; loaded on the first call.
         try:
             logits = await asyncio.wait_for(
-                asyncio.to_thread(self._logits, model=model, query=query, passages=passages),
+                asyncio.to_thread(
+                    self._predict_logits, model=model, query=query, passages=passages
+                ),
                 timeout=self._settings.timeout_seconds,
             )
         except TimeoutError:
@@ -53,10 +55,10 @@ class FastembedRerankGateway(RerankGateway):
             return None
         return [self._sigmoid(logit=logit) for logit in logits]
 
-    def _logits(
+    def _predict_logits(
         self,
         *,
-        model: FastembedRerankModel,
+        model: FastembedRerankerModel,
         query: SearchText,
         passages: list[RerankText],
     ) -> list[float]:

@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 import uvicorn
 from fastapi import FastAPI
 
-from search_api.core.search.use_cases.load_models import LoadModelsUseCase
+from search_api.core.search.use_cases.warm_up_models import WarmUpModelsUseCase
 from search_api.delivery.fastapi.factory import FastAPIFactory
 from search_api.ioc.container import create_container
 
@@ -29,7 +29,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     try:
         logger.info("Loading the local models. The first start downloads about 1.2 GB.")
         started = time.monotonic()
-        result = await container.resolve(LoadModelsUseCase).execute()
+        result = await container.resolve(WarmUpModelsUseCase).execute()
         logger.info(
             "Loaded %s%s in %.1f s. The API is ready.",
             result.embedding_model,

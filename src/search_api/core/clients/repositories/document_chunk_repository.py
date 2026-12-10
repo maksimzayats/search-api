@@ -22,7 +22,7 @@ class DocumentChunkRepository(Repository):
         """Store new chunks. Their document must exist, or be added in the same transaction."""
 
     @abstractmethod
-    async def search_by_keywords(
+    async def search_by_full_text(
         self,
         *,
         text: SearchText,
@@ -35,7 +35,7 @@ class DocumentChunkRepository(Repository):
         """
 
     @abstractmethod
-    async def search_by_embedding(
+    async def search_by_vector(
         self,
         *,
         embedding: Embedding,

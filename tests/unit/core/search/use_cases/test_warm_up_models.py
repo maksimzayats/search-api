@@ -3,9 +3,9 @@ from dataclasses import dataclass
 import pytest
 
 from search_api.core.search.field_types import RerankScore, RerankText
-from search_api.core.search.gateways.rerank_gateway import RerankGateway
+from search_api.core.search.gateways.reranker_gateway import RerankerGateway
 from search_api.core.search.settings.search_settings import SearchSettings
-from search_api.core.search.use_cases.load_models import LoadModelsResult, LoadModelsUseCase
+from search_api.core.search.use_cases.warm_up_models import WarmUpModelsResult, WarmUpModelsUseCase
 from search_api.core.shared.field_types import (
     Embedding,
     EmbeddingModelName,
@@ -19,7 +19,7 @@ from search_api.core.shared.gateways.embedding_gateway import EmbeddingGateway
 class FakeEmbeddingGateway(EmbeddingGateway):
     loaded: bool = False
 
-    async def load_model(self) -> None:
+    async def warm_up(self) -> None:
         self.loaded = True
 
     def model_name(self) -> EmbeddingModelName:
@@ -33,10 +33,10 @@ class FakeEmbeddingGateway(EmbeddingGateway):
 
 
 @dataclass(kw_only=True, slots=True)
-class FakeRerankGateway(RerankGateway):
+class FakeRerankerGateway(RerankerGateway):
     loaded: bool = False
 
-    async def load_model(self) -> None:
+    async def warm_up(self) -> None:
         self.loaded = True
 
     async def rerank(
@@ -48,7 +48,7 @@ class FakeRerankGateway(RerankGateway):
         raise NotImplementedError
 
 
-class TestLoadModelsUseCase:
+class TestWarmUpModelsUseCase:
     @pytest.mark.parametrize(
         "reranker_enabled",
         [
@@ -61,18 +61,18 @@ class TestLoadModelsUseCase:
         reranker_enabled: bool,  # noqa: FBT001  pytest passes parameters by keyword.
     ) -> None:
         embedding_gateway = FakeEmbeddingGateway()
-        rerank_gateway = FakeRerankGateway()
-        use_case = LoadModelsUseCase(
+        reranker_gateway = FakeRerankerGateway()
+        use_case = WarmUpModelsUseCase(
             _settings=SearchSettings.model_construct(reranker_enabled=reranker_enabled),
             _embedding_gateway=embedding_gateway,
-            _rerank_gateway=rerank_gateway,
+            _reranker_gateway=reranker_gateway,
         )
 
         result = await use_case.execute()
 
-        assert result == LoadModelsResult(
+        assert result == WarmUpModelsResult(
             embedding_model="fake-embedding-model",
             reranker_loaded=reranker_enabled,
         )
         assert embedding_gateway.loaded is True
-        assert rerank_gateway.loaded is reranker_enabled
+        assert reranker_gateway.loaded is reranker_enabled

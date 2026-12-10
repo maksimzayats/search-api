@@ -57,7 +57,7 @@ class RankFusionService(Service):
                 client_id=best_chunks[document_id].client_id,
                 best_chunk=best_chunks[document_id],
                 rrf_score=document_scores[document_id],
-                score=min(1.0, document_scores[document_id] / max_score),
+                normalized_rrf_score=min(1.0, document_scores[document_id] / max_score),
                 matched_by=tuple(matched_by[document_id]),
             )
             for document_id in best_document_ids[:limit]

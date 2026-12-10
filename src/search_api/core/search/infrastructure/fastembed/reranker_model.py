@@ -14,11 +14,11 @@ logger = logging.getLogger(__name__)
 
 # The loaded reranker model. The container provides it under this name, so
 # `ioc/container.py` does not import fastembed.
-type FastembedRerankModel = TextCrossEncoder
+type FastembedRerankerModel = TextCrossEncoder
 
 
 @dataclass(kw_only=True, slots=True)
-class FastembedRerankModelResource(Resource[FastembedRerankModel]):
+class FastembedRerankerModelResource(Resource[FastembedRerankerModel]):
     """Loads the reranker once, on first use. If it fails to load, loads the fallback model.
 
     The first load downloads the model files (about 1 GB for bge-reranker-base). Loading reads
@@ -28,7 +28,7 @@ class FastembedRerankModelResource(Resource[FastembedRerankModel]):
     _reranker_settings: Injected[RerankerSettings]
     _fastembed_settings: Injected[FastembedSettings]
 
-    async def __aenter__(self) -> FastembedRerankModel:
+    async def __aenter__(self) -> FastembedRerankerModel:
         """Load the model, or the fallback model if the model fails to load.
 
         Raises:
@@ -60,7 +60,7 @@ class FastembedRerankModelResource(Resource[FastembedRerankModel]):
     ) -> None:
         """Nothing to close: the model holds only memory, freed with the container."""
 
-    async def _load(self, *, model_name: str) -> FastembedRerankModel:
+    async def _load(self, *, model_name: str) -> FastembedRerankerModel:
         """Load one model in a worker thread."""
         return await asyncio.to_thread(
             TextCrossEncoder,

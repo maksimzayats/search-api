@@ -15,7 +15,7 @@ from search_api.core.clients.entities.document_entity import DocumentEntity
 from search_api.core.clients.field_types import DocumentContent, DocumentSummary, DocumentTitle
 from search_api.core.clients.gateways.summary_gateway import SummaryGateway
 from search_api.core.clients.infrastructure.anthropic.anthropic_client import AnthropicClient
-from search_api.core.clients.infrastructure.anthropic.summary_settings import SummarySettings
+from search_api.core.clients.infrastructure.anthropic.anthropic_settings import AnthropicSettings
 from search_api.core.clients.infrastructure.postgres.client_repository import (
     PostgresClientRepository,
 )
@@ -64,7 +64,7 @@ class FakeSummaryGateway(SummaryGateway):
 class FakeEmbeddingGateway(EmbeddingGateway):
     received_texts: list[EmbeddingText] = field(default_factory=list)
 
-    async def load_model(self) -> None:
+    async def warm_up(self) -> None:
         return None
 
     def model_name(self) -> EmbeddingModelName:
@@ -222,7 +222,7 @@ class TestAddClientDocument:
         transaction_factory: TransactionFactory,
     ) -> None:
         client = await _add_client(transaction_factory=transaction_factory)
-        container.add_instance(SummarySettings.model_construct(api_key=None))
+        container.add_instance(AnthropicSettings.model_construct(api_key=None))
         container.add_instance(FakeEmbeddingGateway(), provides=EmbeddingGateway)
 
         async with api_client_factory.create() as api_client:
@@ -243,7 +243,7 @@ class TestAddClientDocument:
     ) -> None:
         client = await _add_client(transaction_factory=transaction_factory)
         api_key = "sk-ant-test-key-never-logged"
-        container.add_instance(SummarySettings.model_construct(api_key=SecretStr(api_key)))
+        container.add_instance(AnthropicSettings.model_construct(api_key=SecretStr(api_key)))
         container.add_instance(FakeEmbeddingGateway(), provides=EmbeddingGateway)
         caplog.set_level(logging.WARNING)
 

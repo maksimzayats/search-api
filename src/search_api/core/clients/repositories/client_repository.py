@@ -40,7 +40,7 @@ class ClientRepository(Repository):
         """Return the clients with the given IDs, in any order. Unknown IDs are skipped."""
 
     @abstractmethod
-    async def search(
+    async def search_by_trigram(
         self,
         *,
         text: SearchText,

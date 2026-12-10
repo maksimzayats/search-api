@@ -14,7 +14,7 @@ class EmbeddingGateway(Gateway):
     __slots__ = ()
 
     @abstractmethod
-    async def load_model(self) -> None:
+    async def warm_up(self) -> None:
         """Load the model now, so that the first request does not wait for it."""
 
     @abstractmethod

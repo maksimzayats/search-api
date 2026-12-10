@@ -33,7 +33,7 @@ class PostgresDocumentChunkRepository(DocumentChunkRepository):
         session.add_all([self._to_model(chunk=chunk) for chunk in chunks])
         await session.flush()  # Flush here, so a constraint violation fails here, not at commit.
 
-    async def search_by_keywords(
+    async def search_by_full_text(
         self,
         *,
         text: SearchText,
@@ -65,9 +65,9 @@ class PostgresDocumentChunkRepository(DocumentChunkRepository):
             .limit(limit)
         )
         rows = await session.execute(statement)
-        return [self._to_match(row=row) for row in rows]
+        return [self._chunk_match_from_row(row=row) for row in rows]
 
-    async def search_by_embedding(
+    async def search_by_vector(
         self,
         *,
         embedding: Embedding,
@@ -95,9 +95,11 @@ class PostgresDocumentChunkRepository(DocumentChunkRepository):
             .limit(limit)
         )
         rows = await session.execute(statement)
-        return [self._to_match(row=row) for row in rows]
+        return [self._chunk_match_from_row(row=row) for row in rows]
 
-    def _to_match(self, *, row: Row[UUID, UUID, UUID, int, str, float]) -> DocumentChunkMatchDTO:
+    def _chunk_match_from_row(
+        self, *, row: Row[UUID, UUID, UUID, int, str, float]
+    ) -> DocumentChunkMatchDTO:
         """Map a search row (all chunk columns but the embedding, plus a score) to a match."""
         return DocumentChunkMatchDTO(
             chunk_id=row.id,

@@ -25,7 +25,7 @@ class FastembedEmbeddingGateway(EmbeddingGateway):
 
     _model: Injected[AsyncProvider[FastembedEmbeddingModel]]
 
-    async def load_model(self) -> None:
+    async def warm_up(self) -> None:
         """Load the model now (the first run also downloads it), so requests do not wait."""
         await self._model()
 

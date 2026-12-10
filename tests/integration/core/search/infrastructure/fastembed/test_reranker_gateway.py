@@ -3,12 +3,12 @@ from collections.abc import AsyncIterator
 
 import pytest
 
-from search_api.core.search.infrastructure.fastembed.rerank_gateway import (
-    FastembedRerankGateway,
+from search_api.core.search.infrastructure.fastembed.reranker_gateway import (
+    FastembedRerankerGateway,
 )
-from search_api.core.search.infrastructure.fastembed.rerank_model import (
-    FastembedRerankModel,
-    FastembedRerankModelResource,
+from search_api.core.search.infrastructure.fastembed.reranker_model import (
+    FastembedRerankerModel,
+    FastembedRerankerModelResource,
 )
 from search_api.core.search.infrastructure.fastembed.reranker_settings import RerankerSettings
 from search_api.core.search.settings.search_settings import SearchSettings
@@ -31,29 +31,29 @@ MIN_RERANK_SCORE = SearchSettings.model_construct().min_rerank_score
 
 
 @pytest.fixture(scope="module")
-async def rerank_model() -> AsyncIterator[FastembedRerankModel]:
+async def reranker_model() -> AsyncIterator[FastembedRerankerModel]:
     """Return the real default reranker, loaded once for this module (about 1 GB)."""
-    async with FastembedRerankModelResource(
+    async with FastembedRerankerModelResource(
         _reranker_settings=RerankerSettings.model_construct(),
         _fastembed_settings=FastembedSettings.model_construct(),
     ) as model:
         yield model
 
 
-def _gateway(*, model: FastembedRerankModel, timeout_seconds: float) -> FastembedRerankGateway:
-    return FastembedRerankGateway(
+def _gateway(*, model: FastembedRerankerModel, timeout_seconds: float) -> FastembedRerankerGateway:
+    return FastembedRerankerGateway(
         _settings=RerankerSettings.model_construct(timeout_seconds=timeout_seconds),
         _model=FixedProvider(value_to_provide=model),
     )
 
 
 @pytest.mark.slow
-class TestFastembedRerankGateway:
+class TestFastembedRerankerGateway:
     async def test_address_proof_keeps_only_the_utility_bill(
         self,
-        rerank_model: FastembedRerankModel,
+        reranker_model: FastembedRerankerModel,
     ) -> None:
-        gateway = _gateway(model=rerank_model, timeout_seconds=60)
+        gateway = _gateway(model=reranker_model, timeout_seconds=60)
 
         scores = await gateway.rerank(
             query="address proof",
@@ -68,9 +68,9 @@ class TestFastembedRerankGateway:
 
     async def test_nonsense_scores_below_the_cut(
         self,
-        rerank_model: FastembedRerankModel,
+        reranker_model: FastembedRerankerModel,
     ) -> None:
-        gateway = _gateway(model=rerank_model, timeout_seconds=60)
+        gateway = _gateway(model=reranker_model, timeout_seconds=60)
 
         scores = await gateway.rerank(
             query="xqzv blorf",
@@ -82,10 +82,10 @@ class TestFastembedRerankGateway:
 
     async def test_timeout_returns_none(
         self,
-        rerank_model: FastembedRerankModel,
+        reranker_model: FastembedRerankerModel,
         caplog: pytest.LogCaptureFixture,
     ) -> None:
-        gateway = _gateway(model=rerank_model, timeout_seconds=0.000_001)
+        gateway = _gateway(model=reranker_model, timeout_seconds=0.000_001)
         caplog.set_level(logging.WARNING)
 
         scores = await gateway.rerank(query="address proof", passages=[UTILITY_BILL] * 10)
@@ -95,7 +95,7 @@ class TestFastembedRerankGateway:
 
 
 @pytest.mark.slow
-class TestFastembedRerankModel:
+class TestFastembedRerankerModelResource:
     async def test_loads_the_fallback_model_when_the_model_fails(
         self,
         caplog: pytest.LogCaptureFixture,
@@ -106,7 +106,7 @@ class TestFastembedRerankModel:
         )
         caplog.set_level(logging.WARNING)
 
-        async with FastembedRerankModelResource(
+        async with FastembedRerankerModelResource(
             _reranker_settings=settings,
             _fastembed_settings=FastembedSettings.model_construct(),
         ) as model:
@@ -122,7 +122,7 @@ class TestFastembedRerankModel:
         )
 
         with pytest.raises(ValueError, match="not-a-reranker"):
-            async with FastembedRerankModelResource(
+            async with FastembedRerankerModelResource(
                 _reranker_settings=settings,
                 _fastembed_settings=FastembedSettings.model_construct(),
             ):

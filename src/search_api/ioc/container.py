@@ -5,6 +5,7 @@ from search_api.core.clients.infrastructure.anthropic.anthropic_client import (
     AnthropicClient,
     AnthropicClientResource,
 )
+from search_api.core.clients.infrastructure.anthropic.anthropic_settings import AnthropicSettings
 from search_api.core.clients.infrastructure.anthropic.summary_gateway import (
     AnthropicSummaryGateway,
 )
@@ -28,19 +29,19 @@ from search_api.core.clients.use_cases.add_client_document import AddClientDocum
 from search_api.core.clients.use_cases.create_client import CreateClientUseCase
 from search_api.core.clients.use_cases.get_client import GetClientUseCase
 from search_api.core.clients.use_cases.get_client_document import GetClientDocumentUseCase
-from search_api.core.search.gateways.rerank_gateway import RerankGateway
-from search_api.core.search.infrastructure.fastembed.rerank_gateway import (
-    FastembedRerankGateway,
+from search_api.core.search.gateways.reranker_gateway import RerankerGateway
+from search_api.core.search.infrastructure.fastembed.reranker_gateway import (
+    FastembedRerankerGateway,
 )
-from search_api.core.search.infrastructure.fastembed.rerank_model import (
-    FastembedRerankModel,
-    FastembedRerankModelResource,
+from search_api.core.search.infrastructure.fastembed.reranker_model import (
+    FastembedRerankerModel,
+    FastembedRerankerModelResource,
 )
 from search_api.core.search.infrastructure.fastembed.reranker_settings import RerankerSettings
 from search_api.core.search.services.rank_fusion_service import RankFusionService
 from search_api.core.search.settings.search_settings import SearchSettings
-from search_api.core.search.use_cases.load_models import LoadModelsUseCase
 from search_api.core.search.use_cases.search import SearchUseCase
+from search_api.core.search.use_cases.warm_up_models import WarmUpModelsUseCase
 from search_api.core.shared.gateways.embedding_gateway import EmbeddingGateway
 from search_api.core.shared.infrastructure.fastembed.embedding_gateway import (
     FastembedEmbeddingGateway,
@@ -79,6 +80,7 @@ def create_container() -> Container:
 
     # Settings and resources.
     container.add(PostgresSettings, dependencies={})  # Reads the environment on first resolve.
+    container.add(AnthropicSettings, dependencies={})
     container.add(SummarySettings, dependencies={})
     container.add(FastembedSettings, dependencies={})
     container.add(RerankerSettings, dependencies={})
@@ -89,7 +91,7 @@ def create_container() -> Container:
         FastembedEmbeddingModelResource,
         provides=FastembedEmbeddingModel,
     )
-    container.add_context_manager(FastembedRerankModelResource, provides=FastembedRerankModel)
+    container.add_context_manager(FastembedRerankerModelResource, provides=FastembedRerankerModel)
 
     # Ports -> implementations.
     container.add(PostgresTransactionFactory, provides=TransactionFactory)
@@ -98,7 +100,7 @@ def create_container() -> Container:
     container.add(PostgresDocumentChunkRepository, provides=DocumentChunkRepository)
     container.add(AnthropicSummaryGateway, provides=SummaryGateway)
     container.add(FastembedEmbeddingGateway, provides=EmbeddingGateway)
-    container.add(FastembedRerankGateway, provides=RerankGateway)
+    container.add(FastembedRerankerGateway, provides=RerankerGateway)
 
     # Services.
     container.add(ChunkingService)
@@ -110,7 +112,7 @@ def create_container() -> Container:
     container.add(AddClientDocumentUseCase)
     container.add(GetClientDocumentUseCase)
     container.add(SearchUseCase)
-    container.add(LoadModelsUseCase)
+    container.add(WarmUpModelsUseCase)
 
     # HTTP delivery.
     container.add(ClientsController)

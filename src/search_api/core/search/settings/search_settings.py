@@ -56,7 +56,7 @@ class SearchSettings(BaseSettings, Settings):
         ge=1,
         description="k of reciprocal rank fusion: score = sum of 1 / (k + rank).",
     )
-    document_candidates: int = Field(
+    document_candidate_limit: int = Field(
         default=10,
         ge=1,
         description="Number of documents after fusion that go to the reranker.",

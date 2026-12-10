@@ -78,7 +78,7 @@ class PostgresClientRepository(ClientRepository):
         models = await session.scalars(statement)
         return [self._to_entity(model=model) for model in models]
 
-    async def search(
+    async def search_by_trigram(
         self,
         *,
         text: SearchText,
@@ -114,7 +114,7 @@ class PostgresClientRepository(ClientRepository):
         )
         rows = await session.execute(statement)
         return [
-            self._to_match(
+            self._client_match_from_row(
                 model=model,
                 name_score=row_name_score,
                 email_score=row_email_score,
@@ -123,7 +123,7 @@ class PostgresClientRepository(ClientRepository):
             for model, row_name_score, row_email_score, row_description_score in rows
         ]
 
-    def _to_match(
+    def _client_match_from_row(
         self,
         *,
         model: ClientModel,

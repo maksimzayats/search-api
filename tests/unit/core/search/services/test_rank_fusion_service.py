@@ -51,7 +51,7 @@ class TestRankFusionService:
             limit=10,
         )
 
-        assert fused[0].score == 1.0
+        assert fused[0].normalized_rrf_score == 1.0
 
     def test_score_is_normalized_by_the_number_of_active_retrievers(self) -> None:
         document_id = uuid4()
@@ -62,7 +62,7 @@ class TestRankFusionService:
             limit=10,
         )
 
-        assert fused[0].score == pytest.approx(0.5)
+        assert fused[0].normalized_rrf_score == pytest.approx(0.5)
         assert fused[0].matched_by == (VECTOR,)
 
     def test_chunks_of_one_document_count_once_per_list(self) -> None:

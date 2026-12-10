@@ -78,7 +78,7 @@ class TestPostgresDocumentChunkRepositorySearch:
         )
 
         async with transaction_factory.begin() as transaction:
-            matches = await PostgresDocumentChunkRepository().search_by_keywords(
+            matches = await PostgresDocumentChunkRepository().search_by_full_text(
                 text="address proof",
                 limit=10,
                 transaction=transaction,
@@ -103,7 +103,7 @@ class TestPostgresDocumentChunkRepositorySearch:
         )
 
         async with transaction_factory.begin() as transaction:
-            matches = await PostgresDocumentChunkRepository().search_by_keywords(
+            matches = await PostgresDocumentChunkRepository().search_by_full_text(
                 text=text,
                 limit=10,
                 transaction=transaction,
@@ -125,7 +125,7 @@ class TestPostgresDocumentChunkRepositorySearch:
         )
 
         async with transaction_factory.begin() as transaction:
-            matches = await PostgresDocumentChunkRepository().search_by_embedding(
+            matches = await PostgresDocumentChunkRepository().search_by_vector(
                 embedding=_vector(weights={0: 1.0}),
                 limit=2,
                 transaction=transaction,

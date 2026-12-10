@@ -52,7 +52,7 @@ before you change the test.
   or pgvector. ORM classes there use the `Model` role (`ClientModel`) and stay separate from
   entities; repositories map between the two.
 - **Use cases** (`test_use_cases.py`): the use case file defines its `Command` or `Query` (a
-  use case without input, such as `LoadModelsUseCase`, takes none) and
+  use case without input, such as `WarmUpModelsUseCase`, takes none) and
   its `Result`, and every public method (`execute`) returns only that `Result`. Put fields
   straight on the Result; extract a `DTO` only for a shape needed a second time. Collections go
   into a Result field (`SearchResult.hits`), never a bare list return.
@@ -129,7 +129,7 @@ before you change the test.
 
   ```python
   @dataclass(kw_only=True, slots=True)
-  class FakeRerankGateway(RerankGateway):
+  class FakeRerankerGateway(RerankerGateway):
       scores: list[RerankScore]
 
       async def rerank(
@@ -139,7 +139,7 @@ before you change the test.
 
 
   async def test_search(self, container: Container, api_client_factory: ApiClientFactory) -> None:
-      container.add_instance(FakeRerankGateway(scores=[...]), provides=RerankGateway)
+      container.add_instance(FakeRerankerGateway(scores=[...]), provides=RerankerGateway)
 
       async with api_client_factory.create() as api_client:
           response = await api_client.get("/search", params={"q": "address proof"})

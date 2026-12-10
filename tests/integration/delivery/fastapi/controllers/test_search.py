@@ -23,7 +23,7 @@ from search_api.core.clients.infrastructure.postgres.document_repository import 
     PostgresDocumentRepository,
 )
 from search_api.core.search.field_types import RerankScore, RerankText
-from search_api.core.search.gateways.rerank_gateway import RerankGateway
+from search_api.core.search.gateways.reranker_gateway import RerankerGateway
 from search_api.core.search.settings.search_settings import SearchSettings
 from search_api.core.shared.field_types import (
     Embedding,
@@ -66,7 +66,7 @@ class FakeEmbeddingGateway(EmbeddingGateway):
     query_embedding: Embedding
     received_queries: list[EmbeddingText] = field(default_factory=list)
 
-    async def load_model(self) -> None:
+    async def warm_up(self) -> None:
         return None
 
     def model_name(self) -> EmbeddingModelName:
@@ -81,14 +81,14 @@ class FakeEmbeddingGateway(EmbeddingGateway):
 
 
 @dataclass(kw_only=True, slots=True)
-class FakeRerankGateway(RerankGateway):
+class FakeRerankerGateway(RerankerGateway):
     """Scores a passage by the title it starts with; unknown titles score 0."""
 
     scores_by_title: dict[str, RerankScore] = field(default_factory=dict)
     timed_out: bool = False
     received_passages: list[RerankText] = field(default_factory=list)
 
-    async def load_model(self) -> None:
+    async def warm_up(self) -> None:
         return None
 
     async def rerank(
@@ -218,7 +218,7 @@ class TestSearchClients:
             FakeEmbeddingGateway(query_embedding=_vector(weights={OTHER_AXIS: 1.0})),
             provides=EmbeddingGateway,
         )
-        container.add_instance(FakeRerankGateway(), provides=RerankGateway)
+        container.add_instance(FakeRerankerGateway(), provides=RerankerGateway)
 
         async with api_client_factory.create() as api_client:
             response = await api_client.get("/search", params={"q": "NevisWealth"})
@@ -265,7 +265,7 @@ class TestSearchClients:
             FakeEmbeddingGateway(query_embedding=_vector(weights={OTHER_AXIS: 1.0})),
             provides=EmbeddingGateway,
         )
-        container.add_instance(FakeRerankGateway(), provides=RerankGateway)
+        container.add_instance(FakeRerankerGateway(), provides=RerankerGateway)
 
         async with api_client_factory.create() as api_client:
             response = await api_client.get("/search", params={"q": text})
@@ -294,7 +294,7 @@ class TestSearchClients:
             FakeEmbeddingGateway(query_embedding=_vector(weights={OTHER_AXIS: 1.0})),
             provides=EmbeddingGateway,
         )
-        container.add_instance(FakeRerankGateway(), provides=RerankGateway)
+        container.add_instance(FakeRerankerGateway(), provides=RerankerGateway)
 
         async with api_client_factory.create() as api_client:
             response = await api_client.get("/search", params={"q": "NevisWealth", "limit": 1})
@@ -312,7 +312,7 @@ class TestSearchDocuments:
     ) -> None:
         john = await _add_client(transaction_factory=transaction_factory)
         await _add_identity_documents(transaction_factory=transaction_factory, client=john)
-        rerank_gateway = FakeRerankGateway(
+        reranker_gateway = FakeRerankerGateway(
             scores_by_title={UTILITY_BILL_TITLE: 0.85, PASSPORT_TITLE: 0.3, PORTFOLIO_TITLE: 0.01},
         )
         container.add_instance(SearchSettings.model_construct())
@@ -320,7 +320,7 @@ class TestSearchDocuments:
             FakeEmbeddingGateway(query_embedding=_vector(weights={ADDRESS_AXIS: 1.0})),
             provides=EmbeddingGateway,
         )
-        container.add_instance(rerank_gateway, provides=RerankGateway)
+        container.add_instance(reranker_gateway, provides=RerankerGateway)
 
         async with api_client_factory.create() as api_client:
             response = await api_client.get("/search", params={"q": "address proof"})
@@ -332,7 +332,7 @@ class TestSearchDocuments:
         assert [hit["score"] for hit in hits] == [0.85, 0.3]
         assert (
             f"{UTILITY_BILL_TITLE}\n\n{UTILITY_BILL_SUMMARY}\n\n{UTILITY_BILL_CONTENT}"
-            in rerank_gateway.received_passages
+            in reranker_gateway.received_passages
         )
 
     async def test_document_found_by_both_retrievers_ranks_higher(
@@ -365,7 +365,7 @@ class TestSearchDocuments:
             FakeEmbeddingGateway(query_embedding=_vector(weights={INVESTMENT_AXIS: 1.0})),
             provides=EmbeddingGateway,
         )
-        container.add_instance(FakeRerankGateway(), provides=RerankGateway)
+        container.add_instance(FakeRerankerGateway(), provides=RerankerGateway)
 
         async with api_client_factory.create() as api_client:
             response = await api_client.get("/search", params={"q": "dividend"})
@@ -385,20 +385,20 @@ class TestSearchDocuments:
     ) -> None:
         john = await _add_client(transaction_factory=transaction_factory)
         await _add_identity_documents(transaction_factory=transaction_factory, client=john)
-        rerank_gateway = FakeRerankGateway()  # The reranker gives every passage 0.
+        reranker_gateway = FakeRerankerGateway()  # The reranker gives every passage 0.
         container.add_instance(SearchSettings.model_construct())
         container.add_instance(
             FakeEmbeddingGateway(query_embedding=_vector(weights={OTHER_AXIS: 1.0})),
             provides=EmbeddingGateway,
         )
-        container.add_instance(rerank_gateway, provides=RerankGateway)
+        container.add_instance(reranker_gateway, provides=RerankerGateway)
 
         async with api_client_factory.create() as api_client:
             response = await api_client.get("/search", params={"q": "xqzv blorf"})
 
         assert response.status_code == status.HTTP_200_OK
         assert response.json() == []
-        assert len(rerank_gateway.received_passages) == 3  # noqa: PLR2004  The vector list.
+        assert len(reranker_gateway.received_passages) == 3  # noqa: PLR2004  The vector list.
 
     @pytest.mark.parametrize(
         ("min_rerank_score", "expected_titles"),
@@ -423,8 +423,8 @@ class TestSearchDocuments:
             provides=EmbeddingGateway,
         )
         container.add_instance(
-            FakeRerankGateway(scores_by_title={UTILITY_BILL_TITLE: 0.85, PASSPORT_TITLE: 0.3}),
-            provides=RerankGateway,
+            FakeRerankerGateway(scores_by_title={UTILITY_BILL_TITLE: 0.85, PASSPORT_TITLE: 0.3}),
+            provides=RerankerGateway,
         )
 
         async with api_client_factory.create() as api_client:
@@ -446,7 +446,7 @@ class TestSearchDocuments:
             FakeEmbeddingGateway(query_embedding=_vector(weights={ADDRESS_AXIS: 1.0})),
             provides=EmbeddingGateway,
         )
-        container.add_instance(FakeRerankGateway(timed_out=True), provides=RerankGateway)
+        container.add_instance(FakeRerankerGateway(timed_out=True), provides=RerankerGateway)
 
         async with api_client_factory.create() as api_client:
             response = await api_client.get("/search", params={"q": "address proof"})
@@ -490,8 +490,8 @@ class TestSearchDocuments:
             provides=EmbeddingGateway,
         )
         container.add_instance(
-            FakeRerankGateway(scores_by_title={UTILITY_BILL_TITLE: 0.85}),
-            provides=RerankGateway,
+            FakeRerankerGateway(scores_by_title={UTILITY_BILL_TITLE: 0.85}),
+            provides=RerankerGateway,
         )
 
         async with api_client_factory.create() as api_client:
@@ -541,7 +541,7 @@ class TestSearchDocuments:
             FakeEmbeddingGateway(query_embedding=_vector(weights={ADDRESS_AXIS: 1.0})),
             provides=EmbeddingGateway,
         )
-        container.add_instance(FakeRerankGateway(), provides=RerankGateway)
+        container.add_instance(FakeRerankerGateway(), provides=RerankerGateway)
 
         async with api_client_factory.create() as api_client:
             response = await api_client.get("/search", params={"q": "electricity"})
@@ -566,7 +566,7 @@ class TestSearchDocuments:
             SearchSettings.model_construct(vector_search_enabled=False, reranker_enabled=False),
         )
         container.add_instance(embedding_gateway, provides=EmbeddingGateway)
-        container.add_instance(FakeRerankGateway(), provides=RerankGateway)
+        container.add_instance(FakeRerankerGateway(), provides=RerankerGateway)
 
         async with api_client_factory.create() as api_client:
             response = await api_client.get("/search", params={"q": "address proof"})

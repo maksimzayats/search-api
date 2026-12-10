@@ -100,7 +100,7 @@ class TestPostgresClientRepositorySearch:
             await repository.add(client=jane, transaction=transaction)
 
         async with transaction_factory.begin() as transaction:
-            matches = await repository.search(
+            matches = await repository.search_by_trigram(
                 text="NevisWealth",
                 min_score=0.5,
                 limit=10,
@@ -130,7 +130,7 @@ class TestPostgresClientRepositorySearch:
             await repository.add(client=john, transaction=transaction)
 
         async with transaction_factory.begin() as transaction:
-            matches = await repository.search(
+            matches = await repository.search_by_trigram(
                 text=text,
                 min_score=0.5,
                 limit=10,
@@ -148,7 +148,7 @@ class TestPostgresClientRepositorySearch:
             await repository.add(client=_client(), transaction=transaction)
 
         async with transaction_factory.begin() as transaction:
-            matches = await repository.search(
+            matches = await repository.search_by_trigram(
                 text="xqzv blorf",
                 min_score=0.5,
                 limit=10,

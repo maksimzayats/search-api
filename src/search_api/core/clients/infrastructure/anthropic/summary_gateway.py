@@ -7,6 +7,7 @@ from diwire import AsyncProvider, Injected
 from search_api.core.clients.field_types import DocumentContent, DocumentSummary, DocumentTitle
 from search_api.core.clients.gateways.summary_gateway import SummaryGateway
 from search_api.core.clients.infrastructure.anthropic.anthropic_client import AnthropicClient
+from search_api.core.clients.infrastructure.anthropic.anthropic_settings import AnthropicSettings
 from search_api.core.clients.infrastructure.anthropic.summary_settings import SummarySettings
 
 logger = logging.getLogger(__name__)
@@ -38,6 +39,7 @@ class AnthropicSummaryGateway(SummaryGateway):
     """
 
     _settings: Injected[SummarySettings]
+    _anthropic_settings: Injected[AnthropicSettings]
     _client: Injected[AsyncProvider[AnthropicClient]]
 
     async def summarize(
@@ -47,7 +49,7 @@ class AnthropicSummaryGateway(SummaryGateway):
         content: DocumentContent,
     ) -> DocumentSummary:
         """Return 1-2 sentences: what the document is and what an advisor uses it for."""
-        if self._settings.api_key is None:
+        if self._anthropic_settings.api_key is None:
             return None
         client = await self._client()  # The same client every time; created on the first call.
         try:
