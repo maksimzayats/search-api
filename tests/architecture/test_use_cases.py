@@ -1,22 +1,17 @@
-import importlib
 import inspect
-import pkgutil
 import typing
 
 import pytest
 
-import search_api
 from search_api.foundation.result import Result
 from search_api.foundation.use_case import UseCase
+from tests._support.app_modules import app_modules, defined_classes
 
 USE_CASES = [
     cls
-    for info in pkgutil.walk_packages(search_api.__path__, prefix="search_api.")
-    for cls in vars(importlib.import_module(info.name)).values()
-    if inspect.isclass(cls)
-    and cls.__module__ == info.name
-    and issubclass(cls, UseCase)
-    and cls is not UseCase
+    for module in app_modules()
+    for cls in defined_classes(module=module)
+    if issubclass(cls, UseCase) and cls is not UseCase
 ]
 PUBLIC_METHODS = [
     (cls, name)

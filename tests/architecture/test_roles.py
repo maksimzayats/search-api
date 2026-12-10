@@ -1,25 +1,18 @@
-import importlib
-import inspect
-import pkgutil
-
 import pytest
 
-import search_api
+from tests._support.app_modules import app_modules, defined_classes
 
 FOUNDATION = "search_api.foundation"
 
 
 def _classes(*, foundation: bool) -> list[type]:
     """Return all classes defined in search_api, inside or outside the foundation package."""
-    classes: dict[str, type] = {}
-    for module_info in pkgutil.walk_packages(search_api.__path__, prefix="search_api."):
-        module = importlib.import_module(module_info.name)
-        for cls in vars(module).values():
-            if inspect.isclass(cls) and cls.__module__ == module.__name__:
-                in_foundation = cls.__module__.startswith(f"{FOUNDATION}.")
-                if in_foundation == foundation:
-                    classes[f"{cls.__module__}.{cls.__qualname__}"] = cls
-    return list(classes.values())
+    return [
+        cls
+        for module in app_modules()
+        for cls in defined_classes(module=module)
+        if module.__name__.startswith(f"{FOUNDATION}.") == foundation
+    ]
 
 
 ROLES = _classes(foundation=True)

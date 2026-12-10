@@ -34,6 +34,10 @@ In this project that means:
 Each rule has an architecture test in `tests/architecture/`. If a rule blocks you, discuss it
 before you change the test.
 
+- **Flat code** (ruff, `pyproject.toml`): at most 2 nested blocks, cyclomatic complexity 6,
+  10 local variables, and 25 statements per function. If a function hits a limit, split it
+  into private methods named after their steps (see `SearchUseCase.execute`). Only
+  `ioc/container.py` may have more statements: it is one flat list of registrations.
 - **Roles and suffixes** (`test_roles.py`): every class in `src/search_api` inherits exactly
   one role from `foundation/` and its name ends with that role's name:
   `CreateClientUseCase(UseCase)`, `ClientsController(Controller)`, `CreateClientResult(Result)`.

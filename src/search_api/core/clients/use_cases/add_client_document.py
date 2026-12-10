@@ -22,7 +22,7 @@ from search_api.core.clients.repositories.document_chunk_repository import (
 )
 from search_api.core.clients.repositories.document_repository import DocumentRepository
 from search_api.core.clients.services.chunking_service import ChunkingService
-from search_api.core.shared.field_types import EmbeddingText
+from search_api.core.shared.field_types import Embedding, EmbeddingText
 from search_api.core.shared.gateways.embedding_gateway import EmbeddingGateway
 from search_api.core.shared.transactions.transaction_factory import TransactionFactory
 from search_api.foundation.command import Command
@@ -99,20 +99,11 @@ class AddClientDocumentUseCase(UseCase):
             summary=summary,
             created_at=datetime.now(tz=UTC),
         )
-        chunks = [
-            DocumentChunkEntity(
-                id=uuid4(),
-                document_id=document.id,
-                client_id=document.client_id,
-                chunk_index=chunk_index,
-                content=chunk_content,
-                embedding=embedding,
-                embedding_model=self._embedding_gateway.model_name(),
-            )
-            for chunk_index, (chunk_content, embedding) in enumerate(
-                zip(chunk_contents, embeddings, strict=True),
-            )
-        ]
+        chunks = self._build_chunks(
+            document=document,
+            chunk_contents=chunk_contents,
+            embeddings=embeddings,
+        )
         async with self._transaction_factory.begin() as transaction:
             await self._document_repository.add(document=document, transaction=transaction)
             await self._document_chunk_repository.add_many(
@@ -121,6 +112,30 @@ class AddClientDocumentUseCase(UseCase):
             )
 
         return AddClientDocumentResult(document=DocumentDTO.from_entity(entity=document))
+
+    def _build_chunks(
+        self,
+        *,
+        document: DocumentEntity,
+        chunk_contents: list[ChunkContent],
+        embeddings: list[Embedding],
+    ) -> list[DocumentChunkEntity]:
+        """Return one chunk entity per chunk text and its embedding, in document order."""
+        embedding_model = self._embedding_gateway.model_name()
+        return [
+            DocumentChunkEntity(
+                id=uuid4(),
+                document_id=document.id,
+                client_id=document.client_id,
+                chunk_index=chunk_index,
+                content=chunk_content,
+                embedding=embedding,
+                embedding_model=embedding_model,
+            )
+            for chunk_index, (chunk_content, embedding) in enumerate(
+                zip(chunk_contents, embeddings, strict=True),
+            )
+        ]
 
     def _embedding_text(
         self,

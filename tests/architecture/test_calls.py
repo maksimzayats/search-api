@@ -1,18 +1,17 @@
 import ast
 import importlib
 import inspect
-import pkgutil
 from pathlib import Path
 from types import ModuleType
 
 import pytest
 
-import search_api
 from search_api.foundation.controller import Controller
 from search_api.foundation.gateway import Gateway
 from search_api.foundation.repository import Repository
 from search_api.foundation.service import Service
 from search_api.foundation.use_case import UseCase
+from tests._support.app_modules import app_modules
 
 FOUNDATION = "search_api.foundation"
 # Who calls whom: a module that defines a class of the key role must not import classes
@@ -39,11 +38,7 @@ REASONS: dict[type, str] = {
     ),
     Controller: "a controller calls only use cases, never a repository, gateway, or service",
 }
-MODULES = [
-    importlib.import_module(info.name)
-    for info in pkgutil.walk_packages(search_api.__path__, prefix="search_api.")
-    if not info.name.startswith(FOUNDATION)
-]
+MODULES = [module for module in app_modules() if not module.__name__.startswith(FOUNDATION)]
 
 
 def _role(*, cls: type) -> type | None:
@@ -90,14 +85,12 @@ class TestCalls:
 
     @pytest.mark.parametrize("module", CALLER_MODULE_CASES)
     def test_imports_follow_call_rules(self, module: ModuleType) -> None:
-        found: list[str] = []
-        for role in _defined_roles(module=module):
-            for imported, line in _imported_classes(module=module):
-                imported_role = _role(cls=imported)
-                if imported_role in FORBIDDEN_IMPORTS[role]:
-                    found.append(
-                        f"{module.__name__} ({role.__name__}) imports {imported.__name__} "
-                        f"({imported_role.__name__}) on line {line}: {REASONS[role]}",
-                    )
+        found = [
+            f"{module.__name__} ({role.__name__}) imports {imported.__name__} "
+            f"({imported_role.__name__}) on line {line}: {REASONS[role]}"
+            for role in _defined_roles(module=module)
+            for imported, line in _imported_classes(module=module)
+            if (imported_role := _role(cls=imported)) in FORBIDDEN_IMPORTS[role]
+        ]
 
         assert not found, "\n".join(found)

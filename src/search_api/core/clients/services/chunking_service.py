@@ -1,4 +1,5 @@
 import re
+import textwrap
 from dataclasses import dataclass
 
 from search_api.core.clients.field_types import ChunkContent, DocumentContent
@@ -37,72 +38,73 @@ class ChunkingService(Service):
 
     def split(self, *, text: DocumentContent) -> list[ChunkContent]:
         """Return the chunks of the text, in order. A blank text gives no chunks."""
-        pieces = self._pieces(text=text)
         chunks: list[ChunkContent] = []
         current: list[TextPieceDTO] = []
-        for piece in pieces:
-            if current and self._length(pieces=[*current, piece]) > CHUNK_MAX_CHARS:
+        for piece in self._split_into_pieces(text=text):
+            if current and not self._fits(pieces=[*current, piece], limit=CHUNK_MAX_CHARS):
                 chunks.append(self._join(pieces=current))
-                current = self._overlap(pieces=current)
-                if self._length(pieces=[*current, piece]) > CHUNK_MAX_CHARS:
-                    current = []
+                current = self._overlap(pieces=current, next_piece=piece)
             current.append(piece)
         if current:
             chunks.append(self._join(pieces=current))
         return chunks
 
-    def _pieces(self, *, text: str) -> list[TextPieceDTO]:
+    def _split_into_pieces(self, *, text: str) -> list[TextPieceDTO]:
         """Return the pieces of the text. Every piece has at most CHUNK_MAX_CHARS characters."""
         pieces: list[TextPieceDTO] = []
         for paragraph in PARAGRAPH_BORDER.split(text):
             normalized = WHITESPACE.sub(" ", paragraph).strip()
             if not normalized:
                 continue
-            parts = self._parts(paragraph=normalized)
-            pieces.append(TextPieceDTO(text=parts[0], starts_paragraph=True))
-            pieces += [TextPieceDTO(text=part, starts_paragraph=False) for part in parts[1:]]
+            segments = self._split_paragraph(paragraph=normalized)
+            pieces.append(TextPieceDTO(text=segments[0], starts_paragraph=True))
+            pieces += [
+                TextPieceDTO(text=segment, starts_paragraph=False) for segment in segments[1:]
+            ]
         return pieces
 
-    def _parts(self, *, paragraph: str) -> list[str]:
+    def _split_paragraph(self, *, paragraph: str) -> list[str]:
         """Return the paragraph whole if it is short enough, else its sentences."""
         if len(paragraph) <= CHUNK_MAX_CHARS:
             return [paragraph]
-        parts: list[str] = []
+        segments: list[str] = []
         for sentence in SENTENCE_BORDER.split(paragraph):
-            if len(sentence) <= CHUNK_MAX_CHARS:
-                parts.append(sentence)
-            else:
-                parts += self._split_long_sentence(sentence=sentence)
-        return parts
+            segments += self._split_long_sentence(sentence=sentence)
+        return segments
 
     def _split_long_sentence(self, *, sentence: str) -> list[str]:
-        """Split a sentence longer than CHUNK_MAX_CHARS at word borders, or at the limit."""
-        parts: list[str] = []
-        current = ""
-        for word in sentence.split(" "):
-            candidate = f"{current} {word}" if current else word
-            if len(candidate) <= CHUNK_MAX_CHARS:
-                current = candidate
-                continue
-            if current:
-                parts.append(current)
-            rest = word
-            while len(rest) > CHUNK_MAX_CHARS:
-                parts.append(rest[:CHUNK_MAX_CHARS])
-                rest = rest[CHUNK_MAX_CHARS:]
-            current = rest
-        if current:
-            parts.append(current)
-        return parts
+        """Return the sentence whole if it is short enough, else cut at word borders.
 
-    def _overlap(self, *, pieces: list[TextPieceDTO]) -> list[TextPieceDTO]:
-        """Return the last pieces that together fit into CHUNK_OVERLAP_CHARS."""
+        A word longer than CHUNK_MAX_CHARS is cut at the limit.
+        """
+        if len(sentence) <= CHUNK_MAX_CHARS:
+            return [sentence]
+        return textwrap.wrap(
+            sentence,
+            width=CHUNK_MAX_CHARS,
+            break_long_words=True,
+            break_on_hyphens=False,
+        )
+
+    def _overlap(
+        self,
+        *,
+        pieces: list[TextPieceDTO],
+        next_piece: TextPieceDTO,
+    ) -> list[TextPieceDTO]:
+        """Return the last pieces that the next chunk repeats.
+
+        They fit into CHUNK_OVERLAP_CHARS. If they leave no room for the next piece, the next
+        chunk repeats nothing.
+        """
         overlap: list[TextPieceDTO] = []
         for piece in reversed(pieces):
-            if self._length(pieces=[piece, *overlap]) > CHUNK_OVERLAP_CHARS:
+            if not self._fits(pieces=[piece, *overlap], limit=CHUNK_OVERLAP_CHARS):
                 break
             overlap.insert(0, piece)
-        return overlap
+        if self._fits(pieces=[*overlap, next_piece], limit=CHUNK_MAX_CHARS):
+            return overlap
+        return []
 
     def _join(self, *, pieces: list[TextPieceDTO]) -> ChunkContent:
         """Join pieces: paragraphs with a blank line, sentences with a space."""
@@ -112,6 +114,6 @@ class ChunkingService(Service):
             text += separator + piece.text
         return text
 
-    def _length(self, *, pieces: list[TextPieceDTO]) -> int:
-        """Return the length of the joined pieces."""
-        return len(self._join(pieces=pieces)) if pieces else 0
+    def _fits(self, *, pieces: list[TextPieceDTO], limit: int) -> bool:
+        """Return True if the joined pieces have at most `limit` characters."""
+        return not pieces or len(self._join(pieces=pieces)) <= limit

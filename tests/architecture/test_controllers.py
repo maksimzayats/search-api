@@ -1,7 +1,5 @@
 import ast
-import importlib
 import inspect
-import pkgutil
 from pathlib import Path
 from types import ModuleType
 
@@ -9,26 +7,20 @@ import pytest
 from fastapi import APIRouter
 from fastapi.routing import APIRoute
 
-import search_api
 from search_api.delivery.fastapi.factory import FastAPIFactory
 from search_api.foundation.controller import Controller
 from search_api.ioc.container import get_container
+from tests._support.app_modules import app_modules, defined_classes
 from tests._support.unstarted_app_lifespan import unstarted_app_lifespan
 
-MODULES = [
-    importlib.import_module(info.name)
-    for info in pkgutil.walk_packages(search_api.__path__, prefix="search_api.")
-]
+MODULES = app_modules()
 
 
 def _controllers(*, module: ModuleType) -> list[type[Controller[APIRouter]]]:
     return [
         cls
-        for cls in vars(module).values()
-        if inspect.isclass(cls)
-        and cls.__module__ == module.__name__
-        and issubclass(cls, Controller)
-        and cls is not Controller
+        for cls in defined_classes(module=module)
+        if issubclass(cls, Controller) and cls is not Controller
     ]
 
 

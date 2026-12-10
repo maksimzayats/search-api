@@ -46,6 +46,10 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["ALL"]
+# Two preview rules, named one by one: nested blocks and local variables.
+preview = true
+explicit-preview-rules = true
+extend-select = ["PLR1702", "PLR0914"]
 ignore = [
     "COM812", # Conflicts with the formatter.
     "D100",   # Missing docstring in a public module.
@@ -58,10 +62,19 @@ ignore = [
     "TC003",  # real imports.
 ]
 
+[tool.ruff.lint.pylint]
+max-nested-blocks = 2 # A loop or `if` inside a loop or `if`, no deeper.
+max-locals = 10
+max-statements = 25
+
+[tool.ruff.lint.mccabe]
+max-complexity = 6
+
 [tool.ruff.lint.per-file-ignores]
 "**/__init__.py" = ["D104"]
 "tests/**/*.py" = ["D101", "D102", "D103", "S101"]
-"migrations/**/*.py" = ["INP001"] # Alembic loads these files by path; they are not a package.
+"migrations/**/*.py" = ["INP001"]
+"src/search_api/ioc/container.py" = ["PLR0915"] # One flat list of registrations. # Alembic loads these files by path; they are not a package.
 
 [dependency-groups]
 dev = [

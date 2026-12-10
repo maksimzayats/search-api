@@ -49,19 +49,25 @@ MOCK_FIXTURES = {"monkeypatch", "mocker"}
 
 
 def _mock_imports(*, tree: ast.Module) -> list[str]:
-    found: list[str] = []
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Import):
-            found += [
-                f"import {alias.name} (line {node.lineno})"
-                for alias in node.names
-                if alias.name.startswith(MOCK_MODULES)
-            ]
-        elif isinstance(node, ast.ImportFrom) and node.module:
-            imports_mock = node.module == "unittest" and "mock" in {a.name for a in node.names}
-            if node.module.startswith(MOCK_MODULES) or imports_mock:
-                found.append(f"from {node.module} import ... (line {node.lineno})")
-    return found
+    plain_imports = [
+        f"import {alias.name} (line {node.lineno})"
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Import)
+        for alias in node.names
+        if alias.name.startswith(MOCK_MODULES)
+    ]
+    from_imports = [
+        f"from {node.module} import ... (line {node.lineno})"
+        for node in ast.walk(tree)
+        if isinstance(node, ast.ImportFrom) and node.module and _imports_mock(node=node)
+    ]
+    return plain_imports + from_imports
+
+
+def _imports_mock(*, node: ast.ImportFrom) -> bool:
+    module = node.module or ""
+    from_unittest = module == "unittest" and "mock" in {alias.name for alias in node.names}
+    return module.startswith(MOCK_MODULES) or from_unittest
 
 
 def _mock_fixtures(*, tree: ast.Module) -> list[str]:
@@ -82,19 +88,29 @@ def _patching(*, tree: ast.Module) -> list[str]:
         if isinstance(node, ast.Import | ast.ImportFrom)
         for alias in node.names
     }
-    found: list[str] = []
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Call) and ast.unparse(node.func) in {"setattr", "delattr"}:
-            found.append(f"{ast.unparse(node.func)}() (line {node.lineno})")
-        elif isinstance(node, ast.Assign | ast.AugAssign | ast.AnnAssign):
-            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
-            for target in targets:
-                root = target
-                while isinstance(root, ast.Attribute):
-                    root = root.value
-                if target is not root and isinstance(root, ast.Name) and root.id in imported_names:
-                    found.append(f"patching {ast.unparse(target)} (line {node.lineno})")
-    return found
+    attribute_calls = [
+        f"{ast.unparse(node.func)}() (line {node.lineno})"
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call) and ast.unparse(node.func) in {"setattr", "delattr"}
+    ]
+    attribute_assignments = [
+        f"patching {ast.unparse(target)} (line {node.lineno})"
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Assign | ast.AugAssign | ast.AnnAssign)
+        for target in (node.targets if isinstance(node, ast.Assign) else [node.target])
+        if isinstance(target, ast.Attribute)
+        and isinstance(root := _attribute_root(node=target), ast.Name)
+        and root.id in imported_names
+    ]
+    return attribute_calls + attribute_assignments
+
+
+def _attribute_root(*, node: ast.Attribute) -> ast.expr:
+    """Return `a` for `a.b.c`: the expression that the attribute chain starts from."""
+    root: ast.expr = node
+    while isinstance(root, ast.Attribute):
+        root = root.value
+    return root
 
 
 def _is_fixture(*, decorator: ast.expr) -> bool:

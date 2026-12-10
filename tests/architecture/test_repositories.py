@@ -1,22 +1,17 @@
-import importlib
 import inspect
-import pkgutil
 import typing
 
 import pytest
 
-import search_api
 from search_api.foundation.repository import Repository
 from search_api.foundation.transaction import Transaction
+from tests._support.app_modules import app_modules, defined_classes
 
 REPOSITORIES = [
     cls
-    for info in pkgutil.walk_packages(search_api.__path__, prefix="search_api.")
-    for cls in vars(importlib.import_module(info.name)).values()
-    if inspect.isclass(cls)
-    and cls.__module__ == info.name
-    and issubclass(cls, Repository)
-    and cls is not Repository
+    for module in app_modules()
+    for cls in defined_classes(module=module)
+    if issubclass(cls, Repository) and cls is not Repository
 ]
 PUBLIC_METHODS = [
     (cls, name)
