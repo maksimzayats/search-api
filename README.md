@@ -1,66 +1,52 @@
 # Search API
 
-A small REST API that lets a wealth advisor search across clients and their documents. It
-finds clients by name, email, or description, with typos allowed, and finds documents by their
-words or by their meaning. The task is in [TASK.md](TASK.md).
-
-Both examples from the task work:
+A small REST API that lets a wealth advisor search across clients and their documents. The
+task is in [TASK.md](TASK.md). Both of its examples work:
 
 - `NevisWealth` returns the client with the email `john.doe@neviswealth.com`.
-- `address proof` returns a document that says "utility bill", even though the document never
-  says "address proof".
+- `address proof` returns a document that says "utility bill" and never says "address proof".
 
-Stack: Python 3.14, FastAPI, PostgreSQL 18 with pgvector and pg_trgm, local models through
-fastembed (CPU), and Claude through the Anthropic API for optional document summaries.
+Stack: Python 3.14, FastAPI, PostgreSQL 18 with pgvector and pg_trgm, two local models through
+fastembed (CPU), and Claude through the Anthropic API for the document summaries.
 
 ## Quick start
 
-You need Docker. An Anthropic API key is optional: without it, documents get no summary, and
-meaning-based search is weaker.
+You need Docker and an Anthropic API key. Without the key the API still runs, but documents
+get no summary, and then `address proof` does not find the utility bill (see Known limits).
 
 ```sh
-cp .env.example .env        # then set ANTHROPIC_API_KEY=sk-ant-... (optional)
+cp .env.example .env        # then set ANTHROPIC_API_KEY=sk-ant-...
 docker compose up --build --wait
 ```
 
-`--wait` returns when the API is ready. On the first start the API downloads two local models
-(about 1.2 GB), so that start takes a few minutes. Later starts take about 15 seconds. To watch
-the start, run `docker compose logs -f api`.
-
-Swagger UI: <http://127.0.0.1:8000/docs>. Every field has a description and an example.
-
-Try the two examples from the task:
+The first start downloads the two local models (about 1.2 GB), so it takes a few minutes.
+`--wait` returns when the API is ready. Swagger UI: <http://127.0.0.1:8000/docs>.
 
 ```sh
 # 1. Create a client.
-curl -si -X POST http://127.0.0.1:8000/clients -H 'content-type: application/json' \
+curl -s -X POST http://127.0.0.1:8000/clients -H 'content-type: application/json' \
   -d '{"first_name": "John", "last_name": "Doe", "email": "john.doe@neviswealth.com"}'
-# HTTP/1.1 201 Created
-# location: /clients/2f492de4-c99f-4c31-a074-f0aca1b2a4d6
-# {"id": "2f492de4-...", "first_name": "John", "last_name": "Doe",
-#  "email": "john.doe@neviswealth.com", "social_links": []}
+# 201 {"first_name": "John", "last_name": "Doe", "email": "john.doe@neviswealth.com",
+#      "description": null, "social_links": [], "id": "c4666245-..."}
 
 # 2. Add a document to the client (use the id from step 1).
 curl -s -X POST http://127.0.0.1:8000/clients/<client id>/documents \
   -H 'content-type: application/json' \
   -d '{"title": "Scan 2026-11-03", "content": "Attached is the latest utility bill from Iberdrola for the flat at Calle de Serrano 41, Madrid. Electricity for October 2026, 96.15 EUR."}'
-# {"id": "...", "client_id": "...", "title": "Scan 2026-11-03", "content": "...",
-#  "summary": "This is an October 2026 electricity bill from Iberdrola ... An advisor can use
-#              it as proof of the client's residential address ...",
-#  "created_at": "2026-12-10T00:32:28.148799Z"}
+# 201 {"title": "Scan 2026-11-03", "content": "Attached is ...", "id": "9e401a7d-...",
+#      "client_id": "c4666245-...", "created_at": "2026-12-10T11:43:01.038348Z",
+#      "summary": "This is a utility bill from Iberdrola ... The advisor can use it as proof
+#                  of the client's residential address ..."}
 
 # 3. Search.
 curl -s 'http://127.0.0.1:8000/search?q=NevisWealth'
-# [{"type": "client", "score": 1.0, "matched_by": ["trigram"], "matched_field": "email",
-#   "client": {"id": "...", "first_name": "John", "last_name": "Doe",
-#              "email": "john.doe@neviswealth.com"},
-#   "document": null}]
+# [{"type": "client", "score": 1.0, "client": {...John Doe...}, "document": null}]
 
 curl -s 'http://127.0.0.1:8000/search?q=address%20proof'
-# [{"type": "document", "score": 0.365, "matched_by": ["vector"], "matched_field": null,
-#   "client": {...the owner of the document...},
-#   "document": {"id": "...", "title": "Scan 2026-11-03", "created_at": "...", "summary": "...",
-#                "snippet": "Attached is the latest utility bill from Iberdrola ..."}}]
+# [{"type": "document", "score": 0.48658917337674784, "client": {...John Doe, the owner...},
+#   "document": {"id": "9e401a7d-...", "title": "Scan 2026-11-03", "summary": "This is ...",
+#                "snippet": "Attached is the latest utility bill from Iberdrola ...",
+#                "created_at": "2026-12-10T11:43:01.038348Z"}}]
 
 curl -s 'http://127.0.0.1:8000/search?q=xyzzy%20qwerty'
 # []
@@ -72,114 +58,92 @@ To stop: `docker compose down`. The data and the models stay in Docker volumes.
 
 | Method and path | What it does | Status codes |
 |---|---|---|
-| `POST /clients` | Create a client | 201 with `Location`, 409 email already used (any letter case), 422 |
-| `GET /clients/{id}` | Read a client | 200, 404 |
-| `POST /clients/{id}/documents` | Add a document. If a key is set, Claude writes its `summary` | 201 with `Location`, 404 client, 422 |
-| `GET /clients/{id}/documents/{document_id}` | Read a document with its summary | 200, 404 |
-| `GET /search?q=...&limit=10` | Search clients and documents | 200, 422 |
+| `POST /clients` | Create a client | 201, 409 email already used (in any letter case), 422 |
+| `POST /clients/{id}/documents` | Add a document; Claude writes its `summary` | 201, 404 no such client, 422 |
+| `GET /search?q=...` | Search clients and documents | 200, 422 |
 
-422 means that the request does not match the schema: for example a bad email, an empty or
-blank `q`, blank document content, or a malformed ID. The request and response bodies of
-`/clients` and `/clients/{id}/documents` are the ones from TASK.md; the document response adds
-`summary`.
-
-`GET /search` returns one JSON array, best match first, at most `limit` hits (1 to 50). Each hit
-has these fields:
+The request and response bodies are the ones from TASK.md. `Document` has one more field,
+`summary`. `GET /search` returns one JSON array, best match first, with at most 10 clients
+and 10 documents. Every hit has the same four fields:
 
 | Field | Meaning |
 |---|---|
 | `type` | `client` or `document` |
-| `score` | Relevance from 0 to 1. Clients and documents use different scores (see below), so compare scores within one type |
-| `matched_by` | The retrievers that found the hit: `trigram`, `full_text`, `vector` |
-| `matched_field` | For clients: `name`, `email`, or `description`. Null for documents |
+| `score` | Relevance from 0 to 1. Clients and documents are scored in different ways, so compare scores within one type |
 | `client` | The matched client, or the owner of the matched document |
-| `document` | `id`, `title`, `created_at`, `summary`, and a `snippet` of the best part. Null for clients |
+| `document` | `id`, `title`, `summary`, `created_at`, and a `snippet` of the part that matched best. Null for a client hit |
 
 ## How it works
 
-**Adding a document.** The API splits the text into chunks of about 1200 characters, at
-paragraph and sentence borders, with a small overlap. It asks Claude (`claude-haiku-5-5`) for one
-or two sentences: what the document is and what an advisor can use it for, for example "usable
-as proof of address". Then it embeds "title + summary + chunk" for every chunk with the local
-model `BAAI/bge-small-en-v1.5`, and stores the document and its chunks in Postgres.
+**Adding a document.** Claude writes one or two sentences: what the document is and what an
+advisor can use it for, for example "usable as proof of address". The text is split into
+chunks of about 1200 characters. A local model (`bge-small-en-v1.5`) embeds "title + summary +
+chunk" for every chunk. Postgres stores the document and its chunks.
 
 **Searching.**
 
 1. **Clients:** pg_trgm `word_similarity` between the query and the name, the email, and the
-   description. The best field wins. `NevisWealth` matches `john.doe@neviswealth.com` at 1.0,
-   and the typo `NevisWelth` at 0.64. Clients under 0.5 are left out.
-2. **Documents, two retrievers:** Postgres full-text search on the chunk text, and pgvector
-   cosine similarity between the query embedding and the chunk embeddings.
-3. **Fusion:** reciprocal rank fusion (k = 60) merges the two lists per document, so a document
-   that both retrievers find ranks higher. The top 10 documents go on.
-4. **Reranking:** the local cross-encoder `BAAI/bge-reranker-base` scores each pair of query
-   and "title + summary + best chunk". Documents under 0.1 are dropped, so a nonsense query
-   returns `[]`.
-5. Clients and documents are merged, sorted by score, and cut at `limit`.
+   description. `NevisWealth` matches `john.doe@neviswealth.com` at 1.0, and the typo
+   `NevisWelth` at 0.64. Clients under 0.5 are not a match.
+2. **Documents, two retrievers:** Postgres full-text search finds chunks by their words, and
+   pgvector finds chunks by their meaning.
+3. **Fusion:** reciprocal rank fusion merges the two lists by rank, and the best chunk of each
+   document goes on.
+4. **Reranking:** a local cross-encoder (`bge-reranker-base`) reads the query together with
+   "title + summary + chunk" of the top 10 documents and scores each pair. Documents under
+   0.1 are dropped, so a nonsense query returns `[]`.
 
-The summary is what connects "address proof" to a utility bill: the bill does not say "proof
-of address", but its summary does, and both the embedding model and the reranker read the
-summary.
+The summary is what connects "address proof" to a utility bill. The bill does not say "proof
+of address", but its summary does, and both local models read the summary.
 
 ## Design choices
 
-- **Meaning is added once, when a document arrives, not on every search.** Claude reads each
-  document once and writes what it is for. Searches then need no LLM call: they are fast, cost
-  nothing per query, give the same answer every time, and work while the Anthropic API is
-  down. The trade-off: results depend on how the summary is worded.
-- **Hybrid retrieval.** Full-text search finds exact words such as names, numbers, and
-  "utility bill". Vector search finds meaning. Reciprocal rank fusion merges the two lists by
-  rank, so the two kinds of score never need to be compared.
-- **A reranker as the precision filter.** The cross-encoder reads the query and the passage
-  together, which is more accurate than comparing two embeddings, and its score can drop weak
-  matches. Four fastembed rerankers were compared on a small set of advisor documents.
-  `bge-reranker-base` was the only one that scored nonsense queries near 0 and real matches
-  clearly higher. The others were 4-5 times faster but could not separate the two with one
-  threshold.
-- **Trigram search for clients, not embeddings.** Names and emails carry little meaning for an
-  embedding, but they have typos and parts ("NevisWealth" inside an email).
-  `word_similarity` handles both.
-- **One database.** PostgreSQL with pgvector and pg_trgm holds the data, the full-text index,
-  the vectors, and the trigram search. There is no separate search engine to run and keep in
-  sync.
-- **Local models, loaded at startup.** Embeddings and reranking run on the CPU inside the API.
-  The API loads both models before it accepts requests, so no request waits for a download.
-- **It degrades instead of failing.** Without an API key, or if Claude fails, the document is
-  stored with `summary: null`. If the reranker takes longer than 15 seconds, documents keep the
-  fusion order. If the reranker model does not load, a fallback model loads.
-- **REST.** `201 Created` with a `Location` header that you can GET, `404` for a missing
-  client or document, `409` for a duplicate email, `422` for invalid input.
-- **Explicit code, checked by tests.** Every class has one role (use case, repository, gateway,
-  service, resource, controller, and so on) and a matching name suffix. Use cases reach storage
-  and models only through ports, and a dependency injection container wires every
-  implementation explicitly. Architecture tests check the layers, the import order between
-  modules, flat functions, the API documentation, and the test style. Tests run on a real
-  Postgres and replace only external systems (Claude and the models), never the database.
+- **Meaning is added once, when a document arrives.** A search needs no LLM call, so it costs
+  nothing per query and gives the same answer every time.
+- **Two retrievers, then a reranker.** Full-text search finds exact words such as names and
+  numbers. Vector search finds meaning. The reranker is slower but more accurate than both,
+  so it reads only their top 10 and makes the final cut.
+- **Trigram search for clients, not embeddings.** Names and emails carry little meaning, but
+  they have typos and parts, such as "NevisWealth" inside an email.
+- **One database.** Postgres holds the data, the full-text index, the vectors, and the
+  trigram search. There is no second system to run and keep in sync.
+- **Tests use a real Postgres** and replace only Claude and the two models with fakes.
 
 ## Known limits
 
-- Client search scores every client (no trigram index). This is fine for one advisor's book of
-  clients, not for millions of rows.
-- Full-text search covers the chunk text, not the title or the summary. Vector search and the
-  reranker do read the title and the summary.
-- At most 10 documents per search, and the models are English-only.
-- The reranker runs on the CPU: a search takes about 2-6 seconds, depending on the machine.
-- No authentication, no update or delete endpoints, no pagination.
+- **Without an API key there are no summaries, and "address proof" does not find the utility
+  bill.** In the tests, the reranker gives that pair 0.001 without the summary and 0.36 with
+  it.
+- Client search scores every client (no index). That is fine for one advisor's clients, not
+  for millions of rows.
+- The models are English-only, and the reranker runs on the CPU: a search takes a few seconds.
+- No authentication, no update or delete routes, no pagination.
 
-## Configuration
+## Code
 
-`.env.example` lists every setting with its default: the Anthropic key and model, the Postgres
-URL, the model cache folder, the reranker, and the `SEARCH_API_SEARCH_*` switches that turn
-each retriever and the reranker on or off and set the thresholds.
-
-## Development
+```text
+src/search_api/
+  __main__.py      builds the app
+  container.py     dependency injection: every component, registered by hand
+  settings.py      three environment variables
+  api.py           the three routes
+  schemas.py       request and response bodies
+  documents.py     adding a document: summary, chunks, embeddings
+  chunking.py      splits a text into chunks
+  search.py        the search steps above
+  repositories.py  all SQL
+  database.py      the three tables and the connection pool
+  summarizer.py    Claude
+  embedder.py      the embedding model
+  reranker.py      the cross-encoder
+migrations/        Alembic: one migration creates the tables
+tests/             pytest, on a Postgres testcontainer
+```
 
 ```sh
 uv sync
 uv run pytest && uv run ruff format --check . && uv run ruff check . && uv run mypy src tests
-uv run pytest -m slow    # also the tests with the real models (downloads about 1.2 GB)
+uv run pytest -m slow                      # the TASK.md examples with the real models
+docker compose up -d postgres migrate      # database only, then:
+uv run python -m search_api                # the API from the checkout
 ```
-
-Tests need a running Docker: they start a Postgres container. The code structure, dependency
-injection, test style, and migrations are in [docs/development.md](docs/development.md). The
-rules that the architecture tests enforce are in [AGENTS.md](AGENTS.md).
