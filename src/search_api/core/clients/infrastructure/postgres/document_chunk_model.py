@@ -1,3 +1,5 @@
+"""SQLAlchemy ORM model for the `document_chunks` table with GIN and pgvector HNSW indexes."""
+
 from uuid import UUID
 
 from pgvector.sqlalchemy import VECTOR
@@ -15,9 +17,17 @@ TEXT_SEARCH_CONFIG = "english"
 
 
 class DocumentChunkModel(PostgresModel):
-    """Row of the `document_chunks` table. Maps to DocumentChunkEntity.
+    """Row of the `document_chunks` table. Maps to `DocumentChunkEntity`.
 
-    `content_tsv` is a generated column: Postgres computes it from `content` on insert.
+    Two indexes serve hybrid document retrieval:
+    - GIN index on `content_tsv` (a persisted generated column computed from `content`)
+      powers full-text search.
+    - HNSW index (`vector_cosine_ops`) on `embedding` powers approximate nearest-neighbor
+      vector search.
+
+    Example:
+        Inserting `content="Electricity bill for 12 Baker Street."` lets Postgres generate
+        `content_tsv = '12':4 'baker':5 'bill':2 'electr':1 'street':6` automatically.
     """
 
     __tablename__ = "document_chunks"

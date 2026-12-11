@@ -1,3 +1,5 @@
+"""Postgres implementation of `DocumentChunkRepository` (full-text GIN + pgvector HNSW)."""
+
 from dataclasses import dataclass
 from uuid import UUID
 
@@ -20,7 +22,15 @@ from search_api.foundation.transaction import Transaction
 
 @dataclass(kw_only=True, slots=True)
 class PostgresDocumentChunkRepository(DocumentChunkRepository):
-    """Document chunk repository on the Postgres `document_chunks` table."""
+    """Document chunk repository on the Postgres `document_chunks` table.
+
+    Provides bulk chunk inserts plus the two document retrievers (`search_by_full_text` and
+    `search_by_vector`) whose ranked lists are merged by `RankFusionService`.
+
+    Example:
+        `search_by_full_text(text="utility bill", limit=20, transaction=tx)` -> top 20 chunks
+        matching `'util' | 'bill'`, ordered by `ts_rank_cd`.
+    """
 
     async def add_many(
         self,
@@ -28,7 +38,12 @@ class PostgresDocumentChunkRepository(DocumentChunkRepository):
         chunks: list[DocumentChunkEntity],
         transaction: Transaction,
     ) -> None:
-        """Store new chunks. Their document must exist, or be added in the same transaction."""
+        """Store new chunks. Their document must exist, or be added in the same transaction.
+
+        Example:
+            `add_many(chunks=[chunk_0, chunk_1], transaction=tx)` -> flushes both rows into
+            `document_chunks` immediately so FK/unique errors surface before commit.
+        """
         session = postgres_session(transaction=transaction)
         session.add_all([self._to_model(chunk=chunk) for chunk in chunks])
         await session.flush()  # Flush here, so a constraint violation fails here, not at commit.
@@ -42,12 +57,18 @@ class PostgresDocumentChunkRepository(DocumentChunkRepository):
     ) -> list[DocumentChunkMatchDTO]:
         """Return chunks that contain any word of the text (full-text search), best first.
 
-        `plainto_tsquery` stems the words, drops stop words, and joins them with AND
-        ("'address' & 'proof'"). Replacing " & " with " | " ORs them, so a chunk needs only
-        one word. `ts_rank_cd` ranks chunks with more and closer matches higher. The GIN
-        index on `content_tsv` serves the `@@` match.
+        `plainto_tsquery` stems words, drops stop words, and joins them with AND. Replacing
+        `" & "` with `" | "` ORs them so partial matches still qualify, while `ts_rank_cd`
+        ranks chunks that match more words closer together higher. The GIN index on
+        `content_tsv` serves the `@@` filter.
+
+        Example:
+            `text="address proof"` -> `plainto_tsquery` produces `'address' & 'proof'`,
+            rewritten to `'address' | 'proof'`; a chunk containing `"residential address"`
+            matches even without `"proof"`.
         """
         session = postgres_session(transaction=transaction)
+        # Cast config literal as regconfig so Postgres matches the generated column's GIN index.
         and_query = func.plainto_tsquery(literal(TEXT_SEARCH_CONFIG, REGCONFIG), text)
         or_query = cast(func.replace(cast(and_query, Text), " & ", " | "), TSQUERY)
         rank = type_coerce(func.ts_rank_cd(DocumentChunkModel.content_tsv, or_query), Float)
@@ -61,6 +82,7 @@ class PostgresDocumentChunkRepository(DocumentChunkRepository):
                 rank.label("score"),
             )
             .where(DocumentChunkModel.content_tsv.bool_op("@@")(or_query))
+            # Secondary sort by id breaks rank ties deterministically.
             .order_by(rank.desc(), DocumentChunkModel.id)
             .limit(limit)
         )
@@ -76,8 +98,13 @@ class PostgresDocumentChunkRepository(DocumentChunkRepository):
     ) -> list[DocumentChunkMatchDTO]:
         """Return the chunks whose embeddings are closest to the given one (cosine), best first.
 
-        Ordered by cosine distance only, so Postgres can use the HNSW index (another sort key
-        would turn it off). The score is the cosine similarity: 1 - distance.
+        Ordered by cosine distance only, so Postgres can use the HNSW index (adding a second
+        sort key would force a sequential scan). Returned score is cosine similarity:
+        `1 - distance`.
+
+        Example:
+            `embedding=embed_query("address proof")` against a chunk with cosine distance
+            `0.22` -> `DocumentChunkMatchDTO(..., score=0.78)`.
         """
         session = postgres_session(transaction=transaction)
         distance = DocumentChunkModel.embedding.cosine_distance(list(embedding))
@@ -100,7 +127,7 @@ class PostgresDocumentChunkRepository(DocumentChunkRepository):
     def _chunk_match_from_row(
         self, *, row: Row[UUID, UUID, UUID, int, str, float]
     ) -> DocumentChunkMatchDTO:
-        """Map a search row (all chunk columns but the embedding, plus a score) to a match."""
+        """Map a search row (all chunk columns except the 384-float embedding, plus score)."""
         return DocumentChunkMatchDTO(
             chunk_id=row.id,
             document_id=row.document_id,
@@ -111,6 +138,7 @@ class PostgresDocumentChunkRepository(DocumentChunkRepository):
         )
 
     def _to_model(self, *, chunk: DocumentChunkEntity) -> DocumentChunkModel:
+        """Convert `DocumentChunkEntity` to `DocumentChunkModel` (`embedding`: tuple -> list)."""
         return DocumentChunkModel(
             id=chunk.id,
             document_id=chunk.document_id,

@@ -1,3 +1,5 @@
+"""Lazy-created Anthropic async SDK client resource with managed connection teardown."""
+
 from dataclasses import dataclass, field
 from types import TracebackType
 
@@ -14,16 +16,21 @@ type AnthropicClient = AsyncAnthropic
 
 @dataclass(kw_only=True, slots=True)
 class AnthropicClientResource(Resource[AnthropicClient]):
-    """Creates the Anthropic client on first use, and closes it when the container closes.
+    """Create the Anthropic client on first use, and close it when the container closes.
 
-    AnthropicSummaryGateway asks for the client only when an API key is set.
+    `AnthropicSummaryGateway` asks for the client only when `ANTHROPIC_API_KEY` is set, so
+    running without a key never opens an HTTP pool or raises here.
+
+    Example:
+        First `await self._client()` with `ANTHROPIC_API_KEY=sk-ant-...` -> returns a shared
+        `AsyncAnthropic` client; `container.aclose()` closes its underlying `httpx` pool.
     """
 
     _settings: Injected[AnthropicSettings]
     _client: AnthropicClient | None = field(init=False, default=None)
 
     async def __aenter__(self) -> AnthropicClient:
-        """Create the client.
+        """Build the `AsyncAnthropic` client from settings.
 
         Raises:
             ValueError: If no API key is set.
@@ -45,6 +52,6 @@ class AnthropicClientResource(Resource[AnthropicClient]):
         exc_value: BaseException | None,
         traceback: TracebackType | None,
     ) -> None:
-        """Close the client and its connection pool."""
+        """Close the client and its HTTP connection pool."""
         if self._client is not None:
             await self._client.close()

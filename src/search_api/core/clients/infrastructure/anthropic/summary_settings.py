@@ -1,3 +1,5 @@
+"""Environment configuration selecting the Claude model used for document summaries."""
+
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -9,6 +11,10 @@ class SummarySettings(BaseSettings, Settings):
 
     The variables may also come from a `.env` file in the working directory. The Anthropic
     client has its own `AnthropicSettings`.
+
+    Example:
+        `SEARCH_API_SUMMARY_MODEL=claude-haiku-5-5` -> passed as `model=` to
+        `client.messages.create(...)`.
     """
 
     model_config = SettingsConfigDict(

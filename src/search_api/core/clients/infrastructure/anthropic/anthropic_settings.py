@@ -1,3 +1,5 @@
+"""Environment configuration for the Anthropic HTTP client (API key, timeout, retries)."""
+
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -9,6 +11,10 @@ class AnthropicSettings(BaseSettings, Settings):
 
     Read from `SEARCH_API_ANTHROPIC_*` variables, and the key from `ANTHROPIC_API_KEY`. Both may
     also come from a `.env` file in the working directory.
+
+    Example:
+        Unset `ANTHROPIC_API_KEY` -> `api_key=None` (documents are saved with `summary=None`).
+        `ANTHROPIC_API_KEY=sk-ant-... SEARCH_API_ANTHROPIC_TIMEOUT_SECONDS=10` -> 10 s timeout.
     """
 
     model_config = SettingsConfigDict(

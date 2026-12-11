@@ -1,3 +1,5 @@
+"""Postgres implementation of `ClientRepository` using SQLAlchemy and `pg_trgm`."""
+
 from dataclasses import dataclass
 
 from sqlalchemy import Float, func, select, type_coerce
@@ -23,10 +25,23 @@ from search_api.foundation.transaction import Transaction
 
 @dataclass(kw_only=True, slots=True)
 class PostgresClientRepository(ClientRepository):
-    """Client repository on the Postgres `clients` table."""
+    """Client repository on the Postgres `clients` table.
+
+    Maps between `ClientEntity` (core) and `ClientModel` (ORM) and translates unique-email
+    database errors into `ClientEmailAlreadyExistsError`.
+
+    Example:
+        `search_by_trigram(text="NevisWealth", min_score=0.5, limit=10, transaction=tx)` ->
+        `[ClientMatchDTO(client=john, matched_field=EMAIL, score=1.0)]`.
+    """
 
     async def add(self, *, client: ClientEntity, transaction: Transaction) -> ClientEntity:
         """Store a new client and return it.
+
+        Example:
+            Unique email `"john.doe@neviswealth.com"` -> inserts row and returns `client`.
+            Second client with `"JOHN.DOE@neviswealth.com"` -> catches `uq_clients_email_lower`
+            and raises `ClientEmailAlreadyExistsError`.
 
         Raises:
             ClientEmailAlreadyExistsError: If another client has the same email (any case).
@@ -43,7 +58,11 @@ class PostgresClientRepository(ClientRepository):
         return client
 
     async def get(self, *, client_id: ClientId, transaction: Transaction) -> ClientEntity | None:
-        """Return the client with the given ID, or None."""
+        """Return the client with the given ID, or None.
+
+        Example:
+            `get(client_id=john_id, transaction=tx)` -> `ClientEntity(first_name="John", ...)`.
+        """
         session = postgres_session(transaction=transaction)
         model = await session.get(ClientModel, client_id)
         if model is None:
@@ -56,7 +75,12 @@ class PostgresClientRepository(ClientRepository):
         client_ids: list[ClientId],
         transaction: Transaction,
     ) -> list[ClientEntity]:
-        """Return the clients with the given IDs, in any order. Unknown IDs are skipped."""
+        """Return the clients with the given IDs, in any order. Unknown IDs are skipped.
+
+        Example:
+            `get_many(client_ids=[], transaction=tx)` -> `[]` (no DB round-trip).
+            `get_many(client_ids=[john_id, unknown_id], transaction=tx)` -> `[john_entity]`.
+        """
         if not client_ids:
             return []
         session = postgres_session(transaction=transaction)
@@ -74,12 +98,18 @@ class PostgresClientRepository(ClientRepository):
     ) -> list[ClientMatchDTO]:
         """Return clients whose name, email, or description matches the text, best first.
 
-        Uses pg_trgm `word_similarity(query, field)`: the similarity between the query and
-        the most similar part of the field, from 0 to 1, case-insensitive. So "NevisWealth"
-        matches "john.doe@neviswealth.com" at 1.0 and the typo "NevisWelth" at 0.64.
-        No index: every client is scored. Enough for one advisor's book of clients.
+        Uses pg_trgm `word_similarity(query, field)`: similarity between the query and the
+        most similar contiguous word/substring of the field, from 0 to 1, case-insensitive.
+        No index is used (every client is scored), which is fast for an advisor's client book.
+
+        Example:
+            Query `"NevisWealth"` against John Doe (`john.doe@neviswealth.com`,
+            `"Retired engineer"`): `name_score=0.0`, `email_score=1.0`, `description_score=0.0`
+            -> `ClientMatchDTO(client=john, matched_field=EMAIL, score=1.0)`.
+            Typo `"NevisWelth"` -> `email_score=0.64` (>= `0.5`, still returned).
         """
         session = postgres_session(transaction=transaction)
+        # Concatenate first and last name so queries like "Jon Doe" match across the boundary.
         name_score = type_coerce(
             func.word_similarity(text, ClientModel.first_name + " " + ClientModel.last_name),
             Float,
@@ -87,6 +117,7 @@ class PostgresClientRepository(ClientRepository):
         email_score = type_coerce(func.word_similarity(text, ClientModel.email), Float).label(
             "email_score",
         )
+        # Coalesce NULL description to "" so GREATEST(...) does not drop rows or misbehave.
         description_score = type_coerce(
             func.word_similarity(text, func.coalesce(ClientModel.description, "")),
             Float,
@@ -95,6 +126,7 @@ class PostgresClientRepository(ClientRepository):
         statement = (
             select(ClientModel, name_score, email_score, description_score)
             .where(best_score >= min_score)
+            # Secondary sort by ClientModel.id keeps tie ordering deterministic across runs.
             .order_by(best_score.desc(), ClientModel.id)
             .limit(limit)
         )
@@ -117,7 +149,14 @@ class PostgresClientRepository(ClientRepository):
         email_score: float,
         description_score: float,
     ) -> ClientMatchDTO:
-        """Return the match with its best field. On a tie: name, then email, then description."""
+        """Pick the winning field and clamp the score to `[0.0, 1.0]`.
+
+        On a tie, priority is `NAME` > `EMAIL` > `DESCRIPTION` (Python's `max` keeps the first).
+
+        Example:
+            `name_score=0.8, email_score=0.8, description_score=0.1` ->
+            `ClientMatchDTO(client=..., matched_field=NAME, score=0.8)`.
+        """
         field_scores = [
             (ClientMatchedFieldEnum.NAME, name_score),
             (ClientMatchedFieldEnum.EMAIL, email_score),
@@ -127,10 +166,12 @@ class PostgresClientRepository(ClientRepository):
         return ClientMatchDTO(
             client=self._to_entity(model=model),
             matched_field=matched_field,
+            # Clamp float rounding drift (e.g. 1.0000001 from Postgres) into [0.0, 1.0].
             score=min(1.0, max(0.0, score)),
         )
 
     def _to_model(self, *, client: ClientEntity) -> ClientModel:
+        """Convert immutable `ClientEntity` to `ClientModel` (`social_links`: tuple -> list)."""
         return ClientModel(
             id=client.id,
             first_name=client.first_name,
@@ -141,6 +182,7 @@ class PostgresClientRepository(ClientRepository):
         )
 
     def _to_entity(self, *, model: ClientModel) -> ClientEntity:
+        """Convert ORM `ClientModel` to `ClientEntity` (`social_links`: list -> tuple)."""
         return ClientEntity(
             id=model.id,
             first_name=model.first_name,
