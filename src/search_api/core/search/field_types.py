@@ -1,4 +1,14 @@
-"""Typed fields of the search scope. See `core/clients/field_types.py` for the approach."""
+"""Typed fields of the search scope (limits, scores, snippets, reranker shapes).
+
+See `core/clients/field_types.py` for how Pydantic uses these aliases for validation and
+OpenAPI documentation.
+
+Example:
+    `SearchLimit` accepts integers 1..50 (`limit=10` -> valid, `limit=0` -> HTTP 422).
+    `SearchScore` holds a 0..1 score: trigram similarity for clients (`1.0` for exact word
+    match), or cross-encoder sigmoid score for documents (`0.25` for a utility bill on
+    `"address proof"`).
+"""
 
 from typing import Annotated
 

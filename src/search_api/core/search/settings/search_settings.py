@@ -1,3 +1,5 @@
+"""Environment configuration for search feature flags, retrieval limits, and score cutoffs."""
+
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -7,9 +9,12 @@ from search_api.foundation.settings import Settings
 class SearchSettings(BaseSettings, Settings):
     """Switches and thresholds of `GET /search`, read from `SEARCH_API_SEARCH_*` variables.
 
-    The variables may also come from a `.env` file in the working directory. Evals compare
-    search variants by registering other values:
-    `container.add_instance(SearchSettings(reranker_enabled=False))`.
+    The variables may also come from a `.env` file in the working directory. Evals and tests
+    compare search variants by overriding this instance in the DI container.
+
+    Example:
+        `container.add_instance(SearchSettings(reranker_enabled=False))` -> disables the
+        cross-encoder so documents return in RRF order with `normalized_rrf_score`.
     """
 
     model_config = SettingsConfigDict(

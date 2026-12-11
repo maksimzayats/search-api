@@ -1,3 +1,5 @@
+"""Environment configuration for the local cross-encoder reranker model and timeout."""
+
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -9,6 +11,10 @@ class RerankerSettings(BaseSettings, Settings):
 
     The variables may also come from a `.env` file in the working directory. The model files
     go to `SEARCH_API_FASTEMBED_CACHE_DIR`, like the embedding model.
+
+    Example:
+        `SEARCH_API_RERANKER_TIMEOUT_SECONDS=5` -> if CPU reranking takes longer than 5 s,
+        `FastembedRerankerGateway.rerank` returns `None` and documents keep RRF order.
     """
 
     model_config = SettingsConfigDict(

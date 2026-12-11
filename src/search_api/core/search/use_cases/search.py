@@ -1,3 +1,5 @@
+"""Hybrid search use case combining client trigram search with FTS, vector, RRF, and rerank."""
+
 from dataclasses import dataclass
 
 from diwire import Injected
@@ -42,14 +44,23 @@ SNIPPET_MAX_LENGTH = 300
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class SearchQuery(Query):
-    """Input for a search across clients and documents."""
+    """Input for a search across clients and documents.
+
+    Example:
+        `SearchQuery(text="address proof", limit=10)`.
+    """
 
     text: SearchText
     limit: SearchLimit = 10
 
 
 class SearchResult(Result):
-    """Output of a search: the hits, best match first."""
+    """Output of a search: mixed client and document hits, highest score first.
+
+    Example:
+        `SearchResult(hits=[SearchHitDTO(type=DOCUMENT, score=0.365, ...)])` or
+        `SearchResult(hits=[])` for a nonsense query.
+    """
 
     hits: list[SearchHitDTO]
 
@@ -58,15 +69,19 @@ class SearchResult(Result):
 class SearchUseCase(UseCase):
     """Search clients and documents, and return one list sorted by score.
 
-    Steps:
+    Pipeline:
     1. Embed the query (outside any transaction).
     2. In one read transaction: find clients by trigram similarity, find document chunks by
        full-text search and by embedding, fuse the two chunk lists into document candidates
        (RRF, best chunk per document), and load the candidates and their owners.
-    3. Rerank the candidates with the cross-encoder (outside the transaction) and drop the
-       ones below `min_rerank_score`. If the reranker is off or times out, the candidates
-       keep their RRF order and score.
-    4. Merge clients and documents, sort by score, and cut at the limit.
+    3. Rerank the candidates with the cross-encoder (outside the transaction) and drop any
+       below `min_rerank_score`. If the reranker is off or times out, keep RRF order/score.
+    4. Merge clients and documents, sort by score descending, and slice to `query.limit`.
+
+    Example:
+        `SearchQuery(text="NevisWealth")` -> `[Client hit: john.doe@neviswealth.com (1.0)]`.
+        `SearchQuery(text="address proof")` -> `[Document hit: Iberdrola utility bill (0.365)]`.
+        `SearchQuery(text="xyzzy qwerty")` -> `[]` (dropped by `min_rerank_score=0.1`).
     """
 
     _settings: Injected[SearchSettings]
@@ -80,7 +95,13 @@ class SearchUseCase(UseCase):
     _document_passage_service: Injected[DocumentPassageService]
 
     async def execute(self, *, query: SearchQuery) -> SearchResult:
-        """Return the search hits for the query, best first."""
+        """Run the full hybrid search pipeline and return at most `query.limit` hits.
+
+        Example:
+            `execute(query=SearchQuery(text="address proof", limit=5))` ->
+            `SearchResult(hits=[SearchHitDTO(type=DOCUMENT, score=0.365, ...)])`.
+        """
+        # Embedding runs before the DB transaction so CPU inference never holds a connection.
         query_embedding = await self._embed_query(text=query.text)
 
         async with self._transaction_factory.begin() as transaction:
@@ -92,6 +113,7 @@ class SearchUseCase(UseCase):
             )
 
         client_hits = [self._client_hit(match=match) for match in client_matches]
+        # Reranking also runs outside the DB transaction (can take 2-6 s on CPU).
         document_hits = await self._rank_document_hits(text=query.text, candidates=candidates)
         # sorted() is stable: on equal scores, clients stay before documents, and documents
         # keep their fusion order.
@@ -99,7 +121,11 @@ class SearchUseCase(UseCase):
         return SearchResult(hits=hits[: query.limit])
 
     async def _embed_query(self, *, text: SearchText) -> Embedding | None:
-        """Return the query embedding, or None if vector search is off."""
+        """Return the 384-float query embedding, or None when vector search is disabled.
+
+        Example:
+            `vector_search_enabled=False` -> `None` (skips loading/running the embedding model).
+        """
         if not self._settings.vector_search_enabled:
             return None
         return await self._embedding_gateway.embed_query(text=text)
@@ -110,7 +136,11 @@ class SearchUseCase(UseCase):
         query: SearchQuery,
         transaction: Transaction,
     ) -> list[ClientMatchDTO]:
-        """Return the clients that match the query, or [] if client search is off."""
+        """Return clients scoring at least `min_client_score`, or `[]` if client search is off.
+
+        Example:
+            `query.text="NevisWelth"` -> `[ClientMatchDTO(client=john, score=0.64, ...)]`.
+        """
         if not self._settings.client_search_enabled:
             return []
         return await self._client_repository.search_by_trigram(
@@ -127,10 +157,14 @@ class SearchUseCase(UseCase):
         query_embedding: Embedding | None,
         transaction: Transaction,
     ) -> list[DocumentCandidateDTO]:
-        """Return the fused document candidates with their documents and owners, best first.
+        """Retrieve chunks, fuse into top documents via RRF, and hydrate documents + owners.
 
-        A candidate whose document or owner is gone (deleted after the chunk query) is left
-        out, so one missing row does not fail the whole search.
+        A candidate whose document or owner disappears concurrently after the chunk query is
+        skipped, so one deleted row never fails the whole search.
+
+        Example:
+            20 full-text chunks + 20 vector chunks -> fused to top 10 `FusedDocumentDTO`s ->
+            hydrated into up to 10 `DocumentCandidateDTO`s with full `DocumentEntity` + owner.
         """
         ranked_lists = await self._retrieve_chunks(
             text=text,
@@ -170,7 +204,11 @@ class SearchUseCase(UseCase):
         query_embedding: Embedding | None,
         transaction: Transaction,
     ) -> RankedChunkLists:
-        """Return the ranked chunk list of every active document retriever."""
+        """Query each active document retriever and return its ranked chunk list.
+
+        Example:
+            With both retrievers enabled -> `{FULL_TEXT: [...up to 20], VECTOR: [...up to 20]}`.
+        """
         ranked_lists: RankedChunkLists = {}
         if self._settings.full_text_search_enabled:
             full_text_chunks = await self._document_chunk_repository.search_by_full_text(
@@ -194,11 +232,13 @@ class SearchUseCase(UseCase):
         text: SearchText,
         candidates: list[DocumentCandidateDTO],
     ) -> list[SearchHitDTO]:
-        """Return the document hits to show, with their final scores.
+        """Score candidates with the reranker and drop weak matches, or fall back to RRF.
 
-        With reranker scores: drop candidates below `min_rerank_score`; the score is the
-        reranker score. Without them (reranker off or timed out): keep all candidates with
-        the normalized RRF score.
+        Example:
+            Candidates `[utility_bill, passport]` with rerank scores `[0.25, 0.008]` and
+            `min_rerank_score=0.1` -> returns `[SearchHitDTO(score=0.25, ...)]` (passport
+            dropped). If reranker returns `None` (off or timed out) -> returns both with
+            `normalized_rrf_score`.
         """
         rerank_scores = await self._rerank(text=text, candidates=candidates)
         if rerank_scores is None:
@@ -220,7 +260,11 @@ class SearchUseCase(UseCase):
         text: SearchText,
         candidates: list[DocumentCandidateDTO],
     ) -> list[RerankScore] | None:
-        """Return one reranker score per candidate, or None if the reranker is off or late."""
+        """Build `title + summary + best_chunk` passages and score them via `RerankerGateway`.
+
+        Returns `None` when `reranker_enabled` is False, `candidates` is empty, or the
+        reranker times out.
+        """
         if not self._settings.reranker_enabled or not candidates:
             return None
         return await self._reranker_gateway.rerank(
@@ -236,6 +280,7 @@ class SearchUseCase(UseCase):
         )
 
     def _client_hit(self, *, match: ClientMatchDTO) -> SearchHitDTO:
+        """Wrap a `ClientMatchDTO` into a `SearchHitDTO` with `type=CLIENT, document=None`."""
         return SearchHitDTO(
             type=SearchHitTypeEnum.CLIENT,
             score=match.score,
@@ -251,6 +296,7 @@ class SearchUseCase(UseCase):
         candidate: DocumentCandidateDTO,
         score: SearchScore,
     ) -> SearchHitDTO:
+        """Wrap a `DocumentCandidateDTO` and final score into a `SearchHitDTO`."""
         return SearchHitDTO(
             type=SearchHitTypeEnum.DOCUMENT,
             score=score,
@@ -267,7 +313,12 @@ class SearchUseCase(UseCase):
         )
 
     def _snippet(self, *, chunk: ChunkContent) -> Snippet:
-        """Return the start of the chunk, cut at the last space before the maximum length."""
+        r"""Return a single-line preview of `chunk`, cut at the last space before 300 chars.
+
+        Example:
+            `"Bill\n\n  96.15 EUR."` -> `"Bill 96.15 EUR."`.
+            A 500-char chunk -> first <=300 chars ending on a whole word plus `"..."`.
+        """
         text = " ".join(chunk.split())  # One line: no newlines or repeated spaces.
         if len(text) <= SNIPPET_MAX_LENGTH:
             return text

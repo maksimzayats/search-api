@@ -1,3 +1,5 @@
+"""Pure Reciprocal Rank Fusion (RRF) service merging full-text and vector chunk lists."""
+
 from collections import defaultdict
 from dataclasses import dataclass
 
@@ -16,13 +18,16 @@ type RankedChunkLists = dict[SearchRetrieverEnum, list[DocumentChunkMatchDTO]]
 class RankFusionService(Service):
     """Merge ranked chunk lists of several retrievers into one document list (RRF).
 
-    Reciprocal rank fusion: a document gets 1 / (k + rank) from every list that contains it,
-    where rank is the position of the document in that list (1 = best). Its chunks count
-    once per list, at the rank of its best chunk. A document that two retrievers find gets
-    two terms, so it ranks above a document that only one retriever finds at the same rank.
+    Reciprocal rank fusion avoids comparing incompatible raw scores (`ts_rank_cd` vs cosine
+    similarity). Each document gets `1 / (k + rank)` from every list that contains it, where
+    `rank` is the 1-based position of that document's best chunk in that list. A document
+    found by both retrievers gets two terms and outranks single-list winners. Pure: no I/O.
 
-    The best chunk of a document is its chunk with the highest chunk-level RRF score (same
-    formula, per chunk). On a tie the chunk seen first wins. Pure: no I/O.
+    Example (with `k=60`):
+        Full-text finds `[doc_A, doc_B]`; vector finds `[doc_B, doc_C]`.
+        - `doc_B`: `1/62 + 1/61 = 0.0325` (`matched_by=(FULL_TEXT, VECTOR)`) -> #1
+        - `doc_A`: `1/61 = 0.0164` (`matched_by=(FULL_TEXT,)`) -> #2
+        - `doc_C`: `1/62 = 0.0161` (`matched_by=(VECTOR,)`) -> #3
     """
 
     def fuse(
@@ -32,15 +37,22 @@ class RankFusionService(Service):
         k: int,
         limit: int,
     ) -> list[FusedDocumentDTO]:
-        """Return at most `limit` documents, best first.
+        """Return at most `limit` fused documents, best first.
 
         `ranked_lists` maps each active retriever to its chunks, best first. An active
-        retriever with an empty list still counts for the score normalization.
+        retriever with an empty list still counts toward `max_score` so `normalized_rrf_score`
+        reflects partial retriever agreement.
+
+        Example:
+            2 active retrievers (`k=60`): a document at rank 1 in both gets
+            `rrf_score = 2/61`, `normalized_rrf_score = 1.0`. Rank 1 in only one retriever
+            gets `rrf_score = 1/61`, `normalized_rrf_score = 0.5`.
         """
         document_scores: dict[DocumentId, RrfScore] = defaultdict(float)
         matched_by: dict[DocumentId, list[SearchRetrieverEnum]] = defaultdict(list)
         for retriever, ranked_chunks in ranked_lists.items():
             # dict.fromkeys keeps the first chunk of each document: its best chunk in the list.
+            # This prevents a long document with many matching chunks from dominating one list.
             ranked_document_ids = dict.fromkeys(chunk.document_id for chunk in ranked_chunks)
             for rank, document_id in enumerate(ranked_document_ids, start=1):
                 document_scores[document_id] += self._reciprocal_rank(k=k, rank=rank)
@@ -69,7 +81,13 @@ class RankFusionService(Service):
         ranked_lists: RankedChunkLists,
         k: int,
     ) -> dict[DocumentId, DocumentChunkMatchDTO]:
-        """Return the chunk with the highest chunk-level RRF score of every document."""
+        """Pick one winning chunk per document using chunk-level RRF, for snippets and reranking.
+
+        Example:
+            If `doc_A` has `chunk_0` at full-text rank 2 and vector rank 1, while `chunk_1`
+            only appears at full-text rank 1, `chunk_0` wins (`1/62 + 1/61 > 1/61`). On a
+            tie, the chunk seen first wins.
+        """
         chunks: dict[DocumentChunkId, DocumentChunkMatchDTO] = {}
         chunk_scores: dict[DocumentChunkId, RrfScore] = defaultdict(float)
         for ranked_chunks in ranked_lists.values():
@@ -85,5 +103,5 @@ class RankFusionService(Service):
         return best_chunks
 
     def _reciprocal_rank(self, *, k: int, rank: int) -> RrfScore:
-        """Return the RRF term of one list for an item at `rank` (1 = best)."""
+        """Return `1 / (k + rank)` for a 1-based position (`k=60, rank=1` -> `0.01639`)."""
         return 1 / (k + rank)

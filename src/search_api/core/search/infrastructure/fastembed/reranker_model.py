@@ -1,3 +1,5 @@
+"""Lazy-loaded resource for the local fastembed cross-encoder reranker with fallback."""
+
 import asyncio
 import logging
 from dataclasses import dataclass
@@ -19,17 +21,21 @@ type FastembedRerankerModel = TextCrossEncoder
 
 @dataclass(kw_only=True, slots=True)
 class FastembedRerankerModelResource(Resource[FastembedRerankerModel]):
-    """Loads the reranker once, on first use. If it fails to load, loads the fallback model.
+    """Load the reranker once, on first use; fall back to a secondary model if loading fails.
 
-    The first load downloads the model files (about 1 GB for bge-reranker-base). Loading reads
-    them from disk: blocking work, so it runs in a thread.
+    The first load downloads the model files (about 1 GB for `BAAI/bge-reranker-base`).
+    Loading reads them from disk: blocking work, so it runs in a worker thread.
+
+    Example:
+        If `BAAI/bge-reranker-base` fails to download or load, logs a warning and loads
+        `BAAI/bge-reranker-v2-m3-int8` instead.
     """
 
     _reranker_settings: Injected[RerankerSettings]
     _fastembed_settings: Injected[FastembedSettings]
 
     async def __aenter__(self) -> FastembedRerankerModel:
-        """Load the model, or the fallback model if the model fails to load.
+        """Load the configured model, or the fallback model if primary loading raises.
 
         Raises:
             Exception: The load error of the model if no fallback model is set, or the load
@@ -58,10 +64,10 @@ class FastembedRerankerModelResource(Resource[FastembedRerankerModel]):
         exc_value: BaseException | None,
         traceback: TracebackType | None,
     ) -> None:
-        """Nothing to close: the model holds only memory, freed with the container."""
+        """Release nothing explicitly: the model holds only RAM, freed with the container."""
 
     async def _load(self, *, model_name: str) -> FastembedRerankerModel:
-        """Load one model in a worker thread."""
+        """Load one cross-encoder model in a worker thread using shared cache/thread settings."""
         return await asyncio.to_thread(
             TextCrossEncoder,
             model_name=model_name,

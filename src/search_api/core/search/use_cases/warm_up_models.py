@@ -1,3 +1,5 @@
+"""Startup use case that preloads local embedding and reranker models before HTTP traffic."""
+
 from dataclasses import dataclass
 
 from diwire import Injected
@@ -11,7 +13,11 @@ from search_api.foundation.use_case import UseCase
 
 
 class WarmUpModelsResult(Result):
-    """Output of loading the local models: which models are loaded now."""
+    """Output of loading the local models: which models are loaded now.
+
+    Example:
+        `WarmUpModelsResult(embedding_model="BAAI/bge-small-en-v1.5", reranker_loaded=True)`.
+    """
 
     embedding_model: EmbeddingModelName
     reranker_loaded: bool
@@ -21,9 +27,13 @@ class WarmUpModelsResult(Result):
 class WarmUpModelsUseCase(UseCase):
     """Load the embedding model and the reranker, so that no request waits for them.
 
-    The app runs this at startup. On the first run, loading also downloads the models (about
-    1.2 GB). The reranker loads only if the search uses it (`reranker_enabled`). The use case
-    has no input, so it takes no command.
+    Called from the FastAPI `lifespan` at startup. On the first run, loading also downloads
+    the models (about 1.2 GB). The reranker loads only when `reranker_enabled` is True.
+    The use case has no input, so it takes no command.
+
+    Example:
+        With default settings -> downloads/loads `BAAI/bge-small-en-v1.5` and
+        `BAAI/bge-reranker-base`, returning `WarmUpModelsResult(..., reranker_loaded=True)`.
     """
 
     _settings: Injected[SearchSettings]
@@ -31,7 +41,13 @@ class WarmUpModelsUseCase(UseCase):
     _reranker_gateway: Injected[RerankerGateway]
 
     async def execute(self) -> WarmUpModelsResult:
-        """Load the models and return which ones are loaded."""
+        """Load the enabled local models and report what was loaded.
+
+        Example:
+            `reranker_enabled=False` -> loads only the embedding model and returns
+            `WarmUpModelsResult(embedding_model="BAAI/bge-small-en-v1.5",
+            reranker_loaded=False)`.
+        """
         await self._embedding_gateway.warm_up()
         if self._settings.reranker_enabled:
             await self._reranker_gateway.warm_up()

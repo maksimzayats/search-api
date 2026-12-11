@@ -1,3 +1,5 @@
+"""Port for cross-encoder reranking of document passages against a search query."""
+
 from abc import abstractmethod
 
 from search_api.core.search.field_types import RerankScore, RerankText
@@ -8,7 +10,13 @@ from search_api.foundation.gateway import Gateway
 class RerankerGateway(Gateway):
     """Port to a reranker (cross-encoder) that scores passages against a query.
 
-    Never call it inside a transaction.
+    Never call it inside a transaction. Unlike bi-encoder embeddings, a cross-encoder reads
+    the query and each passage jointly, making it accurate enough to filter out weak or
+    nonsense matches with one score threshold (`min_rerank_score`).
+
+    Example:
+        `rerank(query="address proof", passages=[utility_bill_passage, passport_passage])` ->
+        `[0.25, 0.008]`.
     """
 
     __slots__ = ()
@@ -26,6 +34,10 @@ class RerankerGateway(Gateway):
     ) -> list[RerankScore] | None:
         """Return one score from 0 to 1 per passage, in the same order.
 
-        Return None if the reranker does not answer in time. The caller then keeps its own
+        Return `None` if the reranker does not answer in time. The caller then keeps its own
         order. Never raise for a timeout.
+
+        Example:
+            `query="xyzzy qwerty"`, `passages=[utility_bill_passage]` -> `[0.0001]` (dropped
+            by `min_rerank_score=0.1`). On timeout -> `None`.
         """

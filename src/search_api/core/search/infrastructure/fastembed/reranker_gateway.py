@@ -1,3 +1,5 @@
+"""Local CPU implementation of `RerankerGateway` backed by a fastembed cross-encoder."""
+
 import asyncio
 import logging
 import math
@@ -16,10 +18,14 @@ logger = logging.getLogger(__name__)
 
 @dataclass(kw_only=True, slots=True)
 class FastembedRerankerGateway(RerankerGateway):
-    """Scores from a local cross-encoder (BAAI/bge-reranker-base), run on the CPU.
+    """Scores from a local cross-encoder (`BAAI/bge-reranker-base`), run on the CPU.
 
     The model computes in a worker thread, so requests do not block the event loop. The
-    model returns logits; the score is sigmoid(logit), from 0 to 1.
+    model outputs raw logits in `(-inf, +inf)`; `_sigmoid` maps each logit to `(0, 1)`.
+
+    Example:
+        `rerank(query="address proof", passages=[bill_passage, passport_passage])` ->
+        raw logits `[-1.10, -4.82]` -> `[0.25, 0.008]`.
     """
 
     _settings: Injected[RerankerSettings]
@@ -35,7 +41,14 @@ class FastembedRerankerGateway(RerankerGateway):
         query: SearchText,
         passages: list[RerankText],
     ) -> list[RerankScore] | None:
-        """Return one score from 0 to 1 per passage, or None after the timeout."""
+        """Return one score from 0 to 1 per passage, or None after the timeout.
+
+        Example:
+            `passages=[]` -> `[]` (does not load the model).
+            2 passages finishing in 1.8 s (< 15 s timeout) -> `[0.25, 0.008]`.
+            Inference exceeding `timeout_seconds` -> logs a warning and returns `None` so
+            `SearchUseCase` falls back to RRF order.
+        """
         if not passages:
             return []
         model = await self._model()  # The same model every time; loaded on the first call.
@@ -62,11 +75,18 @@ class FastembedRerankerGateway(RerankerGateway):
         query: SearchText,
         passages: list[RerankText],
     ) -> list[float]:
-        """Run the model (blocking) and return one logit per passage."""
+        """Run the blocking cross-encoder and return one raw logit per passage."""
         return [float(logit) for logit in model.rerank(query=query, documents=passages)]
 
     def _sigmoid(self, *, logit: float) -> RerankScore:
-        """Map a logit to 0..1. Written to avoid overflow for very negative logits."""
+        """Map an unbounded logit to `(0, 1)` without floating-point overflow.
+
+        Splitting on `logit >= 0` avoids `OverflowError` from `math.exp(-logit)` when a
+        nonsense query produces a very negative logit.
+
+        Example:
+            `logit=0.0` -> `0.5`, `logit=-1.10` -> `0.25`, `logit=-9.0` -> `0.00012`.
+        """
         if logit >= 0:
             return 1 / (1 + math.exp(-logit))
         exp = math.exp(logit)
