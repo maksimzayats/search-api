@@ -1,3 +1,5 @@
+"""Factory that builds the `FastAPI` application, attaches routes, and cleans OpenAPI names."""
+
 from collections.abc import Callable
 from contextlib import AbstractAsyncContextManager
 from dataclasses import dataclass
@@ -30,13 +32,24 @@ type Lifespan = Callable[[FastAPI], AbstractAsyncContextManager[None]]
 
 @dataclass(kw_only=True, slots=True)
 class FastAPIFactory(Factory):
-    """Build the FastAPI app and register all controllers."""
+    """Build the FastAPI app, register all controllers, and publish TASK.md schema names.
+
+    Example:
+        `factory.create(lifespan=lifespan)` -> `FastAPI` instance serving `/clients`,
+        `/clients/{id}/documents`, `/search`, and `/openapi.json` where
+        `ClientResponseSchema` is published as `Client` and `DocumentResponseSchema` as
+        `Document`.
+    """
 
     _clients_controller: Injected[ClientsController]
     _search_controller: Injected[SearchController]
 
     def create(self, *, lifespan: Lifespan) -> FastAPI:
-        """Return a new FastAPI app that runs `lifespan` at startup and shutdown."""
+        """Return a new FastAPI app that runs `lifespan` at startup and shutdown.
+
+        Rewrites `app.openapi_schema` once at build time so every `$ref` points to the
+        TASK.md names (`Client`, `Document`) instead of internal `*ResponseSchema` names.
+        """
         app = FastAPI(title="Search API", version="0.1.0", redoc_url=None, lifespan=lifespan)
 
         clients_router = APIRouter(tags=["clients"])
@@ -57,7 +70,12 @@ class FastAPIFactory(Factory):
         return app
 
     def _rename_refs(self, *, node: OpenApiNode) -> OpenApiNode:
-        """Return the node with every `$ref` to a renamed component updated, at any depth."""
+        """Recursively rewrite `$ref` strings inside an OpenAPI dict/list tree.
+
+        Example:
+            `{"$ref": "#/components/schemas/ClientResponseSchema"}` ->
+            `{"$ref": "#/components/schemas/Client"}`.
+        """
         if isinstance(node, list):
             return [self._rename_refs(node=element) for element in node]
         if not isinstance(node, dict):
@@ -70,11 +88,15 @@ class FastAPIFactory(Factory):
         }
 
     def _renamed_ref(self, *, ref: str) -> str:
-        """Return the `$ref` with the new component name, if it points to a component."""
+        """Rewrite one `$ref` string if it points under `#/components/schemas/`.
+
+        Example:
+            `"#/components/schemas/DocumentResponseSchema"` -> `"#/components/schemas/Document"`.
+        """
         if not ref.startswith(_REF_PREFIX):
             return ref
         return _REF_PREFIX + self._component_name(name=ref.removeprefix(_REF_PREFIX))
 
     def _component_name(self, *, name: str) -> str:
-        """Return the published name of a component: the TASK.md name, or the class name."""
+        """Return the published OpenAPI component name (`ClientResponseSchema` -> `Client`)."""
         return OPENAPI_COMPONENT_NAMES.get(name, name)

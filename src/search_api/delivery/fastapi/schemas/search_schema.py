@@ -1,3 +1,5 @@
+"""Pydantic HTTP response schemas for `GET /search` hits."""
+
 from typing import Annotated, Self
 
 from pydantic import Field
@@ -40,7 +42,12 @@ DOCUMENT_EXAMPLE = {
 
 
 class SearchHitClientResponseSchema(Schema):
-    """The client of a search hit: the matched client, or the owner of a matched document."""
+    """The client of a search hit: the matched client, or the owner of a matched document.
+
+    Example:
+        `{"id": "8d0c1a52-...", "first_name": "John", "last_name": "Doe",
+        "email": "john.doe@neviswealth.com"}`.
+    """
 
     id: ClientId
     first_name: FirstName
@@ -49,12 +56,17 @@ class SearchHitClientResponseSchema(Schema):
 
     @classmethod
     def from_dto(cls, *, dto: SearchHitClientDTO) -> Self:
-        """Build the response part from the DTO."""
+        """Build the client sub-object from `SearchHitClientDTO`."""
         return cls(id=dto.id, first_name=dto.first_name, last_name=dto.last_name, email=dto.email)
 
 
 class SearchHitDocumentResponseSchema(Schema):
-    """The matched document, with a snippet of its best-matching part."""
+    """The matched document, with a snippet of its best-matching chunk.
+
+    Example:
+        `{"id": "5b7e9c1d-...", "title": "Utility bill, March 2026", "created_at": "...",
+        "summary": "Usable as proof of address.", "snippet": "Electricity bill..."}`.
+    """
 
     id: DocumentId
     title: DocumentTitle
@@ -64,7 +76,7 @@ class SearchHitDocumentResponseSchema(Schema):
 
     @classmethod
     def from_dto(cls, *, dto: SearchHitDocumentDTO) -> Self:
-        """Build the response part from the DTO."""
+        """Build the document sub-object from `SearchHitDocumentDTO`."""
         return cls(
             id=dto.id,
             title=dto.title,
@@ -75,7 +87,14 @@ class SearchHitDocumentResponseSchema(Schema):
 
 
 class SearchHitResponseSchema(Schema):
-    """One item of the `GET /search` response: a client, or a document with its owner."""
+    """One item of the `GET /search` JSON array: a client, or a document with its owner.
+
+    Example:
+        Client hit: `{"type": "client", "score": 1.0, "matched_by": ["trigram"],
+        "matched_field": "email", "client": {...}, "document": null}`.
+        Document hit: `{"type": "document", "score": 0.365, "matched_by": ["vector"],
+        "matched_field": null, "client": {...}, "document": {...}}`.
+    """
 
     type: SearchHitType
     score: SearchScore
@@ -97,7 +116,7 @@ class SearchHitResponseSchema(Schema):
 
     @classmethod
     def from_dto(cls, *, dto: SearchHitDTO) -> Self:
-        """Build the response item from a search hit DTO."""
+        """Build one HTTP search-hit item from a `SearchHitDTO`."""
         document = None
         if dto.document is not None:
             document = SearchHitDocumentResponseSchema.from_dto(dto=dto.document)
