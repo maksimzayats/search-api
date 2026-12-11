@@ -10,8 +10,8 @@ Both examples from the task work:
 - `address proof` returns a document that says "utility bill", even though the document never
   says "address proof".
 
-Stack: Python 3.14, FastAPI, PostgreSQL 18 with pgvector and pg_trgm, local models through
-fastembed (CPU), and Claude through the Anthropic API for optional document summaries.
+Stack: Python 3.14, FastAPI, PostgreSQL 18 with pgvector, pg_trgm, and unaccent, local models
+through fastembed (CPU), and Claude through the Anthropic API for optional document summaries.
 
 ## Quick start
 
@@ -107,15 +107,21 @@ model `BAAI/bge-small-en-v1.5`, and stores the document and its chunks in Postgr
 
 1. **Clients:** pg_trgm `word_similarity` between the query and the name, the email, and the
    description. The best field wins. `NevisWealth` matches `john.doe@neviswealth.com` at 1.0,
-   and the typo `NevisWelth` at 0.64. Clients under 0.5 are left out.
+   and the typo `NevisWelth` at 0.64. Clients under 0.5 are left out. Accents are ignored:
+   `jurgen bottcher` finds Jürgen Böttcher. Equal scores have a fixed order: a match in the
+   name comes first, then a match in the email, then the lower ID.
 2. **Documents, two retrievers:** Postgres full-text search on the chunk text, and pgvector
    cosine similarity between the query embedding and the chunk embeddings.
 3. **Fusion:** reciprocal rank fusion (k = 60) merges the two lists per document, so a document
    that both retrievers find ranks higher. The top 10 documents go on.
 4. **Reranking:** the local cross-encoder `BAAI/bge-reranker-base` scores each pair of query
-   and "title + summary + best chunk". Documents under 0.1 are dropped, so a nonsense query
-   returns `[]`.
-5. Clients and documents are merged, sorted by score, and cut at `limit`.
+   and "title + summary + best chunk". A document that scores 0.1 or more stays. A weaker
+   document stays only if it scores at least 0.03 and at least a quarter of the best
+   document's score. So a nonsense query returns `[]`, and a query whose best match is weak
+   still returns that match.
+5. Clients and documents are merged, sorted by score, and cut at `limit`. One exception: if
+   every word of the query matches a client's name or email, that client comes before the
+   client's own documents, whatever their scores.
 
 The summary is what connects "address proof" to a utility bill: the bill does not say "proof
 of address", but its summary does, and both the embedding model and the reranker read the
@@ -135,7 +141,8 @@ summary.
   matches. Four fastembed rerankers were compared on a small set of advisor documents.
   `bge-reranker-base` was the only one that scored nonsense queries near 0 and real matches
   clearly higher. The others were 4-5 times faster but could not separate the two with one
-  threshold.
+  threshold. The cut has two levels: a strong match always stays, and a weak match stays only
+  when the query has no much stronger one. The benchmark shows what this cut still loses.
 - **Trigram search for clients, not embeddings.** Names and emails carry little meaning for an
   embedding, but they have typos and parts ("NevisWealth" inside an email).
   `word_similarity` handles both.
@@ -163,6 +170,9 @@ summary.
 - Full-text search covers the chunk text, not the title or the summary. Vector search and the
   reranker do read the title and the summary.
 - At most 10 documents per search, and the models are English-only.
+- The reranker's score does not tell a weak match from noise. About half of the queries by
+  meaning in the benchmark return nothing, although the right document was a candidate
+  ([EVALS.md](EVALS.md)).
 - The reranker runs on the CPU: a search takes about 2-6 seconds, depending on the machine.
 - No authentication, no update or delete endpoints, no pagination.
 
@@ -186,8 +196,9 @@ rules that the architecture tests enforce are in [AGENTS.md](AGENTS.md).
 
 Search quality is measured in two ways, both described in [EVALS.md](EVALS.md):
 
-- The benchmark: 167 labelled queries on 92 documents of 32 clients, written by three
-  different models and run on the real pipeline. `uv run pytest -m benchmark -s -q` takes
-  about 8 minutes and writes the report with every failed query.
+- The benchmark: 276 labelled queries on 155 documents of 53 clients, written by three
+  different models and run on the real pipeline. Two of its five slices were frozen before
+  the last search fixes, as a held-out check. `uv run pytest -m benchmark -s -q` takes
+  about 15 minutes and writes the report with every failed query.
 - The smoke eval: 15 labelled cases on the README examples.
   `uv run pytest -m slow -s -q tests/integration/delivery/evals`.

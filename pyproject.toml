@@ -35,7 +35,7 @@ warn_unreachable = true
 addopts = "-vv --strict-config --strict-markers --import-mode=importlib -m 'not slow and not benchmark'"
 markers = [
     "slow: needs the real local models (downloads about 1.2 GB on the first run)",
-    "benchmark: the three-slice search benchmark on the real pipeline (about 8 minutes)",
+    "benchmark: the five-slice search benchmark on the real pipeline (about 15 minutes)",
 ]
 testpaths = ["tests"]
 anyio_mode = "auto"
