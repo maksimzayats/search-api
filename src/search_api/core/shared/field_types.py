@@ -1,4 +1,12 @@
-"""Typed fields shared by several scopes. See `core/clients/field_types.py` for the approach."""
+"""Typed fields shared by both `clients` and `search` scopes.
+
+Putting shared aliases here keeps the import order one-way (`shared` -> `clients` -> `search`).
+See `core/clients/field_types.py` for how Pydantic reads these aliases for validation and OpenAPI.
+
+Example:
+    `SearchText` strips whitespace and rejects blanks: `"  address proof  "` -> `"address proof"`,
+    `"   "` -> HTTP 422 validation error.
+"""
 
 from typing import Annotated
 

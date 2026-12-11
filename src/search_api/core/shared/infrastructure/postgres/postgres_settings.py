@@ -1,3 +1,5 @@
+"""Environment configuration for the PostgreSQL connection pool."""
+
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -9,6 +11,10 @@ class PostgresSettings(BaseSettings, Settings):
 
     The variables may also come from a `.env` file in the working directory. The defaults match
     `compose.yaml`, which publishes Postgres on port 5433.
+
+    Example:
+        `SEARCH_API_POSTGRES_URL=postgresql+asyncpg://user:pass@localhost:5433/search_api`
+        and `SEARCH_API_POSTGRES_POOL_SIZE=10` -> engine keeps up to 10 pooled connections.
     """
 
     model_config = SettingsConfigDict(

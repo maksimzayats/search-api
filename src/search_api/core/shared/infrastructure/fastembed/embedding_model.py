@@ -1,3 +1,5 @@
+"""Lazy-loaded resource for the local fastembed text embedding model."""
+
 import asyncio
 from dataclasses import dataclass
 from types import TracebackType
@@ -19,16 +21,20 @@ type FastembedEmbeddingModel = TextEmbedding
 
 @dataclass(kw_only=True, slots=True)
 class FastembedEmbeddingModelResource(Resource[FastembedEmbeddingModel]):
-    """Loads the embedding model once, on first use.
+    """Load the embedding model once, on first use.
 
     The first load downloads the model files (about 130 MB). Loading reads them from disk:
     blocking work, so it runs in a thread and does not stop the event loop.
+
+    Example:
+        First `await self._model()` -> downloads/loads `BAAI/bge-small-en-v1.5` into
+        `cache_dir` and returns the shared `TextEmbedding` instance.
     """
 
     _settings: Injected[FastembedSettings]
 
     async def __aenter__(self) -> FastembedEmbeddingModel:
-        """Load the model."""
+        """Load the model in a worker thread and return it."""
         return await asyncio.to_thread(
             TextEmbedding,
             model_name=EMBEDDING_MODEL_NAME,
@@ -42,4 +48,4 @@ class FastembedEmbeddingModelResource(Resource[FastembedEmbeddingModel]):
         exc_value: BaseException | None,
         traceback: TracebackType | None,
     ) -> None:
-        """Nothing to close: the model holds only memory, freed with the container."""
+        """Release nothing explicitly: the model holds only RAM, freed with the container."""

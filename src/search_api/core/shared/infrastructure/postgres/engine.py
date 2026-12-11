@@ -1,3 +1,5 @@
+"""Lazy-created SQLAlchemy async engine resource for PostgreSQL."""
+
 from dataclasses import dataclass, field
 from types import TracebackType
 
@@ -14,19 +16,24 @@ type PostgresEngine = AsyncEngine
 
 @dataclass(kw_only=True, slots=True)
 class PostgresEngineResource(Resource[PostgresEngine]):
-    """Creates the Postgres engine on first use, and disposes it when the container closes.
+    """Create the Postgres engine on first use, and dispose it when the container closes.
 
-    Creating the engine opens no connection; the pool connects on first use.
+    Creating the engine opens no socket; asyncpg connects lazily on the first query.
+
+    Example:
+        `PostgresSettings(url="postgresql+asyncpg://.../search_api", pool_size=5)` ->
+        `AsyncEngine` with `pool_pre_ping=True` (detects dropped DB connections before use).
     """
 
     _settings: Injected[PostgresSettings]
     _engine: PostgresEngine | None = field(init=False, default=None)
 
     async def __aenter__(self) -> PostgresEngine:
-        """Create the engine."""
+        """Create and store the async SQLAlchemy engine."""
         self._engine = create_async_engine(
             self._settings.url.get_secret_value(),
             pool_size=self._settings.pool_size,
+            # Verify idle connections with a lightweight ping before handing them out.
             pool_pre_ping=True,
         )
         return self._engine
@@ -37,6 +44,6 @@ class PostgresEngineResource(Resource[PostgresEngine]):
         exc_value: BaseException | None,
         traceback: TracebackType | None,
     ) -> None:
-        """Close every pooled connection."""
+        """Close every pooled connection when the container shuts down."""
         if self._engine is not None:
             await self._engine.dispose()
