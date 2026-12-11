@@ -1,3 +1,5 @@
+"""Storage port for writing document chunks and running full-text and vector retrieval."""
+
 from abc import abstractmethod
 
 from search_api.core.clients.dtos.document_chunk_match_dto import DocumentChunkMatchDTO
@@ -8,7 +10,12 @@ from search_api.foundation.transaction import Transaction
 
 
 class DocumentChunkRepository(Repository):
-    """Port for document chunk storage. Every method runs inside the given transaction."""
+    """Port for document chunk storage. Every method runs inside the given transaction.
+
+    Example:
+        `search_by_vector(embedding=query_vec, limit=20, transaction=tx)` -> top 20 chunks
+        ranked by cosine similarity.
+    """
 
     __slots__ = ()
 
@@ -19,7 +26,12 @@ class DocumentChunkRepository(Repository):
         chunks: list[DocumentChunkEntity],
         transaction: Transaction,
     ) -> None:
-        """Store new chunks. Their document must exist, or be added in the same transaction."""
+        """Store new chunks. Their document must exist, or be added in the same transaction.
+
+        Example:
+            `add_many(chunks=[chunk_0, chunk_1], transaction=tx)` -> inserts both chunk rows
+            and lets Postgres populate their generated `content_tsv` column.
+        """
 
     @abstractmethod
     async def search_by_full_text(
@@ -31,7 +43,12 @@ class DocumentChunkRepository(Repository):
     ) -> list[DocumentChunkMatchDTO]:
         """Return chunks that contain any word of the text (full-text search), best first.
 
-        The query words are OR-ed: "address proof" finds chunks with "address" or "proof".
+        The query words are OR-ed: `"address proof"` finds chunks containing `"address"` or
+        `"proof"`.
+
+        Example:
+            `text="utility bill"`, `limit=20` -> chunks mentioning `"utility"` or `"bill"`,
+            highest `ts_rank_cd` first.
         """
 
     @abstractmethod
@@ -44,5 +61,10 @@ class DocumentChunkRepository(Repository):
     ) -> list[DocumentChunkMatchDTO]:
         """Return the chunks whose embeddings are closest to the given one (cosine), best first.
 
-        The score is the cosine similarity. The list is never empty while chunks exist.
+        The score is the cosine similarity (`1 - cosine_distance`). The list is never empty
+        while chunks exist, so a later reranker step filters out weak matches.
+
+        Example:
+            `embedding=embed_query("address proof")`, `limit=20` -> utility bill chunk ranks
+            first with `score ~ 0.78` because its embedded passage includes the summary.
         """

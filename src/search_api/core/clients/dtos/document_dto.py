@@ -1,3 +1,5 @@
+"""Data transfer object representing a stored client document."""
+
 from dataclasses import dataclass
 from typing import Self
 
@@ -15,7 +17,13 @@ from search_api.foundation.dto import DTO
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class DocumentDTO(DTO):
-    """Document data returned by use cases."""
+    """Document data returned by `AddClientDocumentUseCase` and `GetClientDocumentUseCase`.
+
+    Example:
+        `DocumentDTO(id=..., client_id=..., title="Utility bill, March 2026",
+        content="Electricity bill...", summary="Usable as proof of address.",
+        created_at=datetime(2026, 3, 14, 9, 30, tzinfo=UTC))`.
+    """
 
     id: DocumentId
     client_id: ClientId
@@ -26,7 +34,11 @@ class DocumentDTO(DTO):
 
     @classmethod
     def from_entity(cls, *, entity: DocumentEntity) -> Self:
-        """Build the DTO from a document entity."""
+        """Build the DTO from a document entity.
+
+        Example:
+            `DocumentEntity(id=..., title="Utility bill...", ...)` -> matching `DocumentDTO`.
+        """
         return cls(
             id=entity.id,
             client_id=entity.client_id,

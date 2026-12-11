@@ -1,3 +1,5 @@
+"""Use case for creating and storing a new wealth-advisor client."""
+
 from dataclasses import dataclass
 from uuid import uuid4
 
@@ -21,7 +23,12 @@ from search_api.foundation.use_case import UseCase
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class CreateClientCommand(Command):
-    """Input for creating a client."""
+    """Input for creating a client.
+
+    Example:
+        `CreateClientCommand(first_name="John", last_name="Doe",
+        email="john.doe@neviswealth.com", description="Retired engineer.")`.
+    """
 
     first_name: FirstName
     last_name: LastName
@@ -31,20 +38,35 @@ class CreateClientCommand(Command):
 
 
 class CreateClientResult(Result):
-    """Output of creating a client."""
+    """Output of creating a client: the newly persisted client with its generated UUID.
+
+    Example:
+        `CreateClientResult(client=ClientDTO(id=UUID("8d0c1a52-..."), first_name="John", ...))`.
+    """
 
     client: ClientDTO
 
 
 @dataclass(kw_only=True, slots=True)
 class CreateClientUseCase(UseCase):
-    """Create and store a new client."""
+    """Create and store a new client.
+
+    Example:
+        `CreateClientCommand(first_name="John", last_name="Doe",
+        email="john.doe@neviswealth.com")` -> assigns a UUID, inserts into `clients`, and
+        returns `CreateClientResult(client=ClientDTO(...))`.
+    """
 
     _client_repository: Injected[ClientRepository]
     _transaction_factory: Injected[TransactionFactory]
 
     async def execute(self, *, command: CreateClientCommand) -> CreateClientResult:
         """Create the client and return it.
+
+        Example:
+            Unique email -> `CreateClientResult(client=ClientDTO(id=..., ...))`.
+            Duplicate email `"JOHN.DOE@neviswealth.com"` -> raises
+            `ClientEmailAlreadyExistsError`.
 
         Raises:
             ClientEmailAlreadyExistsError: If another client has the same email (any case).
