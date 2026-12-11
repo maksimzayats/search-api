@@ -1,0 +1,5038 @@
+{
+ "slice": "astra",
+ "variant": "no_threshold",
+ "ran_on": "2026-12-11",
+ "summary_model": "claude-haiku-5-5",
+ "documents_without_summary": [],
+ "ingest_ms": [
+  222.954,
+  144.308,
+  598.6120000000001,
+  107.044,
+  168.524,
+  545.193,
+  206.16799999999998,
+  219.327,
+  678.4449999999999,
+  154.075,
+  249.73999999999998,
+  705.643,
+  346.46700000000004,
+  357.107,
+  665.32,
+  359.149,
+  417.825,
+  166.244,
+  173.297,
+  116.674,
+  120.844,
+  164.428,
+  633.985,
+  204.27,
+  318.834,
+  134.86100000000002,
+  224.31400000000002,
+  97.734,
+  106.779,
+  86.44399999999999
+ ],
+ "reranker_timeouts": 0,
+ "queries": [
+  {
+   "id": "astra-q01",
+   "status": 200,
+   "latency_ms": 3629.247,
+   "hits": [
+    {
+     "label": "c-cian-fallow",
+     "type": "client",
+     "score": 1.0,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.9520543261830183,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-loss-form",
+     "type": "document",
+     "score": 0.9261283145238027,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-travel-book",
+     "type": "document",
+     "score": 0.8549277852791693,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "c-edie-fallow",
+     "type": "client",
+     "score": 0.5833333134651184,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-edie-travel-book",
+     "type": "document",
+     "score": 0.0014401293814026912,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.0005786689197287097,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-service-contract",
+     "type": "document",
+     "score": 0.00004021351064749765,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.000038724385921185664,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-power",
+     "type": "document",
+     "score": 0.000037317581050364496,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q02",
+   "status": 200,
+   "latency_ms": 3437.0150000000003,
+   "hits": [
+    {
+     "label": "c-edith-kervelec",
+     "type": "client",
+     "score": 1.0,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.9093051426837271,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-life-cover",
+     "type": "document",
+     "score": 0.7019485953520586,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-water",
+     "type": "document",
+     "score": 0.4159106640039853,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-card",
+     "type": "document",
+     "score": 0.0009266130253388736,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-service-contract",
+     "type": "document",
+     "score": 0.00008193471534009063,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.000048251544772374776,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-september-wages",
+     "type": "document",
+     "score": 0.0000386636115596755,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-dividend",
+     "type": "document",
+     "score": 0.000037344103150783834,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-eletricidade",
+     "type": "document",
+     "score": 0.000037296234663435686,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q03",
+   "status": 200,
+   "latency_ms": 3697.2459999999996,
+   "hits": [
+    {
+     "label": "c-matej-havelka",
+     "type": "client",
+     "score": 1.0,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-matej-option-letter",
+     "type": "document",
+     "score": 0.8446218746573778,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-adviser-fees",
+     "type": "document",
+     "score": 0.00009854221769010217,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-callback",
+     "type": "document",
+     "score": 0.00009150874280025034,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.00009141559489898296,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-service-contract",
+     "type": "document",
+     "score": 0.00008942929183618577,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.00008087079677500767,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.0000398674887836756,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-pension",
+     "type": "document",
+     "score": 0.00003730875639624628,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.00003730637267435224,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q04",
+   "status": 200,
+   "latency_ms": 5093.05,
+   "hits": [
+    {
+     "label": "c-silvio-nardi",
+     "type": "client",
+     "score": 1.0,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-silvio-drawdown",
+     "type": "document",
+     "score": 0.004845041801709916,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-dividend",
+     "type": "document",
+     "score": 0.0010330554513796311,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-eletricidade",
+     "type": "document",
+     "score": 0.00006931735108557611,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.00004077860579344012,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-pension",
+     "type": "document",
+     "score": 0.000037415575083297226,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-card",
+     "type": "document",
+     "score": 0.00003738989362537455,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.00003738771864530604,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.00003736565510031822,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.000037327048523541464,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q05",
+   "status": 200,
+   "latency_ms": 4144.616,
+   "hits": [
+    {
+     "label": "c-nora-szentesi",
+     "type": "client",
+     "score": 1.0,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-nora-card",
+     "type": "document",
+     "score": 0.9891892488076222,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-piano",
+     "type": "document",
+     "score": 0.9747333824632594,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-annuity",
+     "type": "document",
+     "score": 0.8582241100535767,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-flat",
+     "type": "document",
+     "score": 0.000037414219232222435,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-september-wages",
+     "type": "document",
+     "score": 0.00003735941978714625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-pension",
+     "type": "document",
+     "score": 0.00003732687054137217,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-callback",
+     "type": "document",
+     "score": 0.00003730825829251716,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.00003729641249953228,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.00003729001093421751,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q06",
+   "status": 200,
+   "latency_ms": 2917.815,
+   "hits": [
+    {
+     "label": "c-aya-ben-salem",
+     "type": "client",
+     "score": 1.0,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-aya-adviser-fees",
+     "type": "document",
+     "score": 0.9584759693572297,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.917757483120817,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-mandate",
+     "type": "document",
+     "score": 0.8978698462509384,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-service-contract",
+     "type": "document",
+     "score": 0.00004087449931701035,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.00003928084100307697,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.00003801335277505771,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.000037620981096204334,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.00003736041736732997,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-water",
+     "type": "document",
+     "score": 0.00003729089997480385,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q07",
+   "status": 200,
+   "latency_ms": 2767.942,
+   "hits": [
+    {
+     "label": "c-edith-kervelec",
+     "type": "client",
+     "score": 0.75,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "c-cian-fallow",
+     "type": "client",
+     "score": 0.75,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "c-edie-fallow",
+     "type": "client",
+     "score": 0.75,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.05605868530731627,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-travel-book",
+     "type": "document",
+     "score": 0.032942762967609014,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-power",
+     "type": "document",
+     "score": 0.011464483668106729,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-water",
+     "type": "document",
+     "score": 0.0032354526952787254,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-drawdown",
+     "type": "document",
+     "score": 0.0003031629529309919,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-annuity",
+     "type": "document",
+     "score": 0.000055484111716718775,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-loss-form",
+     "type": "document",
+     "score": 0.00004387058647532521,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q08",
+   "status": 200,
+   "latency_ms": 3117.219,
+   "hits": [
+    {
+     "label": "c-ines-moura-leal",
+     "type": "client",
+     "score": 0.8571428656578064,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.08848850717303139,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-irs",
+     "type": "document",
+     "score": 0.07782944161980042,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-ines-eletricidade",
+     "type": "document",
+     "score": 0.0293812048854609,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-water",
+     "type": "document",
+     "score": 0.000275632608084924,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-service-contract",
+     "type": "document",
+     "score": 0.00003746070298090957,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-dividend",
+     "type": "document",
+     "score": 0.00003737919822092206,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-travel-book",
+     "type": "document",
+     "score": 0.000037335058599546853,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-cian-loss-form",
+     "type": "document",
+     "score": 0.000037301570115198493,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.000037289477520039124,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q09",
+   "status": 200,
+   "latency_ms": 3876.5969999999998,
+   "hits": [
+    {
+     "label": "c-zofia-brzezinska",
+     "type": "client",
+     "score": 0.8333333134651184,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-zofia-pension",
+     "type": "document",
+     "score": 0.00538734939098921,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-flat",
+     "type": "document",
+     "score": 0.0032397259552942956,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-callback",
+     "type": "document",
+     "score": 0.0004049695602445795,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-piano",
+     "type": "document",
+     "score": 0.00010582823791468316,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-service-contract",
+     "type": "document",
+     "score": 0.00004920153216830065,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-life-cover",
+     "type": "document",
+     "score": 0.00004429352828073475,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.0000388606716889628,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.00003743081394612206,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-tax",
+     "type": "document",
+     "score": 0.00003730619479076547,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q10",
+   "status": 200,
+   "latency_ms": 3497.162,
+   "hits": [
+    {
+     "label": "c-greta-holzel",
+     "type": "client",
+     "score": 0.8571428656578064,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-greta-tax",
+     "type": "document",
+     "score": 0.017205881677615744,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.00048409611071781176,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.00009331110910188302,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-service-contract",
+     "type": "document",
+     "score": 0.00007002872610187267,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.000037404515627304413,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.000037395634754209755,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-piano",
+     "type": "document",
+     "score": 0.00003732701292703972,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-power",
+     "type": "document",
+     "score": 0.00003729154009714998,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.00003728951308074697,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q11",
+   "status": 200,
+   "latency_ms": 3308.966,
+   "hits": [
+    {
+     "label": "c-silvio-nardi",
+     "type": "client",
+     "score": 0.8888888955116272,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-silvio-drawdown",
+     "type": "document",
+     "score": 0.37375809472895255,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.30976998762588814,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-dividend",
+     "type": "document",
+     "score": 0.05756475172633898,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-eletricidade",
+     "type": "document",
+     "score": 0.00003735518036851382,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-card",
+     "type": "document",
+     "score": 0.00003734531400500347,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.000037317581050364496,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-piano",
+     "type": "document",
+     "score": 0.00003730249500444737,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.000037290295424899154,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-callback",
+     "type": "document",
+     "score": 0.00003728812623826844,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q12",
+   "status": 200,
+   "latency_ms": 3468.467,
+   "hits": [
+    {
+     "label": "c-matej-havelka",
+     "type": "client",
+     "score": 0.5555555820465088,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-matej-service-contract",
+     "type": "document",
+     "score": 0.3059385203991727,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-september-wages",
+     "type": "document",
+     "score": 0.1298256064285301,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-flat",
+     "type": "document",
+     "score": 0.0003329605554684566,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-pension",
+     "type": "document",
+     "score": 0.000080110537186629,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-callback",
+     "type": "document",
+     "score": 0.00005484772683748042,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.000046178757113850676,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.00004037335954368318,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-card",
+     "type": "document",
+     "score": 0.00003793249046076238,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.0000378311583409897,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q13",
+   "status": 200,
+   "latency_ms": 4136.61,
+   "hits": [
+    {
+     "label": "d-aya-adviser-fees",
+     "type": "document",
+     "score": 0.9780204790276346,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.9536377137547899,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-mandate",
+     "type": "document",
+     "score": 0.9323728957182409,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "c-aya-ben-salem",
+     "type": "client",
+     "score": 0.8125,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.00003739898712519807,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-water",
+     "type": "document",
+     "score": 0.00003738023197643215,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-dividend",
+     "type": "document",
+     "score": 0.00003737923386718789,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-pension",
+     "type": "document",
+     "score": 0.0000373512620060414,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.00003732498398254997,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.00003729705271650091,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q14",
+   "status": 200,
+   "latency_ms": 2707.144,
+   "hits": [
+    {
+     "label": "d-nora-card",
+     "type": "document",
+     "score": 0.8479391404385094,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-piano",
+     "type": "document",
+     "score": 0.685895420928954,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "c-nora-szentesi",
+     "type": "client",
+     "score": 0.5555555820465088,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.000038382391213293124,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-flat",
+     "type": "document",
+     "score": 0.0000373675793499019,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-callback",
+     "type": "document",
+     "score": 0.00003730783135175638,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.00003730395353024046,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-pension",
+     "type": "document",
+     "score": 0.00003729296263059142,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-september-wages",
+     "type": "document",
+     "score": 0.000037291682348052375,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-tax",
+     "type": "document",
+     "score": 0.00003728969088479488,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q15",
+   "status": 200,
+   "latency_ms": 3996.846,
+   "hits": [
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.8191777417982063,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.6787683619882328,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-tax",
+     "type": "document",
+     "score": 0.6658009383917353,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "c-greta-holzel",
+     "type": "client",
+     "score": 0.5,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.00004731674025727104,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.00003824056145235917,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-piano",
+     "type": "document",
+     "score": 0.00003785627643406122,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-card",
+     "type": "document",
+     "score": 0.000037476103177392206,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-pension",
+     "type": "document",
+     "score": 0.00003731893339950619,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.00003731359546426859,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q16",
+   "status": 200,
+   "latency_ms": 3083.802,
+   "hits": [
+    {
+     "label": "c-zofia-brzezinska",
+     "type": "client",
+     "score": 1.0,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-zofia-pension",
+     "type": "document",
+     "score": 0.9085392160556295,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-callback",
+     "type": "document",
+     "score": 0.8591315063659957,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-flat",
+     "type": "document",
+     "score": 0.8358297954975998,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.00003742096329284854,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.000037387326449249746,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-tax",
+     "type": "document",
+     "score": 0.00003738240652099009,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-card",
+     "type": "document",
+     "score": 0.0000373807666887758,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-piano",
+     "type": "document",
+     "score": 0.00003734883995117473,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-september-wages",
+     "type": "document",
+     "score": 0.00003734595506136662,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q17",
+   "status": 200,
+   "latency_ms": 2784.0769999999998,
+   "hits": [
+    {
+     "label": "d-aya-adviser-fees",
+     "type": "document",
+     "score": 0.00020525118840113323,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-service-contract",
+     "type": "document",
+     "score": 0.00007581520397956739,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-mandate",
+     "type": "document",
+     "score": 0.00006640417508049644,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.00005109732976218033,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.00004252916069361539,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.000040225515691687997,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-callback",
+     "type": "document",
+     "score": 0.00003880182955502764,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.00003878632844848065,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-card",
+     "type": "document",
+     "score": 0.000038218541335878785,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.00003736540566781223,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q18",
+   "status": 200,
+   "latency_ms": 3170.915,
+   "hits": [
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.9655439128300447,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.006374092890005916,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-service-contract",
+     "type": "document",
+     "score": 0.004209119487667185,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-life-cover",
+     "type": "document",
+     "score": 0.003954274615034639,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-drawdown",
+     "type": "document",
+     "score": 0.0023847565792009576,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-flat",
+     "type": "document",
+     "score": 0.0020590394820504156,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-option-letter",
+     "type": "document",
+     "score": 0.0019327933923646808,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-aya-adviser-fees",
+     "type": "document",
+     "score": 0.0014645952946318141,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-annuity",
+     "type": "document",
+     "score": 0.0013570762902016611,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.0009093951497878437,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q19",
+   "status": 200,
+   "latency_ms": 2991.278,
+   "hits": [
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.01035548742661781,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.006838130745840926,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.002985000769343574,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-loss-form",
+     "type": "document",
+     "score": 0.002723079708458777,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.0012595850163005628,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-mandate",
+     "type": "document",
+     "score": 0.0011474452852126536,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-dividend",
+     "type": "document",
+     "score": 0.0010506930617491866,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-option-letter",
+     "type": "document",
+     "score": 0.0009930903420340795,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.0009658580396652106,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-adviser-fees",
+     "type": "document",
+     "score": 0.00025505505300575925,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q20",
+   "status": 200,
+   "latency_ms": 2802.476,
+   "hits": [
+    {
+     "label": "d-cian-loss-form",
+     "type": "document",
+     "score": 0.05934988145132127,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.007075607621405471,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.005731980053961685,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-life-cover",
+     "type": "document",
+     "score": 0.003135633163016457,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-aya-mandate",
+     "type": "document",
+     "score": 0.002226350784680685,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-dividend",
+     "type": "document",
+     "score": 0.0015930800047273138,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.001100880959231001,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.0008802442468760599,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-adviser-fees",
+     "type": "document",
+     "score": 0.0005001346469197423,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-piano",
+     "type": "document",
+     "score": 0.0002840869700519792,
+     "matched_by": [
+      "full_text"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q21",
+   "status": 200,
+   "latency_ms": 2937.903,
+   "hits": [
+    {
+     "label": "d-edith-life-cover",
+     "type": "document",
+     "score": 0.18573327847522525,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-annuity",
+     "type": "document",
+     "score": 0.01585980080718381,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-piano",
+     "type": "document",
+     "score": 0.002929851843511965,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.0018469820064626447,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.0006268489357195063,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.0004041507988966646,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-september-wages",
+     "type": "document",
+     "score": 0.00025543201303976755,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-adviser-fees",
+     "type": "document",
+     "score": 0.00018887362128911303,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.00010162489359197913,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-travel-book",
+     "type": "document",
+     "score": 0.00004736504610564839,
+     "matched_by": [
+      "full_text"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q22",
+   "status": 200,
+   "latency_ms": 2633.7329999999997,
+   "hits": [
+    {
+     "label": "d-nora-piano",
+     "type": "document",
+     "score": 0.0011128538112149527,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-service-contract",
+     "type": "document",
+     "score": 0.0002906268074261579,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.00010979424111762909,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-callback",
+     "type": "document",
+     "score": 0.00009326449517296098,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.00006427325093980623,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-life-cover",
+     "type": "document",
+     "score": 0.000040608477003618084,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-cian-loss-form",
+     "type": "document",
+     "score": 0.00003747613891606693,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.00003731064213488986,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.00003729829761428761,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.00003728769952788224,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q23",
+   "status": 200,
+   "latency_ms": 3034.0060000000003,
+   "hits": [
+    {
+     "label": "d-matej-option-letter",
+     "type": "document",
+     "score": 0.008709474040747811,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.0005145309680973049,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.0003614056735026594,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.0002957810960456742,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-mandate",
+     "type": "document",
+     "score": 0.00015488619725052578,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.00008660677792307974,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.000054543900629757,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-loss-form",
+     "type": "document",
+     "score": 0.000047064457748707146,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.00003733648279299519,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-adviser-fees",
+     "type": "document",
+     "score": 0.000037297337260903286,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q24",
+   "status": 200,
+   "latency_ms": 2894.176,
+   "hits": [
+    {
+     "label": "d-zofia-callback",
+     "type": "document",
+     "score": 0.008608097778264713,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-piano",
+     "type": "document",
+     "score": 0.00014694952054883912,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.000038204985587237795,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.000037434347964441394,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.000037433955279263244,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-adviser-fees",
+     "type": "document",
+     "score": 0.00003743292003808337,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.00003742428224509725,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-service-contract",
+     "type": "document",
+     "score": 0.00003739403000211744,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.00003737534862428478,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.000037343497738395955,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q25",
+   "status": 200,
+   "latency_ms": 3651.983,
+   "hits": [
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.756774185131564,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.014385384602519976,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-life-cover",
+     "type": "document",
+     "score": 0.011055225115154395,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-silvio-dividend",
+     "type": "document",
+     "score": 0.005170828163969314,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.00345897940806108,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-mandate",
+     "type": "document",
+     "score": 0.0030895436646348716,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-option-letter",
+     "type": "document",
+     "score": 0.0030149465996232748,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.0026575942176223426,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.0009504460586546752,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.00023253779024745902,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q26",
+   "status": 200,
+   "latency_ms": 2733.59,
+   "hits": [
+    {
+     "label": "d-matej-service-contract",
+     "type": "document",
+     "score": 0.0021429005228473202,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.0015542671476967943,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.0011568960594826722,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.0007809414252302667,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-drawdown",
+     "type": "document",
+     "score": 0.0004897719088962822,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.0003181830193169074,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.0002487276030891147,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-water",
+     "type": "document",
+     "score": 0.0002326475644497786,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.00020989469537383354,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-eletricidade",
+     "type": "document",
+     "score": 0.000039623320582827845,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q27",
+   "status": 200,
+   "latency_ms": 3759.468,
+   "hits": [
+    {
+     "label": "d-ines-eletricidade",
+     "type": "document",
+     "score": 0.023779071217158727,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-water",
+     "type": "document",
+     "score": 0.007683261987858547,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-power",
+     "type": "document",
+     "score": 0.0016159374187367389,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-dividend",
+     "type": "document",
+     "score": 0.000037417573269173476,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.00003740729802132564,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-piano",
+     "type": "document",
+     "score": 0.000037397132584960556,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.00003739502850643685,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.000037371677619054684,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.000037287130588296264,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.00003728599273516604,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q28",
+   "status": 200,
+   "latency_ms": 2391.299,
+   "hits": [
+    {
+     "label": "d-matej-september-wages",
+     "type": "document",
+     "score": 0.00047941717933964697,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-pension",
+     "type": "document",
+     "score": 0.00004697379367428623,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-callback",
+     "type": "document",
+     "score": 0.00003737823578459368,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.00003737549119486808,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-water",
+     "type": "document",
+     "score": 0.000037373744742694946,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-card",
+     "type": "document",
+     "score": 0.00003735632033295766,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-eletricidade",
+     "type": "document",
+     "score": 0.00003734869748225007,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.00003734175278113173,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-flat",
+     "type": "document",
+     "score": 0.000037337372941487505,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-tax",
+     "type": "document",
+     "score": 0.000037297337260903286,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q29",
+   "status": 200,
+   "latency_ms": 2664.0660000000003,
+   "hits": [
+    {
+     "label": "d-matej-september-wages",
+     "type": "document",
+     "score": 0.5601769669100473,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.0328854656673784,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-life-cover",
+     "type": "document",
+     "score": 0.031154716922893483,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.007453860000807186,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.00510359634859644,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-water",
+     "type": "document",
+     "score": 0.004824773834871237,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.0012059462727497406,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-aya-adviser-fees",
+     "type": "document",
+     "score": 0.0009037429723773545,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-power",
+     "type": "document",
+     "score": 0.0006424439100552599,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.0004738082504514054,
+     "matched_by": [
+      "full_text"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q30",
+   "status": 200,
+   "latency_ms": 3007.514,
+   "hits": [
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.001375160653110279,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-water",
+     "type": "document",
+     "score": 0.0010658563541239123,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.0008773737757279721,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-flat",
+     "type": "document",
+     "score": 0.0007617090043926545,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.00033948168941160694,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-service-contract",
+     "type": "document",
+     "score": 0.0002364081694488769,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-eletricidade",
+     "type": "document",
+     "score": 0.00009231763349831365,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-tax",
+     "type": "document",
+     "score": 0.00003737809320354141,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-irs",
+     "type": "document",
+     "score": 0.00003737324577134838,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-silvio-drawdown",
+     "type": "document",
+     "score": 0.00003729516766466233,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q31",
+   "status": 200,
+   "latency_ms": 2774.14,
+   "hits": [
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.0032715159479094853,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-water",
+     "type": "document",
+     "score": 0.0001666926677827135,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.00006279050354421815,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-service-contract",
+     "type": "document",
+     "score": 0.00004484161496757387,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.00003822473776833355,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-dividend",
+     "type": "document",
+     "score": 0.00003752896215507887,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.00003729964926464432,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-eletricidade",
+     "type": "document",
+     "score": 0.000037294065131330734,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-drawdown",
+     "type": "document",
+     "score": 0.000037288055119531646,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.000037286099407422,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q32",
+   "status": 200,
+   "latency_ms": 2471.234,
+   "hits": [
+    {
+     "label": "d-cian-travel-book",
+     "type": "document",
+     "score": 0.3478059175395468,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-travel-book",
+     "type": "document",
+     "score": 0.254486124474247,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-card",
+     "type": "document",
+     "score": 0.033718659315819736,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-service-contract",
+     "type": "document",
+     "score": 0.0006127800094228887,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-irs",
+     "type": "document",
+     "score": 0.00016900981387450777,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.00003949761662259665,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.00003925754800466962,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.00003883725746717134,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-tax",
+     "type": "document",
+     "score": 0.00003745070160403342,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-water",
+     "type": "document",
+     "score": 0.00003728801956021411,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q33",
+   "status": 200,
+   "latency_ms": 2724.968,
+   "hits": [
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.5185626589640836,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.002044536670221854,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.00048584583885411534,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.00034582704758745654,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-pension",
+     "type": "document",
+     "score": 0.0002500148308124697,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.00018613611327039759,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-card",
+     "type": "document",
+     "score": 0.00006246030965590585,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-tax",
+     "type": "document",
+     "score": 0.00004053801871725761,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.0000374286365857967,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-flat",
+     "type": "document",
+     "score": 0.000037296270230587165,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q34",
+   "status": 200,
+   "latency_ms": 2878.082,
+   "hits": [
+    {
+     "label": "d-nora-annuity",
+     "type": "document",
+     "score": 0.8930544801955692,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.0003541561725394081,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.0002995132424274487,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-life-cover",
+     "type": "document",
+     "score": 0.0002846536096645206,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.0002458523498382217,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.00024213493528184077,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-loss-form",
+     "type": "document",
+     "score": 0.0001326575915575292,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.00010854111059493969,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-dividend",
+     "type": "document",
+     "score": 0.00004469159945290373,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-pension",
+     "type": "document",
+     "score": 0.00003730341991662793,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q35",
+   "status": 200,
+   "latency_ms": 3391.988,
+   "hits": [
+    {
+     "label": "d-edith-life-cover",
+     "type": "document",
+     "score": 0.07393148874980557,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-annuity",
+     "type": "document",
+     "score": 0.013385032359587873,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-piano",
+     "type": "document",
+     "score": 0.0032004123760723167,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.0008306657583475725,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-aya-mandate",
+     "type": "document",
+     "score": 0.000635689970802256,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.00024892285092628473,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-card",
+     "type": "document",
+     "score": 0.00003734278550109301,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.00003732124674190819,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.00003729822647615192,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-tax",
+     "type": "document",
+     "score": 0.00003729033098638696,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q36",
+   "status": 200,
+   "latency_ms": 2562.7239999999997,
+   "hits": [
+    {
+     "label": "d-silvio-dividend",
+     "type": "document",
+     "score": 0.006279892954461486,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-loss-form",
+     "type": "document",
+     "score": 0.001026176374375963,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-mandate",
+     "type": "document",
+     "score": 0.000422722798105235,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-option-letter",
+     "type": "document",
+     "score": 0.0003528038507801229,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-annuity",
+     "type": "document",
+     "score": 0.00030377400134965046,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.0002858406927722706,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.00023681740438332444,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-adviser-fees",
+     "type": "document",
+     "score": 0.0002183915124615597,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-drawdown",
+     "type": "document",
+     "score": 0.000050136790624380285,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-callback",
+     "type": "document",
+     "score": 0.00004152246817431082,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q37",
+   "status": 200,
+   "latency_ms": 2870.151,
+   "hits": [
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.9539921088024421,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.15035814473617135,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-pension",
+     "type": "document",
+     "score": 0.03483823692632472,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.024234612585148255,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.013850511872287141,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.006409816267376175,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-drawdown",
+     "type": "document",
+     "score": 0.004610977013546737,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-life-cover",
+     "type": "document",
+     "score": 0.0020002801235644795,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-nora-annuity",
+     "type": "document",
+     "score": 0.001891453335325866,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-mandate",
+     "type": "document",
+     "score": 0.0011099322501770233,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q38",
+   "status": 200,
+   "latency_ms": 3470.0229999999997,
+   "hits": [
+    {
+     "label": "d-edie-power",
+     "type": "document",
+     "score": 0.6227070605438185,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-travel-book",
+     "type": "document",
+     "score": 0.008687484792976189,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.00865471043390288,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-water",
+     "type": "document",
+     "score": 0.0013434406433573008,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-eletricidade",
+     "type": "document",
+     "score": 0.0004360447758854313,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.000045576585944554675,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.00003753601326300569,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.000037383333414495805,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-drawdown",
+     "type": "document",
+     "score": 0.00003729331827243019,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.000037286099407422,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q39",
+   "status": 200,
+   "latency_ms": 3700.459,
+   "hits": [
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.6501414112591289,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-water",
+     "type": "document",
+     "score": 0.015954067976227806,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-life-cover",
+     "type": "document",
+     "score": 0.013233726711761361,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.0014824605553348763,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.00110420518065209,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-flat",
+     "type": "document",
+     "score": 0.00020976145165116882,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.00009510406964256852,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.00008717443702456945,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-annuity",
+     "type": "document",
+     "score": 0.00004464235865759811,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-tax",
+     "type": "document",
+     "score": 0.000037728082032924496,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q40",
+   "status": 200,
+   "latency_ms": 3774.655,
+   "hits": [
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.5724398071990382,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-irs",
+     "type": "document",
+     "score": 0.06066592563845514,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-eletricidade",
+     "type": "document",
+     "score": 0.002074200564243391,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-adviser-fees",
+     "type": "document",
+     "score": 0.0014878481350056622,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.0002967889683982088,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.0001655439812120646,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.00009370952026626943,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-water",
+     "type": "document",
+     "score": 0.00009013002961666029,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.00003806366615057279,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-dividend",
+     "type": "document",
+     "score": 0.00003738978665618355,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q41",
+   "status": 200,
+   "latency_ms": 3123.221,
+   "hits": [
+    {
+     "label": "d-matej-service-contract",
+     "type": "document",
+     "score": 0.13556209325934693,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-september-wages",
+     "type": "document",
+     "score": 0.0028054015316729543,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-option-letter",
+     "type": "document",
+     "score": 0.0005070492386157328,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-callback",
+     "type": "document",
+     "score": 0.0003998243869302554,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-life-cover",
+     "type": "document",
+     "score": 0.00004077911133957455,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-piano",
+     "type": "document",
+     "score": 0.00003806671538525894,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.00003740440861628272,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.000037391783464875456,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-flat",
+     "type": "document",
+     "score": 0.00003731530352047209,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.000037291824599497374,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q42",
+   "status": 200,
+   "latency_ms": 3102.169,
+   "hits": [
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.893157611449775,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.16490473849216797,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.024208714049423624,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-tax",
+     "type": "document",
+     "score": 0.006092068225237335,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.004810804960413347,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-drawdown",
+     "type": "document",
+     "score": 0.002778750521007373,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.002213665469137023,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.0004428379382790333,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-life-cover",
+     "type": "document",
+     "score": 0.00016780659655480227,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.00013590642422769888,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q43",
+   "status": 200,
+   "latency_ms": 3240.234,
+   "hits": [
+    {
+     "label": "c-cian-fallow",
+     "type": "client",
+     "score": 1.0,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "c-edie-fallow",
+     "type": "client",
+     "score": 1.0,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.30882235117913476,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-travel-book",
+     "type": "document",
+     "score": 0.2774078129979002,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-travel-book",
+     "type": "document",
+     "score": 0.060579844924055604,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-loss-form",
+     "type": "document",
+     "score": 0.014433187249186418,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.013832144306719637,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-power",
+     "type": "document",
+     "score": 0.0006579605303627027,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.00017782650256201207,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.00004119212250780471,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q44",
+   "status": 200,
+   "latency_ms": 3150.3920000000003,
+   "hits": [
+    {
+     "label": "d-nora-annuity",
+     "type": "document",
+     "score": 0.03500395233046794,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-pension",
+     "type": "document",
+     "score": 0.003215241624577064,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-life-cover",
+     "type": "document",
+     "score": 0.001362422020956265,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-irs",
+     "type": "document",
+     "score": 0.0009180020230179494,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.000608805742098409,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-callback",
+     "type": "document",
+     "score": 0.00041028161711036354,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-loss-form",
+     "type": "document",
+     "score": 0.0002939753723946707,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.00015501237425514621,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-mandate",
+     "type": "document",
+     "score": 0.00005405792441978762,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.000048963101612202456,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q45",
+   "status": 200,
+   "latency_ms": 2946.826,
+   "hits": [
+    {
+     "label": "d-edith-water",
+     "type": "document",
+     "score": 0.059326220146016254,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-tax",
+     "type": "document",
+     "score": 0.01079251115385733,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-irs",
+     "type": "document",
+     "score": 0.007793394108506405,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-power",
+     "type": "document",
+     "score": 0.0027821431163971596,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-eletricidade",
+     "type": "document",
+     "score": 0.0008536233861076505,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.0007778321081043651,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-annuity",
+     "type": "document",
+     "score": 0.00009504169560180516,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.0000863825957055589,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.000038330633043501355,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.0000372953099294018,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q46",
+   "status": 200,
+   "latency_ms": 3259.446,
+   "hits": [
+    {
+     "label": "d-edie-power",
+     "type": "document",
+     "score": 0.20198802414119588,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-eletricidade",
+     "type": "document",
+     "score": 0.014405647276298747,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-water",
+     "type": "document",
+     "score": 0.010930273359155796,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.002996312528061847,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-annuity",
+     "type": "document",
+     "score": 0.0028465766774030407,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.0013564857677694682,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.0009018032800761476,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.00042145514652980586,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.000327097461882767,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-flat",
+     "type": "document",
+     "score": 0.00003745298739760327,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q47",
+   "status": 200,
+   "latency_ms": 2675.978,
+   "hits": [
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.00003755391542460779,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.00003738989362537455,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-flat",
+     "type": "document",
+     "score": 0.00003737666742293074,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-september-wages",
+     "type": "document",
+     "score": 0.0000373393669511195,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-dividend",
+     "type": "document",
+     "score": 0.000037326834945040144,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-card",
+     "type": "document",
+     "score": 0.0000373029218841427,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.00003730178354914368,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-adviser-fees",
+     "type": "document",
+     "score": 0.00003729580786026337,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-mandate",
+     "type": "document",
+     "score": 0.000037291824599497374,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-callback",
+     "type": "document",
+     "score": 0.000037285139368104344,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q48",
+   "status": 200,
+   "latency_ms": 3199.3230000000003,
+   "hits": [
+    {
+     "label": "d-zofia-callback",
+     "type": "document",
+     "score": 0.000055492842691573785,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-service-contract",
+     "type": "document",
+     "score": 0.00004282581221951812,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-september-wages",
+     "type": "document",
+     "score": 0.00004175547625138983,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.0000390198687384314,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-tax",
+     "type": "document",
+     "score": 0.00003823644083029829,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-card",
+     "type": "document",
+     "score": 0.00003746077442892172,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-pension",
+     "type": "document",
+     "score": 0.00003745127303934752,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.00003735956229697028,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.00003729367391766038,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-flat",
+     "type": "document",
+     "score": 0.00003729146897190225,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q49",
+   "status": 200,
+   "latency_ms": 3146.1299999999997,
+   "hits": [
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.00008207664884810543,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.000037395599092303995,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-travel-book",
+     "type": "document",
+     "score": 0.00003737410115487812,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.00003735329237892182,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.000037348412546031044,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-water",
+     "type": "document",
+     "score": 0.00003734296355914527,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-september-wages",
+     "type": "document",
+     "score": 0.000037342108888237134,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-adviser-fees",
+     "type": "document",
+     "score": 0.000037340542042374024,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.00003732754687813018,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-service-contract",
+     "type": "document",
+     "score": 0.00003731711841585548,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q50",
+   "status": 200,
+   "latency_ms": 3437.179,
+   "hits": [
+    {
+     "label": "d-matej-service-contract",
+     "type": "document",
+     "score": 0.0008121669474258347,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.0004883074792969719,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.00012161457794435012,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-life-cover",
+     "type": "document",
+     "score": 0.00006880111248028161,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-adviser-fees",
+     "type": "document",
+     "score": 0.000049714583506905424,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-drawdown",
+     "type": "document",
+     "score": 0.00004370272602920914,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.00004245869009429329,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-mandate",
+     "type": "document",
+     "score": 0.00004070067118450979,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.000037290046495434026,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-flat",
+     "type": "document",
+     "score": 0.00003728887299319401,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q51",
+   "status": 200,
+   "latency_ms": 2788.8639999999996,
+   "hits": [
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.02020451004966393,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-life-cover",
+     "type": "document",
+     "score": 0.0016420416545876633,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-estate",
+     "type": "document",
+     "score": 0.0010238000553787496,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.0005767829654009004,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.00015069825842137704,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-transfer",
+     "type": "document",
+     "score": 0.00011403981853879285,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.00004098664058358884,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-card",
+     "type": "document",
+     "score": 0.00003739060676113507,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-drawdown",
+     "type": "document",
+     "score": 0.000037365370034733,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-water",
+     "type": "document",
+     "score": 0.000037297443965613823,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q52",
+   "status": 200,
+   "latency_ms": 2782.667,
+   "hits": [
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.00047535652729764773,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-adviser-fees",
+     "type": "document",
+     "score": 0.0002894126794076243,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-loss-form",
+     "type": "document",
+     "score": 0.000039580720613095275,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.00003849745983765034,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-water",
+     "type": "document",
+     "score": 0.00003737078665274597,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-september-wages",
+     "type": "document",
+     "score": 0.00003736854151185252,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-mandate",
+     "type": "document",
+     "score": 0.000037364158530257196,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-dividend",
+     "type": "document",
+     "score": 0.00003735183192412956,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.00003734883995117473,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.00003729118447226786,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q53",
+   "status": 200,
+   "latency_ms": 3606.6029999999996,
+   "hits": [
+    {
+     "label": "d-aya-mandate",
+     "type": "document",
+     "score": 0.0911713930542813,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-life-cover",
+     "type": "document",
+     "score": 0.0002861886411209246,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.000056789135183870935,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.00005345823333442671,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.000049473619648338776,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-loss-form",
+     "type": "document",
+     "score": 0.000046464781790046025,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-option-letter",
+     "type": "document",
+     "score": 0.00003999570476615754,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-dividend",
+     "type": "document",
+     "score": 0.000037856456940450746,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-adviser-fees",
+     "type": "document",
+     "score": 0.0000373573178303821,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-annuity",
+     "type": "document",
+     "score": 0.000037304024679298834,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q54",
+   "status": 200,
+   "latency_ms": 3875.686,
+   "hits": [
+    {
+     "label": "c-edie-fallow",
+     "type": "client",
+     "score": 0.5,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-matej-service-contract",
+     "type": "document",
+     "score": 0.0010856930114416794,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.0006422094462724681,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.0005988930715439885,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cian-share-transfer",
+     "type": "document",
+     "score": 0.0004847203884184568,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.000421748132450311,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-life-cover",
+     "type": "document",
+     "score": 0.00019164206277257604,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-piano",
+     "type": "document",
+     "score": 0.00011492471615331215,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-mandate",
+     "type": "document",
+     "score": 0.00005797809530023155,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.00005456117210449751,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q55",
+   "status": 200,
+   "latency_ms": 3306.077,
+   "hits": [
+    {
+     "label": "d-edith-water",
+     "type": "document",
+     "score": 0.017299746531799567,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-power",
+     "type": "document",
+     "score": 0.006969294474201269,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.0023541096153521387,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-eletricidade",
+     "type": "document",
+     "score": 0.0010123806086399633,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.0006739608461689187,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-matej-service-contract",
+     "type": "document",
+     "score": 0.00044680488777678256,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-zofia-flat",
+     "type": "document",
+     "score": 0.00022380097678378593,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-greta-lease-authority",
+     "type": "document",
+     "score": 0.00019118815382529453,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-bank",
+     "type": "document",
+     "score": 0.0001121730077059908,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-adviser-fees",
+     "type": "document",
+     "score": 0.00008440762787566427,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "astra-q56",
+   "status": 200,
+   "latency_ms": 3084.58,
+   "hits": [
+    {
+     "label": "d-cian-loss-form",
+     "type": "document",
+     "score": 0.6385162897594424,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edith-life-cover",
+     "type": "document",
+     "score": 0.00022218786146516008,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-aya-mandate",
+     "type": "document",
+     "score": 0.00009975627689551246,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.00008449331332401382,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nora-annuity",
+     "type": "document",
+     "score": 0.00005994186356802233,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-dividend",
+     "type": "document",
+     "score": 0.000058515659045703866,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.00005368060620746266,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-silvio-bond-interest",
+     "type": "document",
+     "score": 0.00004426312611368245,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-power",
+     "type": "document",
+     "score": 0.00003736679538440649,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-zofia-pension",
+     "type": "document",
+     "score": 0.000037339829861441774,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  }
+ ]
+}

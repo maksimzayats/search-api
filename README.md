@@ -184,6 +184,10 @@ Tests need a running Docker: they start a Postgres container. The code structure
 injection, test style, and migrations are in [docs/development.md](docs/development.md). The
 rules that the architecture tests enforce are in [AGENTS.md](AGENTS.md).
 
-Run the 15 labelled search cases and print ranking and latency metrics with
-`uv run pytest -m slow -s -q tests/integration/delivery/evals`. Results and case labels are in
-[EVALS.md](EVALS.md).
+Search quality is measured in two ways, both described in [EVALS.md](EVALS.md):
+
+- The benchmark: 167 labelled queries on 92 documents of 32 clients, written by three
+  different models and run on the real pipeline. `uv run pytest -m benchmark -s -q` takes
+  about 8 minutes and writes the report with every failed query.
+- The smoke eval: 15 labelled cases on the README examples.
+  `uv run pytest -m slow -s -q tests/integration/delivery/evals`.

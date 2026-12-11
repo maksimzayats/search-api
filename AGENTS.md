@@ -26,6 +26,8 @@ In this project that means:
 - Tests need a running Docker (one Postgres testcontainer per session).
 - Tests marked `slow` (the real embedding model) are skipped by default. Run them with
   `uv run pytest -m slow`; the first run downloads the models (about 1.2 GB).
+- The search benchmark (marker `benchmark`, about 8 minutes) is skipped by default. Run it with
+  `uv run pytest -m benchmark -s -q`. It measures and asserts no quality; see `EVALS.md`.
 - Check everything before you commit:
   `uv run pytest && uv run ruff format --check . && uv run ruff check . && uv run mypy src tests`
 
