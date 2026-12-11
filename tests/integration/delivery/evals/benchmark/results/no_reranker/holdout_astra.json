@@ -1,0 +1,4769 @@
+{
+ "slice": "holdout_astra",
+ "variant": "no_reranker",
+ "ran_on": "2026-12-11",
+ "summary_model": "claude-haiku-5-5",
+ "documents_without_summary": [],
+ "ingest_ms": [
+  1295.502,
+  325.755,
+  184.809,
+  673.986,
+  510.585,
+  487.937,
+  1631.649,
+  322.121,
+  925.2629999999999,
+  329.188,
+  540.221,
+  456.366,
+  446.29200000000003,
+  462.171,
+  1220.53,
+  1364.093,
+  410.841,
+  713.01,
+  1424.9389999999999,
+  458.305,
+  383.151,
+  434.696,
+  545.466,
+  402.20099999999996,
+  1498.1409999999998,
+  402.658,
+  434.124,
+  388.974,
+  562.236,
+  256.413
+ ],
+ "reranker_timeouts": 0,
+ "queries": [
+  {
+   "id": "holdout_astra-q01",
+   "status": 200,
+   "latency_ms": 110.44900000000001,
+   "hits": [
+    {
+     "label": "c-ruta-svelme",
+     "type": "client",
+     "score": 1.0,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-svelme-passport",
+     "type": "document",
+     "score": 1.0,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.9760624679979518,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-meter-account",
+     "type": "document",
+     "score": 0.9606894841269841,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-advice-fees",
+     "type": "document",
+     "score": 0.9540566959921798,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-auction-account",
+     "type": "document",
+     "score": 0.9244546498277841,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 0.910650623885918,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "c-oskars-svelme",
+     "type": "client",
+     "score": 0.5833333134651184,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-work-agreement",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q02",
+   "status": 200,
+   "latency_ms": 37.633,
+   "hits": [
+    {
+     "label": "c-ioana-nemes-varga",
+     "type": "client",
+     "score": 1.0,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-work-agreement",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-pay-slip",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cairnwell-pledge-ticket",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cairnwell-passport",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-custody-quarter",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-standing-order",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-carte-identite",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-advice-fees",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q03",
+   "status": 200,
+   "latency_ms": 25.683,
+   "hits": [
+    {
+     "label": "c-nelia-de-vale-frio",
+     "type": "client",
+     "score": 1.0,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-vale-frio-partilha",
+     "type": "document",
+     "score": 1.0,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-electricidade",
+     "type": "document",
+     "score": 0.9760624679979518,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.9457932692307692,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-mortgage-offer",
+     "type": "document",
+     "score": 0.939350864723999,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-carte-identite",
+     "type": "document",
+     "score": 0.9250919117647058,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-beneficiaire",
+     "type": "document",
+     "score": 0.9041501976284585,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.875897435897436,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-keuring",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-pay-slip",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q04",
+   "status": 200,
+   "latency_ms": 41.016,
+   "hits": [
+    {
+     "label": "c-salome-brevalin",
+     "type": "client",
+     "score": 1.0,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-brevalin-carte-identite",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-beneficiaire",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-consignment",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-passport",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-mail-instruction",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-partilha",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q05",
+   "status": 200,
+   "latency_ms": 50.028000000000006,
+   "hits": [
+    {
+     "label": "c-thijs-rietkade",
+     "type": "client",
+     "score": 1.0,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-rietkade-keuring",
+     "type": "document",
+     "score": 0.9919354838709679,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.9841269841269842,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.9760624679979518,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-osztalek",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-pensjonsoversikt",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-partilha",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-consent-order",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q06",
+   "status": 200,
+   "latency_ms": 33.76,
+   "hits": [
+    {
+     "label": "c-iona-cairnwell",
+     "type": "client",
+     "score": 1.0,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-cairnwell-passport",
+     "type": "document",
+     "score": 1.0,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cairnwell-pledge-ticket",
+     "type": "document",
+     "score": 0.9838709677419354,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cairnwell-electric-account",
+     "type": "document",
+     "score": 0.9682539682539681,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-auction-account",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-consent-order",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-mortgage-offer",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-custody-quarter",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q07",
+   "status": 200,
+   "latency_ms": 56.922,
+   "hits": [
+    {
+     "label": "c-oskars-svelme",
+     "type": "client",
+     "score": 0.8333333134651184,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-work-agreement",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-pensjonsoversikt",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-pay-slip",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-passport",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-advice-fees",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-carte-identite",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-osztalek",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q08",
+   "status": 200,
+   "latency_ms": 41.876,
+   "hits": [
+    {
+     "label": "c-salome-brevalin",
+     "type": "client",
+     "score": 0.8333333134651184,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-brevalin-consignment",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-beneficiaire",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-carte-identite",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-partilha",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-electricidade",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-meter-account",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cairnwell-pledge-ticket",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q09",
+   "status": 200,
+   "latency_ms": 92.31200000000001,
+   "hits": [
+    {
+     "label": "c-solveig-myrholt",
+     "type": "client",
+     "score": 0.8333333134651184,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-myrholt-standing-order",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-incapacity-schedule",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-partilha",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-electricidade",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-keuring",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-meter-account",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-pensjonsoversikt",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q10",
+   "status": 200,
+   "latency_ms": 56.364999999999995,
+   "hits": [
+    {
+     "label": "c-iona-cairnwell",
+     "type": "client",
+     "score": 0.6666666865348816,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "c-ioana-nemes-varga",
+     "type": "client",
+     "score": 0.6666666865348816,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-electricidade",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-osztalek",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-work-agreement",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-standing-order",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-meter-account",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-berjegyzek",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q11",
+   "status": 200,
+   "latency_ms": 36.122,
+   "hits": [
+    {
+     "label": "c-levent-akcadere",
+     "type": "client",
+     "score": 0.875,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-cairnwell-passport",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-partilha",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cairnwell-pledge-ticket",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-meter-account",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-custody-quarter",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-consignment",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-carte-identite",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-beneficiaire",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q12",
+   "status": 200,
+   "latency_ms": 103.67800000000001,
+   "hits": [
+    {
+     "label": "c-abel-korisvari",
+     "type": "client",
+     "score": 1.0,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-korisvari-berjegyzek",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-osztalek",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-beneficiaire",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-keuring",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-partilha",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cairnwell-pledge-ticket",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-consent-order",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q13",
+   "status": 200,
+   "latency_ms": 25.218,
+   "hits": [
+    {
+     "label": "c-iona-cairnwell",
+     "type": "client",
+     "score": 0.5,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-cairnwell-passport",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cairnwell-pledge-ticket",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cairnwell-electric-account",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-auction-account",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-passport",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-custody-quarter",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-mortgage-offer",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q14",
+   "status": 200,
+   "latency_ms": 35.04,
+   "hits": [
+    {
+     "label": "c-levent-akcadere",
+     "type": "client",
+     "score": 0.6363636255264282,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-keuring",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-consent-order",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-beneficiaire",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cairnwell-passport",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-consignment",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-mortgage-offer",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q15",
+   "status": 200,
+   "latency_ms": 38.553999999999995,
+   "hits": [
+    {
+     "label": "c-ruta-svelme",
+     "type": "client",
+     "score": 1.0,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-svelme-passport",
+     "type": "document",
+     "score": 1.0,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.9684979838709676,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-advice-fees",
+     "type": "document",
+     "score": 0.9540566959921798,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-meter-account",
+     "type": "document",
+     "score": 0.9533577533577533,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-auction-account",
+     "type": "document",
+     "score": 0.939350864723999,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 0.910650623885918,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "c-oskars-svelme",
+     "type": "client",
+     "score": 0.5833333134651184,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-work-agreement",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q16",
+   "status": 200,
+   "latency_ms": 54.556,
+   "hits": [
+    {
+     "label": "c-ioana-nemes-varga",
+     "type": "client",
+     "score": 1.0,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-work-agreement",
+     "type": "document",
+     "score": 1.0,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.9760624679979518,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-pay-slip",
+     "type": "document",
+     "score": 0.9404648956356736,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-partilha",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-electricidade",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-auction-account",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-berjegyzek",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-passport",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-osztalek",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q17",
+   "status": 200,
+   "latency_ms": 25.137,
+   "hits": [
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 0.9841269841269842,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-custody-quarter",
+     "type": "document",
+     "score": 0.961166253101737,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-pensjonsoversikt",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-brevalin-beneficiaire",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-consignment",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-standing-order",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-risk-profile",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q18",
+   "status": 200,
+   "latency_ms": 32.52,
+   "hits": [
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 1.0,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 0.9155465949820788,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-partilha",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cairnwell-pledge-ticket",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-mail-instruction",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-consignment",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cairnwell-passport",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-auction-account",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q19",
+   "status": 200,
+   "latency_ms": 85.074,
+   "hits": [
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 0.9919354838709679,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.9765625000000001,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-risk-profile",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-consent-order",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-myrholt-pensjonsoversikt",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-advice-fees",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-incapacity-schedule",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-standing-order",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-custody-quarter",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-pay-slip",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q20",
+   "status": 200,
+   "latency_ms": 67.373,
+   "hits": [
+    {
+     "label": "d-nemes-varga-work-agreement",
+     "type": "document",
+     "score": 1.0,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 0.9471593644679827,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-risk-profile",
+     "type": "document",
+     "score": 0.938683712121212,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-mortgage-offer",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-pay-slip",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-advice-fees",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-incapacity-schedule",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-osztalek",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q21",
+   "status": 200,
+   "latency_ms": 64.753,
+   "hits": [
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.9841269841269842,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-custody-quarter",
+     "type": "document",
+     "score": 0.9838709677419354,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.9533577533577533,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-work-agreement",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-vale-frio-mortgage-offer",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-akcadere-consent-order",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-beneficiaire",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-consignment",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-pay-slip",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q22",
+   "status": 200,
+   "latency_ms": 26.302,
+   "hits": [
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.9765625000000001,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-custody-quarter",
+     "type": "document",
+     "score": 0.961166253101737,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-consent-order",
+     "type": "document",
+     "score": 0.9462481962481962,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-osztalek",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-risk-profile",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-consignment",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-mortgage-offer",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-mail-instruction",
+     "type": "document",
+     "score": 0.43571428571428567,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q23",
+   "status": 200,
+   "latency_ms": 79.819,
+   "hits": [
+    {
+     "label": "d-brevalin-consignment",
+     "type": "document",
+     "score": 1.0,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.9404648956356736,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-mortgage-offer",
+     "type": "document",
+     "score": 0.9313519813519814,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-advice-fees",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-svelme-auction-account",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-meter-account",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-akcadere-risk-profile",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-consent-order",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-custody-quarter",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q24",
+   "status": 200,
+   "latency_ms": 69.23899999999999,
+   "hits": [
+    {
+     "label": "d-svelme-advice-fees",
+     "type": "document",
+     "score": 0.9765625000000001,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-mail-instruction",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-passport",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-consent-order",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-standing-order",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-carte-identite",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-custody-quarter",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-incapacity-schedule",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q25",
+   "status": 200,
+   "latency_ms": 30.372,
+   "hits": [
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 0.9540566959921798,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-work-agreement",
+     "type": "document",
+     "score": 0.9326563958916899,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-custody-quarter",
+     "type": "document",
+     "score": 0.923611111111111,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-incapacity-schedule",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-pay-slip",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-risk-profile",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-pensjonsoversikt",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-consignment",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q26",
+   "status": 200,
+   "latency_ms": 24.823999999999998,
+   "hits": [
+    {
+     "label": "d-nemes-varga-work-agreement",
+     "type": "document",
+     "score": 1.0,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.9760624679979518,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-pay-slip",
+     "type": "document",
+     "score": 0.9606894841269841,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-consignment",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-risk-profile",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cairnwell-pledge-ticket",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-consent-order",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-custody-quarter",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-incapacity-schedule",
+     "type": "document",
+     "score": 0.43571428571428567,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q27",
+   "status": 200,
+   "latency_ms": 39.055,
+   "hits": [
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.9606894841269841,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-consent-order",
+     "type": "document",
+     "score": 0.9215129486597001,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 0.9178082191780822,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-risk-profile",
+     "type": "document",
+     "score": 0.9112597547380157,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-custody-quarter",
+     "type": "document",
+     "score": 0.910650623885918,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-mail-instruction",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-beneficiaire",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-meter-account",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-brevalin-consignment",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q28",
+   "status": 200,
+   "latency_ms": 40.116,
+   "hits": [
+    {
+     "label": "d-vale-frio-partilha",
+     "type": "document",
+     "score": 0.9838709677419354,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-carte-identite",
+     "type": "document",
+     "score": 0.9552238805970148,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-beneficiaire",
+     "type": "document",
+     "score": 0.9533577533577533,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-electricidade",
+     "type": "document",
+     "score": 0.9250919117647058,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.9077380952380951,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.9041501976284585,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-mortgage-offer",
+     "type": "document",
+     "score": 0.8978354978354978,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-keuring",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-akcadere-consent-order",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-consignment",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q29",
+   "status": 200,
+   "latency_ms": 48.513,
+   "hits": [
+    {
+     "label": "d-rietkade-keuring",
+     "type": "document",
+     "score": 0.9841269841269842,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.9838709677419354,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-mail-instruction",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-meter-account",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-advice-fees",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-auction-account",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-incapacity-schedule",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-berjegyzek",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-standing-order",
+     "type": "document",
+     "score": 0.43571428571428567,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q30",
+   "status": 200,
+   "latency_ms": 28.808,
+   "hits": [
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-standing-order",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-pensjonsoversikt",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-mortgage-offer",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-osztalek",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-work-agreement",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-meter-account",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-keuring",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-auction-account",
+     "type": "document",
+     "score": 0.43571428571428567,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q31",
+   "status": 200,
+   "latency_ms": 69.244,
+   "hits": [
+    {
+     "label": "d-rietkade-keuring",
+     "type": "document",
+     "score": 1.0,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.9838709677419354,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-work-agreement",
+     "type": "document",
+     "score": 0.9317863805970149,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-consignment",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-mail-instruction",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-berjegyzek",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-advice-fees",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-standing-order",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-meter-account",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q32",
+   "status": 200,
+   "latency_ms": 85.077,
+   "hits": [
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.9621212121212123,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-keuring",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-osztalek",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-meter-account",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-partilha",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-auction-account",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-berjegyzek",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cairnwell-pledge-ticket",
+     "type": "document",
+     "score": 0.43571428571428567,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q33",
+   "status": 200,
+   "latency_ms": 31.052,
+   "hits": [
+    {
+     "label": "d-svelme-passport",
+     "type": "document",
+     "score": 1.0,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cairnwell-passport",
+     "type": "document",
+     "score": 0.9838709677419354,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-carte-identite",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-standing-order",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-incapacity-schedule",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-mail-instruction",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-custody-quarter",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.43571428571428567,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q34",
+   "status": 200,
+   "latency_ms": 26.09,
+   "hits": [
+    {
+     "label": "d-svelme-meter-account",
+     "type": "document",
+     "score": 1.0,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cairnwell-electric-account",
+     "type": "document",
+     "score": 0.9838709677419354,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-electricidade",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-custody-quarter",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-standing-order",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-keuring",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.43571428571428567,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q35",
+   "status": 200,
+   "latency_ms": 51.0,
+   "hits": [
+    {
+     "label": "d-korisvari-berjegyzek",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-pay-slip",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-custody-quarter",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-pensjonsoversikt",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-advice-fees",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-risk-profile",
+     "type": "document",
+     "score": 0.43571428571428567,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q36",
+   "status": 200,
+   "latency_ms": 83.49,
+   "hits": [
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 1.0,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-consent-order",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-partilha",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-beneficiaire",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-consignment",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-electricidade",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-mail-instruction",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-mortgage-offer",
+     "type": "document",
+     "score": 0.43571428571428567,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q37",
+   "status": 200,
+   "latency_ms": 69.94699999999999,
+   "hits": [
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 1.0,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-custody-quarter",
+     "type": "document",
+     "score": 0.961166253101737,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-pensjonsoversikt",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-risk-profile",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-pay-slip",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-beneficiaire",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-incapacity-schedule",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-standing-order",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q38",
+   "status": 200,
+   "latency_ms": 44.278,
+   "hits": [
+    {
+     "label": "d-akcadere-risk-profile",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-keuring",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-pensjonsoversikt",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-incapacity-schedule",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-pay-slip",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-custody-quarter",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-beneficiaire",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-work-agreement",
+     "type": "document",
+     "score": 0.43571428571428567,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q39",
+   "status": 200,
+   "latency_ms": 29.299,
+   "hits": [
+    {
+     "label": "d-svelme-meter-account",
+     "type": "document",
+     "score": 0.9919354838709679,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.961166253101737,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cairnwell-electric-account",
+     "type": "document",
+     "score": 0.9606894841269841,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-passport",
+     "type": "document",
+     "score": 0.9462481962481962,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-electricidade",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-keuring",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-osztalek",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-work-agreement",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-partilha",
+     "type": "document",
+     "score": 0.43571428571428567,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q40",
+   "status": 200,
+   "latency_ms": 25.428,
+   "hits": [
+    {
+     "label": "d-cairnwell-passport",
+     "type": "document",
+     "score": 1.0,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-passport",
+     "type": "document",
+     "score": 0.9838709677419354,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cairnwell-pledge-ticket",
+     "type": "document",
+     "score": 0.9682539682539681,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cairnwell-electric-account",
+     "type": "document",
+     "score": 0.953125,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "c-iona-cairnwell",
+     "type": "client",
+     "score": 0.5263158082962036,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-carte-identite",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-custody-quarter",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-standing-order",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q41",
+   "status": 200,
+   "latency_ms": 38.976,
+   "hits": [
+    {
+     "label": "d-korisvari-osztalek",
+     "type": "document",
+     "score": 0.9919354838709679,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-berjegyzek",
+     "type": "document",
+     "score": 0.9919354838709679,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-custody-quarter",
+     "type": "document",
+     "score": 0.9137044489157166,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "c-abel-korisvari",
+     "type": "client",
+     "score": 0.5555555820465088,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-pay-slip",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-beneficiaire",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-advice-fees",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-pensjonsoversikt",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q42",
+   "status": 200,
+   "latency_ms": 39.721,
+   "hits": [
+    {
+     "label": "d-brevalin-consignment",
+     "type": "document",
+     "score": 0.9919354838709679,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-beneficiaire",
+     "type": "document",
+     "score": 0.9765625000000001,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-carte-identite",
+     "type": "document",
+     "score": 0.9760624679979518,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-auction-account",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-consent-order",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-keuring",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-advice-fees",
+     "type": "document",
+     "score": 0.43571428571428567,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q43",
+   "status": 200,
+   "latency_ms": 38.817,
+   "hits": [
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 1.0,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-advice-fees",
+     "type": "document",
+     "score": 0.9682539682539681,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-auction-account",
+     "type": "document",
+     "score": 0.9471593644679827,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-pensjonsoversikt",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-pay-slip",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-berjegyzek",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-incapacity-schedule",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-work-agreement",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-risk-profile",
+     "type": "document",
+     "score": 0.43571428571428567,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q44",
+   "status": 200,
+   "latency_ms": 58.397999999999996,
+   "hits": [
+    {
+     "label": "c-oskars-svelme",
+     "type": "client",
+     "score": 1.0,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "c-ruta-svelme",
+     "type": "client",
+     "score": 1.0,
+     "matched_by": [
+      "trigram"
+     ]
+    },
+    {
+     "label": "d-svelme-advice-fees",
+     "type": "document",
+     "score": 0.9919354838709679,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-passport",
+     "type": "document",
+     "score": 0.9919354838709679,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-auction-account",
+     "type": "document",
+     "score": 0.9682539682539681,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 0.938683712121212,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-meter-account",
+     "type": "document",
+     "score": 0.9384615384615385,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.9185914855072463,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-keuring",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q45",
+   "status": 200,
+   "latency_ms": 25.762,
+   "hits": [
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.9621212121212123,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-keuring",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-meter-account",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-work-agreement",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-osztalek",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cairnwell-electric-account",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-partilha",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-consent-order",
+     "type": "document",
+     "score": 0.43571428571428567,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q46",
+   "status": 200,
+   "latency_ms": 42.431000000000004,
+   "hits": [
+    {
+     "label": "d-brevalin-consignment",
+     "type": "document",
+     "score": 1.0,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-auction-account",
+     "type": "document",
+     "score": 0.9838709677419354,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-mail-instruction",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-consent-order",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cairnwell-pledge-ticket",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-mortgage-offer",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-risk-profile",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-carte-identite",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-keuring",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.43571428571428567,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q47",
+   "status": 200,
+   "latency_ms": 73.838,
+   "hits": [
+    {
+     "label": "d-nemes-varga-work-agreement",
+     "type": "document",
+     "score": 0.9919354838709679,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-pay-slip",
+     "type": "document",
+     "score": 0.9919354838709679,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 0.9462481962481962,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-incapacity-schedule",
+     "type": "document",
+     "score": 0.910650623885918,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-standing-order",
+     "type": "document",
+     "score": 0.8909381663113005,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-berjegyzek",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-advice-fees",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-myrholt-pensjonsoversikt",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q48",
+   "status": 200,
+   "latency_ms": 39.735,
+   "hits": [
+    {
+     "label": "d-rietkade-keuring",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-osztalek",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-auction-account",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-consent-order",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-advice-fees",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-berjegyzek",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-work-agreement",
+     "type": "document",
+     "score": 0.43571428571428567,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q49",
+   "status": 200,
+   "latency_ms": 58.303,
+   "hits": [
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.961166253101737,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 0.9420289855072463,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.9077380952380951,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-custody-quarter",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-risk-profile",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-vale-frio-mortgage-offer",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-work-agreement",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "full_text"
+     ]
+    },
+    {
+     "label": "d-myrholt-pensjonsoversikt",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-pay-slip",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q50",
+   "status": 200,
+   "latency_ms": 25.683,
+   "hits": [
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-keuring",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-work-agreement",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-pay-slip",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-consignment",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-meter-account",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-incapacity-schedule",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-consent-order",
+     "type": "document",
+     "score": 0.43571428571428567,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q51",
+   "status": 200,
+   "latency_ms": 73.302,
+   "hits": [
+    {
+     "label": "d-akcadere-consent-order",
+     "type": "document",
+     "score": 0.9760624679979518,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.9420289855072463,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-beneficiaire",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-consignment",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-incapacity-schedule",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-korisvari-osztalek",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-keuring",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-cairnwell-pledge-ticket",
+     "type": "document",
+     "score": 0.43571428571428567,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q52",
+   "status": 200,
+   "latency_ms": 110.011,
+   "hits": [
+    {
+     "label": "d-nemes-varga-work-agreement",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-pay-slip",
+     "type": "document",
+     "score": 0.4919354838709677,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-beneficiaire",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-risk-profile",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.4552238805970149,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-incapacity-schedule",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-carte-identite",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-banking-authority",
+     "type": "document",
+     "score": 0.43571428571428567,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holdout_astra-q53",
+   "status": 200,
+   "latency_ms": 68.161,
+   "hits": [
+    {
+     "label": "d-myrholt-incapacity-schedule",
+     "type": "document",
+     "score": 0.9919354838709679,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-review-minute",
+     "type": "document",
+     "score": 0.9471593644679827,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-benefit-estimate",
+     "type": "document",
+     "score": 0.5,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-brevalin-beneficiaire",
+     "type": "document",
+     "score": 0.4841269841269841,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-risk-profile",
+     "type": "document",
+     "score": 0.4765625,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-svelme-advice-fees",
+     "type": "document",
+     "score": 0.46923076923076923,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-akcadere-consent-order",
+     "type": "document",
+     "score": 0.4621212121212121,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-myrholt-pensjonsoversikt",
+     "type": "document",
+     "score": 0.44852941176470584,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-rietkade-ovenhuur",
+     "type": "document",
+     "score": 0.44202898550724634,
+     "matched_by": [
+      "vector"
+     ]
+    },
+    {
+     "label": "d-nemes-varga-dividend",
+     "type": "document",
+     "score": 0.43571428571428567,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
+  }
+ ]
+}

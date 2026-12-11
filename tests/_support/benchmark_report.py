@@ -56,24 +56,13 @@ class BenchmarkReport:
     outcomes: dict[str, list[QueryOutcome]]
     # The same queries on the code before the search fixes, for the slices that have such a run.
     baseline: dict[str, list[QueryOutcome]]
-    # The benchmark slices pooled, for every variant that has results for all of them.
-    variant_outcomes: dict[BenchmarkVariant, list[QueryOutcome]]
+    # Per slice set, its slices pooled, for every variant that has results for all of them.
+    variant_outcomes: dict[str, dict[BenchmarkVariant, list[QueryOutcome]]]
 
     @classmethod
     def load(cls) -> Self:
         slices = {name: BenchmarkSlice.load(name=name) for name in ALL_SLICE_NAMES}
         runs = {name: SliceRun.load(name=name) for name in ALL_SLICE_NAMES}
-        variant_outcomes = {
-            variant: [
-                outcome
-                for name in SLICE_NAMES
-                for outcome in SliceRun.load(name=name, variant=variant).outcomes(
-                    benchmark_slice=slices[name]
-                )
-            ]
-            for variant in VARIANTS
-            if all(SliceRun.path(name=name, variant=variant).exists() for name in SLICE_NAMES)
-        }
         return cls(
             slices=slices,
             runs=runs,
@@ -85,8 +74,27 @@ class BenchmarkReport:
                 for name in ALL_SLICE_NAMES
                 if (BASELINE_ROOT / f"{name}.json").exists()
             },
-            variant_outcomes=variant_outcomes,
+            variant_outcomes={
+                set_name: cls._load_variant_outcomes(slices=slices, names=names)
+                for set_name, names in SLICE_SETS.items()
+            },
         )
+
+    @classmethod
+    def _load_variant_outcomes(
+        cls, *, slices: dict[str, BenchmarkSlice], names: tuple[str, ...]
+    ) -> dict[BenchmarkVariant, list[QueryOutcome]]:
+        return {
+            variant: [
+                outcome
+                for name in names
+                for outcome in SliceRun.load(name=name, variant=variant).outcomes(
+                    benchmark_slice=slices[name]
+                )
+            ]
+            for variant in VARIANTS
+            if all(SliceRun.path(name=name, variant=variant).exists() for name in names)
+        }
 
     def markdown(self) -> str:
         first_run = next(iter(self.runs.values()))
@@ -109,8 +117,7 @@ class BenchmarkReport:
             "## Negative queries (nothing in the slice answers them)",
             self._negative_table(),
             *self._change_sections(),
-            "## Diagnostic variants, benchmark slices pooled",
-            self._variants_table(),
+            *self._variant_sections(),
             "## Failed queries per slice and type (failed/all)",
             self._failure_matrix(),
             "## Every failed query",
@@ -217,7 +224,12 @@ class BenchmarkReport:
             after = self._pooled(names=names)
             sections += [
                 f"## Before and after the search fixes: {set_name}",
-                "Every cell is `before -> after`. Before: the code at commit 99c29ec.",
+                (
+                    "Every cell is `before -> after`. Before: the code at commit 99c29ec. "
+                    "The two runs are minutes or hours apart, so `p50 ms` also shows what "
+                    "else the machine did; EVALS.md has a latency comparison on an idle "
+                    "machine."
+                ),
                 self._change_table(before=before, after=after),
                 self._changed_queries(before=before, after=after),
             ]
@@ -276,35 +288,48 @@ class BenchmarkReport:
         )
 
     def _changed_queries(self, *, before: list[QueryOutcome], after: list[QueryOutcome]) -> str:
-        """List the queries whose verdict changed between `ok` and failed."""
+        """List the queries whose verdict changed, and the misses that now show wrong hits."""
         was_ok = {outcome.query.id: outcome.verdict() == "ok" for outcome in before}
+        was_empty = {outcome.query.id: not outcome.hits for outcome in before}
         fixed = [o for o in after if o.verdict() == "ok" and not was_ok[o.query.id]]
         broken = [o for o in after if o.verdict() != "ok" and was_ok[o.query.id]]
+        wrong = [o for o in after if o.verdict() != "ok" and o.hits and was_empty[o.query.id]]
         return (
             f"Fixed ({len(fixed)}): {self._query_names(outcomes=fixed)}\n\n"
-            f"Regressions ({len(broken)}): {self._query_names(outcomes=broken)}"
+            f"Regressions ({len(broken)}): {self._query_names(outcomes=broken)}\n\n"
+            f"Returned nothing before, and now a list without a wanted record ({len(wrong)}): "
+            f"{self._query_names(outcomes=wrong)}"
         )
 
     def _query_names(self, *, outcomes: list[QueryOutcome]) -> str:
         names = [f"{outcome.query.id} `{outcome.query.q}`" for outcome in outcomes]
         return ", ".join(names) or "none"
 
-    def _variants_table(self) -> str:
-        """Compare the shipped pipeline with runs that switch one part off."""
-        if set(self.variant_outcomes) == {DEFAULT_VARIANT}:
-            return "No diagnostic run found. See EVALS.md for the command."
-        lines = [
+    def _variant_sections(self) -> list[str]:
+        """One table per slice set: the shipped pipeline and runs with one part off."""
+        sections = [
+            "## Diagnostic variants",
             (
                 "`no_threshold`: the reranker drops nothing. `no_reranker`: fusion order. "
                 "`no_summaries`: documents stored without a summary. The last two columns "
-                "count the negative queries."
+                "count the negative queries. A variant shows only if it ran on every slice "
+                "of the set."
             ),
-            "",
+        ]
+        for set_name in SLICE_SETS:
+            sections += [f"### {set_name}", self._variants_table(set_name=set_name)]
+        return sections
+
+    def _variants_table(self, *, set_name: str) -> str:
+        variant_outcomes = self.variant_outcomes[set_name]
+        if set(variant_outcomes) == {DEFAULT_VARIANT}:
+            return "No diagnostic run found. See EVALS.md for the command."
+        lines = [
             METRICS_HEADER.replace("| Group |", "| Variant |").replace(
                 "| p50 ms | p95 ms |", "| Negative | Returned nothing |"
             ),
         ]
-        for variant, outcomes in self.variant_outcomes.items():
+        for variant, outcomes in variant_outcomes.items():
             row = MetricsRow.of_positive(group=variant, outcomes=self._positive(outcomes=outcomes))
             negative = [outcome for outcome in outcomes if not outcome.query.relevant]
             clean = sum(not outcome.hits for outcome in negative)

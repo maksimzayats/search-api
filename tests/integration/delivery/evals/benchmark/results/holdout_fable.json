@@ -5,46 +5,46 @@
  "summary_model": "claude-haiku-5-5",
  "documents_without_summary": [],
  "ingest_ms": [
-  2157.9449999999997,
-  1944.242,
-  1571.6209999999999,
-  1730.528,
-  1436.7259999999999,
-  2573.971,
-  2482.401,
-  1956.536,
-  3408.12,
-  2273.474,
-  1427.535,
-  2609.009,
-  2137.3920000000003,
-  1746.802,
-  2477.431,
-  1873.896,
-  2345.822,
-  2188.529,
-  2208.547,
-  1911.2769999999998,
-  1463.426,
-  1843.393,
-  1805.264,
-  1541.1809999999998,
-  1881.9969999999998,
-  1790.71,
-  1568.9299999999998,
-  1310.4009999999998,
-  1696.038,
-  2493.8570000000004,
-  1560.8519999999999,
-  1151.235,
-  1990.0659999999998
+  165.579,
+  120.714,
+  73.811,
+  261.1,
+  75.58800000000001,
+  164.616,
+  185.564,
+  163.933,
+  386.567,
+  326.04,
+  76.20200000000001,
+  430.80800000000005,
+  152.947,
+  94.531,
+  400.567,
+  141.21,
+  117.45,
+  162.669,
+  425.495,
+  193.672,
+  168.297,
+  141.428,
+  100.47,
+  188.788,
+  342.19300000000004,
+  320.31100000000004,
+  204.564,
+  74.707,
+  183.588,
+  177.187,
+  73.037,
+  70.873,
+  193.78300000000002
  ],
  "reranker_timeouts": 0,
  "queries": [
   {
    "id": "holdout_fable-q01",
    "status": 200,
-   "latency_ms": 8196.118,
+   "latency_ms": 1365.626,
    "hits": [
     {
      "label": "c-casper-lindqvist",
@@ -112,7 +112,7 @@
   {
    "id": "holdout_fable-q02",
    "status": 200,
-   "latency_ms": 5418.769,
+   "latency_ms": 2750.5989999999997,
    "hits": [
     {
      "label": "d-capraru-tenancy",
@@ -137,7 +137,7 @@
   {
    "id": "holdout_fable-q03",
    "status": 200,
-   "latency_ms": 5292.7119999999995,
+   "latency_ms": 3725.211,
    "hits": [
     {
      "label": "c-ragnheidur-thorvaldsdottir",
@@ -152,7 +152,7 @@
   {
    "id": "holdout_fable-q04",
    "status": 200,
-   "latency_ms": 6432.057000000001,
+   "latency_ms": 8155.229,
    "hits": [
     {
      "label": "d-capraru-passport",
@@ -196,13 +196,21 @@
      "matched_by": [
       "vector"
      ]
+    },
+    {
+     "label": "d-vasconcelos-cartao-cidadao",
+     "type": "document",
+     "score": 0.0937443780667567,
+     "matched_by": [
+      "vector"
+     ]
     }
    ]
   },
   {
    "id": "holdout_fable-q05",
    "status": 200,
-   "latency_ms": 5448.661,
+   "latency_ms": 9652.647,
    "hits": [
     {
      "label": "c-ragnheidur-thorvaldsdottir",
@@ -241,13 +249,13 @@
   {
    "id": "holdout_fable-q06",
    "status": 200,
-   "latency_ms": 5516.2880000000005,
+   "latency_ms": 7766.687,
    "hits": []
   },
   {
    "id": "holdout_fable-q07",
    "status": 200,
-   "latency_ms": 5377.22,
+   "latency_ms": 4020.3889999999997,
    "hits": [
     {
      "label": "d-hribar-risk-questionnaire",
@@ -263,7 +271,7 @@
   {
    "id": "holdout_fable-q08",
    "status": 200,
-   "latency_ms": 3597.3540000000003,
+   "latency_ms": 2764.36,
    "hits": [
     {
      "label": "c-aino-lindqvist",
@@ -282,18 +290,18 @@
      ]
     },
     {
-     "label": "d-lindqvist-casper-screening",
+     "label": "d-lindqvist-casper-source-of-wealth",
      "type": "document",
-     "score": 0.9753487456660274,
+     "score": 0.9789254118371342,
      "matched_by": [
       "full_text",
       "vector"
      ]
     },
     {
-     "label": "d-lindqvist-casper-source-of-wealth",
+     "label": "d-lindqvist-casper-screening",
      "type": "document",
-     "score": 0.9681239026102657,
+     "score": 0.9753487456660274,
      "matched_by": [
       "full_text",
       "vector"
@@ -318,18 +326,18 @@
      ]
     },
     {
-     "label": "d-lindqvist-casper-spa",
+     "label": "d-lindqvist-casper-custody-statement",
      "type": "document",
-     "score": 0.7051736276109756,
+     "score": 0.5766076896826843,
      "matched_by": [
       "full_text",
       "vector"
      ]
     },
     {
-     "label": "d-lindqvist-casper-custody-statement",
+     "label": "d-lindqvist-casper-spa",
      "type": "document",
-     "score": 0.5766076896826843,
+     "score": 0.5658288025613245,
      "matched_by": [
       "full_text",
       "vector"
@@ -340,13 +348,13 @@
   {
    "id": "holdout_fable-q09",
    "status": 200,
-   "latency_ms": 6767.157,
+   "latency_ms": 3114.625,
    "hits": []
   },
   {
    "id": "holdout_fable-q10",
    "status": 200,
-   "latency_ms": 10462.457,
+   "latency_ms": 2914.999,
    "hits": [
     {
      "label": "c-oisin-mac-giolla-bhride",
@@ -361,13 +369,23 @@
   {
    "id": "holdout_fable-q11",
    "status": 200,
-   "latency_ms": 6785.712,
-   "hits": []
+   "latency_ms": 4420.744,
+   "hits": [
+    {
+     "label": "d-legoff-meeting-notes",
+     "type": "document",
+     "score": 0.06058403769044285,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    }
+   ]
   },
   {
    "id": "holdout_fable-q12",
    "status": 200,
-   "latency_ms": 8061.598,
+   "latency_ms": 3396.373,
    "hits": [
     {
      "label": "d-nguyen-niederlassungserlaubnis",
@@ -382,8 +400,16 @@
   {
    "id": "holdout_fable-q13",
    "status": 200,
-   "latency_ms": 4265.191,
+   "latency_ms": 5850.3910000000005,
    "hits": [
+    {
+     "label": "c-hanh-nguyen",
+     "type": "client",
+     "score": 0.8235294222831726,
+     "matched_by": [
+      "trigram"
+     ]
+    },
     {
      "label": "d-nguyen-niederlassungserlaubnis",
      "type": "document",
@@ -391,14 +417,6 @@
      "matched_by": [
       "full_text",
       "vector"
-     ]
-    },
-    {
-     "label": "c-hanh-nguyen",
-     "type": "client",
-     "score": 0.5882353186607361,
-     "matched_by": [
-      "trigram"
      ]
     },
     {
@@ -415,7 +433,7 @@
   {
    "id": "holdout_fable-q14",
    "status": 200,
-   "latency_ms": 10773.814,
+   "latency_ms": 5761.602,
    "hits": [
     {
      "label": "c-aino-lindqvist",
@@ -456,19 +474,29 @@
   {
    "id": "holdout_fable-q15",
    "status": 200,
-   "latency_ms": 9728.94,
+   "latency_ms": 4153.81,
    "hits": []
   },
   {
    "id": "holdout_fable-q16",
    "status": 200,
-   "latency_ms": 4976.486000000001,
-   "hits": []
+   "latency_ms": 4510.823,
+   "hits": [
+    {
+     "label": "d-lindqvist-casper-source-of-wealth",
+     "type": "document",
+     "score": 0.03564726170797915,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    }
+   ]
   },
   {
    "id": "holdout_fable-q17",
    "status": 200,
-   "latency_ms": 3542.239,
+   "latency_ms": 3964.465,
    "hits": [
     {
      "label": "d-lindqvist-aino-crs",
@@ -482,7 +510,7 @@
     {
      "label": "d-lindqvist-aino-email",
      "type": "document",
-     "score": 0.9727096156808394,
+     "score": 0.9857197576255923,
      "matched_by": [
       "full_text",
       "vector"
@@ -509,13 +537,13 @@
   {
    "id": "holdout_fable-q18",
    "status": 200,
-   "latency_ms": 5025.468,
+   "latency_ms": 5979.5109999999995,
    "hits": []
   },
   {
    "id": "holdout_fable-q19",
    "status": 200,
-   "latency_ms": 5060.767,
+   "latency_ms": 6359.384999999999,
    "hits": [
     {
      "label": "c-hanh-nguyen",
@@ -546,7 +574,7 @@
   {
    "id": "holdout_fable-q20",
    "status": 200,
-   "latency_ms": 4338.478,
+   "latency_ms": 4782.477,
    "hits": [
     {
      "label": "d-zemaitis-bank-statement",
@@ -556,18 +584,44 @@
       "full_text",
       "vector"
      ]
+    },
+    {
+     "label": "d-lindqvist-casper-source-of-wealth",
+     "type": "document",
+     "score": 0.0941687114597131,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-thorvaldsdottir-pension",
+     "type": "document",
+     "score": 0.058858412143355535,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-legoff-meeting-notes",
+     "type": "document",
+     "score": 0.03546840766167109,
+     "matched_by": [
+      "full_text"
+     ]
     }
    ]
   },
   {
    "id": "holdout_fable-q21",
    "status": 200,
-   "latency_ms": 3938.274,
+   "latency_ms": 3835.685,
    "hits": [
     {
      "label": "d-thorvaldsdottir-council-tax",
      "type": "document",
-     "score": 0.13061438952640114,
+     "score": 0.04635478151805397,
      "matched_by": [
       "full_text",
       "vector"
@@ -578,7 +632,7 @@
   {
    "id": "holdout_fable-q22",
    "status": 200,
-   "latency_ms": 6920.951,
+   "latency_ms": 4405.838,
    "hits": [
     {
      "label": "d-macgiollabhride-mortgage-offer",
@@ -594,7 +648,7 @@
   {
    "id": "holdout_fable-q23",
    "status": 200,
-   "latency_ms": 6176.223,
+   "latency_ms": 3591.43,
    "hits": [
     {
      "label": "d-capraru-tax-calculation",
@@ -610,7 +664,7 @@
   {
    "id": "holdout_fable-q24",
    "status": 200,
-   "latency_ms": 3639.687,
+   "latency_ms": 2519.289,
    "hits": [
     {
      "label": "c-kestutis-zemaitis",
@@ -625,7 +679,7 @@
   {
    "id": "holdout_fable-q25",
    "status": 200,
-   "latency_ms": 3978.957,
+   "latency_ms": 2560.641,
    "hits": [
     {
      "label": "d-vasconcelos-irs",
@@ -649,19 +703,29 @@
   {
    "id": "holdout_fable-q26",
    "status": 200,
-   "latency_ms": 4730.592,
-   "hits": []
+   "latency_ms": 2741.315,
+   "hits": [
+    {
+     "label": "d-capraru-tenancy",
+     "type": "document",
+     "score": 0.05434551530249569,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    }
+   ]
   },
   {
    "id": "holdout_fable-q27",
    "status": 200,
-   "latency_ms": 5770.46,
+   "latency_ms": 2884.266,
    "hits": []
   },
   {
    "id": "holdout_fable-q28",
    "status": 200,
-   "latency_ms": 5286.909,
+   "latency_ms": 2730.71,
    "hits": [
     {
      "label": "c-matei-capraru",
@@ -693,7 +757,7 @@
   {
    "id": "holdout_fable-q29",
    "status": 200,
-   "latency_ms": 3588.1189999999997,
+   "latency_ms": 2986.362,
    "hits": [
     {
      "label": "d-dellacqua-polizza-vita",
@@ -707,7 +771,7 @@
     {
      "label": "d-dellacqua-bolletta",
      "type": "document",
-     "score": 0.18976908999868064,
+     "score": 0.18976894336482963,
      "matched_by": [
       "full_text"
      ]
@@ -717,7 +781,7 @@
   {
    "id": "holdout_fable-q30",
    "status": 200,
-   "latency_ms": 3531.16,
+   "latency_ms": 4915.783,
    "hits": [
     {
      "label": "c-tiago-vasconcelos-de-almeida",
@@ -794,8 +858,16 @@
   {
    "id": "holdout_fable-q31",
    "status": 200,
-   "latency_ms": 3773.8,
+   "latency_ms": 3722.223,
    "hits": [
+    {
+     "label": "c-casper-lindqvist",
+     "type": "client",
+     "score": 0.5384615659713745,
+     "matched_by": [
+      "trigram"
+     ]
+    },
     {
      "label": "d-lindqvist-casper-source-of-wealth",
      "type": "document",
@@ -813,14 +885,6 @@
      ]
     },
     {
-     "label": "d-lindqvist-aino-crs",
-     "type": "document",
-     "score": 0.9226130083319252,
-     "matched_by": [
-      "vector"
-     ]
-    },
-    {
      "label": "c-aino-lindqvist",
      "type": "client",
      "score": 0.5384615659713745,
@@ -829,11 +893,11 @@
      ]
     },
     {
-     "label": "c-casper-lindqvist",
-     "type": "client",
-     "score": 0.5384615659713745,
+     "label": "d-lindqvist-aino-crs",
+     "type": "document",
+     "score": 0.9226130083319252,
      "matched_by": [
-      "trigram"
+      "vector"
      ]
     }
    ]
@@ -841,13 +905,22 @@
   {
    "id": "holdout_fable-q32",
    "status": 200,
-   "latency_ms": 3611.9539999999997,
-   "hits": []
+   "latency_ms": 4269.514,
+   "hits": [
+    {
+     "label": "d-legoff-meeting-notes",
+     "type": "document",
+     "score": 0.04602789293520657,
+     "matched_by": [
+      "full_text"
+     ]
+    }
+   ]
   },
   {
    "id": "holdout_fable-q33",
    "status": 200,
-   "latency_ms": 3690.235,
+   "latency_ms": 4410.589,
    "hits": [
     {
      "label": "d-lindqvist-casper-screening",
@@ -863,13 +936,13 @@
   {
    "id": "holdout_fable-q34",
    "status": 200,
-   "latency_ms": 3688.281,
+   "latency_ms": 4249.039,
    "hits": []
   },
   {
    "id": "holdout_fable-q35",
    "status": 200,
-   "latency_ms": 4593.054999999999,
+   "latency_ms": 3009.4379999999996,
    "hits": [
     {
      "label": "c-oisin-mac-giolla-bhride",
@@ -891,7 +964,7 @@
     {
      "label": "d-macgiollabhride-fee-agreement",
      "type": "document",
-     "score": 0.8537443047074067,
+     "score": 0.8304173852934528,
      "matched_by": [
       "full_text",
       "vector"
@@ -920,19 +993,29 @@
   {
    "id": "holdout_fable-q36",
    "status": 200,
-   "latency_ms": 4979.068,
+   "latency_ms": 2444.1440000000002,
    "hits": []
   },
   {
    "id": "holdout_fable-q37",
    "status": 200,
-   "latency_ms": 4119.166,
-   "hits": []
+   "latency_ms": 2466.572,
+   "hits": [
+    {
+     "label": "d-lindqvist-aino-email",
+     "type": "document",
+     "score": 0.054743395137696674,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    }
+   ]
   },
   {
    "id": "holdout_fable-q38",
    "status": 200,
-   "latency_ms": 7036.349999999999,
+   "latency_ms": 2494.2250000000004,
    "hits": [
     {
      "label": "c-beatrice-dell-acqua",
@@ -973,7 +1056,7 @@
   {
    "id": "holdout_fable-q39",
    "status": 200,
-   "latency_ms": 4435.575,
+   "latency_ms": 2317.356,
    "hits": [
     {
      "label": "c-ragnheidur-thorvaldsdottir",
@@ -996,8 +1079,16 @@
   {
    "id": "holdout_fable-q40",
    "status": 200,
-   "latency_ms": 3877.267,
+   "latency_ms": 2373.703,
    "hits": [
+    {
+     "label": "c-maelle-le-goff-vasconcelos",
+     "type": "client",
+     "score": 0.692307710647583,
+     "matched_by": [
+      "trigram"
+     ]
+    },
     {
      "label": "d-legoff-meeting-notes",
      "type": "document",
@@ -1007,9 +1098,9 @@
      ]
     },
     {
-     "label": "c-maelle-le-goff-vasconcelos",
+     "label": "c-tiago-vasconcelos-de-almeida",
      "type": "client",
-     "score": 0.6153846383094788,
+     "score": 0.692307710647583,
      "matched_by": [
       "trigram"
      ]
@@ -1027,10 +1118,10 @@
   {
    "id": "holdout_fable-q41",
    "status": 200,
-   "latency_ms": 4498.719999999999,
+   "latency_ms": 3158.948,
    "hits": [
     {
-     "label": "c-matei-capraru",
+     "label": "c-matej-hribar",
      "type": "client",
      "score": 0.800000011920929,
      "matched_by": [
@@ -1038,7 +1129,7 @@
      ]
     },
     {
-     "label": "c-matej-hribar",
+     "label": "c-matei-capraru",
      "type": "client",
      "score": 0.800000011920929,
      "matched_by": [
@@ -1050,13 +1141,13 @@
   {
    "id": "holdout_fable-q42",
    "status": 200,
-   "latency_ms": 5422.696,
+   "latency_ms": 2948.23,
    "hits": []
   },
   {
    "id": "holdout_fable-q43",
    "status": 200,
-   "latency_ms": 4213.318,
+   "latency_ms": 3628.12,
    "hits": [
     {
      "label": "d-macgiollabhride-gas-bill",
@@ -1088,7 +1179,7 @@
   {
    "id": "holdout_fable-q44",
    "status": 200,
-   "latency_ms": 3256.021,
+   "latency_ms": 3058.7,
    "hits": [
     {
      "label": "d-legoff-succession",
@@ -1101,7 +1192,7 @@
     {
      "label": "d-legoff-meeting-notes",
      "type": "document",
-     "score": 0.45476487824880524,
+     "score": 0.4852987017980188,
      "matched_by": [
       "full_text",
       "vector"
@@ -1112,19 +1203,19 @@
   {
    "id": "holdout_fable-q45",
    "status": 200,
-   "latency_ms": 2677.839,
+   "latency_ms": 3169.0119999999997,
    "hits": []
   },
   {
    "id": "holdout_fable-q46",
    "status": 200,
-   "latency_ms": 3558.4660000000003,
+   "latency_ms": 3156.067,
    "hits": []
   },
   {
    "id": "holdout_fable-q47",
    "status": 200,
-   "latency_ms": 4876.0599999999995,
+   "latency_ms": 3479.4480000000003,
    "hits": [
     {
      "label": "c-beatrice-dell-acqua",
@@ -1155,7 +1246,7 @@
   {
    "id": "holdout_fable-q48",
    "status": 200,
-   "latency_ms": 4288.217000000001,
+   "latency_ms": 2685.264,
    "hits": [
     {
      "label": "c-matej-hribar",
@@ -1168,7 +1259,7 @@
     {
      "label": "d-hribar-dienstvertrag",
      "type": "document",
-     "score": 0.7105406092535457,
+     "score": 0.8968262287833391,
      "matched_by": [
       "full_text",
       "vector"
@@ -1197,7 +1288,7 @@
   {
    "id": "holdout_fable-q49",
    "status": 200,
-   "latency_ms": 3679.575,
+   "latency_ms": 3692.915,
    "hits": [
     {
      "label": "d-lindqvist-casper-custody-statement",
@@ -1222,7 +1313,7 @@
   {
    "id": "holdout_fable-q50",
    "status": 200,
-   "latency_ms": 2925.58,
+   "latency_ms": 3152.37,
    "hits": [
     {
      "label": "d-macgiollabhride-mortgage-offer",
@@ -1238,19 +1329,19 @@
   {
    "id": "holdout_fable-q51",
    "status": 200,
-   "latency_ms": 3899.922,
+   "latency_ms": 5169.647999999999,
    "hits": []
   },
   {
    "id": "holdout_fable-q52",
    "status": 200,
-   "latency_ms": 4501.739,
+   "latency_ms": 4434.924,
    "hits": []
   },
   {
    "id": "holdout_fable-q53",
    "status": 200,
-   "latency_ms": 4203.071,
+   "latency_ms": 4834.172,
    "hits": [
     {
      "label": "d-dellacqua-dividend-advice",
@@ -1283,7 +1374,7 @@
   {
    "id": "holdout_fable-q54",
    "status": 200,
-   "latency_ms": 5172.831,
+   "latency_ms": 4043.874,
    "hits": [
     {
      "label": "d-dellacqua-polizza-vita",
@@ -1299,13 +1390,13 @@
   {
    "id": "holdout_fable-q55",
    "status": 200,
-   "latency_ms": 5985.406,
+   "latency_ms": 5552.706999999999,
    "hits": []
   },
   {
    "id": "holdout_fable-q56",
    "status": 200,
-   "latency_ms": 4369.402,
+   "latency_ms": 5284.693,
    "hits": [
     {
      "label": "d-vasconcelos-w8ben",

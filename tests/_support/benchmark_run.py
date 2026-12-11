@@ -19,14 +19,16 @@ BASELINE_ROOT = RESULTS_ROOT / "baseline"
 
 # A variant switches one part of the pipeline off, to measure what that part adds or costs.
 # - default: the system as shipped. Only this run is the benchmark result.
-# - no_threshold: the reranker orders the documents but drops none (min_rerank_score = 0).
+# - no_threshold: the reranker orders the documents but drops none (every cut is 0).
 # - no_reranker: the documents keep the fusion (RRF) order.
 # - no_summaries: every document is stored without a summary, as without an Anthropic key.
 type BenchmarkVariant = Literal["default", "no_threshold", "no_reranker", "no_summaries"]
 DEFAULT_VARIANT: BenchmarkVariant = "default"
 SEARCH_SETTINGS_OF_VARIANT: dict[BenchmarkVariant, SearchSettings] = {
     "default": SearchSettings.model_construct(),
-    "no_threshold": SearchSettings.model_construct(min_rerank_score=0.0),
+    "no_threshold": SearchSettings.model_construct(
+        min_rerank_score=0.0, min_weak_rerank_score=0.0, min_weak_rerank_ratio=0.0
+    ),
     "no_reranker": SearchSettings.model_construct(reranker_enabled=False),
     "no_summaries": SearchSettings.model_construct(),
 }

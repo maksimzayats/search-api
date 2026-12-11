@@ -1,46 +1,47 @@
 {
  "slice": "astra",
+ "variant": "default",
  "ran_on": "2026-12-11",
  "summary_model": "claude-haiku-5-5",
  "documents_without_summary": [],
  "ingest_ms": [
-  79.428,
-  37.823,
-  153.77599999999998,
-  37.842,
-  46.285,
-  170.224,
-  59.214000000000006,
-  66.93599999999999,
-  162.427,
-  53.297999999999995,
-  59.831,
-  170.02100000000002,
-  56.678,
-  48.013,
-  141.63500000000002,
-  63.962,
-  61.509,
-  49.43,
-  50.186,
-  48.626999999999995,
-  49.915,
-  60.859,
-  156.484,
-  50.18,
-  58.791000000000004,
-  57.721000000000004,
-  45.85,
-  50.2,
-  47.391000000000005,
-  42.941
+  104.536,
+  39.445,
+  155.976,
+  37.315,
+  51.486999999999995,
+  171.51,
+  58.442,
+  63.03300000000001,
+  162.781,
+  51.769999999999996,
+  54.504,
+  164.472,
+  48.943,
+  41.457,
+  138.432,
+  63.809000000000005,
+  61.794000000000004,
+  48.558,
+  51.2,
+  45.964,
+  45.977,
+  57.289,
+  151.106,
+  48.064,
+  54.538999999999994,
+  52.401999999999994,
+  43.841,
+  46.373999999999995,
+  41.173,
+  37.181
  ],
  "reranker_timeouts": 0,
  "queries": [
   {
    "id": "astra-q01",
    "status": 200,
-   "latency_ms": 1601.591,
+   "latency_ms": 1575.759,
    "hits": [
     {
      "label": "c-cian-fallow",
@@ -90,7 +91,7 @@
   {
    "id": "astra-q02",
    "status": 200,
-   "latency_ms": 1798.515,
+   "latency_ms": 1842.1670000000001,
    "hits": [
     {
      "label": "c-edith-kervelec",
@@ -132,7 +133,7 @@
   {
    "id": "astra-q03",
    "status": 200,
-   "latency_ms": 1615.529,
+   "latency_ms": 1531.003,
    "hits": [
     {
      "label": "c-matej-havelka",
@@ -155,7 +156,7 @@
   {
    "id": "astra-q04",
    "status": 200,
-   "latency_ms": 1969.407,
+   "latency_ms": 1828.2350000000001,
    "hits": [
     {
      "label": "c-silvio-nardi",
@@ -170,7 +171,7 @@
   {
    "id": "astra-q05",
    "status": 200,
-   "latency_ms": 1644.8229999999999,
+   "latency_ms": 1510.583,
    "hits": [
     {
      "label": "c-nora-szentesi",
@@ -212,7 +213,7 @@
   {
    "id": "astra-q06",
    "status": 200,
-   "latency_ms": 1864.677,
+   "latency_ms": 1805.0040000000001,
    "hits": [
     {
      "label": "c-aya-ben-salem",
@@ -254,10 +255,10 @@
   {
    "id": "astra-q07",
    "status": 200,
-   "latency_ms": 1712.1090000000002,
+   "latency_ms": 1551.26,
    "hits": [
     {
-     "label": "c-edie-fallow",
+     "label": "c-edith-kervelec",
      "type": "client",
      "score": 0.75,
      "matched_by": [
@@ -265,7 +266,7 @@
      ]
     },
     {
-     "label": "c-edith-kervelec",
+     "label": "c-edie-fallow",
      "type": "client",
      "score": 0.75,
      "matched_by": [
@@ -279,13 +280,31 @@
      "matched_by": [
       "trigram"
      ]
+    },
+    {
+     "label": "d-edie-nominee",
+     "type": "document",
+     "score": 0.05605868530731627,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-edie-travel-book",
+     "type": "document",
+     "score": 0.032942762967609014,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
     }
    ]
   },
   {
    "id": "astra-q08",
    "status": 200,
-   "latency_ms": 2083.9829999999997,
+   "latency_ms": 1671.265,
    "hits": [
     {
      "label": "c-ines-moura-leal",
@@ -294,13 +313,30 @@
      "matched_by": [
       "trigram"
      ]
+    },
+    {
+     "label": "d-ines-home-finance",
+     "type": "document",
+     "score": 0.08848850717303139,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    },
+    {
+     "label": "d-ines-irs",
+     "type": "document",
+     "score": 0.07782944161980042,
+     "matched_by": [
+      "full_text"
+     ]
     }
    ]
   },
   {
    "id": "astra-q09",
    "status": 200,
-   "latency_ms": 1956.6399999999999,
+   "latency_ms": 1818.125,
    "hits": [
     {
      "label": "c-zofia-brzezinska",
@@ -315,7 +351,7 @@
   {
    "id": "astra-q10",
    "status": 200,
-   "latency_ms": 2207.945,
+   "latency_ms": 2471.091,
    "hits": [
     {
      "label": "c-greta-holzel",
@@ -330,7 +366,7 @@
   {
    "id": "astra-q11",
    "status": 200,
-   "latency_ms": 1996.202,
+   "latency_ms": 2114.1730000000002,
    "hits": [
     {
      "label": "c-silvio-nardi",
@@ -363,7 +399,7 @@
   {
    "id": "astra-q12",
    "status": 200,
-   "latency_ms": 2003.6390000000001,
+   "latency_ms": 1841.742,
    "hits": [
     {
      "label": "c-matej-havelka",
@@ -394,8 +430,16 @@
   {
    "id": "astra-q13",
    "status": 200,
-   "latency_ms": 2052.031,
+   "latency_ms": 1838.189,
    "hits": [
+    {
+     "label": "c-aya-ben-salem",
+     "type": "client",
+     "score": 0.8125,
+     "matched_by": [
+      "trigram"
+     ]
+    },
     {
      "label": "d-aya-adviser-fees",
      "type": "document",
@@ -422,22 +466,22 @@
       "full_text",
       "vector"
      ]
-    },
-    {
-     "label": "c-aya-ben-salem",
-     "type": "client",
-     "score": 0.8125,
-     "matched_by": [
-      "trigram"
-     ]
     }
    ]
   },
   {
    "id": "astra-q14",
    "status": 200,
-   "latency_ms": 1637.048,
+   "latency_ms": 1557.634,
    "hits": [
+    {
+     "label": "c-nora-szentesi",
+     "type": "client",
+     "score": 0.5555555820465088,
+     "matched_by": [
+      "trigram"
+     ]
+    },
     {
      "label": "d-nora-card",
      "type": "document",
@@ -453,22 +497,22 @@
      "matched_by": [
       "vector"
      ]
-    },
-    {
-     "label": "c-nora-szentesi",
-     "type": "client",
-     "score": 0.5555555820465088,
-     "matched_by": [
-      "trigram"
-     ]
     }
    ]
   },
   {
    "id": "astra-q15",
    "status": 200,
-   "latency_ms": 1912.5559999999998,
+   "latency_ms": 1782.8619999999999,
    "hits": [
+    {
+     "label": "c-greta-holzel",
+     "type": "client",
+     "score": 1.0,
+     "matched_by": [
+      "trigram"
+     ]
+    },
     {
      "label": "d-greta-lease-authority",
      "type": "document",
@@ -492,21 +536,13 @@
      "matched_by": [
       "vector"
      ]
-    },
-    {
-     "label": "c-greta-holzel",
-     "type": "client",
-     "score": 0.5,
-     "matched_by": [
-      "trigram"
-     ]
     }
    ]
   },
   {
    "id": "astra-q16",
    "status": 200,
-   "latency_ms": 1968.95,
+   "latency_ms": 1742.367,
    "hits": [
     {
      "label": "c-zofia-brzezinska",
@@ -548,13 +584,13 @@
   {
    "id": "astra-q17",
    "status": 200,
-   "latency_ms": 1840.436,
+   "latency_ms": 2176.056,
    "hits": []
   },
   {
    "id": "astra-q18",
    "status": 200,
-   "latency_ms": 1920.037,
+   "latency_ms": 2156.243,
    "hits": [
     {
      "label": "d-greta-lease-authority",
@@ -570,19 +606,28 @@
   {
    "id": "astra-q19",
    "status": 200,
-   "latency_ms": 2050.695,
+   "latency_ms": 2155.5119999999997,
    "hits": []
   },
   {
    "id": "astra-q20",
    "status": 200,
-   "latency_ms": 2821.0899999999997,
-   "hits": []
+   "latency_ms": 2161.5730000000003,
+   "hits": [
+    {
+     "label": "d-cian-loss-form",
+     "type": "document",
+     "score": 0.05934988145132127,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
   },
   {
    "id": "astra-q21",
    "status": 200,
-   "latency_ms": 2810.723,
+   "latency_ms": 1905.174,
    "hits": [
     {
      "label": "d-edith-life-cover",
@@ -598,25 +643,25 @@
   {
    "id": "astra-q22",
    "status": 200,
-   "latency_ms": 1694.708,
+   "latency_ms": 2021.9429999999998,
    "hits": []
   },
   {
    "id": "astra-q23",
    "status": 200,
-   "latency_ms": 1805.366,
+   "latency_ms": 1826.9899999999998,
    "hits": []
   },
   {
    "id": "astra-q24",
    "status": 200,
-   "latency_ms": 1739.329,
+   "latency_ms": 1734.6950000000002,
    "hits": []
   },
   {
    "id": "astra-q25",
    "status": 200,
-   "latency_ms": 2128.986,
+   "latency_ms": 1862.768,
    "hits": [
     {
      "label": "d-edie-nominee",
@@ -632,25 +677,25 @@
   {
    "id": "astra-q26",
    "status": 200,
-   "latency_ms": 1612.4289999999999,
+   "latency_ms": 1569.525,
    "hits": []
   },
   {
    "id": "astra-q27",
    "status": 200,
-   "latency_ms": 1783.5700000000002,
+   "latency_ms": 1749.136,
    "hits": []
   },
   {
    "id": "astra-q28",
    "status": 200,
-   "latency_ms": 1546.196,
+   "latency_ms": 1526.626,
    "hits": []
   },
   {
    "id": "astra-q29",
    "status": 200,
-   "latency_ms": 1803.129,
+   "latency_ms": 1754.318,
    "hits": [
     {
      "label": "d-matej-september-wages",
@@ -665,19 +710,19 @@
   {
    "id": "astra-q30",
    "status": 200,
-   "latency_ms": 1964.928,
+   "latency_ms": 1554.4309999999998,
    "hits": []
   },
   {
    "id": "astra-q31",
    "status": 200,
-   "latency_ms": 1818.773,
+   "latency_ms": 1717.741,
    "hits": []
   },
   {
    "id": "astra-q32",
    "status": 200,
-   "latency_ms": 1527.395,
+   "latency_ms": 1466.4759999999999,
    "hits": [
     {
      "label": "d-cian-travel-book",
@@ -702,7 +747,7 @@
   {
    "id": "astra-q33",
    "status": 200,
-   "latency_ms": 1571.445,
+   "latency_ms": 1569.912,
    "hits": [
     {
      "label": "d-edie-nominee",
@@ -718,7 +763,7 @@
   {
    "id": "astra-q34",
    "status": 200,
-   "latency_ms": 1523.485,
+   "latency_ms": 1506.85,
    "hits": [
     {
      "label": "d-nora-annuity",
@@ -733,19 +778,29 @@
   {
    "id": "astra-q35",
    "status": 200,
-   "latency_ms": 1792.466,
-   "hits": []
+   "latency_ms": 1728.671,
+   "hits": [
+    {
+     "label": "d-edith-life-cover",
+     "type": "document",
+     "score": 0.07393148874980557,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    }
+   ]
   },
   {
    "id": "astra-q36",
    "status": 200,
-   "latency_ms": 2111.743,
+   "latency_ms": 1643.783,
    "hits": []
   },
   {
    "id": "astra-q37",
    "status": 200,
-   "latency_ms": 1783.541,
+   "latency_ms": 1750.938,
    "hits": [
     {
      "label": "d-aya-bank",
@@ -770,7 +825,7 @@
   {
    "id": "astra-q38",
    "status": 200,
-   "latency_ms": 1568.8809999999999,
+   "latency_ms": 1560.6290000000001,
    "hits": [
     {
      "label": "d-edie-power",
@@ -786,7 +841,7 @@
   {
    "id": "astra-q39",
    "status": 200,
-   "latency_ms": 1805.9160000000002,
+   "latency_ms": 1776.3020000000001,
    "hits": [
     {
      "label": "d-edith-estate",
@@ -802,7 +857,7 @@
   {
    "id": "astra-q40",
    "status": 200,
-   "latency_ms": 1844.8400000000001,
+   "latency_ms": 1725.405,
    "hits": [
     {
      "label": "d-ines-home-finance",
@@ -818,7 +873,7 @@
   {
    "id": "astra-q41",
    "status": 200,
-   "latency_ms": 2508.2580000000003,
+   "latency_ms": 1669.86,
    "hits": [
     {
      "label": "d-matej-service-contract",
@@ -834,7 +889,7 @@
   {
    "id": "astra-q42",
    "status": 200,
-   "latency_ms": 2489.614,
+   "latency_ms": 1759.8020000000001,
    "hits": [
     {
      "label": "d-greta-transfer",
@@ -859,7 +914,7 @@
   {
    "id": "astra-q43",
    "status": 200,
-   "latency_ms": 1629.842,
+   "latency_ms": 1535.383,
    "hits": [
     {
      "label": "c-edie-fallow",
@@ -900,19 +955,39 @@
   {
    "id": "astra-q44",
    "status": 200,
-   "latency_ms": 1731.5210000000002,
-   "hits": []
+   "latency_ms": 1659.991,
+   "hits": [
+    {
+     "label": "d-nora-annuity",
+     "type": "document",
+     "score": 0.03500395233046794,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    }
+   ]
   },
   {
    "id": "astra-q45",
    "status": 200,
-   "latency_ms": 1778.604,
-   "hits": []
+   "latency_ms": 1507.4289999999999,
+   "hits": [
+    {
+     "label": "d-edith-water",
+     "type": "document",
+     "score": 0.059326220146016254,
+     "matched_by": [
+      "full_text",
+      "vector"
+     ]
+    }
+   ]
   },
   {
    "id": "astra-q46",
    "status": 200,
-   "latency_ms": 3104.475,
+   "latency_ms": 1817.5829999999999,
    "hits": [
     {
      "label": "d-edie-power",
@@ -927,49 +1002,58 @@
   {
    "id": "astra-q47",
    "status": 200,
-   "latency_ms": 1760.769,
+   "latency_ms": 1555.753,
    "hits": []
   },
   {
    "id": "astra-q48",
    "status": 200,
-   "latency_ms": 1989.268,
+   "latency_ms": 1818.4560000000001,
    "hits": []
   },
   {
    "id": "astra-q49",
    "status": 200,
-   "latency_ms": 1854.4,
+   "latency_ms": 1768.473,
    "hits": []
   },
   {
    "id": "astra-q50",
    "status": 200,
-   "latency_ms": 1750.3629999999998,
+   "latency_ms": 1743.702,
    "hits": []
   },
   {
    "id": "astra-q51",
    "status": 200,
-   "latency_ms": 1857.741,
+   "latency_ms": 1909.828,
    "hits": []
   },
   {
    "id": "astra-q52",
    "status": 200,
-   "latency_ms": 1567.474,
+   "latency_ms": 1772.929,
    "hits": []
   },
   {
    "id": "astra-q53",
    "status": 200,
-   "latency_ms": 1797.757,
-   "hits": []
+   "latency_ms": 2142.501,
+   "hits": [
+    {
+     "label": "d-aya-mandate",
+     "type": "document",
+     "score": 0.0911713930542813,
+     "matched_by": [
+      "vector"
+     ]
+    }
+   ]
   },
   {
    "id": "astra-q54",
    "status": 200,
-   "latency_ms": 1815.981,
+   "latency_ms": 1927.57,
    "hits": [
     {
      "label": "c-edie-fallow",
@@ -984,13 +1068,13 @@
   {
    "id": "astra-q55",
    "status": 200,
-   "latency_ms": 1552.57,
+   "latency_ms": 1748.281,
    "hits": []
   },
   {
    "id": "astra-q56",
    "status": 200,
-   "latency_ms": 1697.3529999999998,
+   "latency_ms": 1761.795,
    "hits": [
     {
      "label": "d-cian-loss-form",
