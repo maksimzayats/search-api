@@ -93,9 +93,11 @@ class FakeRerankerGateway(RerankerGateway):
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class SearchGatewayFactory:
+    """Register the fake embedding and reranker gateways, and search settings, on the container."""
+
     container: Container
 
-    def settings(self, **overrides: object) -> None:
+    def override_settings(self, **overrides: object) -> None:
         self.container.add_instance(default_search_settings(**overrides))
 
     def configure(
@@ -320,7 +322,7 @@ async def test_document_found_by_both_retrievers_ranks_higher(
         content="Dividend paid on the client's equities in March.",
         embedding=unit_vector(weights={INVESTMENT_AXIS: 0.6, OTHER_AXIS: 0.8}),
     )
-    search_gateways.settings(reranker_enabled=False)
+    search_gateways.override_settings(reranker_enabled=False)
     search_gateways.configure(query_embedding=unit_vector(weights={INVESTMENT_AXIS: 1.0}))
 
     async with api_client_factory.create() as api_client:
@@ -367,7 +369,7 @@ async def test_reranker_cut_removes_weak_hits(
 ) -> None:
     john = await stored_data.add_client()
     await _store_bill_passport_and_portfolio(stored_data=stored_data, client=john)
-    search_gateways.settings(min_rerank_score=min_rerank_score)
+    search_gateways.override_settings(min_rerank_score=min_rerank_score)
     search_gateways.configure(
         query_embedding=unit_vector(weights={ADDRESS_AXIS: 1.0}),
         scores_by_title={UTILITY_BILL_TITLE: 0.85, PASSPORT_TITLE: 0.3},
@@ -473,7 +475,7 @@ async def test_snippet_is_the_start_of_a_long_chunk(
         content=content,
         embedding=unit_vector(weights={ADDRESS_AXIS: 1.0}),
     )
-    search_gateways.settings(reranker_enabled=False)
+    search_gateways.override_settings(reranker_enabled=False)
     search_gateways.configure(query_embedding=unit_vector(weights={ADDRESS_AXIS: 1.0}))
 
     async with api_client_factory.create() as api_client:
@@ -494,7 +496,7 @@ async def test_vector_search_off_does_not_embed_the_query(
 ) -> None:
     john = await stored_data.add_client()
     await _store_bill_passport_and_portfolio(stored_data=stored_data, client=john)
-    search_gateways.settings(vector_search_enabled=False, reranker_enabled=False)
+    search_gateways.override_settings(vector_search_enabled=False, reranker_enabled=False)
     embedding_gateway, _ = search_gateways.configure(
         query_embedding=unit_vector(weights={ADDRESS_AXIS: 1.0})
     )

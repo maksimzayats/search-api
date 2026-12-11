@@ -24,6 +24,11 @@ class FakeWriteError(Exception):
     pass
 
 
+@pytest.fixture
+def foreign_transaction() -> FakeTransaction:
+    return FakeTransaction()
+
+
 def _client() -> ClientEntity:
     return ClientEntity(id=uuid4(), first_name="John", last_name="Doe", email="j@x.com")
 
@@ -69,11 +74,6 @@ async def test_rolls_back_on_error(
     async with transaction_factory.begin() as transaction:
         stored = await client_repository.get(client_id=client.id, transaction=transaction)
     assert stored is None
-
-
-@pytest.fixture
-def foreign_transaction() -> FakeTransaction:
-    return FakeTransaction()
 
 
 async def test_postgres_repository_rejects_other_transactions(

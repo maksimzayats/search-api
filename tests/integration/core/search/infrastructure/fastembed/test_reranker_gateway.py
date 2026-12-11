@@ -20,6 +20,7 @@ PORTFOLIO_REVIEW = (
     "The portfolio holds 60% equities and 40% bonds. Return this year: 6.1%."
 )
 MIN_RERANK_SCORE = SearchSettings.model_construct().min_rerank_score
+UNKNOWN_MODEL = "unknown/not-a-reranker"
 
 
 @pytest.fixture
@@ -39,13 +40,21 @@ def timeout_gateway(model_container: Container) -> RerankerGateway:
 
 
 @pytest.fixture
-def invalid_model_gateway(
-    model_container: Container, fallback_model: str | None
-) -> RerankerGateway:
+def unknown_model_gateway_with_fallback(model_container: Container) -> RerankerGateway:
     model_container.add_instance(
         RerankerSettings.model_construct(
-            model="unknown/not-a-reranker", fallback_model=fallback_model
+            model=UNKNOWN_MODEL, fallback_model="Xenova/ms-marco-MiniLM-L-6-v2"
         )
+    )
+    component = model_container.resolve(RerankerGateway)
+    assert isinstance(component, RerankerGateway)
+    return component
+
+
+@pytest.fixture
+def unknown_model_gateway_without_fallback(model_container: Container) -> RerankerGateway:
+    model_container.add_instance(
+        RerankerSettings.model_construct(model=UNKNOWN_MODEL, fallback_model=None)
     )
     component = model_container.resolve(RerankerGateway)
     assert isinstance(component, RerankerGateway)
@@ -95,15 +104,14 @@ async def test_timeout_returns_none(
 
 
 @pytest.mark.slow
-@pytest.mark.parametrize(
-    "fallback_model", [pytest.param("Xenova/ms-marco-MiniLM-L-6-v2", id="small-fallback")]
-)
 async def test_loads_the_fallback_model_when_the_model_fails(
-    invalid_model_gateway: RerankerGateway, caplog: pytest.LogCaptureFixture
+    unknown_model_gateway_with_fallback: RerankerGateway, caplog: pytest.LogCaptureFixture
 ) -> None:
     caplog.set_level(logging.WARNING)
 
-    scores = await invalid_model_gateway.rerank(query="address proof", passages=[UTILITY_BILL])
+    scores = await unknown_model_gateway_with_fallback.rerank(
+        query="address proof", passages=[UTILITY_BILL]
+    )
 
     assert scores is not None
     assert len(scores) == 1
@@ -111,7 +119,8 @@ async def test_loads_the_fallback_model_when_the_model_fails(
 
 
 @pytest.mark.slow
-@pytest.mark.parametrize("fallback_model", [pytest.param(None, id="without-fallback")])
-async def test_raises_without_a_fallback_model(invalid_model_gateway: RerankerGateway) -> None:
+async def test_raises_without_a_fallback_model(
+    unknown_model_gateway_without_fallback: RerankerGateway,
+) -> None:
     with pytest.raises(ValueError, match="not-a-reranker"):
-        await invalid_model_gateway.warm_up()
+        await unknown_model_gateway_without_fallback.warm_up()

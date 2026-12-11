@@ -33,7 +33,11 @@ def postgres_database() -> Iterator[PostgresTestDatabase]:
 async def container(
     app_container: Container, postgres_database: PostgresTestDatabase
 ) -> AsyncIterator[Container]:
-    """Share one test graph across arrange, HTTP requests, and database assertions."""
+    """Return the app container on the test database, with all tables emptied.
+
+    The arrange step, the HTTP request, and the database assertions of a test share this one
+    container. Register overrides with `container.add_instance(...)` before the API client opens.
+    """
     app_container.add_instance(postgres_database.settings(), provides=PostgresSettings)
     try:
         engine = await app_container.aresolve(PostgresEngine)
@@ -41,6 +45,10 @@ async def container(
         yield app_container
     finally:
         await app_container.aclose()
+
+
+# The port fixtures below resolve what the app registered for each port. mypy sees the resolve
+# of an abstract class as `Any`, so each fixture narrows it with an assert.
 
 
 @pytest.fixture
@@ -78,6 +86,7 @@ def stored_data(
     chunk_repository: DocumentChunkRepository,
     transaction_factory: TransactionFactory,
 ) -> StoredData:
+    """Return the helper that arranges and reads rows through the app's own repositories."""
     return StoredData(
         clients=client_repository,
         documents=document_repository,

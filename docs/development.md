@@ -89,8 +89,8 @@ replace only gateways (external systems).
 
 Write tests as pytest functions. Unit fixtures resolve services from the app container.
 Integration fixtures bind that container to the test database and supply repository ports and
-the transaction factory. The HTTP client uses the same container. It stays open until fixture
-teardown so the test can check stored rows after the HTTP request.
+the transaction factory. The HTTP client uses the same container. The container stays open
+until fixture teardown, so the test can check stored rows after the HTTP request.
 
 Register gateway overrides before opening the API client. For example, the search controller
 tests use a fixture that registers the embedding and reranking gateways together.

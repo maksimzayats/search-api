@@ -35,6 +35,9 @@ class Observation:
         relevant = set(self.case.relevant)
         return len(relevant.intersection(self.hits[:K])) / len(relevant)
 
+    def relevant_hits(self) -> int:
+        return len(set(self.case.relevant).intersection(self.hits))
+
     def reciprocal_rank(self) -> float:
         return next(
             (1 / rank for rank, hit in enumerate(self.hits[:K], 1) if hit in self.case.relevant),
@@ -73,16 +76,10 @@ async def _search(
 
 
 def _report(*, observations: list[Observation]) -> None:
-    positives = [obs for obs in observations if obs.case.relevant]
-    negatives = [
-        obs
-        for obs in observations
-        if obs.case.status == status.HTTP_200_OK and not obs.case.relevant
-    ]
-    invalid = [obs for obs in observations if obs.case.status != status.HTTP_200_OK]
-    timings = sorted(
-        obs.latency_ms for obs in observations if obs.case.status == status.HTTP_200_OK
-    )
+    valid = [obs for obs in observations if obs.case.status == status.HTTP_200_OK]
+    positives = [obs for obs in valid if obs.case.relevant]
+    negatives = [obs for obs in valid if not obs.case.relevant]
+    timings = sorted(obs.latency_ms for obs in valid)
     for obs in observations:
         print(
             f"{obs.case.case:26} expected={obs.case.relevant} hits={obs.hits} "
@@ -90,11 +87,15 @@ def _report(*, observations: list[Observation]) -> None:
         )
     recall = statistics.mean(obs.recall() for obs in positives)
     mrr = statistics.mean(obs.reciprocal_rank() for obs in positives)
-    empty_results = sum(not obs.hits for obs in negatives)
+    returned = sum(len(obs.hits) for obs in valid)
+    # Of all returned hits, the share that is labelled relevant for its query.
+    precision = sum(obs.relevant_hits() for obs in valid) / max(returned, 1)
     p95 = timings[math.ceil(0.95 * len(timings)) - 1]
     print(f"Recall@{K}={recall:.4f}  MRR@{K}={mrr:.4f}  ({len(positives)} positive queries)")
+    print(f"Precision@{K}={precision:.4f}  ({returned} returned hits)")
     print(
-        f"Empty results={empty_results}/{len(negatives)}  Validation={len(invalid)}/{len(invalid)}"
+        f"Empty results={sum(not obs.hits for obs in negatives)}/{len(negatives)}  "
+        f"Validation={len(observations) - len(valid)}/{len(observations) - len(valid)}"
     )
     print(
         f"Latency p50={statistics.median(timings):.1f} ms  p95={p95:.1f} ms  "
