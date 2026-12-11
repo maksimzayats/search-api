@@ -1,3 +1,5 @@
+"""Role base class for lazy-opened, container-managed long-lived resources."""
+
 from abc import ABC, abstractmethod
 from types import TracebackType
 
@@ -9,13 +11,17 @@ class Resource[ValueT](ABC):
     container injects its `Injected` fields, awaits `__aenter__` on the first request for the
     value, and awaits `__aexit__` in `container.aclose()`. A class that needs the value
     injects `AsyncProvider[TheValue]` and awaits it.
+
+    Example:
+        `PostgresEngineResource` creates the SQLAlchemy `AsyncEngine` on first DB call and
+        disposes all pooled connections when the app shuts down.
     """
 
     __slots__ = ()
 
     @abstractmethod
     async def __aenter__(self) -> ValueT:
-        """Open the object and return it."""
+        """Open or load the managed object and return it."""
 
     @abstractmethod
     async def __aexit__(
@@ -24,4 +30,4 @@ class Resource[ValueT](ABC):
         exc_value: BaseException | None,
         traceback: TracebackType | None,
     ) -> None:
-        """Close the object."""
+        """Release the managed object when the DI container closes."""
