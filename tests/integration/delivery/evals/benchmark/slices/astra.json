@@ -1,0 +1,766 @@
+{
+  "slice": "astra",
+  "clients": {
+    "c-edie-fallow": {
+      "first_name": "Edie",
+      "last_name": "Fallow",
+      "email": "edie.fallow@thimblekiln.co.uk",
+      "description": "Designs kiln furniture. Married to Cian. Leaves the day-to-day running of the workshop to her sister.",
+      "social_links": [
+        "https://thimblekiln.co.uk/people/edie"
+      ]
+    },
+    "c-cian-fallow": {
+      "first_name": "Cian",
+      "last_name": "Fallow",
+      "email": "cian@limefoldmail.ie",
+      "description": "Edie's husband. Keeps his own accounts and likes to see a downside case in pounds."
+    },
+    "c-edith-kervelec": {
+      "first_name": "Édith",
+      "last_name": "Kervelec",
+      "email": "edith@lisiere-basse.fr",
+      "description": "Lives near her mother in Morbihan and commutes to Bristol twice a month."
+    },
+    "c-ines-moura-leal": {
+      "first_name": "Inês",
+      "last_name": "Moura Leal",
+      "email": "ines.moura@correiodecedro.pt"
+    },
+    "c-matej-havelka": {
+      "first_name": "Matěj",
+      "last_name": "Havelka",
+      "email": "mhavelka@weftrelay.cz",
+      "description": "Runs the night service team for a Brno instrument maker. Plans to put both children through university."
+    },
+    "c-zofia-brzezinska": {
+      "first_name": "Zofia",
+      "last_name": "Brzezińska",
+      "email": "zofia.brzezinska@listyzatoki.pl",
+      "description": "Teaches dance in York during term and works in Łódź in summer."
+    },
+    "c-nora-szentesi": {
+      "first_name": "Nóra",
+      "last_name": "Szentesi",
+      "email": "nora.sz@levelpart.hu",
+      "description": "Former concert accompanist. Her daughter takes care of bookings."
+    },
+    "c-greta-holzel": {
+      "first_name": "Greta",
+      "last_name": "Hölzel",
+      "email": "g.hoelzel@kammufer.de"
+    },
+    "c-silvio-nardi": {
+      "first_name": "Silvio",
+      "last_name": "Nardi",
+      "email": "silvio@rivaorbita.it",
+      "description": "Independent surveyor in Genoa. Wants cash available for a new survey launch next spring."
+    },
+    "c-aya-ben-salem": {
+      "first_name": "Aya",
+      "last_name": "Ben-Salem",
+      "email": "aya.bs@ochrebeacon.co.uk",
+      "description": "Owns a recording studio with her brother. Prefers written figures to a phone call.",
+      "social_links": [
+        "https://ochrebeacon.co.uk/team/aya"
+      ]
+    }
+  },
+  "documents": {
+    "d-edie-power": {
+      "owner": "c-edie-fallow",
+      "language": "en",
+      "title": "IMG_8264.pdf",
+      "content": "PEATWICK POWER   ·   Quarterly account\nCustomer 71 044 883     Printed 6 October 2026\nEdie Fallow, 4 Sedge Dial Mews, Reedmere RM8 3LX\nSupply point: ground-floor flat, 4 Sedge Dial Mews\nMeter E17-4408 | actual readings\n03 July     18636 kWh\n02 October  19054 kWh\n418 units at 24.00p            £100.32\n92 days at 46.00p               £42.32\nVAT at 5%                        £7.13\nTotal to collect                £149.77\nWe will collect the balance on 22 October under the instruction ending 307. The meter reader left your side gate bolted."
+    },
+    "d-edie-travel-book": {
+      "owner": "c-edie-fallow",
+      "language": "en",
+      "title": "Passport - inside cover and photo page",
+      "content": "REEDMERE PASSPORT OFFICE\nPASSPORT  •  Type P  •  Code GBR\nPassport no. 074961853\nSurname FALLOW\nGiven names EDIE\nNationality BRITISH CITIZEN\nDate of birth 16 MAY 1982   Place of birth REEDMERE\nDate of issue 12 MAR 2022   Date of expiry 12 MAR 2032\nAuthority REEDMERE PO / 06\nHolder's signature: E Fallow\nObservations page 3: There are no official observations.\nScan desk 14, colour duplex, inside cover cropped at binding."
+    },
+    "d-edie-nominee": {
+      "owner": "c-edie-fallow",
+      "language": "en",
+      "title": "Nominee account 730 / September positions",
+      "content": "MALLOW STEPS CUSTODY LTD\nQuarter ending 30 September 2026                        Client copy 1 of 1\nEdie Fallow • designated account MS-0730-E • base currency GBP\n4 Sedge Dial Mews, Reedmere RM8 3LX\n\nStatement of assets held in nominee name\nPosition at close of business on the last dealing day of the period. Quantities are settled quantities. Prices are the closing middle prices on the principal market. A dash in the price column denotes a security for which the valuation desk obtained no fresh quotation.\n\nSecurity                              Units         Price GBP       Market value\nKeel Rafter ordinary                   720             9.40            6,768.00\nCopper Latch ordinary                  360            18.25            6,570.00\nMarsh Loom preference                  180            25.10            4,518.00\nTern Glass ordinary                    500             4.70            2,350.00\nTotal quoted securities                                               20,206.00\n\nMovements recorded by the custodian\n15 Jul 26  Copper Latch ordinary. Transfer in of 120 from certificate CL906. The registrar retained the old certificate after cancellation. No cash consideration passed through this account.\n28 Aug 26  Keel Rafter ordinary. Replacement of temporary line KR-T by permanent line KR-O, one for one. The nominee received 720 units against delivery of 720 temporary units.\n04 Sep 26  Marsh Loom preference. Change of registered office notified by the issuer. The holding continues under the existing security number.\n\nOutstanding instructions\nReference MS730/119 had a September trade date and an October settlement date. It does not change the quantities in the table above. The settlement team will carry the instruction forward until it receives matching details from the other custodian. Please quote the reference, including the slash, in any correspondence about that entry.\n\nDepository reconciliation, supplementary sheet\nRegistered title stands in the name of Mallow Steps Nominees. The schedule below distinguishes stock at the depository from stock delivered out under the holder's lending election. Collateral is held in the pooled collateral account and does not appear as a second holding in this valuation.\nSecurity                 At depository       Delivered out       Recall reference\nKeel Rafter                         720                  0       —\nCopper Latch                        240                120       CL/SL/443\nMarsh Loom                          180                  0       —\nTern Glass                          500                  0       —\nThe 120 Copper Latch ordinary shares were delivered to Plover Bend Markets on 18 September. On a recall received by noon the lending desk requests return for the second following business day. No recall had been lodged at the date of this statement.\n\nQueries on a difference in quantity go to Reconciliations, Mallow Steps, 6 Teasel Arcade, Reedmere. Please enclose the numbered sheet with the difference circled. End of statement • MS-0730-E • 2/2."
+    },
+    "d-cian-travel-book": {
+      "owner": "c-cian-fallow",
+      "language": "en",
+      "title": "image0007.jpeg",
+      "content": "PASSPORT    IRELAND    P IRL\nDocument no. PX4086197\nFALLOW, CIAN\nNationality IRISH\nDate of birth 07 AUG 1979    Sex M\nPlace of birth DROMFEN\nDate of issue 10 JUN 2021    Valid until 09 JUN 2031\nIssuing office DF-2\nSignature of bearer: C. Fallow\nObservations / page opposite: See page 4 for endorsement where applicable.\nPage 4: [blank]\nCopy made 14 October 2026; lower laminate catches the flash."
+    },
+    "d-cian-loss-form": {
+      "owner": "c-cian-fallow",
+      "language": "en",
+      "title": "Investor questionnaire CF signed",
+      "content": "Client interview sheet   RP/224\nCian Fallow   8 October 2026\nWhen do you expect to need the initial sum?  [x] More than seven years\nWhat would you do if £100,000 fell to £85,000 in twelve months? Hold, but call the office.\nHow much of a permanent loss can you replace from other assets? About £20,000; more would mean changing our plans.\nExperience of quoted investments: six to ten years.\nInterviewer recorded band C of E. Client initials CF in blue ink."
+    },
+    "d-cian-share-transfer": {
+      "owner": "c-cian-fallow",
+      "language": "en",
+      "title": "Execution copy - Fallow / Barley Wick",
+      "content": "AGREEMENT FOR THE SALE OF SHARES\nDate of agreement: 18 May 2026. Completion set for 29 May 2026.\nBetween Cian Fallow of Reedmere (the Seller) and Barley Wick Mechanical Limited of 9 Pilcrow Court, Merecross (the Buyer).\n\n1. The shares. The Seller agrees to transfer and the Buyer agrees to acquire the whole of the issued ordinary share capital of Spindle Apron Tools Limited, consisting of 8,000 ordinary shares of £1 each, fully paid. The sale includes all rights attaching to those shares at completion. The parties initialled the copy register in the red folder at the meeting.\n\n2. At completion the Seller shall deliver the original certificate for 8,000 shares, a transfer form in favour of the Buyer and the company minute book. The Buyer shall deliver a certified copy of its authority to sign, and an executed receipt for the minute book and the keys to the records cabinet. The parties agree that a missing spare key does not prevent completion.\n\n3. The Buyer has seen the accounts to 31 December 2025 and the list of machine tools bearing the foreman's initials. The Seller warrants that the accounts in that bundle are the accounts approved by the directors. He gives no warranty as to the useful life of the bench grinders. Two loaned trial units marked with orange tape belong to the manufacturer and are excluded from the equipment inventory.\n\n4. Delivery of correspondence. The Buyer shall forward letters addressed to the Seller personally for three months after completion. The Seller shall send on any order or enquiry relating to the company without accepting it. The Seller may take a copy of the old visitors' book with the addresses of private visitors covered.\n\n5. Consideration schedule. The agreed price is £860,000. The Buyer shall pay £775,000 to the client account of Briar Stitch Legal on completion for release to Cian Fallow that afternoon. The balance of £85,000 stays with Briar Stitch under the retention letter until 30 November 2026. There is no adjustment by reference to future sales. Each party bears its own professional costs.\n\n6. After completion, the Seller may collect the brass drawing instruments in the upstairs office by appointment with the works manager. The Buyer shall keep the box dry and locked until collection. No other articles may be removed from the premises under this paragraph.\n\nCompletion note stapled to counterpart: price received on client ledger BS/718 at 10.48 on 29 May. £775,000 released at 14.06 to account nominated by the Seller. Original certificate delivered with the seal intact. Transfer dated by agreement of both signatories. Copy of bank entry filed behind blue divider.\nSigned: Cian Fallow / for Barley Wick Mechanical Limited: Mina Chapel, director. Counterpart 2 of 2."
+    },
+    "d-edith-water": {
+      "owner": "c-edith-kervelec",
+      "language": "fr",
+      "title": "Eaux de la Petite Anse — relève octobre",
+      "content": "RÉGIE DES EAUX DE LA PETITE ANSE\nAbonnée : Édith Kervelec | contrat 28-4091\nPoint desservi : 6 impasse des Salicornes Basses, Keravelot\nFacture du 14/10/2026\nAncien index 00248 m³   Nouvel index 00273 m³\nEau potable, 25 m³ à 1,62 € : 40,50 €\nAssainissement, 25 m³ à 1,48 € : 37,00 €\nPart fixe et taxes : 22,14 €\nNet à prélever le 4 novembre : 99,64 €.\nVotre compteur se trouve sous la plaque ronde, côté jardin. Merci de laisser le passage libre lors du prochain relevé."
+    },
+    "d-edith-estate": {
+      "owner": "c-edith-kervelec",
+      "language": "fr",
+      "title": "Copie délivrée le 9 juin.pdf",
+      "content": "ÉTUDE PLEIN-ESTRAN, NOTAIRES ASSOCIÉS\nExtrait du partage amiable • répertoire 26/183\nSuccession de Maël Kervelec, décédé à Keravelot le 2 février 2026.\nLot numéro deux, attribué à sa nièce Édith Kervelec : la parcelle dite Pré du Canot, cadastrée section J numéro 417, pour une valeur convenue de 48 000 euros. La soulte de 6 400 euros à verser au copartageant sera exigible à la remise des clés.\nLecture faite, les parties ont signé au rang des minutes le 8 juin. Copie sur deux feuillets, le dernier portant le sceau de l'étude."
+    },
+    "d-edith-life-cover": {
+      "owner": "c-edith-kervelec",
+      "language": "en",
+      "title": "Larch Seam Assurance / schedule LS-4140",
+      "content": "LARCH SEAM ASSURANCE\nINDIVIDUAL TERM COVER    Schedule LS-4140\nIssued through West Jetty Office, 3 September 2026\nPolicyholder and life assured: Édith Kervelec\nCommencement 1 September 2026. Expiry at midnight on 31 August 2041. Currency: sterling.\n\nBenefit schedule\nSum assured at outset £240,000. The sum remains level for the term. Monthly premium £31.80, due on the first day of the month. There is no investment account attached. If the life assured is living at expiry the cover ends without a maturity payment.\n\nPremium record and collection\nFirst instalment received by card on 27 August. Collection instruction registered for October onward under LS4140-02. Where the first falls on a bank holiday the collection date is the next banking day. A change to the collection day must reach the office at least eight working days before the new date. An instruction to change the collection account does not amend the policyholder entry on this sheet.\n\nNotification of a claim\nSend the original civil register extract or a certified copy, quoting the policy number on the covering letter. The office will acknowledge receipt in writing and return originals after scanning. If the extract is in a language other than English or French, include a translation carrying the translator's name and office address. Costs of obtaining the extract fall to the claimant.\n\nMissed premiums and reinstatement\nA premium outstanding after thirty days will be referred to the policy servicing team. The team will write to the last correspondence address. Cover that lapses may be reinstated by written agreement, subject to receipt of the outstanding amount and any further particulars requested by the insurer. A servicing letter does not in itself reinstate cover.\n\nEndorsement 3 • payment on death within the term\nThe insurer records the signed direction of 28 August. Pay three quarters of the sum assured to Loïc Penvarin and the remaining quarter to Alix Penvarin, both named in their own right. If either dies before the life assured, that person's share is payable to the surviving named recipient. This direction replaces the blank payee entry in the application schedule. No assignment has been lodged. A copy countersigned by the West Jetty office is attached to the policyholder's duplicate.\n\nCorrection slip from underwriting\nIn the application the second given name in the contact section appeared twice following a printing error. The office corrected its register on 2 September. No premium or date changed. Retain the numbered schedule with this endorsement. Printed sheets with an earlier suffix do not carry the corrected entry. Service clerk: R. Bellward, West Jetty desk 6."
+    },
+    "d-ines-eletricidade": {
+      "owner": "c-ines-moura-leal",
+      "language": "pt",
+      "title": "Digitalização (12).pdf",
+      "content": "LUZ DA RIBEIRA CURTA | Conta de eletricidade\nTitular: Inês Moura Leal\nLocal de consumo: Travessa do Fio Verde, 8, 2.º esq., Vale da Azenhinha\nFatura RC 26/55381 de 07-10-2026\nLeitura real 02/09: 8 102 kWh | 02/10: 8 246 kWh\nEnergia ativa     144 kWh × 0,168 €     24,19 €\nPotência contratada 4,60 kVA              8,41 €\nImpostos, taxas e IVA                     9,33 €\nTotal a debitar em 23/10                 41,93 €\nO técnico anotou o número do contador na caixa da entrada: 880417."
+    },
+    "d-ines-irs": {
+      "owner": "c-ines-moura-leal",
+      "language": "pt",
+      "title": "Liquidação IRS 2025 - via do titular",
+      "content": "REPARTIÇÃO FISCAL DE VALE DA AZENHINHA\nDemonstração de liquidação de IRS | Rendimentos de 2025\nSujeito passivo: Inês Moura Leal   Liquidação 2026 004871\nRendimento coletável                             38 460,00 €\nColeta após deduções                              8 914,20 €\nRetenções na fonte                                8 280,00 €\nMontante a pagar                                    634,20 €\nData limite de pagamento: 31 agosto 2026.\nReferência da guia: 443 861 097. Conserve o talão emitido no momento do pagamento juntamente com esta nota."
+    },
+    "d-ines-home-finance": {
+      "owner": "c-ines-moura-leal",
+      "language": "en",
+      "title": "Binding home loan offer 6R-192",
+      "content": "WESTBANK WICK BUILDING SOCIETY\nEuropean lending desk | Private offer | Copy for borrower\nOffer number 6R-192 issued 12 June 2026 to Inês Moura Leal\nProperty: Apartment 2E, 8 Travessa do Fio Verde, Vale da Azenhinha\nThis offer remains open until 18.00 on 24 July. Both the acceptance sheet and the direct payment authority must reach our lending desk before that time.\n\nLoan particulars\nAmount advanced EUR 168,000. Term twenty years from first drawdown. Fixed borrowing rate 3.60% per annum for the first four years. Interest is calculated on the unpaid principal. The repayment notice following drawdown gives the contractual dates and adjusts the first instalment for any days between drawdown and the first regular collection. Instalments are in euros. The society does not convert an instalment received in a different currency until it has the borrower's written instruction.\n\nSecurity and condition of release\nWe require a first charge over the property described above. Our valuer inspected the apartment on 5 May and valued it at EUR 245,000 with vacant possession. The cellar store does not have a separate title and no separate value was allowed for it. The inspection was visual. The valuer did not lift the kitchen floor or enter the roof space over the communal stair.\n\nPrior to drawdown the conveyancer shall deliver a certified registry extract and written confirmation of the priority of the charge. The spelling of the street on the extract differs from the sale particulars; the valuer has reconciled both entries with the same parcel, number 18-C. Attach a copy of the valuer's marked plan to the deed so that the cellar access remains clear.\n\nPart repayments and redemption\nDuring the fixed period the borrower can return up to EUR 12,000 of principal in each loan year without a charge. On any excess returned in that year the society deducts a fee of 1% of the excess. This applies to full redemption as well as a lump sum. An unused allowance cannot be carried forward. The loan year runs from the anniversary of drawdown. After the fixed period the fee is zero. Ask the servicing desk for a dated settlement figure before instructing a transfer; daily interest affects the final amount.\n\nNotices following acceptance\nIf a collection day falls on a day when our clearing bank is closed we will take the instalment on the next clearing day. Supply a new correspondence address on a signed sheet. An address change does not vary the property charged under the deed. Please retain the yellow copy of the signed offer. The white counterpart is for the society's solicitor.\nFor the society: Inra Welby, lending officer • offer revision B, page 4 inclusive."
+    },
+    "d-matej-september-wages": {
+      "owner": "c-matej-havelka",
+      "language": "cs",
+      "title": "Priloha_044.pdf",
+      "content": "TKALCOVSKÉ MĚŘIČE s.r.o. • mzdová účtárna\nVýplatní lístek za září 2026        Osobní číslo 044\nMatěj Havelka, středisko nočního servisu\nZákladní mzda                      58 000 Kč\nPříplatek za noční směny             4 200 Kč\nHrubá mzda                          62 200 Kč\nPojistné a záloha na daň            14 403 Kč\nČistá mzda                          47 797 Kč\nNa účet končící číslicemi 0723      47 797 Kč\nOdesláno dne 9. října. Zůstatek řádné dovolené podle evidence k 30. září: 48 hodin."
+    },
+    "d-matej-option-letter": {
+      "owner": "c-matej-havelka",
+      "language": "en",
+      "title": "Weft Relay employee option letter",
+      "content": "WEFT RELAY HOLDINGS • GRANT WR/26-17\nDear Matěj,\nThe committee awarded you options over 1,200 ordinary shares at EUR 6 per share. The award becomes exercisable in four equal annual instalments from 1 March 2027, provided you remain in service. Exercise requires payment in full with the signed notice. You must hold the resulting shares for 180 days from allotment before transferring them. This restriction applies even if the award has vested in full.\nReturn one copy countersigned. Committee secretary: Rina Fenbrook."
+    },
+    "d-matej-service-contract": {
+      "owner": "c-matej-havelka",
+      "language": "en",
+      "title": "Service agreement / signed English counterpart",
+      "content": "TKALCOVSKÉ MĚŘIČE • SERVICE DIVISION\nTerms agreed with Matěj Havelka • English counterpart • effective 1 April 2026\nPosition: night service supervisor, Brno assembly works. The first reporting line is to the service manager. During the manager's absence, operational decisions on the night shift pass to the duty director. The supervisor will hand over the open service log before leaving the premises.\n\nNormal duties\nThe supervisor receives completed gauges from the calibration benches, reviews inspection sheets and releases instruments for dispatch. A gauge without two matching inspection marks returns to the bench that last handled it. Customer instruments remain segregated from demonstration stock even where the cases are interchangeable. Changes to a measurement entered in the book must show the original entry, the correction and the initials of the person making it.\n\nHours and equipment\nThe ordinary roster consists of five eight-hour shifts with start times set out in the monthly rota. The company issues a cabinet key, work telephone and tool chest. Keep the telephone charged during a rostered shift. Record any change of key holder on the card fixed inside the dispatch hatch. The employer supplies protective clothing in two sets and arranges laundry through the works stores.\n\nTravel between sites\nA supervisor sent to the satellite bench at Dlouhé Kolo will collect a pool vehicle against signature and return it with the mileage entered. If the vehicle is unavailable, the duty director can approve rail travel. Keep original tickets and attach them to a claim by the tenth day of the following month. The travel desk will arrange overnight accommodation where the return journey falls outside the rest period.\n\nWeekend attendance rider W\nOn a Saturday or Sunday when the supervisor is called from home and crosses the works gate, each separate attendance earns a flat CZK 1,450, even if the repair takes less than one hour. A telephone consultation completed from home earns no attendance payment. The gate clerk must enter the supervisor's arrival and departure in the blue log; the duty director countersigns the entry on Monday. This rider replaces the hourly calculation on the February rota sheet.\n\nNotice and return of equipment\nOn leaving, the supervisor and the stores clerk shall check the contents of the chest against the issue card. Ordinary wear to a tool does not count as a shortage. Any personal gauges brought into the works remain the supervisor's property and must carry a removable yellow marker. A signed receipt for the two cabinet keys will be delivered with the final service record.\nSigned in duplicate at Brno by Matěj Havelka and Ota Valen, duty director. Page 3/3."
+    },
+    "d-zofia-pension": {
+      "owner": "c-zofia-brzezinska",
+      "language": "pl",
+      "title": "Rachunek emerytalny - stan roczny",
+      "content": "KASA EMERYTALNA SREBRNY WIĄZ\nInformacja o stanie rachunku na 31 grudnia 2025 r.\nCzłonkini: Zofia Brzezińska     Numer uczestnika SW-55182\nŚrodki na początek roku: 94 810,00 zł\nSkładki zaksięgowane w roku: 7 200,00 zł\nZmiana wyceny po opłatach: 3 114,60 zł\nStan końcowy: 105 124,60 zł\nNa koniec okresu członkini posiadała 1 742,41 jednostki. Wskazana kwota jest wartością rachunku w dniu wyceny. Wypłata zależy od liczby jednostek i ceny w dniu ich umorzenia."
+    },
+    "d-zofia-flat": {
+      "owner": "c-zofia-brzezinska",
+      "language": "pl",
+      "title": "Umowa najmu - lok. 7",
+      "content": "UMOWA NAJMU LOKALU MIESZKALNEGO\nWynajmująca: Aldona Serwak. Najemczyni: Zofia Brzezińska.\nLokal nr 7, ul. Cichej Szpulki 12, Łódź, obejmuje pokój, kuchnię i łazienkę.\nOkres najmu: od 1 czerwca do 31 sierpnia 2026 r. Czynsz miesięczny 2 400 zł, płatny do piątego dnia miesiąca. Kaucję 3 000 zł przyjęto gotówką przy podpisaniu. W załączniku wpisano stan licznika i trzy klucze z zieloną zawieszką.\nPodpis wynajmującej: A. Serwak. Podpis najemczyni: Z. Brzezińska."
+    },
+    "d-zofia-callback": {
+      "owner": "c-zofia-brzezinska",
+      "language": "en",
+      "title": "Re: Friday",
+      "content": "From: Zofia Brzezińska <zofia.brzezinska@listyzatoki.pl>\nTo: Desk Four, Thread Quay Advisers\nDate: Wed, 21 Oct 2026 18:47\nSubject: Re: Friday\nHi Leni, the adult beginners swapped rooms with the junior class so I am on the studio floor until quarter past four now. Try me between 4.30 and 5 on Friday, English time. The music will be off by then and I can actually hear the phone. Same number as last term. I will bring the green folder back on the train. Zofia"
+    },
+    "d-nora-card": {
+      "owner": "c-nora-szentesi",
+      "language": "hu",
+      "title": "Előlap-hátlap 04",
+      "content": "MAGYARORSZÁG • SZEMÉLYAZONOSÍTÓ IGAZOLVÁNY\nOkmányazonosító: 854019TA\nCsaládi név: SZENTESI\nUtónév: NÓRA\nSzületési hely és idő: Kőrév, 1971. 04. 12.\nÁllampolgárság: magyar     Nem: nő\nÉrvényességi idő: 2030. 08. 31.\nKiállító hatóság: Kőrévi Járási Hivatal\nA jogosult aláírása: Szentesi Nóra\nHátoldali felirat a másolaton: az okmány szélén levő karcolás a géppel olvasható sort nem érinti."
+    },
+    "d-nora-annuity": {
+      "owner": "c-nora-szentesi",
+      "language": "en",
+      "title": "Monthly annuity - quotation 8814",
+      "content": "WILLOW NOTCH RETIREMENT OFFICE   Quotation Q-8814\nPrepared for Nóra Szentesi on 19 October 2026\nSingle purchase payment £90,000\nIndicative level monthly instalment £458.30, payable in arrears for your lifetime from 1 May 2028. Single life, no guarantee period, no capital protection. We have allowed no increase in the monthly instalment. This figure expires on 18 November unless we receive the signed acceptance and purchase payment by that date.\nPencil in margin: compare with drawing monthly from savings."
+    },
+    "d-nora-piano": {
+      "owner": "c-nora-szentesi",
+      "language": "en",
+      "title": "Scheduled instruments renewal",
+      "content": "FEN BELL UNDERWRITING    Musical instrument schedule FB-809\nInsured: Nóra Szentesi. Period: noon 01/09/26 to noon 01/09/27.\nDeclared instrument: Avel Bracken studio grand, serial 5B014. Agreed value £18,400. Cover includes accidental physical damage during rehearsal, transit by a professional mover and storage at the declared hall. Excess £150 each event. Fracture of the resonant spruce board after an impact is included; gradual splitting due to humidity is excluded. Obtain a written repair estimate before removing the lid or strings."
+    },
+    "d-greta-tax": {
+      "owner": "c-greta-holzel",
+      "language": "de",
+      "title": "Bescheid 2025 - Ausfertigung",
+      "content": "FINANZAMT KAMMUFER   •   Steuernummer 73/814/09266\nBescheid für 2025 über Einkommensteuer\nAn Frau Greta Hölzel, Am Zinnbogen 4, Uferlingen\nFestgesetzte Einkommensteuer                 12.870,00 EUR\nAbzüglich einbehaltene Lohnsteuer             11.940,00 EUR\nNoch zu entrichten                               930,00 EUR\nBitte zahlen Sie bis zum 18. November 2026 unter Angabe der Steuernummer. Der gesondert zugestellte Vorauszahlungsbescheid bleibt bestehen. masch. gefertigt / Blatt 1 von 2"
+    },
+    "d-greta-lease-authority": {
+      "owner": "c-greta-holzel",
+      "language": "en",
+      "title": "Special power - Salt Spool premises",
+      "content": "COUNTERPART HELD AT SALT SPOOL CHAMBERS\nSPECIAL POWER OF ATTORNEY\nInstrument made by Greta Hölzel on 14 September 2026 at the offices of Salt Spool Chambers, 11 Needle Wharf, Merecross.\n\nProperty schedule\nThe ground-floor shop numbered Unit F in the yard known as Needle Wharf, together with the right to bring framed works through the courtyard entrance during the hours specified on the estate plan. The shaded area of the plan ends at the inner edge of the stone steps. The upstairs store, residential accommodation over the arch and the timber crane on the quay wall all fall outside the demise.\n\nRecitals\nGreta Hölzel has agreed heads of terms with the estate office for the occupation of Unit F as a gallery. The heads are dated 7 September and are initialled at the foot of each page. The parties have settled the colour of the fascia and agreed where the hanging rail can be fixed. Consent for a projecting sign remains with the estate office. No representative can give that consent on behalf of the estate.\n\nDocuments referred to\nA. Drawing NW/F/11, counter copy, amended in green at the courtyard entrance.\nB. Schedule of condition including photographs numbered 1 to 17, together with a note of the broken catch on the south light.\nC. Lease in agreed form carrying the estate solicitor's red tape. The initial rent and the term appear in paragraph 4 of the agreed form. A document varying either figure must be sent to the principal for her own signature.\n\nAppointment and extent\nI appoint Maren Tewel to sign the agreed lease of Unit F in my name, initial the attached plan and acknowledge receipt of the single brass entrance key. The appointment is personal to her. She cannot appoint a substitute. She cannot agree a longer term, take any other unit or pledge any asset in my name. Her authority ends when the key is received or at noon on 30 October 2026, whichever comes first.\n\nThe estate solicitor is entitled to retain the counterpart produced on completion and must supply a copy of the signed key receipt on request. The original drawing and schedule of condition are to remain together. If the tape joining the sheets is broken, each sheet must be compared with the office copy before the documents are released.\n\nExecution\nSigned as a deed by Greta Hölzel in the presence of Ruben Crest, bookbinder, of 7 Chalk Shuttle Yard, Merecross. The witness signed both counterparts in ink. Manuscript correction to the shop number on the first draft struck through before signature; no alteration to this counterpart. Lodged at the deed counter on 15 September under entry SSC/621/26.\nOffice endorsement: one embossed copy collected by Maren Tewel at 10.40 on 16 September. Balance of copies returned to the file."
+    },
+    "d-greta-transfer": {
+      "owner": "c-greta-holzel",
+      "language": "en",
+      "title": "FW: as discussed",
+      "content": "BRIDGE PIN CLEARING   •   Customer copy   •   SEPA credit transfer\nBooked 23 Oct 2026, 09:16 CET   Status: executed\nOrdering party Greta Hölzel, current account ending 4910\nBeneficiary Patter Reed Framing GmbH   Account ending 1887\nAmount EUR 2,760.00   Fee EUR 0.00\nRemittance: invoice PRF-1028 / batch of ash mouldings\nBooking reference BPC-775-1139\nThe time above is the debit time on our ledger. For enquiries quote the booking reference and the amount debited."
+    },
+    "d-silvio-dividend": {
+      "owner": "c-silvio-nardi",
+      "language": "it",
+      "title": "Avviso di accredito dividendo",
+      "content": "BANCA ORBITA DEL MOLO   •   Ufficio titoli\nContabile dividendi n. 26097   Intestato a Silvio Nardi\nEmittente: Vela di Rame S.p.A.    Azioni ordinarie in deposito: 800\nDividendo deliberato per azione: EUR 0,42\nImporto lordo EUR 336,00   Ritenuta EUR 87,36\nNetto accreditato EUR 248,64 sul conto di regolamento finale 4193, valuta 16 giugno 2026. Data di stacco 12 giugno. Il numero dei titoli si riferisce alla posizione registrata alla chiusura del giorno precedente lo stacco."
+    },
+    "d-silvio-drawdown": {
+      "owner": "c-silvio-nardi",
+      "language": "en",
+      "title": "Notice 06 - east basin partnership",
+      "content": "EAST BASIN QUAY PARTNERSHIP   •   Drawdown notice 06\nLimited partner: Silvio Nardi   Commitment: EUR 160,000\nPlease remit EUR 12,800 by 12 November 2026 to the partnership subscription account ending 6002, using reference SN/06. We will apply EUR 12,000 to the basin acquisition and EUR 800 to survey expenses. After receipt, your undrawn commitment will be EUR 71,200. Use the standing bank details in your signed subscription folder. The administrator signs below in blue: Ada Solven."
+    },
+    "d-silvio-bond-interest": {
+      "owner": "c-silvio-nardi",
+      "language": "en",
+      "title": "Interest distribution - NS 3.75 2029",
+      "content": "NARROW SPIT TRUST COMPANY   Fixed interest desk\nHolder Silvio Nardi   Nominal EUR 40,000\nInstrument: Nettlespur Cable 3.75 per cent notes due 2029\nPayment date 15 October 2026   Period 15 April to 15 October\nHalf-yearly interest EUR 750.00. Under your standing income election we sent the full amount to your external euro account ending 0718 at Merle Arch Bank. No reinvestment took place. Next scheduled payment 15 April 2027, subject to the terms printed on the reverse."
+    },
+    "d-aya-bank": {
+      "owner": "c-aya-ben-salem",
+      "language": "en",
+      "title": "Scan 8 Oct (2)",
+      "content": "OCHRE QUAY MUTUAL   Current account 26 / final digits 6701\nAya Ben-Salem, Studio 4, Osier Peg Arcade, Coppermill\nStatement period 1–30 September 2026   Sterling\n01 Sep   Balance brought forward                 9,804.16\n06 Sep   Sump Tile Audio / session fee   +620.00   10,424.16\n18 Sep   Rail and cartage               -114.29   10,309.87\n28 Sep   Counter withdrawal             -250.00   10,059.87\n30 Sep   Closing balance                          10,059.87\nPlease quote the date and narrative of any entry you wish us to trace."
+    },
+    "d-aya-adviser-fees": {
+      "owner": "c-aya-ben-salem",
+      "language": "en",
+      "title": "signed copy (final).pdf",
+      "content": "THREAD QUAY ADVISERS   •   Ongoing service election\nI, Aya Ben-Salem, instruct the platform operator to pay Thread Quay Advisers from the cash balance in my portfolio. The amount is 0.45 per cent per year of the portfolio valuation, divided into four quarterly payments in arrears. No initial advice fee applies. I can withdraw this instruction in writing to the operator. Signed A. Ben-Salem, 12 August 2026. Platform acceptance stamp: 14 AUG / desk C."
+    },
+    "d-aya-mandate": {
+      "owner": "c-aya-ben-salem",
+      "language": "en",
+      "title": "Investment policy - revision 4",
+      "content": "THREAD QUAY ADVISERS | Discretionary portfolio guidelines\nAccount holder Aya Ben-Salem. Revision 4 agreed 12 August 2026.\nReference allocation: 55% listed equities, 35% sovereign bonds, 10% cash. The manager rebalances after a move of five percentage points from the reference weight. Do not acquire shares of any company deriving revenue from the manufacture of cigarettes or cigars. Test the exclusion before each purchase. Send an annual list of excluded positions proposed by the manager to the client by post.\nInitials ABS / LN. Supersedes schedule dated February."
+    }
+  },
+  "queries": [
+    {
+      "id": "astra-q01",
+      "type": "exact_name",
+      "q": "cian fallow",
+      "relevant": {
+        "c-cian-fallow": 2,
+        "d-cian-travel-book": 1
+      },
+      "note": "Cian's profile is the primary hit and his passport confirms his identity."
+    },
+    {
+      "id": "astra-q02",
+      "type": "exact_name",
+      "q": "kervelec",
+      "relevant": {
+        "c-edith-kervelec": 2
+      },
+      "note": "Édith is the client with this surname."
+    },
+    {
+      "id": "astra-q03",
+      "type": "exact_name",
+      "q": "weftrelay.cz",
+      "relevant": {
+        "c-matej-havelka": 2
+      },
+      "note": "Matěj uses this company domain for his email."
+    },
+    {
+      "id": "astra-q04",
+      "type": "exact_name",
+      "q": "silvio@rivaorbita.it",
+      "relevant": {
+        "c-silvio-nardi": 2
+      },
+      "note": "The full email address belongs to Silvio."
+    },
+    {
+      "id": "astra-q05",
+      "type": "exact_name",
+      "q": "nóra szentesi",
+      "relevant": {
+        "c-nora-szentesi": 2,
+        "d-nora-card": 1
+      },
+      "note": "The full name identifies Nóra, whose national identity card is a secondary hit."
+    },
+    {
+      "id": "astra-q06",
+      "type": "exact_name",
+      "q": "ben-salem",
+      "relevant": {
+        "c-aya-ben-salem": 2
+      },
+      "note": "Aya has this compound surname."
+    },
+    {
+      "id": "astra-q07",
+      "type": "partial",
+      "q": "edi",
+      "relevant": {
+        "c-edie-fallow": 2,
+        "c-edith-kervelec": 2,
+        "d-edie-travel-book": 1
+      },
+      "note": "The prefix fits both Edie and Édith when accents are omitted, and Edie has a passport on file."
+    },
+    {
+      "id": "astra-q08",
+      "type": "partial",
+      "q": "inês m",
+      "relevant": {
+        "c-ines-moura-leal": 2
+      },
+      "note": "The given name and surname initial point to Inês Moura Leal."
+    },
+    {
+      "id": "astra-q09",
+      "type": "partial",
+      "q": "brzez",
+      "relevant": {
+        "c-zofia-brzezinska": 2
+      },
+      "note": "These letters begin Zofia's surname."
+    },
+    {
+      "id": "astra-q10",
+      "type": "partial",
+      "q": "g.hoel",
+      "relevant": {
+        "c-greta-holzel": 2
+      },
+      "note": "Greta's email starts with the pasted fragment."
+    },
+    {
+      "id": "astra-q11",
+      "type": "partial",
+      "q": "silvio n",
+      "relevant": {
+        "c-silvio-nardi": 2
+      },
+      "note": "Silvio's first name and surname initial both match."
+    },
+    {
+      "id": "astra-q12",
+      "type": "typo",
+      "q": "havelcka",
+      "relevant": {
+        "c-matej-havelka": 2
+      },
+      "note": "The extra c fits a misspelling of Havelka."
+    },
+    {
+      "id": "astra-q13",
+      "type": "typo",
+      "q": "aya ben saleem",
+      "relevant": {
+        "c-aya-ben-salem": 2
+      },
+      "note": "Aya's name fits the extra vowel and missing hyphen."
+    },
+    {
+      "id": "astra-q14",
+      "type": "typo",
+      "q": "szentsei",
+      "relevant": {
+        "c-nora-szentesi": 2,
+        "d-nora-card": 1
+      },
+      "note": "The misspelling points to Nóra Szentesi, and her identity card also carries her name."
+    },
+    {
+      "id": "astra-q15",
+      "type": "typo",
+      "q": "holzel",
+      "relevant": {
+        "c-greta-holzel": 2
+      },
+      "note": "Hölzel is Greta's surname with the umlaut restored."
+    },
+    {
+      "id": "astra-q16",
+      "type": "typo",
+      "q": "zofia brzezinska",
+      "relevant": {
+        "c-zofia-brzezinska": 2
+      },
+      "note": "The first name and the surname written without the accent identify Zofia."
+    },
+    {
+      "id": "astra-q17",
+      "type": "typo",
+      "q": "passprot",
+      "relevant": {
+        "d-cian-travel-book": 2,
+        "d-edie-travel-book": 2
+      },
+      "note": "The transposed letters specify a passport, and both Fallows have one on file."
+    },
+    {
+      "id": "astra-q18",
+      "type": "semantic",
+      "q": "who can sign the lease for her",
+      "relevant": {
+        "d-greta-lease-authority": 2
+      },
+      "note": "Greta's signed authority names Maren Tewel and specifies which lease she can execute."
+    },
+    {
+      "id": "astra-q19",
+      "type": "semantic",
+      "q": "proceeds from selling the business",
+      "relevant": {
+        "d-cian-share-transfer": 2
+      },
+      "note": "The execution copy sets out the amount released to the seller and the balance retained."
+    },
+    {
+      "id": "astra-q20",
+      "type": "semantic",
+      "q": "money due from investors",
+      "relevant": {
+        "d-silvio-drawdown": 2
+      },
+      "note": "The partnership calls in part of its limited partner's outstanding commitment."
+    },
+    {
+      "id": "astra-q21",
+      "type": "semantic",
+      "q": "who gets the life cover payout",
+      "relevant": {
+        "d-edith-life-cover": 2
+      },
+      "note": "The endorsement names both recipients and divides the insured sum between them."
+    },
+    {
+      "id": "astra-q22",
+      "type": "semantic",
+      "q": "replace a cracked soundboard",
+      "relevant": {
+        "d-nora-piano": 2
+      },
+      "note": "The instrument schedule distinguishes damage caused by impact from splitting due to humidity."
+    },
+    {
+      "id": "astra-q23",
+      "type": "semantic",
+      "q": "can he sell on vesting",
+      "relevant": {
+        "d-matej-option-letter": 2
+      },
+      "note": "The option terms require a holding period after the new shares are allotted."
+    },
+    {
+      "id": "astra-q24",
+      "type": "semantic",
+      "q": "best time to ring the dance teacher",
+      "relevant": {
+        "d-zofia-callback": 2
+      },
+      "note": "Zofia's email gives a Friday afternoon window when the music will be off."
+    },
+    {
+      "id": "astra-q25",
+      "type": "semantic",
+      "q": "which shares are on loan",
+      "relevant": {
+        "d-edie-nominee": 2
+      },
+      "note": "The reconciliation identifies Copper Latch and the number of shares delivered to the borrower."
+    },
+    {
+      "id": "astra-q26",
+      "type": "semantic",
+      "q": "permission to deduct our charges",
+      "relevant": {
+        "d-aya-adviser-fees": 2
+      },
+      "note": "Aya's signed instruction lets the operator pay the advisers from her portfolio."
+    },
+    {
+      "id": "astra-q27",
+      "type": "multilingual",
+      "q": "facture d’électricité",
+      "relevant": {
+        "d-edie-power": 2,
+        "d-ines-eletricidade": 2
+      },
+      "note": "The English and Portuguese accounts both charge for electricity consumed at home."
+    },
+    {
+      "id": "astra-q28",
+      "type": "multilingual",
+      "q": "podatek dochodowy do zapłaty",
+      "relevant": {
+        "d-greta-tax": 2,
+        "d-ines-irs": 2
+      },
+      "note": "Both tax offices set out the remaining personal income tax payable after withholding."
+    },
+    {
+      "id": "astra-q29",
+      "type": "multilingual",
+      "q": "net pay for september",
+      "relevant": {
+        "d-matej-september-wages": 2
+      },
+      "note": "Matěj's Czech pay slip shows September take-home pay in koruny."
+    },
+    {
+      "id": "astra-q30",
+      "type": "multilingual",
+      "q": "contrat de location du logement",
+      "relevant": {
+        "d-zofia-flat": 2
+      },
+      "note": "Zofia's Polish contract sets the rent and term for a residential flat."
+    },
+    {
+      "id": "astra-q31",
+      "type": "multilingual",
+      "q": "où part le coupon obligataire",
+      "relevant": {
+        "d-silvio-bond-interest": 2
+      },
+      "note": "The interest desk names the receiving account for the half-yearly bond payment."
+    },
+    {
+      "id": "astra-q32",
+      "type": "document_type",
+      "q": "passport",
+      "relevant": {
+        "d-cian-travel-book": 2,
+        "d-edie-travel-book": 2
+      },
+      "note": "Edie and Cian each have a passport copy."
+    },
+    {
+      "id": "astra-q33",
+      "type": "document_type",
+      "q": "custody statement",
+      "relevant": {
+        "d-edie-nominee": 2
+      },
+      "note": "Edie's nominee account statement reconciles securities held at the depository and out on loan."
+    },
+    {
+      "id": "astra-q34",
+      "type": "document_type",
+      "q": "annuity quote",
+      "relevant": {
+        "d-nora-annuity": 2
+      },
+      "note": "Nóra's quotation prices a lifetime monthly payment against a single purchase payment."
+    },
+    {
+      "id": "astra-q35",
+      "type": "document_type",
+      "q": "life policy",
+      "relevant": {
+        "d-edith-life-cover": 2
+      },
+      "note": "Édith's term cover schedule gives the insured sum, period and beneficiaries."
+    },
+    {
+      "id": "astra-q36",
+      "type": "document_type",
+      "q": "dividend advice",
+      "relevant": {
+        "d-silvio-dividend": 2
+      },
+      "note": "The Italian custody desk records gross and net distributions on ordinary shares."
+    },
+    {
+      "id": "astra-q37",
+      "type": "document_type",
+      "q": "current account statement",
+      "relevant": {
+        "d-aya-bank": 2
+      },
+      "note": "Aya's September banking statement gives transaction lines and a closing balance."
+    },
+    {
+      "id": "astra-q38",
+      "type": "scoped",
+      "q": "edie electricity",
+      "relevant": {
+        "d-edie-power": 2,
+        "c-edie-fallow": 1
+      },
+      "note": "Edie's meter account is the requested electricity bill and her profile identifies the account holder."
+    },
+    {
+      "id": "astra-q39",
+      "type": "scoped",
+      "q": "édith estate papers",
+      "relevant": {
+        "d-edith-estate": 2,
+        "c-edith-kervelec": 1
+      },
+      "note": "Édith's notarial extract identifies the land she inherited and her profile is a secondary hit."
+    },
+    {
+      "id": "astra-q40",
+      "type": "scoped",
+      "q": "inês early repayment fee",
+      "relevant": {
+        "d-ines-home-finance": 2,
+        "c-ines-moura-leal": 1
+      },
+      "note": "Inês's offer states the annual allowance and the fee on excess principal repaid."
+    },
+    {
+      "id": "astra-q41",
+      "type": "scoped",
+      "q": "matěj weekend callouts",
+      "relevant": {
+        "d-matej-service-contract": 2,
+        "c-matej-havelka": 1
+      },
+      "note": "The weekend rider in Matěj's contract sets the rate for attending the works."
+    },
+    {
+      "id": "astra-q42",
+      "type": "scoped",
+      "q": "greta bank transfer receipt",
+      "relevant": {
+        "d-greta-transfer": 2,
+        "c-greta-holzel": 1
+      },
+      "note": "Greta's transfer confirmation records the executed payment to the framer."
+    },
+    {
+      "id": "astra-q43",
+      "type": "ambiguous",
+      "q": "fallow",
+      "relevant": {
+        "c-cian-fallow": 2,
+        "c-edie-fallow": 2,
+        "d-cian-travel-book": 1,
+        "d-edie-travel-book": 1
+      },
+      "note": "Both spouses share the surname and each has a passport that identifies the holder."
+    },
+    {
+      "id": "astra-q44",
+      "type": "ambiguous",
+      "q": "retirement paperwork",
+      "relevant": {
+        "d-nora-annuity": 2,
+        "d-zofia-pension": 2
+      },
+      "note": "The pension balance and the quotation for lifetime instalments are both retirement papers."
+    },
+    {
+      "id": "astra-q45",
+      "type": "ambiguous",
+      "q": "tax bills",
+      "relevant": {
+        "d-greta-tax": 2,
+        "d-ines-irs": 2
+      },
+      "note": "The German and Portuguese assessments both show outstanding income tax."
+    },
+    {
+      "id": "astra-q46",
+      "type": "ambiguous",
+      "q": "household bills",
+      "relevant": {
+        "d-edie-power": 2,
+        "d-edith-water": 2,
+        "d-ines-eletricidade": 2
+      },
+      "note": "Two home electricity accounts and one domestic water invoice fit the request."
+    },
+    {
+      "id": "astra-q47",
+      "type": "negative",
+      "q": "xovv yimpr",
+      "relevant": {},
+      "note": "This string names no client, document or identifiable subject in the slice."
+    },
+    {
+      "id": "astra-q48",
+      "type": "negative",
+      "q": "qzzmyl",
+      "relevant": {},
+      "note": "No record corresponds to this character sequence."
+    },
+    {
+      "id": "astra-q49",
+      "type": "negative",
+      "q": "blupt narflek",
+      "relevant": {},
+      "note": "The two invented words identify no person or paper here."
+    },
+    {
+      "id": "astra-q50",
+      "type": "negative",
+      "q": "yacht charter agreement",
+      "relevant": {},
+      "note": "There is no agreement for hiring a yacht."
+    },
+    {
+      "id": "astra-q51",
+      "type": "negative",
+      "q": "carbon credit registry extract",
+      "relevant": {},
+      "note": "The slice contains no register of carbon credits."
+    },
+    {
+      "id": "astra-q52",
+      "type": "negative",
+      "q": "veterinary practice valuation",
+      "relevant": {},
+      "note": "There is no valuation of a veterinary business."
+    },
+    {
+      "id": "astra-q53",
+      "type": "semantic",
+      "q": "avoid investing in tobacco",
+      "relevant": {
+        "d-aya-mandate": 2
+      },
+      "note": "Aya's investment guidelines prohibit purchases of cigarette and cigar manufacturers."
+    },
+    {
+      "id": "astra-q54",
+      "type": "semantic",
+      "q": "who designs kiln supports",
+      "relevant": {
+        "c-edie-fallow": 2
+      },
+      "note": "Edie's profile describes her work designing kiln furniture."
+    },
+    {
+      "id": "astra-q55",
+      "type": "multilingual",
+      "q": "household water charges",
+      "relevant": {
+        "d-edith-water": 2
+      },
+      "note": "Édith's French invoice charges for domestic water and sewerage."
+    },
+    {
+      "id": "astra-q56",
+      "type": "document_type",
+      "q": "risk questionnaire",
+      "relevant": {
+        "d-cian-loss-form": 2
+      },
+      "note": "Cian's interview sheet records his answers about bearing investment losses and assigns a risk band."
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "slice": "neon",
+  "judged_by": "astra",
+  "grades": [
+    {
+      "query_id": "neon-q12",
+      "record": "c-sabine-bottcher",
+      "grade": 0,
+      "reason": "This is Sabine’s profile, and it identifies Jürgen as her husband."
+    },
+    {
+      "query_id": "neon-q18",
+      "record": "d-ferreira-bank-statement",
+      "grade": 2,
+      "reason": "The November bank statement names Inês and gives her full Porto address."
+    },
+    {
+      "query_id": "neon-q18",
+      "record": "d-van-der-berg-bank-statement",
+      "grade": 2,
+      "reason": "The November bank statement names Hendrik and gives his full Rotterdam address."
+    },
+    {
+      "query_id": "neon-q19",
+      "record": "d-gallagher-mortgage-offer",
+      "grade": 1,
+      "reason": "The offer gives the minimum death cover the borrower must assign to the bank before drawdown."
+    },
+    {
+      "query_id": "neon-q25",
+      "record": "d-nowak-client-email",
+      "grade": 1,
+      "reason": "Tomasz discusses keeping the credit line steady and gives CHF 180,000 as the proposed apartment deposit."
+    },
+    {
+      "query_id": "neon-q28",
+      "record": "d-gallagher-mortgage-offer",
+      "grade": 1,
+      "reason": "The mortgage offer requires a €520,000 life policy and states the required term."
+    },
+    {
+      "query_id": "neon-q35",
+      "record": "d-bjerregaard-residence-permit",
+      "grade": 1,
+      "reason": "The residence record lists Søren’s Danish passport number and identifies him as its holder."
+    },
+    {
+      "query_id": "neon-q37",
+      "record": "d-bottcher-j-custody-statement",
+      "grade": 1,
+      "reason": "The custodian reports cash deposits and ledger entries alongside its securities valuations."
+    },
+    {
+      "query_id": "neon-q37",
+      "record": "d-nowak-brokerage-statement",
+      "grade": 0,
+      "reason": "The securities firm reports trades, positions and borrowing in a brokerage account."
+    },
+    {
+      "query_id": "neon-q38",
+      "record": "d-martinez-council-tax",
+      "grade": 0,
+      "reason": "València bills Carmen for municipal property tax based on her home’s cadastral value."
+    },
+    {
+      "query_id": "neon-q40",
+      "record": "d-lefevre-w8ben",
+      "grade": 1,
+      "reason": "Céline certifies her French tax residence and supplies her tax number on a US withholding form."
+    },
+    {
+      "query_id": "neon-q47",
+      "record": "d-bottcher-s-pension",
+      "grade": 2,
+      "reason": "Sabine’s annual pension statement gives her contributions and accrued monthly benefits."
+    },
+    {
+      "query_id": "neon-q47",
+      "record": "d-martinez-ips",
+      "grade": 1,
+      "reason": "Carmen’s investment policy statement records the standing rules for managing her portfolio."
+    },
+    {
+      "query_id": "neon-q47",
+      "record": "d-van-der-berg-pension",
+      "grade": 2,
+      "reason": "Hendrik’s annual pension statement gives his updated entitlement and monthly net payment."
+    },
+    {
+      "query_id": "neon-q49",
+      "record": "c-ines-ferreira-costa",
+      "grade": 2,
+      "reason": "Inês’s profile identifies her as a client who recently settled a family estate."
+    },
+    {
+      "query_id": "neon-q49",
+      "record": "d-van-der-berg-trust-deed",
+      "grade": 1,
+      "reason": "The education trust is relevant to estate planning because it transfers assets to grandchildren during Hendrik’s lifetime."
+    }
+  ]
+}
