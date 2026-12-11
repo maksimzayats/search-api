@@ -1,0 +1,185 @@
+{
+  "slice": "fable",
+  "pairs": [
+    {
+      "query_id": "fable-q07",
+      "q": "lindq",
+      "record": "d-lindqvist-passport"
+    },
+    {
+      "query_id": "fable-q11",
+      "q": "mario g",
+      "record": "d-garcia-mario-permesso"
+    },
+    {
+      "query_id": "fable-q15",
+      "q": "lindquist",
+      "record": "d-lindqvist-passport"
+    },
+    {
+      "query_id": "fable-q16",
+      "q": "pasport",
+      "record": "d-carvalho-citizen-card"
+    },
+    {
+      "query_id": "fable-q16",
+      "q": "pasport",
+      "record": "d-garcia-mario-permesso"
+    },
+    {
+      "query_id": "fable-q17",
+      "q": "garcia lopes",
+      "record": "c-mario-garcia"
+    },
+    {
+      "query_id": "fable-q18",
+      "q": "proof of address",
+      "record": "d-aagaard-custody-statement"
+    },
+    {
+      "query_id": "fable-q18",
+      "q": "proof of address",
+      "record": "d-aagaard-pension"
+    },
+    {
+      "query_id": "fable-q18",
+      "q": "proof of address",
+      "record": "d-carvalho-porto-lease"
+    },
+    {
+      "query_id": "fable-q18",
+      "q": "proof of address",
+      "record": "d-garcia-mario-permesso"
+    },
+    {
+      "query_id": "fable-q18",
+      "q": "proof of address",
+      "record": "d-mueller-j-steuerbescheid"
+    },
+    {
+      "query_id": "fable-q18",
+      "q": "proof of address",
+      "record": "d-mueller-k-payslip"
+    },
+    {
+      "query_id": "fable-q19",
+      "q": "sold his company",
+      "record": "c-henrik-lindqvist"
+    },
+    {
+      "query_id": "fable-q20",
+      "q": "rental income",
+      "record": "d-mueller-j-steuerbescheid"
+    },
+    {
+      "query_id": "fable-q24",
+      "q": "what happens to the wine collection",
+      "record": "c-oliver-hartley-brooks"
+    },
+    {
+      "query_id": "fable-q25",
+      "q": "sustainable investing preferences",
+      "record": "c-maria-garcia-lopez"
+    },
+    {
+      "query_id": "fable-q25",
+      "q": "sustainable investing preferences",
+      "record": "d-lindqvist-ips"
+    },
+    {
+      "query_id": "fable-q26",
+      "q": "sending money to family abroad",
+      "record": "c-nguyen-thi-lan"
+    },
+    {
+      "query_id": "fable-q27",
+      "q": "what are we not allowed to buy for him",
+      "record": "d-lindqvist-spa"
+    },
+    {
+      "query_id": "fable-q27",
+      "q": "what are we not allowed to buy for him",
+      "record": "d-mueller-j-lombard"
+    },
+    {
+      "query_id": "fable-q28",
+      "q": "handing the business over to the next generation",
+      "record": "c-jurgen-mueller"
+    },
+    {
+      "query_id": "fable-q28",
+      "q": "handing the business over to the next generation",
+      "record": "d-mueller-j-handelsregister"
+    },
+    {
+      "query_id": "fable-q29",
+      "q": "Stromrechnung",
+      "record": "d-lindqvist-lisbon-water-bill"
+    },
+    {
+      "query_id": "fable-q30",
+      "q": "tax assessment",
+      "record": "d-hartley-brooks-council-tax"
+    },
+    {
+      "query_id": "fable-q35",
+      "q": "passport",
+      "record": "d-carvalho-citizen-card"
+    },
+    {
+      "query_id": "fable-q35",
+      "q": "passport",
+      "record": "d-garcia-mario-permesso"
+    },
+    {
+      "query_id": "fable-q37",
+      "q": "risk questionnaire",
+      "record": "d-lindqvist-ips"
+    },
+    {
+      "query_id": "fable-q38",
+      "q": "power of attorney",
+      "record": "d-mueller-j-handelsregister"
+    },
+    {
+      "query_id": "fable-q42",
+      "q": "müller tax",
+      "record": "d-mueller-j-succession-notes"
+    },
+    {
+      "query_id": "fable-q42",
+      "q": "müller tax",
+      "record": "d-mueller-k-payslip"
+    },
+    {
+      "query_id": "fable-q43",
+      "q": "hartley-brooks probate",
+      "record": "d-hartley-brooks-will"
+    },
+    {
+      "query_id": "fable-q47",
+      "q": "garcia",
+      "record": "d-garcia-mario-permesso"
+    },
+    {
+      "query_id": "fable-q48",
+      "q": "statements",
+      "record": "d-garcia-mario-rsu"
+    },
+    {
+      "query_id": "fable-q50",
+      "q": "tax",
+      "record": "d-hartley-brooks-probate"
+    },
+    {
+      "query_id": "fable-q50",
+      "q": "tax",
+      "record": "d-wojcik-bank-statement"
+    },
+    {
+      "query_id": "fable-q50",
+      "q": "tax",
+      "record": "d-wojcik-sow-declaration"
+    }
+  ]
+}
