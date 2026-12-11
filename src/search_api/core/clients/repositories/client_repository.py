@@ -62,9 +62,13 @@ class ClientRepository(Repository):
         """Return clients whose name, email, or description matches the text, best first.
 
         The score is the trigram word similarity of the best field, so typos still match.
-        Clients below `min_score` are left out.
+        Accents are ignored. Clients below `min_score` are left out. On equal scores a name
+        match comes before an email match, an email match before a description match, and
+        then the lower ID first. `is_name_query` is true on a match when every word of the
+        text matches that client's name or email.
 
         Example:
             `text="NevisWelth"`, `min_score=0.5` -> matches `john.doe@neviswealth.com` with
             `matched_field=EMAIL` and `score=0.64`.
+            `text="jurgen bottcher"` -> matches Jürgen Böttcher with `score=1.0`.
         """

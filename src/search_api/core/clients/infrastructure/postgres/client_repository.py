@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from sqlalchemy import Float, func, select, type_coerce
+from sqlalchemy import ColumnElement, Float, Row, Select, func, select, type_coerce
 from sqlalchemy.exc import IntegrityError
 
 from search_api.core.clients.dtos.client_match_dto import ClientMatchDTO
@@ -100,7 +100,12 @@ class PostgresClientRepository(ClientRepository):
 
         Uses pg_trgm `word_similarity(query, field)`: similarity between the query and the
         most similar contiguous word/substring of the field, from 0 to 1, case-insensitive.
+        Both sides go through `unaccent` first, so `"jurgen bottcher"` finds Jürgen Böttcher.
         No index is used (every client is scored), which is fast for an advisor's client book.
+
+        Order: best score first. On equal scores the better name match comes first, then the
+        better email match, then the lower ID. So a client who is only mentioned in another
+        client's description comes after the client with that name.
 
         Example:
             Query `"NevisWealth"` against John Doe (`john.doe@neviswealth.com`,
@@ -109,55 +114,75 @@ class PostgresClientRepository(ClientRepository):
             Typo `"NevisWelth"` -> `email_score=0.64` (>= `0.5`, still returned).
         """
         session = postgres_session(transaction=transaction)
+        statement = self._trigram_statement(text=text, min_score=min_score, limit=limit)
+        rows = await session.execute(statement)
+        return [self._client_match_from_row(row=row) for row in rows]
+
+    def _trigram_statement(
+        self, *, text: SearchText, min_score: ClientMatchScore, limit: int
+    ) -> Select[ClientModel, float, float, float, bool]:
+        """Build the query of `search_by_trigram`: one row per matching client, best first.
+
+        Columns: the client, `name_score`, `email_score`, `description_score`, and
+        `is_name_query`.
+        """
+        query = func.unaccent(text)
         # Concatenate first and last name so queries like "Jon Doe" match across the boundary.
-        name_score = type_coerce(
-            func.word_similarity(text, ClientModel.first_name + " " + ClientModel.last_name),
-            Float,
-        ).label("name_score")
-        email_score = type_coerce(func.word_similarity(text, ClientModel.email), Float).label(
-            "email_score",
-        )
+        name = func.unaccent(ClientModel.first_name + " " + ClientModel.last_name)
+        email = func.unaccent(ClientModel.email)
+        name_score = type_coerce(func.word_similarity(query, name), Float).label("name_score")
+        email_score = type_coerce(func.word_similarity(query, email), Float).label("email_score")
         # A NULL description would give a NULL score. "" gives 0.0, so every row has three
         # floats for `_client_match_from_row` to compare.
         description_score = type_coerce(
-            func.word_similarity(text, func.coalesce(ClientModel.description, "")),
+            func.word_similarity(query, func.unaccent(func.coalesce(ClientModel.description, ""))),
             Float,
         ).label("description_score")
+        is_name_query = self._every_word_matches(
+            query=query, field=name + " " + email, min_score=min_score
+        ).label("is_name_query")
         best_score = func.greatest(name_score, email_score, description_score)
-        statement = (
-            select(ClientModel, name_score, email_score, description_score)
+        return (
+            select(ClientModel, name_score, email_score, description_score, is_name_query)
             .where(best_score >= min_score)
-            # Secondary sort by ClientModel.id keeps tie ordering deterministic across runs.
-            .order_by(best_score.desc(), ClientModel.id)
+            # The ID is the last key, so the order of equal matches is the same on every call.
+            .order_by(best_score.desc(), name_score.desc(), email_score.desc(), ClientModel.id)
             .limit(limit)
         )
-        rows = await session.execute(statement)
-        return [
-            self._client_match_from_row(
-                model=model,
-                name_score=row_name_score,
-                email_score=row_email_score,
-                description_score=row_description_score,
-            )
-            for model, row_name_score, row_email_score, row_description_score in rows
-        ]
 
-    def _client_match_from_row(
+    def _every_word_matches(
         self,
         *,
-        model: ClientModel,
-        name_score: float,
-        email_score: float,
-        description_score: float,
+        query: ColumnElement[str],
+        field: ColumnElement[str],
+        min_score: ClientMatchScore,
+    ) -> ColumnElement[bool]:
+        """Return SQL that is true when every word of the query is similar to a part of the field.
+
+        It tells a query for a person (`"aya ben saleem"`) from a query that also asks for
+        something else (`"gallagher passport"`): `"passport"` matches no name and no email.
+
+        Example:
+            Query `"gallagher passport"`, field `"Thomas Gallagher tg@example.ie"` ->
+            `"gallagher"` scores 1.0 and `"passport"` 0.0 -> false.
+        """
+        word = func.regexp_split_to_table(func.btrim(query), r"\s+").column_valued("word")
+        every_word = select(func.bool_and(func.word_similarity(word, field) >= min_score))
+        # bool_and of no rows is NULL. A query always has a word, but the port promises a bool.
+        return func.coalesce(every_word.scalar_subquery(), False)
+
+    def _client_match_from_row(
+        self, *, row: Row[ClientModel, float, float, float, bool]
     ) -> ClientMatchDTO:
-        """Pick the winning field and clamp the score to `[0.0, 1.0]`.
+        """Pick the winning field of a `_trigram_statement` row and clamp the score to 0..1.
 
         On a tie, priority is `NAME` > `EMAIL` > `DESCRIPTION` (Python's `max` keeps the first).
 
         Example:
             `name_score=0.8, email_score=0.8, description_score=0.1` ->
-            `ClientMatchDTO(client=..., matched_field=NAME, score=0.8)`.
+            `ClientMatchDTO(client=..., matched_field=NAME, score=0.8, ...)`.
         """
+        model, name_score, email_score, description_score, is_name_query = row
         field_scores = [
             (ClientMatchedFieldEnum.NAME, name_score),
             (ClientMatchedFieldEnum.EMAIL, email_score),
@@ -169,6 +194,7 @@ class PostgresClientRepository(ClientRepository):
             matched_field=matched_field,
             # Keep the score inside the 0..1 range that `ClientMatchScore` promises.
             score=min(1.0, max(0.0, score)),
+            is_name_query=is_name_query,
         )
 
     def _to_model(self, *, client: ClientEntity) -> ClientModel:

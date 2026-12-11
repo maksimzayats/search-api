@@ -13,9 +13,15 @@ class ClientMatchDTO(DTO):
 
     Example:
         Query `"NevisWealth"` against John Doe (`john.doe@neviswealth.com`) ->
-        `ClientMatchDTO(client=john, matched_field=ClientMatchedFieldEnum.EMAIL, score=1.0)`.
+        `ClientMatchDTO(client=john, matched_field=ClientMatchedFieldEnum.EMAIL, score=1.0,
+        is_name_query=True)`.
+        Query `"doe passport"` against John Doe -> `is_name_query=False`: the query also
+        asks for a passport.
     """
 
     client: ClientEntity
     matched_field: ClientMatchedField
     score: ClientMatchScore
+    # True when every word of the query matches this client's name or email: the query asks
+    # for this person and for nothing else.
+    is_name_query: bool
