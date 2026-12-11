@@ -183,3 +183,7 @@ uv run pytest -m slow    # also the tests with the real models (downloads about 
 Tests need a running Docker: they start a Postgres container. The code structure, dependency
 injection, test style, and migrations are in [docs/development.md](docs/development.md). The
 rules that the architecture tests enforce are in [AGENTS.md](AGENTS.md).
+
+Run the 15 labelled search cases and print ranking and latency metrics with
+`uv run pytest -m slow -s -q tests/integration/delivery/evals`. Results and case labels are in
+[EVALS.md](EVALS.md).

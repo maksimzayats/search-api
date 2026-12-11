@@ -3,9 +3,8 @@ import re
 from pathlib import Path
 
 import pytest
+from diwire import Container
 from diwire.exceptions import DIWireDependencyNotRegisteredError
-
-from search_api.ioc.container import create_container
 
 SOURCE_ROOT = Path(__file__).resolve().parents[2] / "src"
 MODULES = sorted((SOURCE_ROOT / "search_api").rglob("*.py"))
@@ -62,53 +61,54 @@ def _id(*, path: Path) -> str:
 MODULE_CASES = [pytest.param(path, id=_id(path=path)) for path in MODULES]
 
 
-class TestDependencyInjection:
-    def test_finds_source_files(self) -> None:
-        assert len(MODULES) > 1
-        assert all(path.exists() for path in ALLOWED_CONTAINER_CALLS)
+def test_finds_source_files() -> None:
+    assert len(MODULES) > 1
+    assert all(path.exists() for path in ALLOWED_CONTAINER_CALLS)
 
-    @pytest.mark.parametrize("path", MODULE_CASES)
-    def test_container_calls_only_in_composition_root(self, path: Path) -> None:
-        allowed = ALLOWED_CONTAINER_CALLS.get(path, set())
-        found = [
-            f"container.{method} (line {line})"
-            for method, line in _container_calls(path=path)
-            if method not in allowed
-        ]
 
-        assert not found, (
-            f"{_id(path=path)} calls {found}; only ioc/container.py may call container.add(...) "
-            "and container.add_context_manager(...), and only __main__.py may call "
-            "container.resolve(...) and container.aclose(). Inject dependencies instead"
-        )
+@pytest.mark.parametrize("path", MODULE_CASES)
+def test_container_calls_only_in_composition_root(path: Path) -> None:
+    allowed = ALLOWED_CONTAINER_CALLS.get(path, set())
+    found = [
+        f"container.{method} (line {line})"
+        for method, line in _container_calls(path=path)
+        if method not in allowed
+    ]
 
-    def test_context_managers_declare_what_they_provide(self) -> None:
-        path = SOURCE_ROOT / "search_api/ioc/container.py"
+    assert not found, (
+        f"{_id(path=path)} calls {found}; only ioc/container.py may call container.add(...) "
+        "and container.add_context_manager(...), and only __main__.py may call "
+        "container.resolve(...) and container.aclose(). Inject dependencies instead"
+    )
 
-        lines = _context_manager_calls_without_provides(path=path)
 
-        assert not lines, (
-            f"ioc/container.py calls container.add_context_manager(...) without provides= "
-            f"on lines {lines}; always say which type the resource provides"
-        )
+def test_context_managers_declare_what_they_provide() -> None:
+    path = SOURCE_ROOT / "search_api/ioc/container.py"
 
-    def test_context_managers_are_resource_classes(self) -> None:
-        path = SOURCE_ROOT / "search_api/ioc/container.py"
+    lines = _context_manager_calls_without_provides(path=path)
 
-        providers = _context_manager_providers(path=path)
+    assert not lines, (
+        f"ioc/container.py calls container.add_context_manager(...) without provides= "
+        f"on lines {lines}; always say which type the resource provides"
+    )
 
-        assert providers
-        found = [
-            f"{name} (line {line})" for name, line in providers if not name.endswith("Resource")
-        ]
-        assert not found, (
-            f"ioc/container.py registers {found} with add_context_manager(...); register only "
-            "Resource classes there (test_roles.py checks that they inherit the role)"
-        )
 
-    def test_container_does_not_register_missing_classes(self) -> None:
-        class NotRegistered:
-            pass
+def test_context_managers_are_resource_classes() -> None:
+    path = SOURCE_ROOT / "search_api/ioc/container.py"
 
-        with pytest.raises(DIWireDependencyNotRegisteredError):
-            create_container().resolve(NotRegistered)
+    providers = _context_manager_providers(path=path)
+
+    assert providers
+    found = [f"{name} (line {line})" for name, line in providers if not name.endswith("Resource")]
+    assert not found, (
+        f"ioc/container.py registers {found} with add_context_manager(...); register only "
+        "Resource classes there (test_roles.py checks that they inherit the role)"
+    )
+
+
+def test_container_does_not_register_missing_classes(app_container: Container) -> None:
+    class NotRegistered:
+        pass
+
+    with pytest.raises(DIWireDependencyNotRegisteredError):
+        app_container.resolve(NotRegistered)

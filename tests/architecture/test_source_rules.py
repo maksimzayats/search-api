@@ -78,71 +78,76 @@ def _handwritten_constructors(*, path: Path) -> list[str]:
 MODULE_CASES = [pytest.param(path, id=_id(path=path)) for path in MODULES]
 
 
-class TestSourceRules:
-    def test_finds_source_files(self) -> None:
-        assert len(MODULES) > 1
+def test_finds_source_files() -> None:
+    assert len(MODULES) > 1
 
-    @pytest.mark.parametrize("path", MODULE_CASES)
-    def test_no_module_level_functions(self, path: Path) -> None:
-        found = [name for name in _module_functions(path=path) if name not in ALLOWED_FUNCTIONS]
 
-        assert not found, (
-            f"{found}: write a class with a role and register it in ioc/container.py. A "
-            "resource that must be closed is a Resource. If a framework needs a function, add "
-            "it to ALLOWED_FUNCTIONS with the reason"
-        )
+@pytest.mark.parametrize("path", MODULE_CASES)
+def test_no_module_level_functions(path: Path) -> None:
+    found = [name for name in _module_functions(path=path) if name not in ALLOWED_FUNCTIONS]
 
-    def test_every_allowed_function_still_exists(self) -> None:
-        existing = {name for path in MODULES for name in _module_functions(path=path)}
+    assert not found, (
+        f"{found}: write a class with a role and register it in ioc/container.py. A "
+        "resource that must be closed is a Resource. If a framework needs a function, add "
+        "it to ALLOWED_FUNCTIONS with the reason"
+    )
 
-        stale = sorted(set(ALLOWED_FUNCTIONS) - existing)
 
-        assert not stale, f"ALLOWED_FUNCTIONS lists functions that no longer exist: {stale}"
+def test_every_allowed_function_still_exists() -> None:
+    existing = {name for path in MODULES for name in _module_functions(path=path)}
 
-    @pytest.mark.parametrize("path", MODULE_CASES)
-    def test_names_say_what_they_hold(self, path: Path) -> None:
-        found = [
-            f"{name} (line {line})"
-            for name, line in _bound_names(path=path)
-            if name.lstrip("_") in VAGUE_NAMES or (len(name) == 1 and name not in SHORT_NAMES)
-        ]
+    stale = sorted(set(ALLOWED_FUNCTIONS) - existing)
 
-        assert not found, (
-            f"{_id(path=path)} names {found}. Say what the thing is (`description`, "
-            "`element`, `child`); see VAGUE_NAMES and SHORT_NAMES"
-        )
+    assert not stale, f"ALLOWED_FUNCTIONS lists functions that no longer exist: {stale}"
 
-    @pytest.mark.parametrize("path", MODULE_CASES)
-    def test_no_del_statements(self, path: Path) -> None:
-        lines = [node.lineno for node in ast.walk(_tree(path=path)) if isinstance(node, ast.Delete)]
 
-        assert not lines, (
-            f"{_id(path=path)} uses `del` on lines {lines}. It releases nothing that the "
-            "garbage collector would not; to mark an unused parameter, drop the parameter"
-        )
+@pytest.mark.parametrize("path", MODULE_CASES)
+def test_names_say_what_they_hold(path: Path) -> None:
+    found = [
+        f"{name} (line {line})"
+        for name, line in _bound_names(path=path)
+        if name.lstrip("_") in VAGUE_NAMES or (len(name) == 1 and name not in SHORT_NAMES)
+    ]
 
-    def test_noqa_comments_stay_within_budget(self) -> None:
-        found = [
-            f"{_id(path=path)}:{number}"
-            for path in MODULES
-            for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
-            if "# noqa" in line
-        ]
+    assert not found, (
+        f"{_id(path=path)} names {found}. Say what the thing is (`description`, "
+        "`element`, `child`); see VAGUE_NAMES and SHORT_NAMES"
+    )
 
-        assert len(found) <= NOQA_BUDGET, (
-            f"{len(found)} `# noqa` comments in src (budget {NOQA_BUDGET}): {found}. Fix the "
-            "code, or raise NOQA_BUDGET with the reason"
-        )
 
-    @pytest.mark.parametrize("path", MODULE_CASES)
-    def test_only_errors_write_constructors(self, path: Path) -> None:
-        if CONSTRUCTOR_FOLDER in path.parts:
-            return
+@pytest.mark.parametrize("path", MODULE_CASES)
+def test_no_del_statements(path: Path) -> None:
+    lines = [node.lineno for node in ast.walk(_tree(path=path)) if isinstance(node, ast.Delete)]
 
-        found = _handwritten_constructors(path=path)
+    assert not lines, (
+        f"{_id(path=path)} uses `del` on lines {lines}. It releases nothing that the "
+        "garbage collector would not; to mark an unused parameter, drop the parameter"
+    )
 
-        assert not found, (
-            f"{_id(path=path)} defines {found}. Components are dataclasses: the container "
-            "fills their fields, and the constructor does no work. Open resources in a "
-            "Resource, and compute in a method"
-        )
+
+def test_noqa_comments_stay_within_budget() -> None:
+    found = [
+        f"{_id(path=path)}:{number}"
+        for path in MODULES
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
+        if "# noqa" in line
+    ]
+
+    assert len(found) <= NOQA_BUDGET, (
+        f"{len(found)} `# noqa` comments in src (budget {NOQA_BUDGET}): {found}. Fix the "
+        "code, or raise NOQA_BUDGET with the reason"
+    )
+
+
+@pytest.mark.parametrize("path", MODULE_CASES)
+def test_only_errors_write_constructors(path: Path) -> None:
+    if CONSTRUCTOR_FOLDER in path.parts:
+        return
+
+    found = _handwritten_constructors(path=path)
+
+    assert not found, (
+        f"{_id(path=path)} defines {found}. Components are dataclasses: the container "
+        "fills their fields, and the constructor does no work. Open resources in a "
+        "Resource, and compute in a method"
+    )

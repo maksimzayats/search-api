@@ -21,9 +21,6 @@ EXCEPTIONS = {
     "src/search_api/__main__.py::lifespan": (
         "Starlette calls the app lifespan positionally: lifespan(app)."
     ),
-    "tests/_support/api_client_factory.py::ApiClientFactory._lifespan": (
-        "Starlette calls the app lifespan positionally: lifespan(app)."
-    ),
     "tests/_support/unstarted_app_lifespan.py::unstarted_app_lifespan": (
         "Starlette calls the app lifespan positionally: lifespan(app)."
     ),
@@ -146,29 +143,31 @@ TEST_MODULE_CASES = [
 ]
 
 
-class TestKeywordOnly:
-    def test_finds_source_files(self) -> None:
-        for folder in CHECKED_FOLDERS:
-            assert any(path.is_relative_to(folder) for path in MODULES), folder
+def test_finds_source_files() -> None:
+    for folder in CHECKED_FOLDERS:
+        assert any(path.is_relative_to(folder) for path in MODULES), folder
 
-    @pytest.mark.parametrize("path", MODULE_CASES)
-    def test_parameters_are_keyword_only(self, path: Path) -> None:
-        violations = _violations(path=path)
 
-        assert not violations, f"positional parameters in {violations}; {RULE}"
+@pytest.mark.parametrize("path", MODULE_CASES)
+def test_parameters_are_keyword_only(path: Path) -> None:
+    violations = _violations(path=path)
 
-    def test_every_exception_is_still_needed(self) -> None:
-        stale = sorted(set(EXCEPTIONS) - _functions_with_positional_parameters())
+    assert not violations, f"positional parameters in {violations}; {RULE}"
 
-        assert not stale, (
-            f"EXCEPTIONS lists {stale}, but these functions do not exist or have no positional "
-            "parameters; remove them from EXCEPTIONS"
-        )
 
-    @pytest.mark.parametrize("path", TEST_MODULE_CASES)
-    def test_parametrize_uses_pytest_param_ids(self, path: Path) -> None:
-        lines = _ids_arguments(path=path)
+def test_every_exception_is_still_needed() -> None:
+    stale = sorted(set(EXCEPTIONS) - _functions_with_positional_parameters())
 
-        assert not lines, (
-            f"{path.relative_to(PROJECT_ROOT)} passes ids= on line(s) {lines}; {PARAMETRIZE_RULE}"
-        )
+    assert not stale, (
+        f"EXCEPTIONS lists {stale}, but these functions do not exist or have no positional "
+        "parameters; remove them from EXCEPTIONS"
+    )
+
+
+@pytest.mark.parametrize("path", TEST_MODULE_CASES)
+def test_parametrize_uses_pytest_param_ids(path: Path) -> None:
+    lines = _ids_arguments(path=path)
+
+    assert not lines, (
+        f"{path.relative_to(PROJECT_ROOT)} passes ids= on line(s) {lines}; {PARAMETRIZE_RULE}"
+    )

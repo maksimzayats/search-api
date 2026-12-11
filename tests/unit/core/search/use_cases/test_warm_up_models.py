@@ -1,9 +1,11 @@
 from dataclasses import dataclass
 
 import pytest
+from diwire import Container
 
 from search_api.core.search.field_types import RerankScore, RerankText
 from search_api.core.search.gateways.reranker_gateway import RerankerGateway
+from search_api.core.search.settings.search_settings import SearchSettings
 from search_api.core.search.use_cases.warm_up_models import WarmUpModelsResult, WarmUpModelsUseCase
 from search_api.core.shared.field_types import (
     Embedding,
@@ -48,31 +50,51 @@ class FakeRerankerGateway(RerankerGateway):
         raise NotImplementedError
 
 
-class TestWarmUpModelsUseCase:
-    @pytest.mark.parametrize(
-        "reranker_enabled",
-        [
-            pytest.param(True, id="reranker-on"),
-            pytest.param(False, id="reranker-off"),
-        ],
+@pytest.fixture
+def embedding_gateway() -> FakeEmbeddingGateway:
+    return FakeEmbeddingGateway()
+
+
+@pytest.fixture
+def reranker_gateway() -> FakeRerankerGateway:
+    return FakeRerankerGateway()
+
+
+@pytest.fixture
+def use_case(
+    *,
+    app_container: Container,
+    reranker_enabled: bool,
+    embedding_gateway: FakeEmbeddingGateway,
+    reranker_gateway: FakeRerankerGateway,
+) -> WarmUpModelsUseCase:
+    app_container.add_instance(
+        default_search_settings(reranker_enabled=reranker_enabled), provides=SearchSettings
     )
-    async def test_loads_the_embedding_model_and_the_reranker_only_if_enabled(
-        self,
-        reranker_enabled: bool,  # noqa: FBT001  pytest passes parameters by keyword.
-    ) -> None:
-        embedding_gateway = FakeEmbeddingGateway()
-        reranker_gateway = FakeRerankerGateway()
-        use_case = WarmUpModelsUseCase(
-            _settings=default_search_settings(reranker_enabled=reranker_enabled),
-            _embedding_gateway=embedding_gateway,
-            _reranker_gateway=reranker_gateway,
-        )
+    app_container.add_instance(embedding_gateway, provides=EmbeddingGateway)
+    app_container.add_instance(reranker_gateway, provides=RerankerGateway)
+    return app_container.resolve(WarmUpModelsUseCase)
 
-        result = await use_case.execute()
 
-        assert result == WarmUpModelsResult(
-            embedding_model="fake-embedding-model",
-            reranker_loaded=reranker_enabled,
-        )
-        assert embedding_gateway.loaded is True
-        assert reranker_gateway.loaded is reranker_enabled
+@pytest.mark.parametrize(
+    "reranker_enabled",
+    [
+        pytest.param(True, id="reranker-on"),
+        pytest.param(False, id="reranker-off"),
+    ],
+)
+async def test_loads_the_embedding_model_and_the_reranker_only_if_enabled(
+    *,
+    use_case: WarmUpModelsUseCase,
+    embedding_gateway: FakeEmbeddingGateway,
+    reranker_gateway: FakeRerankerGateway,
+    reranker_enabled: bool,
+) -> None:
+    result = await use_case.execute()
+
+    assert result == WarmUpModelsResult(
+        embedding_model="fake-embedding-model",
+        reranker_loaded=reranker_enabled,
+    )
+    assert embedding_gateway.loaded is True
+    assert reranker_gateway.loaded is reranker_enabled

@@ -87,26 +87,25 @@ Repository and HTTP tests run on a real Postgres: one `pgvector/pgvector:pg18` t
 per test session, migrated once with Alembic, with all tables emptied before each test. Fakes
 replace only gateways (external systems).
 
-HTTP tests use fixtures from `tests/conftest.py`: `container` (a fresh app container on the test
-database), `api_client_factory`, and `transaction_factory` (to arrange and check stored data
-with the real repositories). Register fakes on the container first, open the API client around the
-act line only, and assert after the block:
+Write tests as pytest functions. Unit fixtures resolve services from the app container.
+Integration fixtures bind that container to the test database and supply repository ports and
+the transaction factory. The HTTP client uses the same container. It stays open until fixture
+teardown so the test can check stored rows after the HTTP request.
+
+Register gateway overrides before opening the API client. For example, the search controller
+tests use a fixture that registers the embedding and reranking gateways together.
 
 ```python
-async def test_search(self, container: Container, api_client_factory: ApiClientFactory) -> None:
-    container.add_instance(FakeEmbeddingGateway(query_embedding=...), provides=EmbeddingGateway)
-    container.add_instance(FakeRerankerGateway(scores_by_title={...}), provides=RerankerGateway)
-
+async def test_invalid_query_returns_422(api_client_factory: ApiClientFactory) -> None:
     async with api_client_factory.create() as api_client:
-        response = await api_client.get("/search", params={"q": "address proof"})
+        response = await api_client.get("/search", params={"q": ""})
 
-    assert response.status_code == status.HTTP_200_OK
+    assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
 ```
 
-Tests are `async def` and run with the anyio pytest plugin in auto mode (no marker per test).
-`api_client_factory.create()` runs the app lifespan (asgi-lifespan) and calls the app in process
-through `httpx2.ASGITransport`. Fakes live in the test file that uses them. `tests/architecture/test_test_style.py` enforces
-the pattern.
+HTTP tests use the anyio pytest plugin and call FastAPI in process through
+`httpx2.ASGITransport`. Local fakes live beside their tests. The real-model suite indexes the
+labelled corpus through the public endpoints. See [EVALS.md](../EVALS.md).
 
 ## Field types
 

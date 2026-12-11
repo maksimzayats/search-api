@@ -1,0 +1,120 @@
+[
+  {
+    "case": "Email domain",
+    "q": "NevisWealth",
+    "relevant": [
+      "john"
+    ],
+    "status": 200,
+    "require_hit": true
+  },
+  {
+    "case": "Email typo",
+    "q": "NevisWelth",
+    "relevant": [
+      "john"
+    ],
+    "status": 200
+  },
+  {
+    "case": "Partial surname",
+    "q": "Garc",
+    "relevant": [
+      "maria"
+    ],
+    "status": 200
+  },
+  {
+    "case": "Misspelled occupation",
+    "q": "enginer",
+    "relevant": [
+      "john"
+    ],
+    "status": 200
+  },
+  {
+    "case": "Portfolio allocation",
+    "q": "equities and bonds",
+    "relevant": [
+      "portfolio"
+    ],
+    "status": 200
+  },
+  {
+    "case": "Income planning",
+    "q": "annuity retirement plans",
+    "relevant": [
+      "meeting"
+    ],
+    "status": 200
+  },
+  {
+    "case": "Identity check",
+    "q": "proof of identity",
+    "relevant": [
+      "passport"
+    ],
+    "status": 200
+  },
+  {
+    "case": "Address evidence",
+    "q": "address proof",
+    "relevant": [
+      "london-bill",
+      "madrid-bill"
+    ],
+    "status": 200,
+    "require_hit": true
+  },
+  {
+    "case": "London statement",
+    "q": "British Gas account",
+    "relevant": [
+      "london-bill"
+    ],
+    "status": 200
+  },
+  {
+    "case": "Spanish supplier query",
+    "q": "factura de electricidad de Iberdrola",
+    "relevant": [
+      "madrid-bill"
+    ],
+    "status": 200
+  },
+  {
+    "case": "Ambiguous income records",
+    "q": "investment income payments",
+    "relevant": [
+      "dividend",
+      "payout"
+    ],
+    "status": 200
+  },
+  {
+    "case": "Street address",
+    "q": "Calle de Serrano",
+    "relevant": [
+      "madrid-bill"
+    ],
+    "status": 200
+  },
+  {
+    "case": "No matching record",
+    "q": "xqzv blorf",
+    "relevant": [],
+    "status": 200
+  },
+  {
+    "case": "Empty input",
+    "q": "",
+    "relevant": [],
+    "status": 422
+  },
+  {
+    "case": "Blank input",
+    "q": "   ",
+    "relevant": [],
+    "status": 422
+  }
+]

@@ -74,87 +74,90 @@ FRAMEWORK_FREE_MODULE_CASES = [
 ]
 
 
-class TestImports:
-    def test_finds_source_files(self) -> None:
-        assert len(MODULES) > 1
-        assert FRAMEWORK_FREE_MODULES
-        assert any(_in_database_folder(path=path) for path in MODULES)
+def test_finds_source_files() -> None:
+    assert len(MODULES) > 1
+    assert FRAMEWORK_FREE_MODULES
+    assert any(_in_database_folder(path=path) for path in MODULES)
 
-    @pytest.mark.parametrize("path", CORE_MODULE_CASES)
-    def test_core_scopes_import_only_earlier_scopes(self, path: Path) -> None:
-        module = _module_name(path=path)
-        scope = _scope(module=module)
-        found = [
-            f"{imported} (line {line})"
-            for imported, line in _imports(path=path)
-            if (imported_scope := _scope(module=imported)) is not None
-            and scope is not None
-            and imported_scope > scope
-        ]
 
-        assert not found, (
-            f"{module} imports {found}; core scopes import only "
-            f"{' <- '.join(SCOPES)} (a later scope may import an earlier one)"
-        )
+@pytest.mark.parametrize("path", CORE_MODULE_CASES)
+def test_core_scopes_import_only_earlier_scopes(path: Path) -> None:
+    module = _module_name(path=path)
+    scope = _scope(module=module)
+    found = [
+        f"{imported} (line {line})"
+        for imported, line in _imports(path=path)
+        if (imported_scope := _scope(module=imported)) is not None
+        and scope is not None
+        and imported_scope > scope
+    ]
 
-    @pytest.mark.parametrize("path", MODULE_CASES)
-    def test_imports_follow_layer_order(self, path: Path) -> None:
-        module = _module_name(path=path)
-        found = [
-            f"{imported} (line {line})"
-            for imported, line in _imports(path=path)
-            if imported.split(".")[0] == PACKAGE and _layer(module=imported) > _layer(module=module)
-        ]
+    assert not found, (
+        f"{module} imports {found}; core scopes import only "
+        f"{' <- '.join(SCOPES)} (a later scope may import an earlier one)"
+    )
 
-        assert not found, (
-            f"{module} imports {found}; imports go only "
-            f"{' -> '.join(LAYERS)} -> __main__ (an outer layer may import an inner one)"
-        )
 
-    @pytest.mark.parametrize("path", FRAMEWORK_FREE_MODULE_CASES)
-    def test_inner_layers_do_not_import_web_frameworks(self, path: Path) -> None:
-        module = _module_name(path=path)
-        found = [
-            f"{imported} (line {line})"
-            for imported, line in _imports(path=path)
-            if imported.split(".")[0] in WEB_FRAMEWORKS
-        ]
+@pytest.mark.parametrize("path", MODULE_CASES)
+def test_imports_follow_layer_order(path: Path) -> None:
+    module = _module_name(path=path)
+    found = [
+        f"{imported} (line {line})"
+        for imported, line in _imports(path=path)
+        if imported.split(".")[0] == PACKAGE and _layer(module=imported) > _layer(module=module)
+    ]
 
-        assert not found, f"{module} imports {found}; foundation and core never import fastapi"
+    assert not found, (
+        f"{module} imports {found}; imports go only "
+        f"{' -> '.join(LAYERS)} -> __main__ (an outer layer may import an inner one)"
+    )
 
-    @pytest.mark.parametrize("path", MODULE_CASES)
-    def test_only_postgres_infrastructure_imports_database_libraries(self, path: Path) -> None:
-        module = _module_name(path=path)
-        found = [
-            f"{imported} (line {line})"
-            for imported, line in _imports(path=path)
-            if imported.split(".")[0] in DATABASE_LIBRARIES
-        ]
-        allowed = _in_database_folder(path=path)
 
-        assert allowed or not found, (
-            f"{module} imports {found}; only modules in */infrastructure/postgres/ (and "
-            "migrations/) may import sqlalchemy, asyncpg, or pgvector. Entities, use cases, "
-            "and ports stay free of the database library"
-        )
+@pytest.mark.parametrize("path", FRAMEWORK_FREE_MODULE_CASES)
+def test_inner_layers_do_not_import_web_frameworks(path: Path) -> None:
+    module = _module_name(path=path)
+    found = [
+        f"{imported} (line {line})"
+        for imported, line in _imports(path=path)
+        if imported.split(".")[0] in WEB_FRAMEWORKS
+    ]
 
-    @pytest.mark.parametrize("path", MODULE_CASES)
-    def test_project_imports_use_from_import(self, path: Path) -> None:
-        found: list[str] = []
-        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
-            if isinstance(node, ast.Import):
-                found += [
-                    f"import {alias.name} (line {node.lineno})"
-                    for alias in node.names
-                    if alias.name.split(".")[0] == PACKAGE
-                ]
-            elif isinstance(node, ast.ImportFrom) and node.level:
-                found.append(
-                    f"relative import from {'.' * node.level}{node.module or ''} "
-                    f"(line {node.lineno})"
-                )
+    assert not found, f"{module} imports {found}; foundation and core never import fastapi"
 
-        assert not found, (
-            f"{_module_name(path=path)} uses {found}; import project code only as "
-            f"'from {PACKAGE}.<module> import <Name>' so the architecture tests can check it"
-        )
+
+@pytest.mark.parametrize("path", MODULE_CASES)
+def test_only_postgres_infrastructure_imports_database_libraries(path: Path) -> None:
+    module = _module_name(path=path)
+    found = [
+        f"{imported} (line {line})"
+        for imported, line in _imports(path=path)
+        if imported.split(".")[0] in DATABASE_LIBRARIES
+    ]
+    allowed = _in_database_folder(path=path)
+
+    assert allowed or not found, (
+        f"{module} imports {found}; only modules in */infrastructure/postgres/ (and "
+        "migrations/) may import sqlalchemy, asyncpg, or pgvector. Entities, use cases, "
+        "and ports stay free of the database library"
+    )
+
+
+@pytest.mark.parametrize("path", MODULE_CASES)
+def test_project_imports_use_from_import(path: Path) -> None:
+    found: list[str] = []
+    for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+        if isinstance(node, ast.Import):
+            found += [
+                f"import {alias.name} (line {node.lineno})"
+                for alias in node.names
+                if alias.name.split(".")[0] == PACKAGE
+            ]
+        elif isinstance(node, ast.ImportFrom) and node.level:
+            found.append(
+                f"relative import from {'.' * node.level}{node.module or ''} (line {node.lineno})"
+            )
+
+    assert not found, (
+        f"{_module_name(path=path)} uses {found}; import project code only as "
+        f"'from {PACKAGE}.<module> import <Name>' so the architecture tests can check it"
+    )

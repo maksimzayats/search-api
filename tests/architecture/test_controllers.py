@@ -4,14 +4,12 @@ from pathlib import Path
 from types import ModuleType
 
 import pytest
-from fastapi import APIRouter
+from diwire import Container
+from fastapi import APIRouter, FastAPI
 from fastapi.routing import APIRoute
 
-from search_api.delivery.fastapi.factory import FastAPIFactory
 from search_api.foundation.controller import Controller
-from search_api.ioc.container import create_container
 from tests._support.app_modules import app_modules, defined_classes
-from tests._support.unstarted_app_lifespan import unstarted_app_lifespan
 
 MODULES = app_modules()
 
@@ -24,10 +22,11 @@ def _controllers(*, module: ModuleType) -> list[type[Controller[APIRouter]]]:
     ]
 
 
-def _declared_routes(*, cls: type[Controller[APIRouter]]) -> list[APIRoute]:
+@pytest.fixture
+def declared_routes(app_container: Container, cls: type[Controller[APIRouter]]) -> list[APIRoute]:
     """Return the routes that the controller registers on a bare router."""
     router = APIRouter()
-    create_container().resolve(cls).register(registry=router)
+    app_container.resolve(cls).register(registry=router)
     return [route for route in router.routes if isinstance(route, APIRoute)]
 
 
@@ -53,63 +52,69 @@ PUBLIC_METHOD_CASES = [
 DELIVERY_MODULE_CASES = [pytest.param(module, id=module.__name__) for module in DELIVERY_MODULES]
 
 
-class TestControllers:
-    def test_finds_controllers(self) -> None:
-        assert CONTROLLERS
+def test_finds_controllers() -> None:
+    assert CONTROLLERS
 
-    @pytest.mark.parametrize("module", CONTROLLER_MODULE_CASES)
-    def test_one_controller_per_module(self, module: ModuleType) -> None:
-        names = [cls.__name__ for cls in _controllers(module=module)]
 
-        assert len(names) == 1, (
-            f"{module.__name__} defines {len(names)} controllers {names}; "
-            "put each controller in its own file"
-        )
+@pytest.mark.parametrize("module", CONTROLLER_MODULE_CASES)
+def test_one_controller_per_module(module: ModuleType) -> None:
+    names = [cls.__name__ for cls in _controllers(module=module)]
 
-    @pytest.mark.parametrize(
-        ("cls", "name"),
-        PUBLIC_METHOD_CASES,
+    assert len(names) == 1, (
+        f"{module.__name__} defines {len(names)} controllers {names}; "
+        "put each controller in its own file"
     )
-    def test_public_method_is_endpoint(self, cls: type[Controller[APIRouter]], name: str) -> None:
-        endpoints = [route.endpoint.__name__ for route in _declared_routes(cls=cls)]
 
-        assert name in endpoints, (
-            f"{cls.__name__}.{name} is public but is not a route; "
-            f"register it as a route or make it private (_{name})"
-        )
 
-    @pytest.mark.parametrize("cls", CONTROLLER_CASES)
-    def test_routes_declare_full_paths(self, cls: type[Controller[APIRouter]]) -> None:
-        relative = [
-            route.path for route in _declared_routes(cls=cls) if not route.path.startswith("/")
-        ]
+@pytest.mark.parametrize(
+    ("cls", "name"),
+    PUBLIC_METHOD_CASES,
+)
+def test_public_method_is_endpoint(
+    declared_routes: list[APIRoute], cls: type[Controller[APIRouter]], name: str
+) -> None:
+    endpoints = [route.endpoint.__name__ for route in declared_routes]
 
-        assert not relative, f"{cls.__name__} declares paths without a leading '/': {relative}"
+    assert name in endpoints, (
+        f"{cls.__name__}.{name} is public but is not a route; "
+        f"register it as a route or make it private (_{name})"
+    )
 
-    @pytest.mark.parametrize("cls", CONTROLLER_CASES)
-    def test_routes_are_served_at_declared_paths(self, cls: type[Controller[APIRouter]]) -> None:
-        app = create_container().resolve(FastAPIFactory).create(lifespan=unstarted_app_lifespan)
-        declared = [route.path for route in _declared_routes(cls=cls)]
-        served = [
-            app.url_path_for(route.name, **{name: f"{{{name}}}" for name in route.param_convertors})
-            for route in _declared_routes(cls=cls)
-        ]
 
-        assert served == declared, (
-            f"{cls.__name__} routes are served at {served}, but it declares {declared}; "
-            "do not use a router prefix"
-        )
+@pytest.mark.parametrize("cls", CONTROLLER_CASES)
+def test_routes_declare_full_paths(
+    declared_routes: list[APIRoute], cls: type[Controller[APIRouter]]
+) -> None:
+    relative = [route.path for route in declared_routes if not route.path.startswith("/")]
 
-    @pytest.mark.parametrize("module", DELIVERY_MODULE_CASES)
-    def test_no_router_prefix(self, module: ModuleType) -> None:
-        source = Path(inspect.getfile(module)).read_text(encoding="utf-8")
-        lines = [
-            node.lineno
-            for node in ast.walk(ast.parse(source))
-            if isinstance(node, ast.keyword) and node.arg == "prefix"
-        ]
+    assert not relative, f"{cls.__name__} declares paths without a leading '/': {relative}"
 
-        assert not lines, (
-            f"{module.__name__} passes prefix= on line(s) {lines}; "
-            "declare full paths in controllers"
-        )
+
+@pytest.mark.parametrize("cls", CONTROLLER_CASES)
+def test_routes_are_served_at_declared_paths(
+    app: FastAPI, declared_routes: list[APIRoute], cls: type[Controller[APIRouter]]
+) -> None:
+    declared = [route.path for route in declared_routes]
+    served = [
+        app.url_path_for(route.name, **{name: f"{{{name}}}" for name in route.param_convertors})
+        for route in declared_routes
+    ]
+
+    assert served == declared, (
+        f"{cls.__name__} routes are served at {served}, but it declares {declared}; "
+        "do not use a router prefix"
+    )
+
+
+@pytest.mark.parametrize("module", DELIVERY_MODULE_CASES)
+def test_no_router_prefix(module: ModuleType) -> None:
+    source = Path(inspect.getfile(module)).read_text(encoding="utf-8")
+    lines = [
+        node.lineno
+        for node in ast.walk(ast.parse(source))
+        if isinstance(node, ast.keyword) and node.arg == "prefix"
+    ]
+
+    assert not lines, (
+        f"{module.__name__} passes prefix= on line(s) {lines}; declare full paths in controllers"
+    )

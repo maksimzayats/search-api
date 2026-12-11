@@ -123,93 +123,116 @@ def _is_fixture(*, decorator: ast.expr) -> bool:
 TEST_FILE_CASES = [pytest.param(path, id=_id(path=path)) for path in TEST_FILES]
 
 
-class TestTestStyle:
-    def test_finds_test_files(self) -> None:
-        assert len(TEST_FILES) > 1
+def test_finds_test_files() -> None:
+    assert len(TEST_FILES) > 1
 
-    @pytest.mark.parametrize("path", TEST_FILE_CASES)
-    def test_builds_app_only_in_api_client_factory(self, path: Path) -> None:
-        tree = _tree(path=path)
-        resolve_allowed = path.is_relative_to(RESOLVE_ALLOWED_DIR)
-        found = [
-            f"TestClient (line {node.lineno})"
-            for node in ast.walk(tree)
-            if (isinstance(node, ast.Name) and node.id == "TestClient")
-            or (isinstance(node, ast.ImportFrom) and "TestClient" in {a.name for a in node.names})
-        ] + [
-            f"{ast.unparse(call.func)} (line {call.lineno})"
-            for call in _calls_outside_client_factory(node=tree)
-            if _is_forbidden_call(call=call, resolve_allowed=resolve_allowed)
-        ]
 
-        assert not found, (
-            f"{_id(path=path)} uses {found}; open the API client only with the "
-            "api_client_factory fixture (TestClient is not used at all)"
+@pytest.mark.parametrize("path", TEST_FILE_CASES)
+def test_builds_app_only_in_api_client_factory(path: Path) -> None:
+    tree = _tree(path=path)
+    fixture_resolves = {
+        id(call)
+        for function in tree.body
+        if isinstance(function, ast.FunctionDef | ast.AsyncFunctionDef)
+        and any(_is_fixture(decorator=decorator) for decorator in function.decorator_list)
+        for call in ast.walk(function)
+        if isinstance(call, ast.Call)
+    }
+    found = [
+        f"TestClient (line {node.lineno})"
+        for node in ast.walk(tree)
+        if (isinstance(node, ast.Name) and node.id == "TestClient")
+        or (isinstance(node, ast.ImportFrom) and "TestClient" in {a.name for a in node.names})
+    ] + [
+        f"{ast.unparse(call.func)} (line {call.lineno})"
+        for call in _calls_outside_client_factory(node=tree)
+        if _is_forbidden_call(
+            call=call,
+            resolve_allowed=path.is_relative_to(RESOLVE_ALLOWED_DIR)
+            or id(call) in fixture_resolves,
         )
+    ]
 
-    @pytest.mark.parametrize("path", TEST_FILE_CASES)
-    def test_api_client_is_opened_with_async_with(self, path: Path) -> None:
-        tree = _tree(path=path)
-        allowed = {
-            id(item.context_expr)
-            for node in ast.walk(tree)
-            if isinstance(node, ast.AsyncWith)
-            for item in node.items
-            if isinstance(item.optional_vars, ast.Name) and item.optional_vars.id == "api_client"
-        }
-        found = [
-            f"line {node.lineno}"
-            for node in ast.walk(tree)
-            if isinstance(node, ast.Call)
-            and ast.unparse(node.func).endswith("api_client_factory.create")
-            and id(node) not in allowed
-        ]
+    assert not found, (
+        f"{_id(path=path)} uses {found}; open the API client only with the "
+        "api_client_factory fixture (TestClient is not used at all)"
+    )
 
-        assert not found, (
-            f"{_id(path=path)} calls api_client_factory.create() at {found} without "
-            "'async with api_client_factory.create() as api_client:'"
-        )
 
-    @pytest.mark.parametrize("path", TEST_FILE_CASES)
-    def test_no_fixture_named_client(self, path: Path) -> None:
-        found = [
-            f"line {node.lineno}"
-            for node in ast.walk(_tree(path=path))
-            if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef)
-            and node.name == "client"
-            and any(_is_fixture(decorator=decorator) for decorator in node.decorator_list)
-        ]
+@pytest.mark.parametrize("path", TEST_FILE_CASES)
+def test_api_client_is_opened_with_async_with(path: Path) -> None:
+    tree = _tree(path=path)
+    allowed = {
+        id(item.context_expr)
+        for node in ast.walk(tree)
+        if isinstance(node, ast.AsyncWith)
+        for item in node.items
+        if isinstance(item.optional_vars, ast.Name) and item.optional_vars.id == "api_client"
+    }
+    found = [
+        f"line {node.lineno}"
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and ast.unparse(node.func).endswith("api_client_factory.create")
+        and id(node) not in allowed
+    ]
 
-        assert not found, (
-            f"{_id(path=path)} defines a 'client' fixture at {found}; use api_client_factory"
-        )
+    assert not found, (
+        f"{_id(path=path)} calls api_client_factory.create() at {found} without "
+        "'async with api_client_factory.create() as api_client:'"
+    )
 
-    @pytest.mark.parametrize("path", TEST_FILE_CASES)
-    def test_test_named_classes_are_test_classes(self, path: Path) -> None:
-        found = [
-            f"{node.name} (line {node.lineno})"
-            for node in ast.walk(_tree(path=path))
-            if isinstance(node, ast.ClassDef)
-            and node.name.startswith("Test")
-            and not any(
-                isinstance(item, ast.FunctionDef | ast.AsyncFunctionDef)
-                and item.name.startswith("test_")
-                for item in node.body
-            )
-        ]
 
-        assert not found, (
-            f"{_id(path=path)} defines {found}: a Test* class without test_ methods; pytest tries "
-            "to collect it. Rename it (for example Fake*)"
-        )
+@pytest.mark.parametrize("path", TEST_FILE_CASES)
+def test_no_fixture_named_client(path: Path) -> None:
+    found = [
+        f"line {node.lineno}"
+        for node in ast.walk(_tree(path=path))
+        if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef)
+        and node.name == "client"
+        and any(_is_fixture(decorator=decorator) for decorator in node.decorator_list)
+    ]
 
-    @pytest.mark.parametrize("path", TEST_FILE_CASES)
-    def test_no_mocks_or_patching(self, path: Path) -> None:
-        tree = _tree(path=path)
-        found = _mock_imports(tree=tree) + _mock_fixtures(tree=tree) + _patching(tree=tree)
+    assert not found, (
+        f"{_id(path=path)} defines a 'client' fixture at {found}; use api_client_factory"
+    )
 
-        assert not found, (
-            f"{_id(path=path)} uses {found}; no mocks or patching. Write a fake class that "
-            "implements the port and register it with "
-            "container.add_instance(fake, provides=Port) before you open the API client"
-        )
+
+@pytest.mark.parametrize("path", TEST_FILE_CASES)
+def test_all_tests_are_plain_functions(path: Path) -> None:
+    classes = [
+        node.name
+        for node in ast.walk(_tree(path=path))
+        if isinstance(node, ast.ClassDef) and node.name.startswith("Test")
+    ]
+
+    assert not classes, f"{_id(path=path)} defines test classes {classes}; use pytest functions"
+
+
+@pytest.mark.parametrize("path", TEST_FILE_CASES)
+def test_components_come_from_fixtures(path: Path) -> None:
+    roles = ("Service", "UseCase", "Controller", "Repository", "Gateway", "Resource", "Factory")
+    constructors = [
+        f"{call.func.id} at line {call.lineno}"
+        for function in _tree(path=path).body
+        if isinstance(function, ast.FunctionDef | ast.AsyncFunctionDef)
+        and function.name.startswith("test_")
+        for call in ast.walk(function)
+        if isinstance(call, ast.Call)
+        and isinstance(call.func, ast.Name)
+        and call.func.id.endswith(roles)
+    ]
+
+    assert not constructors, f"Use a fixture for {constructors} in {_id(path=path)}"
+
+
+@pytest.mark.parametrize("path", TEST_FILE_CASES)
+def test_no_mocks_or_patching(path: Path) -> None:
+    tree = _tree(path=path)
+    found = _mock_imports(tree=tree) + _mock_fixtures(tree=tree) + _patching(tree=tree)
+
+    assert not found, (
+        f"{_id(path=path)} uses {found}; no mocks or patching. Write a fake class that "
+        "implements the port and register it with "
+        "container.add_instance(fake, provides=Port) before you open the API client"
+    )

@@ -79,18 +79,18 @@ CALLER_MODULES = [module for module in MODULES if _defined_roles(module=module)]
 CALLER_MODULE_CASES = [pytest.param(module, id=module.__name__) for module in CALLER_MODULES]
 
 
-class TestCalls:
-    def test_finds_caller_modules(self) -> None:
-        assert CALLER_MODULES
+def test_finds_caller_modules() -> None:
+    assert CALLER_MODULES
 
-    @pytest.mark.parametrize("module", CALLER_MODULE_CASES)
-    def test_imports_follow_call_rules(self, module: ModuleType) -> None:
-        found = [
-            f"{module.__name__} ({role.__name__}) imports {imported.__name__} "
-            f"({imported_role.__name__}) on line {line}: {REASONS[role]}"
-            for role in _defined_roles(module=module)
-            for imported, line in _imported_classes(module=module)
-            if (imported_role := _role(cls=imported)) in FORBIDDEN_IMPORTS[role]
-        ]
 
-        assert not found, "\n".join(found)
+@pytest.mark.parametrize("module", CALLER_MODULE_CASES)
+def test_imports_follow_call_rules(module: ModuleType) -> None:
+    found = [
+        f"{module.__name__} ({role.__name__}) imports {imported.__name__} "
+        f"({imported_role.__name__}) on line {line}: {REASONS[role]}"
+        for role in _defined_roles(module=module)
+        for imported, line in _imported_classes(module=module)
+        if (imported_role := _role(cls=imported)) in FORBIDDEN_IMPORTS[role]
+    ]
+
+    assert not found, "\n".join(found)

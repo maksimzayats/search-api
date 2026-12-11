@@ -1,66 +1,70 @@
 from typing import Any
 
 import pytest
+from fastapi import FastAPI
 
-from search_api.delivery.fastapi.factory import FastAPIFactory
-from search_api.ioc.container import create_container
-from tests._support.unstarted_app_lifespan import unstarted_app_lifespan
-
-OPENAPI: dict[str, Any] = (
-    create_container()
-    .resolve(FastAPIFactory)
-    .create(
-        lifespan=unstarted_app_lifespan,
-    )
-    .openapi()
-)
-COMPONENTS: dict[str, Any] = OPENAPI["components"]["schemas"]
+# FastAPI supplies these validation responses.
+FRAMEWORK_SCHEMAS = {"HTTPValidationError", "ValidationError"}
 
 
-def _resolve(*, schema: dict[str, Any]) -> dict[str, Any]:
-    """Follow `$ref` chains (PEP 695 aliases become components). Outer keys win."""
+@pytest.fixture
+def openapi(app: FastAPI) -> dict[str, Any]:
+    return app.openapi()
+
+
+@pytest.fixture
+def components(openapi: dict[str, Any]) -> dict[str, Any]:
+    schemas: dict[str, Any] = openapi["components"]["schemas"]
+    return schemas
+
+
+@pytest.fixture
+def fields(components: dict[str, Any]) -> dict[str, Any]:
+    return {
+        f"{name}.{field}": schema
+        for name, component in components.items()
+        if name not in FRAMEWORK_SCHEMAS
+        for field, schema in component.get("properties", {}).items()
+    }
+
+
+def _resolve(*, schema: dict[str, Any], components: dict[str, Any]) -> dict[str, Any]:
+    """Follow reference chains. The outer schema takes precedence."""
     merged: dict[str, Any] = {}
     while True:
         merged = {**{k: v for k, v in schema.items() if k != "$ref"}, **merged}
         if "$ref" not in schema:
             return merged
-        schema = COMPONENTS[schema["$ref"].rpartition("/")[2]]
+        schema = components[schema["$ref"].rpartition("/")[2]]
 
 
-# FastAPI's own error schemas. Every other object schema is ours, whatever its name: the
-# factory publishes ClientResponseSchema as `Client`, for example.
-FRAMEWORK_SCHEMAS = {"HTTPValidationError", "ValidationError"}
-FIELDS = [
-    (f"{name}.{field}", schema)
-    for name, component in COMPONENTS.items()
-    if name not in FRAMEWORK_SCHEMAS
-    for field, schema in component.get("properties", {}).items()
-]
-PARAMETERS = [
-    (f"{method.upper()} {path} {parameter['name']}", parameter)
-    for path, operations in OPENAPI["paths"].items()
-    for method, operation in operations.items()
-    for parameter in operation.get("parameters", [])
-]
-
-FIELD_CASES = [pytest.param(name, schema, id=name) for name, schema in FIELDS]
-PARAMETER_CASES = [pytest.param(name, parameter, id=name) for name, parameter in PARAMETERS]
+def test_checks_the_public_components_from_the_task(fields: dict[str, Any]) -> None:
+    assert {"Client.email", "Document.summary", "SearchHitResponseSchema.score"} <= fields.keys()
 
 
-class TestOpenAPI:
-    def test_checks_the_public_components_from_the_task(self) -> None:
-        names = {name for name, _ in FIELDS}
+def test_schema_fields_are_documented(
+    fields: dict[str, Any], components: dict[str, Any], subtests: pytest.Subtests
+) -> None:
+    for name, schema in fields.items():
+        resolved = _resolve(schema=schema, components=components)
+        with subtests.test(field=name):
+            assert resolved.get("description"), f"{name} has no description; use a field type"
+            assert resolved.get("examples"), f"{name} has no examples; use a field type"
 
-        assert {"Client.email", "Document.summary", "SearchHitResponseSchema.score"} <= names
 
-    @pytest.mark.parametrize(("name", "schema"), FIELD_CASES)
-    def test_schema_field_is_documented(self, name: str, schema: dict[str, Any]) -> None:
-        resolved = _resolve(schema=schema)
-
-        assert resolved.get("description"), f"{name} has no description; use a field type"
-        assert resolved.get("examples"), f"{name} has no examples; use a field type"
-
-    @pytest.mark.parametrize(("name", "parameter"), PARAMETER_CASES)
-    def test_parameter_is_documented(self, name: str, parameter: dict[str, Any]) -> None:
-        assert parameter.get("description"), f"{name} has no description"
-        assert _resolve(schema=parameter["schema"]).get("examples"), f"{name} has no examples"
+def test_parameters_are_documented(
+    openapi: dict[str, Any], components: dict[str, Any], subtests: pytest.Subtests
+) -> None:
+    parameters = [
+        (f"{method.upper()} {path} {parameter['name']}", parameter)
+        for path, operations in openapi["paths"].items()
+        for method, operation in operations.items()
+        for parameter in operation.get("parameters", [])
+    ]
+    assert parameters
+    for name, parameter in parameters:
+        with subtests.test(parameter=name):
+            assert parameter.get("description"), f"{name} has no description"
+            assert _resolve(schema=parameter["schema"], components=components).get("examples"), (
+                f"{name} has no examples"
+            )

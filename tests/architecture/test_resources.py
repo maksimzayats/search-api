@@ -2,12 +2,11 @@ import asyncio
 from dataclasses import dataclass
 from types import TracebackType
 
+import pytest
 from diwire import (
     AsyncProvider,
     Container,
-    DependencyRegistrationPolicy,
     Injected,
-    MissingPolicy,
 )
 
 from search_api.foundation.resource import Resource
@@ -51,35 +50,39 @@ class ThingConsumer:
         return await self._thing()
 
 
-def _container(*, recorder: ResourceRecorder) -> Container:
-    """Return a container with the same policies as `ioc/container.py`."""
-    container = Container(
-        missing_policy=MissingPolicy.ERROR,
-        dependency_registration_policy=DependencyRegistrationPolicy.IGNORE,
-    )
-    container.add_instance(recorder)
-    container.add_context_manager(RecordingResource, provides=OpenedThing)
-    container.add(ThingConsumer)
-    return container
+@pytest.fixture
+def recorder() -> ResourceRecorder:
+    return ResourceRecorder()
 
 
-class TestResourceLifetime:
-    async def test_resolving_a_consumer_opens_nothing(self) -> None:
-        recorder = ResourceRecorder()
-        container = _container(recorder=recorder)
+@pytest.fixture
+def container(app_container: Container, recorder: ResourceRecorder) -> Container:
+    app_container.add_instance(recorder)
+    app_container.add_context_manager(RecordingResource, provides=OpenedThing)
+    app_container.add(ThingConsumer)
+    return app_container
 
-        container.resolve(ThingConsumer)
 
-        assert recorder.opened == 0
-        await container.aclose()
+async def test_resolving_a_consumer_opens_nothing(
+    container: Container, recorder: ResourceRecorder
+) -> None:
+    container.resolve(ThingConsumer)
 
-    async def test_first_use_opens_once_and_close_closes_once(self) -> None:
-        recorder = ResourceRecorder()
-        container = _container(recorder=recorder)
-        consumer = container.resolve(ThingConsumer)
+    assert recorder.opened == 0
+    await container.aclose()
 
-        first, second = await asyncio.gather(consumer.thing(), consumer.thing())
-        await container.aclose()
 
-        assert first is second
-        assert (recorder.opened, recorder.closed) == (1, 1)
+@pytest.fixture
+def consumer(container: Container) -> ThingConsumer:
+    return container.resolve(ThingConsumer)
+
+
+async def test_first_use_opens_once_and_close_closes_once(
+    container: Container, recorder: ResourceRecorder, consumer: ThingConsumer
+) -> None:
+
+    first, second = await asyncio.gather(consumer.thing(), consumer.thing())
+    await container.aclose()
+
+    assert first is second
+    assert (recorder.opened, recorder.closed) == (1, 1)

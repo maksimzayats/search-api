@@ -30,26 +30,26 @@ PUBLIC_METHOD_CASES = [
 ]
 
 
-class TestRepositories:
-    def test_finds_repositories(self) -> None:
-        assert REPOSITORIES
-        assert PUBLIC_METHODS
+def test_finds_repositories() -> None:
+    assert REPOSITORIES
+    assert PUBLIC_METHODS
 
-    @pytest.mark.parametrize(
-        ("cls", "name"),
-        PUBLIC_METHOD_CASES,
+
+@pytest.mark.parametrize(
+    ("cls", "name"),
+    PUBLIC_METHOD_CASES,
+)
+def test_method_takes_transaction_last(cls: type[Repository], name: str) -> None:
+    method = getattr(cls, name)
+    last = list(inspect.signature(method).parameters.values())[-1]
+    annotation = typing.get_type_hints(method).get(last.name)
+
+    assert last.name == "transaction", (
+        f"{cls.__name__}.{name} ends with parameter {last.name!r}; {RULE}"
     )
-    def test_method_takes_transaction_last(self, cls: type[Repository], name: str) -> None:
-        method = getattr(cls, name)
-        last = list(inspect.signature(method).parameters.values())[-1]
-        annotation = typing.get_type_hints(method).get(last.name)
-
-        assert last.name == "transaction", (
-            f"{cls.__name__}.{name} ends with parameter {last.name!r}; {RULE}"
-        )
-        assert last.kind is inspect.Parameter.KEYWORD_ONLY, (
-            f"{cls.__name__}.{name}: 'transaction' is not keyword-only (add '*' before it); {RULE}"
-        )
-        assert annotation is Transaction, (
-            f"{cls.__name__}.{name}: 'transaction' is typed {annotation!r}, not Transaction; {RULE}"
-        )
+    assert last.kind is inspect.Parameter.KEYWORD_ONLY, (
+        f"{cls.__name__}.{name}: 'transaction' is not keyword-only (add '*' before it); {RULE}"
+    )
+    assert annotation is Transaction, (
+        f"{cls.__name__}.{name}: 'transaction' is typed {annotation!r}, not Transaction; {RULE}"
+    )

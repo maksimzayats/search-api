@@ -116,7 +116,8 @@ before you change the test.
   (`search_by_full_text`), and the cross-encoder is the `reranker` (`RerankerGateway`).
 - **API documentation** (`test_openapi.py`): schema fields and parameters use the type aliases in
   `core/<scope>/field_types.py`, so every field has a description and examples in `/openapi.json`.
-- **Test style** (`test_test_style.py`): HTTP tests are `async def`. Register fakes with
+- **Test style** (`test_test_style.py`): write plain pytest functions. Resolve components in
+  fixtures and pass them into tests. HTTP tests are `async def`. Register fakes with
   `container.add_instance(...)` first, then
   `async with api_client_factory.create() as api_client:` around the act line only, then assert
   after the block. Fakes live in the test file that uses them; helpers shared by several
@@ -136,15 +137,24 @@ before you change the test.
   class FakeRerankerGateway(RerankerGateway):
       scores: list[RerankScore]
 
+      async def warm_up(self) -> None:
+          return None
+
       async def rerank(
           self, *, query: SearchText, passages: list[RerankText]
       ) -> list[RerankScore] | None:
           return self.scores
 
 
-  async def test_search(self, container: Container, api_client_factory: ApiClientFactory) -> None:
-      container.add_instance(FakeRerankerGateway(scores=[...]), provides=RerankerGateway)
+  @pytest.fixture
+  def fake_reranker(container: Container) -> FakeRerankerGateway:
+      gateway = FakeRerankerGateway(scores=[0.8])
+      container.add_instance(gateway, provides=RerankerGateway)
+      return gateway
 
+
+  @pytest.mark.usefixtures("fake_reranker")
+  async def test_search(api_client_factory: ApiClientFactory) -> None:
       async with api_client_factory.create() as api_client:
           response = await api_client.get("/search", params={"q": "address proof"})
 

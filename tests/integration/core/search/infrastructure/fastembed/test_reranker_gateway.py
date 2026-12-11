@@ -1,19 +1,11 @@
 import logging
-from collections.abc import AsyncIterator
 
 import pytest
+from diwire import Container
 
-from search_api.core.search.infrastructure.fastembed.reranker_gateway import (
-    FastembedRerankerGateway,
-)
-from search_api.core.search.infrastructure.fastembed.reranker_model import (
-    FastembedRerankerModel,
-    FastembedRerankerModelResource,
-)
+from search_api.core.search.gateways.reranker_gateway import RerankerGateway
 from search_api.core.search.infrastructure.fastembed.reranker_settings import RerankerSettings
 from search_api.core.search.settings.search_settings import SearchSettings
-from search_api.core.shared.infrastructure.fastembed.fastembed_settings import FastembedSettings
-from tests._support.fixed_provider import FixedProvider
 
 UTILITY_BILL = (
     "Utility bill, March 2026\n\nElectricity bill for a London flat; usable as proof of "
@@ -30,100 +22,96 @@ PORTFOLIO_REVIEW = (
 MIN_RERANK_SCORE = SearchSettings.model_construct().min_rerank_score
 
 
-@pytest.fixture(scope="module")
-async def reranker_model() -> AsyncIterator[FastembedRerankerModel]:
-    """Return the real default reranker, loaded once for this module (about 1 GB)."""
-    async with FastembedRerankerModelResource(
-        _reranker_settings=RerankerSettings.model_construct(),
-        _fastembed_settings=FastembedSettings.model_construct(),
-    ) as model:
-        yield model
+@pytest.fixture
+def gateway(model_container: Container) -> RerankerGateway:
+    model_container.add_instance(RerankerSettings.model_construct(timeout_seconds=60))
+    component = model_container.resolve(RerankerGateway)
+    assert isinstance(component, RerankerGateway)
+    return component
 
 
-def _gateway(*, model: FastembedRerankerModel, timeout_seconds: float) -> FastembedRerankerGateway:
-    return FastembedRerankerGateway(
-        _settings=RerankerSettings.model_construct(timeout_seconds=timeout_seconds),
-        _model=FixedProvider(value_to_provide=model),
+@pytest.fixture
+def timeout_gateway(model_container: Container) -> RerankerGateway:
+    model_container.add_instance(RerankerSettings.model_construct(timeout_seconds=0.000_001))
+    component = model_container.resolve(RerankerGateway)
+    assert isinstance(component, RerankerGateway)
+    return component
+
+
+@pytest.fixture
+def invalid_model_gateway(
+    model_container: Container, fallback_model: str | None
+) -> RerankerGateway:
+    model_container.add_instance(
+        RerankerSettings.model_construct(
+            model="unknown/not-a-reranker", fallback_model=fallback_model
+        )
+    )
+    component = model_container.resolve(RerankerGateway)
+    assert isinstance(component, RerankerGateway)
+    return component
+
+
+@pytest.mark.slow
+async def test_address_proof_keeps_only_the_utility_bill(
+    gateway: RerankerGateway,
+) -> None:
+    scores = await gateway.rerank(
+        query="address proof",
+        passages=[UTILITY_BILL, PASSPORT, PORTFOLIO_REVIEW],
     )
 
-
-@pytest.mark.slow
-class TestFastembedRerankerGateway:
-    async def test_address_proof_keeps_only_the_utility_bill(
-        self,
-        reranker_model: FastembedRerankerModel,
-    ) -> None:
-        gateway = _gateway(model=reranker_model, timeout_seconds=60)
-
-        scores = await gateway.rerank(
-            query="address proof",
-            passages=[UTILITY_BILL, PASSPORT, PORTFOLIO_REVIEW],
-        )
-
-        assert scores is not None
-        bill, passport, portfolio = scores
-        assert bill >= MIN_RERANK_SCORE
-        assert passport < MIN_RERANK_SCORE
-        assert portfolio < MIN_RERANK_SCORE
-
-    async def test_nonsense_scores_below_the_cut(
-        self,
-        reranker_model: FastembedRerankerModel,
-    ) -> None:
-        gateway = _gateway(model=reranker_model, timeout_seconds=60)
-
-        scores = await gateway.rerank(
-            query="xqzv blorf",
-            passages=[UTILITY_BILL, PASSPORT, PORTFOLIO_REVIEW],
-        )
-
-        assert scores is not None
-        assert all(0 <= score < MIN_RERANK_SCORE for score in scores)
-
-    async def test_timeout_returns_none(
-        self,
-        reranker_model: FastembedRerankerModel,
-        caplog: pytest.LogCaptureFixture,
-    ) -> None:
-        gateway = _gateway(model=reranker_model, timeout_seconds=0.000_001)
-        caplog.set_level(logging.WARNING)
-
-        scores = await gateway.rerank(query="address proof", passages=[UTILITY_BILL] * 10)
-
-        assert scores is None
-        assert "Reranker timed out" in caplog.text
+    assert scores is not None
+    bill, passport, portfolio = scores
+    assert bill >= MIN_RERANK_SCORE
+    assert passport < MIN_RERANK_SCORE
+    assert portfolio < MIN_RERANK_SCORE
 
 
 @pytest.mark.slow
-class TestFastembedRerankerModelResource:
-    async def test_loads_the_fallback_model_when_the_model_fails(
-        self,
-        caplog: pytest.LogCaptureFixture,
-    ) -> None:
-        settings = RerankerSettings.model_construct(
-            model="unknown/not-a-reranker",
-            fallback_model="Xenova/ms-marco-MiniLM-L-6-v2",  # Small: about 80 MB.
-        )
-        caplog.set_level(logging.WARNING)
+async def test_nonsense_scores_below_the_cut(
+    gateway: RerankerGateway,
+) -> None:
+    scores = await gateway.rerank(
+        query="xqzv blorf",
+        passages=[UTILITY_BILL, PASSPORT, PORTFOLIO_REVIEW],
+    )
 
-        async with FastembedRerankerModelResource(
-            _reranker_settings=settings,
-            _fastembed_settings=FastembedSettings.model_construct(),
-        ) as model:
-            logits = list(model.rerank(query="address proof", documents=[UTILITY_BILL]))
+    assert scores is not None
+    assert all(0 <= score < MIN_RERANK_SCORE for score in scores)
 
-        assert len(logits) == 1
-        assert "Reranker unknown/not-a-reranker failed to load (ValueError)" in caplog.text
 
-    async def test_raises_without_a_fallback_model(self) -> None:
-        settings = RerankerSettings.model_construct(
-            model="unknown/not-a-reranker",
-            fallback_model=None,
-        )
+@pytest.mark.slow
+async def test_timeout_returns_none(
+    timeout_gateway: RerankerGateway,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    caplog.set_level(logging.WARNING)
 
-        with pytest.raises(ValueError, match="not-a-reranker"):
-            async with FastembedRerankerModelResource(
-                _reranker_settings=settings,
-                _fastembed_settings=FastembedSettings.model_construct(),
-            ):
-                pass
+    scores = await timeout_gateway.rerank(query="address proof", passages=[UTILITY_BILL] * 10)
+
+    assert scores is None
+    assert "Reranker timed out" in caplog.text
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize(
+    "fallback_model", [pytest.param("Xenova/ms-marco-MiniLM-L-6-v2", id="small-fallback")]
+)
+async def test_loads_the_fallback_model_when_the_model_fails(
+    invalid_model_gateway: RerankerGateway, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.WARNING)
+
+    scores = await invalid_model_gateway.rerank(query="address proof", passages=[UTILITY_BILL])
+
+    assert scores is not None
+    assert len(scores) == 1
+    assert "Reranker unknown/not-a-reranker failed to load (ValueError)" in caplog.text
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize("fallback_model", [pytest.param(None, id="without-fallback")])
+async def test_raises_without_a_fallback_model(invalid_model_gateway: RerankerGateway) -> None:
+    with pytest.raises(ValueError, match="not-a-reranker"):
+        await invalid_model_gateway.warm_up()
