@@ -33,9 +33,11 @@ class SearchController(Controller[APIRouter]):
             status_code=status.HTTP_200_OK,
             summary="Search clients and documents",
             description=(
-                "Returns clients that match by name, email, or description (typos allowed), "
-                "and documents that match by content or meaning, in one list sorted by "
-                "`score`. Each document hit carries its owner in `client`. No match: `[]`."
+                "Returns clients that match by name, email, or description (typos allowed, "
+                "accents ignored), and documents that match by content or meaning, in one "
+                "list sorted by `score`. If the query is a client's name or email, that "
+                "client comes before the client's own documents. Each document hit carries "
+                "its owner in `client`. No match: `[]`."
             ),
         )
 

@@ -71,8 +71,29 @@ class SearchSettings(BaseSettings, Settings):
         ge=0,
         le=1,
         description=(
-            "Minimum reranker score of a document hit. bge-reranker-base gives a utility bill "
-            "with the summary 'usable as proof of address' 0.25 for 'address proof', a "
-            "passport 0.008, and nonsense 0.000."
+            "Reranker score from which a document is always a hit. bge-reranker-base gives a "
+            "utility bill with the summary 'usable as proof of address' 0.25 for 'address "
+            "proof', a passport 0.008, and nonsense 0.000."
+        ),
+    )
+    min_weak_rerank_score: float = Field(
+        default=0.03,
+        ge=0,
+        le=1,
+        description=(
+            "Lowest reranker score of a weak document hit. A document between this score and "
+            "min_rerank_score is a hit only if it is also close to the best document (see "
+            "min_weak_rerank_ratio). The reranker scores many right documents under 0.1, and "
+            "a query that nothing answers up to 0.02."
+        ),
+    )
+    min_weak_rerank_ratio: float = Field(
+        default=0.25,
+        ge=0,
+        le=1,
+        description=(
+            "A weak document hit must score at least this share of the best document's "
+            "score. Next to a document at 0.9, one at 0.05 is noise; next to one at 0.08, it "
+            "is the second-best answer."
         ),
     )

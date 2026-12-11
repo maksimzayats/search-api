@@ -354,22 +354,73 @@ async def test_nonsense_query_returns_empty_list(
 
 
 @pytest.mark.parametrize(
-    ("min_rerank_score", "expected_titles"),
+    ("scores_by_title", "expected_titles"),
     [
-        pytest.param(0.2, [UTILITY_BILL_TITLE, PASSPORT_TITLE], id="below-cut"),
-        pytest.param(0.5, [UTILITY_BILL_TITLE], id="above-cut"),
+        pytest.param(
+            {UTILITY_BILL_TITLE: 0.85, PASSPORT_TITLE: 0.3},
+            [UTILITY_BILL_TITLE, PASSPORT_TITLE],
+            id="two-strong",
+        ),
+        pytest.param(
+            {UTILITY_BILL_TITLE: 0.85, PASSPORT_TITLE: 0.09},
+            [UTILITY_BILL_TITLE],
+            id="weak-far-from-a-strong-best",
+        ),
+        pytest.param(
+            {UTILITY_BILL_TITLE: 0.07, PASSPORT_TITLE: 0.04, PORTFOLIO_TITLE: 0.01},
+            [UTILITY_BILL_TITLE, PASSPORT_TITLE],
+            id="weak-only",
+        ),
+        pytest.param({UTILITY_BILL_TITLE: 0.02, PASSPORT_TITLE: 0.01}, [], id="nothing-answers"),
     ],
 )
-async def test_reranker_cut_removes_weak_hits(
+async def test_reranker_cut_keeps_strong_hits_and_weak_hits_close_to_the_best(
     stored_data: StoredData,
     search_gateways: SearchGatewayFactory,
     api_client_factory: ApiClientFactory,
-    min_rerank_score: float,
+    scores_by_title: dict[str, float],
     expected_titles: list[str],
 ) -> None:
     john = await stored_data.add_client()
     await _store_bill_passport_and_portfolio(stored_data=stored_data, client=john)
-    search_gateways.override_settings(min_rerank_score=min_rerank_score)
+    search_gateways.configure(
+        query_embedding=unit_vector(weights={ADDRESS_AXIS: 1.0}),
+        scores_by_title=scores_by_title,
+    )
+
+    async with api_client_factory.create() as api_client:
+        response = await api_client.get("/search", params={"q": "address proof"})
+
+    assert response.status_code == status.HTTP_200_OK
+    assert _titles(hits=response.json()) == expected_titles
+
+
+@pytest.mark.parametrize(
+    ("overrides", "expected_titles"),
+    [
+        pytest.param({"min_rerank_score": 0.2}, [UTILITY_BILL_TITLE, PASSPORT_TITLE], id="default"),
+        pytest.param(
+            {"min_rerank_score": 0.5, "min_weak_rerank_score": 0.5},
+            [UTILITY_BILL_TITLE],
+            id="weak-level-off",
+        ),
+        pytest.param(
+            {"min_rerank_score": 0.5, "min_weak_rerank_ratio": 0.5},
+            [UTILITY_BILL_TITLE],
+            id="weak-must-be-half-of-the-best",
+        ),
+    ],
+)
+async def test_reranker_cut_follows_the_settings(
+    stored_data: StoredData,
+    search_gateways: SearchGatewayFactory,
+    api_client_factory: ApiClientFactory,
+    overrides: dict[str, float],
+    expected_titles: list[str],
+) -> None:
+    john = await stored_data.add_client()
+    await _store_bill_passport_and_portfolio(stored_data=stored_data, client=john)
+    search_gateways.override_settings(**overrides)
     search_gateways.configure(
         query_embedding=unit_vector(weights={ADDRESS_AXIS: 1.0}),
         scores_by_title={UTILITY_BILL_TITLE: 0.85, PASSPORT_TITLE: 0.3},
@@ -380,6 +431,59 @@ async def test_reranker_cut_removes_weak_hits(
 
     assert response.status_code == status.HTTP_200_OK
     assert _titles(hits=response.json()) == expected_titles
+
+
+@pytest.mark.parametrize(
+    ("text", "expected_types"),
+    [
+        pytest.param("Jon Doe", ["client", "document"], id="name-with-a-typo"),
+        pytest.param("neviswealth", ["client", "document"], id="email-domain"),
+        pytest.param("John Doe bill", ["document", "client"], id="name-and-a-document-word"),
+    ],
+)
+async def test_client_found_by_name_comes_before_own_documents(
+    stored_data: StoredData,
+    search_gateways: SearchGatewayFactory,
+    api_client_factory: ApiClientFactory,
+    text: str,
+    expected_types: list[str],
+) -> None:
+    john = await stored_data.add_client()
+    await _store_bill_passport_and_portfolio(stored_data=stored_data, client=john)
+    # The reranker scores John's passport above any trigram score of John.
+    search_gateways.configure(scores_by_title={PASSPORT_TITLE: 1.0})
+
+    async with api_client_factory.create() as api_client:
+        response = await api_client.get("/search", params={"q": text})
+
+    assert response.status_code == status.HTTP_200_OK
+    hits = response.json()
+    assert [hit["type"] for hit in hits] == expected_types
+    assert {hit["client"]["id"] for hit in hits} == {str(john.id)}
+    assert _titles(hits=hits) == [PASSPORT_TITLE]
+
+
+async def test_named_client_stays_below_a_better_document_of_another_client(
+    stored_data: StoredData,
+    search_gateways: SearchGatewayFactory,
+    api_client_factory: ApiClientFactory,
+) -> None:
+    john = await stored_data.add_client()
+    jane = await stored_data.add_client(
+        first_name="Jane", last_name="Roe", email="jane.roe@example.com"
+    )
+    await _store_bill_passport_and_portfolio(stored_data=stored_data, client=jane)
+    search_gateways.configure(scores_by_title={PASSPORT_TITLE: 0.9})
+
+    async with api_client_factory.create() as api_client:
+        response = await api_client.get("/search", params={"q": "Jon Doe"})
+
+    assert response.status_code == status.HTTP_200_OK
+    hits = response.json()
+    assert [(hit["type"], hit["client"]["id"]) for hit in hits] == [
+        ("document", str(jane.id)),
+        ("client", str(john.id)),
+    ]
 
 
 async def test_reranker_timeout_keeps_rrf_order_and_drops_nothing(

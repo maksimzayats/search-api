@@ -40,8 +40,10 @@ type SearchScore = Annotated[
         ge=0,
         le=1,
         description=(
-            "Relevance from 0 to 1; hits are sorted by it, highest first. Clients: trigram "
-            "word similarity of the best field (1: the query appears in the field). "
+            "Relevance from 0 to 1; hits are sorted by it, highest first, except that a "
+            "client found by name or email comes before the client's own documents. "
+            "Clients: trigram word similarity of the best field (1: the query appears in "
+            "the field; accents are ignored). "
             "Documents: the reranker score (sigmoid of the cross-encoder logit), or the "
             "normalized rank fusion score if the reranker is off or timed out. The two kinds "
             "are not calibrated against each other."

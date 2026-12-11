@@ -42,6 +42,7 @@ from search_api.core.search.infrastructure.fastembed.reranker_model import (
 )
 from search_api.core.search.infrastructure.fastembed.reranker_settings import RerankerSettings
 from search_api.core.search.services.rank_fusion_service import RankFusionService
+from search_api.core.search.services.rerank_cut_service import RerankCutService
 from search_api.core.search.settings.search_settings import SearchSettings
 from search_api.core.search.use_cases.search import SearchUseCase
 from search_api.core.search.use_cases.warm_up_models import WarmUpModelsUseCase
@@ -116,6 +117,7 @@ def create_container() -> Container:
     container.add(ChunkingService)
     container.add(DocumentPassageService)
     container.add(RankFusionService)
+    container.add(RerankCutService)
 
     # Use cases.
     container.add(CreateClientUseCase)

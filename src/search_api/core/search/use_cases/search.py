@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from diwire import Injected
 
 from search_api.core.clients.dtos.client_match_dto import ClientMatchDTO
-from search_api.core.clients.field_types import ChunkContent
+from search_api.core.clients.field_types import ChunkContent, ClientId
 from search_api.core.clients.repositories.client_repository import ClientRepository
 from search_api.core.clients.repositories.document_chunk_repository import (
     DocumentChunkRepository,
@@ -29,6 +29,7 @@ from search_api.core.search.services.rank_fusion_service import (
     RankedChunkLists,
     RankFusionService,
 )
+from search_api.core.search.services.rerank_cut_service import RerankCutService
 from search_api.core.search.settings.search_settings import SearchSettings
 from search_api.core.shared.field_types import Embedding, SearchText
 from search_api.core.shared.gateways.embedding_gateway import EmbeddingGateway
@@ -74,14 +75,17 @@ class SearchUseCase(UseCase):
     2. In one read transaction: find clients by trigram similarity, find document chunks by
        full-text search and by embedding, fuse the two chunk lists into document candidates
        (RRF, best chunk per document), and load the candidates and their owners.
-    3. Rerank the candidates with the cross-encoder (outside the transaction) and drop any
-       below `min_rerank_score`. If the reranker is off or times out, keep RRF order/score.
-    4. Merge clients and documents, sort by score descending, and slice to `query.limit`.
+    3. Rerank the candidates with the cross-encoder (outside the transaction) and drop the
+       weak ones (`RerankCutService`). If the reranker is off or times out, keep RRF
+       order/score.
+    4. Merge clients and documents, sort by score descending (a client found by name stays
+       above the client's own documents), and slice to `query.limit`.
 
     Example:
         `SearchQuery(text="NevisWealth")` -> `[Client hit: john.doe@neviswealth.com (1.0)]`.
         `SearchQuery(text="address proof")` -> `[Document hit: Iberdrola utility bill (0.365)]`.
-        `SearchQuery(text="xyzzy qwerty")` -> `[]` (dropped by `min_rerank_score=0.1`).
+        `SearchQuery(text="xyzzy qwerty")` -> `[]` (every score is under
+        `min_weak_rerank_score=0.03`).
     """
 
     _settings: Injected[SearchSettings]
@@ -92,6 +96,7 @@ class SearchUseCase(UseCase):
     _embedding_gateway: Injected[EmbeddingGateway]
     _reranker_gateway: Injected[RerankerGateway]
     _rank_fusion_service: Injected[RankFusionService]
+    _rerank_cut_service: Injected[RerankCutService]
     _document_passage_service: Injected[DocumentPassageService]
 
     async def execute(self, *, query: SearchQuery) -> SearchResult:
@@ -115,10 +120,74 @@ class SearchUseCase(UseCase):
         client_hits = [self._client_hit(match=match) for match in client_matches]
         # Reranking also runs outside the DB transaction (can take 2-6 s on CPU).
         document_hits = await self._rank_document_hits(text=query.text, candidates=candidates)
-        # sorted() is stable: on equal scores, clients stay before documents, and documents
-        # keep their fusion order.
-        hits = sorted([*client_hits, *document_hits], key=lambda hit: hit.score, reverse=True)
+        hits = self._merge(
+            client_hits=client_hits,
+            document_hits=document_hits,
+            named_client_ids={match.client.id for match in client_matches if match.is_name_query},
+        )
         return SearchResult(hits=hits[: query.limit])
+
+    def _merge(
+        self,
+        *,
+        client_hits: list[SearchHitDTO],
+        document_hits: list[SearchHitDTO],
+        named_client_ids: set[ClientId],
+    ) -> list[SearchHitDTO]:
+        """Return clients and documents in one list, best first.
+
+        The order is by score, with one exception. When the query is the name or email of a
+        client (`named_client_ids`), that client comes before the client's own documents,
+        also when a document scores higher. Client scores (trigram) and document scores
+        (reranker) are on different scales: a name with a typo scores the client 0.6, and a
+        document that contains the correct name 0.9. The `score` of each hit does not change.
+
+        Example:
+            Query `"aya ben saleem"`: client Aya 0.81, her bank statement 0.95 ->
+            `[Aya, bank statement]`. Query `"aya bank statement"` is not a name query ->
+            `[bank statement, Aya]`.
+        """
+        best_own_document_scores = self._best_own_document_scores(document_hits=document_hits)
+        # sorted() is stable: on equal scores, clients stay before documents, clients keep
+        # the order of the repository, and documents keep their fusion order.
+        return sorted(
+            [*client_hits, *document_hits],
+            key=lambda hit: self._position_score(
+                hit=hit,
+                named_client_ids=named_client_ids,
+                best_own_document_scores=best_own_document_scores,
+            ),
+            reverse=True,
+        )
+
+    def _best_own_document_scores(
+        self, *, document_hits: list[SearchHitDTO]
+    ) -> dict[ClientId, SearchScore]:
+        """Return, for every client that owns a document hit, the best score of those hits."""
+        best_scores: dict[ClientId, SearchScore] = {}
+        for hit in document_hits:
+            best_scores[hit.client.id] = max(best_scores.get(hit.client.id, 0.0), hit.score)
+        return best_scores
+
+    def _position_score(
+        self,
+        *,
+        hit: SearchHitDTO,
+        named_client_ids: set[ClientId],
+        best_own_document_scores: dict[ClientId, SearchScore],
+    ) -> SearchScore:
+        """Return the score that decides the position of the hit in the result.
+
+        It is the hit's own score. For a named client it is at least the best score of the
+        client's own documents.
+
+        Example:
+            Named client 0.81 with an own document at 0.95 -> 0.95 (and the client stays
+            first, because clients come before documents on equal scores).
+        """
+        if hit.type is SearchHitTypeEnum.CLIENT and hit.client.id in named_client_ids:
+            return max(hit.score, best_own_document_scores.get(hit.client.id, 0.0))
+        return hit.score
 
     async def _embed_query(self, *, text: SearchText) -> Embedding | None:
         """Return the 384-float query embedding, or None when vector search is disabled.
@@ -234,11 +303,14 @@ class SearchUseCase(UseCase):
     ) -> list[SearchHitDTO]:
         """Score candidates with the reranker and drop weak matches, or fall back to RRF.
 
+        `RerankCutService` decides which scores stay: always from `min_rerank_score`, and
+        from `min_weak_rerank_score` if the score is close to the best one.
+
         Example:
-            Candidates `[utility_bill, passport]` with rerank scores `[0.25, 0.008]` and
-            `min_rerank_score=0.1` -> returns `[SearchHitDTO(score=0.25, ...)]` (passport
-            dropped). If reranker returns `None` (off or timed out) -> returns both with
-            `normalized_rrf_score`.
+            Candidates `[utility_bill, passport]` with rerank scores `[0.25, 0.008]` ->
+            returns `[SearchHitDTO(score=0.25, ...)]` (passport dropped). Scores
+            `[0.07, 0.04]` (no strong match) -> returns both. If reranker returns `None`
+            (off or timed out) -> returns both with `normalized_rrf_score`.
         """
         rerank_scores = await self._rerank(text=text, candidates=candidates)
         if rerank_scores is None:
@@ -248,10 +320,16 @@ class SearchUseCase(UseCase):
                 )
                 for candidate in candidates
             ]
+        keeps = self._rerank_cut_service.keeps(
+            scores=rerank_scores,
+            min_score=self._settings.min_rerank_score,
+            min_weak_score=self._settings.min_weak_rerank_score,
+            min_weak_ratio=self._settings.min_weak_rerank_ratio,
+        )
         return [
             self._document_hit(candidate=candidate, score=rerank_score)
-            for candidate, rerank_score in zip(candidates, rerank_scores, strict=True)
-            if rerank_score >= self._settings.min_rerank_score
+            for candidate, rerank_score, keep in zip(candidates, rerank_scores, keeps, strict=True)
+            if keep
         ]
 
     async def _rerank(

@@ -11,8 +11,8 @@ class RerankerGateway(Gateway):
     """Port to a reranker (cross-encoder) that scores passages against a query.
 
     Never call it inside a transaction. An embedding model reads the query and a passage
-    separately. A cross-encoder reads them together, so its score is accurate enough to drop
-    weak or nonsense matches with one threshold (`min_rerank_score`).
+    separately. A cross-encoder reads them together, so its score is accurate enough to order
+    the documents and to drop nonsense matches (`RerankCutService`).
 
     Example:
         `rerank(query="address proof", passages=[utility_bill_passage, passport_passage])` ->
@@ -39,5 +39,5 @@ class RerankerGateway(Gateway):
 
         Example:
             `query="xyzzy qwerty"`, `passages=[utility_bill_passage]` -> `[0.0001]` (dropped
-            by `min_rerank_score=0.1`). On timeout -> `None`.
+            by `min_weak_rerank_score=0.03`). On timeout -> `None`.
         """
