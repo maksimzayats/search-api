@@ -1,0 +1,516 @@
+{
+ "slice": "neon",
+ "clients": {
+  "c-jurgen-bottcher": {
+   "first_name": "Jürgen",
+   "last_name": "Böttcher",
+   "email": "j.boettcher@nordlicht-maschinen.de",
+   "description": "Co-founder of a precision tooling manufacturer near Hamburg. Married to Sabine Böttcher; planning a phased business exit over the next four years. Prefers capital preservation and Eurozone investment-grade bonds.",
+   "social_links": [
+    "https://www.linkedin.com/in/juergen-boettcher-hamburg"
+   ]
+  },
+  "c-sabine-bottcher": {
+   "first_name": "Sabine",
+   "last_name": "Böttcher",
+   "email": "sabine.boettcher@posteo.de",
+   "description": "Pediatric dentist in Blankenese and spouse of Jürgen Böttcher. Holds inherited rental property in Lübeck and favors ESG-screened European equities.",
+   "social_links": []
+  },
+  "c-carmen-martinez-soler": {
+   "first_name": "Carmen",
+   "last_name": "Martínez-Soler",
+   "email": "carmen@soler-arquitectura.es",
+   "description": "Managing partner of an architectural practice in Valencia. Diversifying proceeds from a commercial building disposal into a discretionary balanced mandate.",
+   "social_links": [
+    "https://www.linkedin.com/in/carmen-martinez-soler",
+    "https://soler-arquitectura.es/equipo"
+   ]
+  },
+  "c-hendrik-van-der-berg": {
+   "first_name": "Hendrik",
+   "last_name": "van der Berg",
+   "email": "h.vanderberg@ijssel-logistics.nl",
+   "description": "Retired maritime shipping broker living in Rotterdam. Conservative income-focused portfolio supporting two grandchildren's university trusts in the UK.",
+   "social_links": [
+    "https://www.linkedin.com/in/hendrik-van-der-berg-nl"
+   ]
+  },
+  "c-lukasz-zielinski": {
+   "first_name": "Łukasz",
+   "last_name": "Zieliński",
+   "email": "lukasz.zielinski@krono-med.pl",
+   "description": "Interventional cardiologist and minority partner at a private clinic group in Kraków. High tolerance for equity volatility with a ten-year horizon; keen alpine skier.",
+   "social_links": [
+    "https://www.linkedin.com/in/lukasz-zielinski-md"
+   ]
+  },
+  "c-soren-bjerregaard": {
+   "first_name": "Søren",
+   "last_name": "Bjerregaard",
+   "email": "sb@fjordwind-energy.dk",
+   "social_links": [
+    "https://www.linkedin.com/in/soren-bjerregaard-dk"
+   ]
+  },
+  "c-celine-lefevre-dubois": {
+   "first_name": "Céline",
+   "last_name": "Lefèvre-Dubois",
+   "email": "celine.lefevre@atelier-lumiere.fr",
+   "description": "Contemporary art gallery director in Lyon holding legacy US technology equities. Requires cross-border treaty withholding documentation and moderate long-term growth.",
+   "social_links": [
+    "https://www.atelier-lumiere.fr/a-propos",
+    "https://www.linkedin.com/in/celine-lefevre-dubois"
+   ]
+  },
+  "c-thomas-gallagher": {
+   "first_name": "Thomas",
+   "last_name": "Gallagher",
+   "email": "tgallagher@emerald-biopharma.ie",
+   "description": "VP of Regulatory Affairs at a Dublin biotechnology company with quarterly RSU vests. Purchasing a coastal holiday home near Kenmare in County Kerry.",
+   "social_links": [
+    "https://www.linkedin.com/in/thomas-gallagher-dublin"
+   ]
+  },
+  "c-tomasz-nowak": {
+   "first_name": "Tomasz",
+   "last_name": "Nowak",
+   "email": "t.nowak@helvetia-quant.ch",
+   "social_links": []
+  },
+  "c-ines-ferreira-costa": {
+   "first_name": "Inês",
+   "last_name": "Ferreira Costa",
+   "email": "ines.costa@atlantico-vinhos.pt",
+   "description": "Third-generation vineyard proprietor in the Douro Valley with a flat in London. Recently settled a family estate and needs multi-currency liquidity in EUR and GBP.",
+   "social_links": [
+    "https://www.atlantico-vinhos.pt/en/about"
+   ]
+  },
+  "c-chiara-lombardi": {
+   "first_name": "Chiara",
+   "last_name": "Lombardi",
+   "email": "chiara.lombardi@studio-lombardi.it",
+   "social_links": [
+    "https://www.linkedin.com/in/chiara-lombardi-milano",
+    "https://studio-lombardi.it"
+   ]
+  }
+ },
+ "documents": {
+  "d-bottcher-j-tax-assessment": {
+   "owner": "c-jurgen-bottcher",
+   "language": "de",
+   "title": "Einkommensteuerbescheid_2025_Boettcher.pdf",
+   "content": "FINANZAMT HAMBURG-ALTONA\nBahrenfelder Straße 254, 22765 Hamburg\nTelefon: 040 42811-0 | Ausfertigungsdatum: 18.05.2026\n\nSteuernummer: 41/108/04921\nIdentifikationsnummer: 74 819 305 261\nAktenzeichen: ESt-2025-41108\n\nHerrn\nJürgen Böttcher\nElbchaussee 312\n22609 Hamburg\n\nBESCHEID FÜR 2025 ÜBER EINKOMMENSTEUER UND SOLIDARITÄTSZUSCHLAG\nEinzelveranlagung gemäß § 25 EStG\n\nI. FESTSETZUNG DER BESTEUERUNGSGRUNDLAGEN\n1. Einkünfte aus Gewerbebetrieb (Nordlicht Maschinenbau GmbH & Co. KG):\n   Anteiliger Gewinn laut Feststellungsbescheid FA Pinneberg:          264.500,00 EUR\n2. Einkünfte aus nichtselbständiger Arbeit (Geschäftsführervergütung):\n   Bruttoarbeitslohn laut elektronischer Lohnsteuerbescheinigung:       96.000,00 EUR\n   Abzüglich Arbeitnehmer-Pauschbetrag (§ 9a EStG):                     -1.230,00 EUR\n   Einkünfte aus nichtselbständiger Arbeit:                             94.770,00 EUR\n3. Einkünfte aus Vermietung und Verpachtung (Gewerbeeinheit Altona):\n   Mieteinnahmen brutto:                                                28.400,00 EUR\n   Werbungskosten (AfA, Instandhaltung, Schuldzinsen):                 -11.950,00 EUR\n   Überschuss aus Vermietung und Verpachtung:                           16.450,00 EUR\n4. Summe der Einkünfte:                                                375.720,00 EUR\n5. Sonderausgaben:\n   Beiträge zur Basis-Kranken- und Pflegeversicherung:                  -9.840,00 EUR\n   Altersvorsorgeaufwendungen (Rürup-Basisrente):                      -24.100,00 EUR\n   Spenden an gemeinnützige Einrichtungen (§ 10b EStG):                 -3.500,00 EUR\n   Summe der abziehbaren Sonderausgaben:                               -37.440,00 EUR\n6. Zu versteuerndes Einkommen (§ 2 Abs. 5 EStG):                       338.280,00 EUR\n\nII. STEUERBERECHNUNG NACH GRUNDTABELLE 2025\nTarifliche Einkommensteuer auf 338.280,00 EUR:                         131.648,00 EUR\nErmäßigung nach § 35 EStG (Anrechnung Gewerbesteuer):                  -18.420,00 EUR\nFestgesetzte Einkommensteuer (tariflich):                              113.228,00 EUR\n\nIII. GESONDERTE FESTSETZUNG KAPITALERTRÄGE (§ 32d EStG)\nAusländische Zins- und Dividendenerträge (Depot Helvetia, Zürich):\nErklärte Kapitalerträge nach Abzug Sparer-Pauschbetrag (1.000 EUR):     24.600,00 EUR\nAbgeltungsteuer 25 % gemäß § 32d Abs. 1 EStG:                            6.150,00 EUR\nAnrechenbare ausländische Quellensteuer (Schweiz/Frankreich):           -1.380,00 EUR\nVerbleibende Einkommensteuer auf Kapitalerträge:                         4.770,00 EUR\nGesamte festgesetzte Einkommensteuer 2025:                             117.998,00 EUR\nFestgesetzter Solidaritätszuschlag (5,5 %):                              6.489,89 EUR\nKirchensteuer: entfällt (konfessionslos)\n\nIV. ABRECHNUNG UND ZAHLUNGSAUFFORDERUNG\nGesamtbetrag Einkommensteuer und Solidaritätszuschlag:                 124.487,89 EUR\nAbzüglich einbehaltene Lohnsteuer (inkl. SolZ):                        -29.667,89 EUR\nAbzüglich geleistete Einkommensteuer-Vorauszahlungen Q1–Q4 2025:       -80.000,00 EUR\n-------------------------------------------------------------------------------------\nVERBLEIBENDE NACHZAHLUNG (FÄLLIG AM 22.06.2026):                        14.820,00 EUR\n-------------------------------------------------------------------------------------\n\nBankverbindung der Finanzkasse Hamburg:\nIBAN: DE19 2000 0000 0020 0015 30 | BIC: MARKDEF1200\nVerwendungszweck: 41/108/04921 ESt 2025 Boettcher\n\nVorauszahlungen 2026: Die vierteljährlichen Vorauszahlungen werden ab dem 10.09.2026 auf 23.500,00 EUR je Quartal angepasst.\n\nRECHTSBEHELFSBELEHRUNG\nGegen diesen Bescheid kann innerhalb eines Monats nach Bekanntgabe Einspruch beim Finanzamt Hamburg-Altona schriftlich oder elektronisch über ELSTER eingelegt werden. Die Einlegung eines Einspruchs hemmt die Vollziehung der fälligen Nachzahlung nicht."
+  },
+  "d-bottcher-j-electricity-bill": {
+   "owner": "c-jurgen-bottcher",
+   "language": "de",
+   "title": "Dokument (3).pdf",
+   "content": "HANSESTROM ENERGIE GMBH\nSüderstraße 77, 20097 Hamburg | Kundenservice: 040 8080-4100\nRechnungsdatum: 24.10.2026 | Rechnungsnummer: HS-2026-994182\n\nHerrn\nJürgen Böttcher\nElbchaussee 312\n22609 Hamburg\n\nJAHRESABRECHNUNG STROM — TARIF HANSE NATUR FIX 24\nVertragskonto: 882041935 | Marktlokations-ID: 50491827364\nVerbrauchsstelle: Elbchaussee 312, 22609 Hamburg\nAbrechnungszeitraum: 15.10.2025 bis 14.10.2026 (365 Tage)\n\nZÄHLERSTÄNDE (Zählernummer: 1EMH0049182736)\nAnfangsstand (15.10.2025, abgelesen):        41.280 kWh\nEndstand (14.10.2026, Smart Meter):          46.690 kWh\nGesamtverbrauch Strom:                        5.410 kWh\n\nKOSTENÜBERSICHT (NETTO)\nArbeitspreis 5.410 kWh x 0,3180 EUR/kWh:      1.720,38 EUR\nGrundpreis 12 Monate x 14,90 EUR/Monat:         178,80 EUR\nNettobetrag gesamt:                           1.899,18 EUR\nUmsatzsteuer 19 %:                              360,84 EUR\nRechnungsbetrag brutto:                       2.260,02 EUR\nGeleistete Abschläge (11 x 195,00 EUR):      -2.145,00 EUR\nOffener Restbetrag:                             115,02 EUR\n\nSEPA-LASTSCHRIFT\nDer offene Betrag von 115,02 EUR wird am 05.11.2026 von Ihrem Konto DE44 2007 0000 0481 9203 00 (Mandatsreferenz HS-M-882041) eingezogen.\nIhr neuer monatlicher Abschlag ab Dezember 2026 beträgt 205,00 EUR.\nStromkennzeichnung 2025: 100 % Erneuerbare Energien (Wind- und Wasserkraft), 0 g/kWh CO2-Emissionen, 0 g/kWh radioaktiver Abfall."
+  },
+  "d-bottcher-j-custody-statement": {
+   "owner": "c-jurgen-bottcher",
+   "language": "en",
+   "title": "Helvetia_Custody_Q3_2026.pdf",
+   "content": "HELVETIA PRIVATE CUSTODY AG — ZURICH\nBahnhofstrasse 64, 8001 Zurich, Switzerland\nQUARTERLY PORTFOLIO & CUSTODY VALUATION STATEMENT\nReporting Period: 01 July 2026 – 30 September 2026 | Valuation Currency: EUR\nAccount Holder: Jürgen Böttcher | Portfolio Reference: HPC-40918-EUR\nDelivery Preference: Electronic Vault Only (No Postal Dispatch)\n\n1. EXECUTIVE ASSET SUMMARY (AS OF 30 SEPTEMBER 2026)\nAsset Class                         Market Value (EUR)    Weight     YTD Return\nCash & Call Deposits                        184,250.00     8.21%         +2.10%\nEurozone Sovereign Bonds                    942,800.00    42.02%         +3.45%\nInvestment-Grade Corporate Bonds            698,400.00    31.13%         +4.12%\nEuropean Dividend Equities                  418,320.00    18.64%         +7.80%\nTOTAL PORTFOLIO VALUE                     2,243,770.00   100.00%         +4.36%\n\n2. SOVEREIGN FIXED INCOME HOLDINGS\nISIN            Security Description                 Nominal       Price    Market Value\nDE0001102580    Bundesrepublik 2.30% 15/02/2033     400,000      99.15%      396,600.00\nNL0015000RP1    Netherlands 2.50% 15/01/2033        300,000     100.40%      301,200.00\nAT0000A324S8    Austria 2.90% 20/02/2033            240,000     102.08%      245,000.00\nAccrued Sovereign Interest (included in cash summary): EUR 11,420.15\n\n3. INVESTMENT-GRADE CORPORATE FIXED INCOME HOLDINGS\nISIN            Security Description                 Nominal       Price    Market Value\nDE000A3H2UX0    Siemens Energy Fin 4.125% Feb 2027  250,000     100.84%      252,100.00\nXS2589104421    Allianz SE 3.875% 07/09/2031        220,000     101.50%      223,300.00\nFR001400B8M4    Air Liquide 3.375% 29/05/2034       220,000     101.36%      223,000.00\n\n4. EUROPEAN DIVIDEND EQUITIES\nISIN            Security Description                  Shares       Price    Market Value\nDE0008404005    Allianz SE Registered                  450       294.40      132,480.00\nDE0007236101    Siemens AG Registered                  720       186.50      134,280.00\nCH0012032048    Roche Holding AG Genussschein          560       270.64      151,560.00\n\n5. Q3 2026 CASH LEDGER & COUPON CREDITS\n07/09/2026  Coupon Credit — Allianz SE 3.875% (XS2589104421)              +8,525.00 EUR\n15/09/2026  Quarterly Custody & Safekeeping Fee (0.10% p.a.)                -560.94 EUR\n28/09/2026  Money Market Overnight Interest Credit                        +1,182.40 EUR\n\n6. UPCOMING MATURITIES, REDEMPTIONS & CORPORATE ACTIONS (NEXT 6 MONTHS)\nNotice Ref: CA-2026-8831 — Mandatory Fixed Income Redemption Alert\nSecurity:       Siemens Energy Finance B.V. 4.125% Fixed Rate Note (ISIN DE000A3H2UX0)\nRedemption Date: 15 February 2027 (Final Scheduled Maturity)\nNominal Principal Payable at Par (100%):                                 250,000.00 EUR\nFinal Annual Coupon Payable on Redemption Date:                           10,312.50 EUR\nTotal Cash Proceeds Expected on 15 February 2027:                        260,312.50 EUR\nSettlement Account: EUR Cash Call Account CH93 0076 2011 6238 5295 7.\nAbsent reinvestment instructions received at least five Zurich business days prior to redemption, principal and coupon proceeds will remain on overnight EUR deposit.\n\n7. CUSTODY NOTICE & DISCLAIMER\nSecurities are held on a segregated client omnibus basis with SIX SIS and Clearstream Banking Luxembourg. Valuations reflect indicative mid-market closing prices at 17:30 CET on 30 September 2026. Please notify Helvetia Private Custody AG within 30 calendar days of any discrepancy."
+  },
+  "d-bottcher-s-pension": {
+   "owner": "c-sabine-bottcher",
+   "language": "de",
+   "title": "Scan 2026-10-28.pdf",
+   "content": "VERSORGUNGSWERK DER ZAHNÄRZTEKAMMER HAMBURG\nKörperschaft des öffentlichen Rechts | Möllner Landstraße 31, 22111 Hamburg\nDatum: 21.10.2026 | Mitgliedsnummer: VWZ-HH-019482\n\nFrau Dr. Sabine Böttcher\nElbchaussee 312\n22609 Hamburg\n\nJÄHRLICHE RENTENINFORMATION UND ANWARTSCHAFTSMITTEILUNG 2026\nGeburtsdatum: 14.07.1972 | Regelaltersgrenze: 01.08.2039 (67. Lebensjahr)\n\nSehr geehrte Frau Dr. Böttcher,\nnachstehend erhalten Sie die Übersicht über Ihre bis zum 31.12.2025 eingezahlten Pflicht- und freiwilligen Höherversicherungsbeiträge sowie Ihre erreichten Rentenansprüche:\n\n1. BEITRAGSKONTO\nIm Kalenderjahr 2025 geleistete Beiträge:                 19.840,00 EUR\nGesamtsumme eingezahlter Beiträge seit 01.04.2001:       384.620,00 EUR\nDurchschnittliche persönliche Beitragszahl:                  1,3842\n\n2. ERWORBENE RENTENANWARTSCHAFTEN (MONATLICH BRUTTO)\nBisher fest erworbene Altersrente (ohne weitere Beiträge): 2.615,40 EUR\nHochgerechnete Altersrente ab 01.08.2039 (bei unveränderter\nBeitragszahlung und aktuellem Rentenbemessungsbetrag):     4.180,00 EUR\nAnspruch bei Berufsunfähigkeit (Stand 01.01.2026):         3.920,00 EUR\nHinterbliebenenrente (Witwerrente, 60 %):                  2.352,00 EUR\n\nHinweis: Die genannten Beträge sind Bruttorenten vor Abzug von Kranken- und Pflegeversicherungsbeiträgen sowie Einkommensteuer. Eine vorzeitige Inanspruchnahme ab dem 62. Lebensjahr ist mit versicherungsmathematischen Abschlägen (0,4 % je Monat) möglich. Dynamisierungen hängen vom jährlichen Überschussbeschluss der Kammerversammlung ab."
+  },
+  "d-bottcher-s-meeting-notes": {
+   "owner": "c-sabine-bottcher",
+   "language": "en",
+   "title": "Review_Call_Notes_Sabine_2026-11.txt",
+   "content": "CLIENT REVIEW MEETING NOTES — PRIVATE WEALTH ADVISORY\nDate: 09 November 2026 | Location: Video Conference (Hamburg / Zurich)\nParticipants: Dr. Sabine Böttcher (Client), Jürgen Böttcher (Spouse, joined first 25 min), M. Lindner (Senior Relationship Manager)\n\n1. PORTFOLIO & ESG PREFERENCES\nReviewed Sabine's EUR 680,000 European equity satellite mandate (+8.4% YTD). Sabine confirmed she wants to keep Article 8/9 EU SFDR sustainability filters across all equity funds and avoid defense contractors and fossil-fuel producers. Agreed to trim overweight Nordic healthcare exposure by EUR 40,000 and add to European industrial efficiency names.\n\n2. LÜBECK INHERITED RENTAL PROPERTY\nThe multi-family building in Lübeck-St. Jürgen requires a roof and dormer refurbishment scheduled for April 2027. Contractor quote is EUR 45,000. Sabine asked to ring-fence EUR 50,000 in a 3-month EUR money-market fund by January 2027 so she does not need to sell equities if markets dip.\n\n3. JOINT ESTATE PLANNING WITH JÜRGEN\nSabine and Jürgen met their Hamburg notary (Dr. K. Wegener) in October to review their joint Berliner Testament and German inheritance tax allowances (Freibeträge) for their two children, Leon (24) and Maja (21). They are considering gifting a minority share of the Lübeck property in 2027 to utilize the ten-year EUR 400,000 gift-tax exemption per parent. Action item: share updated Lübeck valuation and inheritance tax calculation with Dr. Wegener ahead of the Q1 2027 follow-up."
+  },
+  "d-martinez-property-sale": {
+   "owner": "c-carmen-martinez-soler",
+   "language": "es",
+   "title": "Escritura_Compraventa_Valencia_2026.pdf",
+   "content": "NOTARÍA DE DON ALFONSO NAVARRO BELTRÁN\nCalle de Colón 48, 3.º, 46004 Valencia | Colegio Notarial de Valencia\nNÚMERO DE PROTOCOLO: 1.842 / 2026 | FECHA: 14 DE JULIO DE 2026\n\nESCRITURA PÚBLICA DE COMPRAVENTA DE INMUEBLE COMERCIAL\n\nCOMPARECEN:\nDE UNA PARTE, como PARTE VENDEDORA:\nDoña CARMEN MARTÍNEZ-SOLER, mayor de edad, arquitecta, vecina de Valencia, con domicilio en Calle de Cirilo Amorós 62, 4.º, 46004 Valencia, provista de DNI 24.819.302-K, actuando en su propio nombre y derecho como plena propietaria del inmueble descrito a continuación.\n\nDE OTRA PARTE, como PARTE COMPRADORA:\nLEVANTE PATRIMONIO COMERCIAL S.L., con NIF B-98412055 y domicilio social en Avenida de Francia 19, 46023 Valencia, representada por su administrador único Don Rodrigo Cases Mir.\n\nEXPONEN:\nPRIMERO.— DESCRIPCIÓN DE LA FINCA.\nLocal comercial y entreplanta de oficinas sito en Calle de Jorge Juan 21, plantas baja y primera, 46004 Valencia, con una superficie construida total de cuatrocientos doce metros cuadrados (412 m²). Inscrita en el Registro de la Propiedad n.º 3 de Valencia, Tomo 2418, Libro 612, Folio 89, Finca Registral 31.409. Referencia catastral: 6124803YJ2762C0002KL.\n\nSEGUNDO.— TÍTULO DE ADQUISICIÓN Y CARGAS.\nPertenece a la parte vendedora por compra formalizada el 11 de marzo de 2014 ante el notario de Valencia Don Enrique Pons, libre de arrendatarios y ocupantes. Constaba una hipoteca a favor de Banco Mediterráneo por saldo pendiente de 185.000,00 EUR, cuya carta de pago y cancelación económica se otorga simultáneamente en este acto.\n\nESTIPULACIONES:\nPRIMERA.— COMPRAVENTA.\nDoña Carmen Martínez-Soler vende y transmite a Levante Patrimonio Comercial S.L., que compra y adquiere, el pleno dominio de la finca descrita como cuerpo cierto, al corriente en el pago del Impuesto sobre Bienes Inmuebles y cuotas de comunidad de propietarios.\n\nSEGUNDA.— PRECIO TOTAL Y FORMA DE PAGO.\nEl precio convenido de la compraventa asciende a UN MILLÓN SEISCIENTOS CINCUENTA MIL EUROS (1.650.000,00 EUR), que la parte compradora satisface en este acto mediante:\na) Cheque bancario nominativo a favor de Banco Mediterráneo por importe de 185.000,00 EUR para la cancelación íntegra del préstamo hipotecario registral.\nb) Provisión retenida en notaría por gastos de cancelación registral, comisión de intermediación inmobiliaria y plusvalía municipal estimada: 45.000,00 EUR.\nc) Transferencia bancaria vía Banco de España (OMF n.º 20260714-ES88412) ordenada en este mismo acto por el importe líquido neto a favor de la vendedora:\n   IMPORTE NETO ABONADO A DOÑA CARMEN MARTÍNEZ-SOLER: 1.420.000,00 EUR\n   Cuenta de abono: Banco Iberia S.A. — IBAN ES66 2100 0418 4012 3456 7891.\n\nTERCERA.— POSESIÓN, GASTOS E IMPUESTOS.\nEn este acto la vendedora entrega las llaves y documentación técnica del edificio, quedando la compradora en plena posesión. Todos los gastos de escritura matriz, copias y registro corresponden a la parte compradora, salvo el Impuesto sobre el Incremento de Valor de los Terrenos de Naturaleza Urbana (plusvalía municipal), que asume la vendedora.\n\nOTORGAMIENTO Y AUTORIZACIÓN:\nLeída esta escritura a los comparecientes, manifiestan su conformidad y la firman conmigo, el Notario, que doy fe de su identidad y de todo lo contenido en este instrumento público."
+  },
+  "d-martinez-council-tax": {
+   "owner": "c-carmen-martinez-soler",
+   "language": "es",
+   "title": "20260918_1104.jpg",
+   "content": "AJUNTAMENT DE VALÈNCIA — SERVICIO DE GESTIÓN TRIBUTARIA\nPlaza del Ayuntamiento 1, 46002 Valencia | NIF: P4625200C\nFecha de emisión: 15/09/2026 | N.º de Recibo: IBI-2026-04918273\n\nIMPUESTO SOBRE BIENES INMUEBLES DE NATURALEZA URBANA (IBI) — EJERCICIO 2026\n\nSUJETO PASIVO:\nMartínez-Soler, Carmen | NIF: 24819302K\nDomicilio fiscal y del inmueble:\nCalle de Cirilo Amorós 62, Escalera A, Piso 4.º, Puerta 8\n46004 Valencia\n\nDATOS CATASTRALES Y LIQUIDACIÓN\nReferencia catastral:       5921408YJ2752B0014TR\nUso del inmueble:           Residencial — Vivienda habitual\nValor catastral 2026:       218.450,00 EUR\nBase liquidable:            218.450,00 EUR\nTipo de gravamen municipal: 0,723 %\nCuota íntegra anual:          1.579,39 EUR\nBonificación domiciliación:     -31,59 EUR\nIMPORTE TOTAL A PAGAR:        1.547,80 EUR\n\nPeriodo voluntario de pago: del 01/09/2026 al 30/10/2026.\nEstado: CARGO DOMICILIADO EN CUENTA ES66 2100 **** **** **** 7891 con fecha 20/10/2026."
+  },
+  "d-martinez-ips": {
+   "owner": "c-carmen-martinez-soler",
+   "language": "en",
+   "title": "IPS_Balanced_Mandate_2026.pdf",
+   "content": "VERDANT PRIVATE WEALTH EUROPE S.A.\nINVESTMENT POLICY STATEMENT (IPS) — DISCRETIONARY BALANCED MANDATE\nClient Name: Carmen Martínez-Soler | Mandate ID: VPW-ES-2026-0194\nEffective Date: 01 September 2026 | Review Cycle: Annual\nBase Currency: EUR | Initial Funded Capital: EUR 1,200,000\n\n1. INVESTMENT OBJECTIVE & TIME HORIZON\nThe objective of this mandate is real capital appreciation above Eurozone inflation (target HICP + 3.0% net of fees over rolling five-year periods) while limiting peak-to-trough drawdowns to a moderate range consistent with a Balanced Risk Profile (Level 3 of 5). The client's stated investment horizon is 10 to 15 years.\n\n2. LIQUIDITY & DISTRIBUTION REQUIREMENTS\nNo regular income withdrawals are planned for the first 36 months. All dividends, bond coupons, and fund distributions shall be automatically reinvested. A tactical cash buffer of at least 2% shall be maintained for fee settlement and opportunistic rebalancing. Emergency liquidity of up to EUR 100,000 must be realizable within five business days.\n\n3. STRATEGIC ASSET ALLOCATION & BENCHMARK\nAsset Class                    Target Weight    Min     Max    Reference Index\nCash & EUR Money Market                 5.0%     2.0%   15.0%  ESTR Overnight\nEuro Investment-Grade Bonds            35.0%    25.0%   45.0%  Bloomberg Euro Agg\nGlobal Developed Equities              45.0%    35.0%   55.0%  MSCI World EUR Hedged\nEuropean Real Assets / Infra           10.0%     5.0%   15.0%  FTSE EPRA Europe\nAbsolute Return / Gold ETC              5.0%     0.0%   10.0%  LBMA Gold EUR\n\n4. CURRENCY & DERIVATIVES POLICY\nAt least 70% of total portfolio market value shall remain denominated in or hedged back to EUR. Derivatives may be used strictly for FX hedging and efficient portfolio management. Speculative leverage, uncovered short selling, and margin borrowing are prohibited.\n\n5. REBALANCING DISCIPLINE & CONCENTRATION CAPS\nPortfolio weights are monitored daily and formally reviewed at each quarter-end. Whenever any primary asset class drifts more than +/- 3.0 percentage points from its Strategic Asset Allocation target, the portfolio manager shall execute rebalancing trades within ten business days.\nConcentration Limits:\n- No single corporate issuer (equity and debt combined) may exceed 5% of portfolio value (15% cap for EU sovereign issuers rated AA- or higher).\n- Minimum average credit quality for the fixed income sleeve: A- (S&P / Fitch equivalent).\n- Illiquid private funds and unlisted securities are not permitted under this mandate.\n\n6. PERMITTED UNIVERSE & SECTOR EXCLUSIONS\nDirect holdings and active UCITS funds selected for this portfolio must exclude issuers deriving revenue from the following prohibited activities:\n- Thermal coal extraction or coal-fired power generation (>5% of annual revenue).\n- Controversial weapons (anti-personnel mines, cluster munitions, biological/chemical arms).\n- Tobacco product manufacturing (>0% revenue threshold).\n- Adult entertainment and predatory payday lending.\nPassive ETFs must track ESG-screened indices (Paris-Aligned or SRI methodology) where commercially available.\n\n7. CLIENT ACKNOWLEDGEMENT\nSigned electronically by Carmen Martínez-Soler on 28 August 2026 and countersigned by Investment Committee Chair, Verdant Private Wealth Europe S.A."
+  },
+  "d-van-der-berg-bank-statement": {
+   "owner": "c-hendrik-van-der-berg",
+   "language": "en",
+   "title": "Attachment_202610.pdf",
+   "content": "MAASLAND PRIVATE BANK N.V.\nCoolsingel 119, 3012 AG Rotterdam, Netherlands | BIC: MAASNL2R\nMONTHLY CURRENT ACCOUNT STATEMENT — OCTOBER 2026\nStatement Date: 02 November 2026 | Statement No: 2026-10\n\nAccount Holder:\nMr. Hendrik van der Berg\nKralingse Plaslaan 84\n3062 DB Rotterdam\nNetherlands\n\nAccount Number (IBAN): NL28 MAAS 0491 8273 10 | Currency: EUR\nOpening Balance (01 Oct 2026):                              48,920.15 EUR\n\nDATE        DESCRIPTION                                     DEBIT         CREDIT\n02/10/2026  Stichting Pensioenfonds Maritiem — Monthly                    4,680.00\n05/10/2026  Eneco Energie Direct Debit                     264.50\n12/10/2026  Quarterly Euro Bond Coupon Transfer                           3,125.00\n16/10/2026  Albert Heijn Rotterdam POS                     189.40\n21/10/2026  SEPA Transfer — UK University Trust Top-Up   2,500.00\n25/10/2026  SVB AOW State Pension Payment                                 1,412.60\n29/10/2026  Zilveren Kruis Health Insurance                218.00\n31/10/2026  Private Banking Account Maintenance Fee         25.00\n\nTotal Credits: 9,217.60 EUR | Total Debits: 3,196.90 EUR\nClosing Balance (31 Oct 2026):                              54,940.85 EUR\n\nDeposits are protected up to EUR 100,000 under the Dutch Deposit Guarantee Scheme (DGS)."
+  },
+  "d-van-der-berg-pension": {
+   "owner": "c-hendrik-van-der-berg",
+   "language": "en",
+   "title": "Maritime_Pension_Fund_Annual_2026.pdf",
+   "content": "STICHTING PENSIOENFONDS MARITIEM (SPM)\nWeena 290, 3012 NJ Rotterdam | Participant Services: +31 10 409 8200\nANNUAL PENSION BENEFIT STATEMENT — 2026 (ENGLISH EDITION)\nDate of Issue: 15 January 2026 | Participant ID: SPM-7720194\n\nParticipant: Hendrik van der Berg | Date of Birth: 03 March 1958\nStatus: Retired Pensioner (Commencement Date: 01 April 2024)\nFormer Employer: IJssel Maritime & Logistics B.V.\n\nANNUAL PENSION ENTITLEMENT SUMMARY\nGross Annual Lifetime Old-Age Pension (2025 base):          67,850.00 EUR\n2026 Conditional Indexation Applied (+2.10%):               +1,424.85 EUR\nAdjusted Gross Annual Pension (effective 01 Jan 2026):      69,274.85 EUR\nMonthly Gross Installment:                                   5,772.90 EUR\nPayroll Tax & Zvw Healthcare Withholding:                   -1,092.90 EUR\nMonthly Net Payout to NL28 MAAS 0491 8273 10:                4,680.00 EUR\n\nSURVIVOR BENEFIT COVERAGE\nPartner's Pension (70% of gross accrued entitlement):       48,492.40 EUR / year\nRegistered Partner: Johanna van der Berg-de Vries (DOB 19/08/1960).\n\nFunding Ratio Note: SPM policy funding ratio stood at 119.4% as of 31 December 2025. Future indexation remains conditional on fund solvency and is not guaranteed."
+  },
+  "d-van-der-berg-trust-deed": {
+   "owner": "c-hendrik-van-der-berg",
+   "language": "en",
+   "title": "Education_Trust_Deed_Grandchildren.pdf",
+   "content": "DEED OF SETTLEMENT — THE VAN DER BERG GRANDCHILDREN EDUCATION TRUST\nDated: 19 May 2024 | Governing Law: England and Wales\nDrafted by: Aldridge & Finch Solicitors LLP, 22 Bishopsgate, London EC2N 4BQ\nHM Revenue & Customs Trust Registration Service (TRS) URN: URN-7491-2283-0194\n\nPARTIES:\n(1) HENDRIK VAN DER BERG of Kralingse Plaslaan 84, 3062 DB Rotterdam, Netherlands ('the Settlor'); and\n(2) HENDRIK VAN DER BERG and CLAIRE HENDERSON (Chartered Accountant, 14 St James's Square, Bristol BS1 4TR) ('the Original Trustees').\n\nRECITALS:\nA. The Settlor wishes to establish an irrevocable settlement to provide for the higher education, academic maintenance, and early adult advancement of his two grandchildren residing in the United Kingdom.\nB. The Settlor has transferred the initial sum of Three Hundred and Fifty Thousand Pounds Sterling (GBP 350,000.00) to the Trustees' designated account to be held upon the trusts declared in this Deed.\n\n1. DEFINITIONS AND BENEFICIARIES\n1.1 'The Beneficiaries' means:\n    (a) EMMA SOPHIE VAN DER BERG (born 11 October 2011); and\n    (b) LUCAS PIETER VAN DER BERG (born 04 June 2014),\n    in equal half shares subject to the overriding powers of appointment herein.\n1.2 'The Trust Period' means the period of 125 years from the date of this Deed, being the statutory perpetuity period under the Perpetuities and Accumulations Act 2009.\n1.3 'The Trust Fund' comprises the initial GBP 350,000.00 settlement, any subsequent additions accepted by the Trustees, and all accumulated income and capital investments.\n\n2. INVESTMENT AND ADMINISTRATIVE POWERS\n2.1 The Trustees may invest the Trust Fund in sterling-denominated UK gilts, investment-grade bonds, and regulated UCITS equity funds as if they were absolute beneficial owners, having regard to the standard investment criteria under the Trustee Act 2000.\n2.2 The Trustees may delegate discretionary portfolio management to a UK FCA-authorized or EU MiFID-authorized wealth manager on written terms.\n2.3 No part of the Trust Fund or its income may in any circumstances be paid or lent to, or applied for the benefit of, the Settlor or the Settlor's spouse.\n\n3. APPLICATION OF INCOME FOR EDUCATION\nDuring each Beneficiary's full-time attendance at an accredited secondary school, university, or postgraduate institution, the Trustees may pay directly to the institution or apply for the Beneficiary's tuition fees, university hall accommodation, textbooks, and reasonable term-time living stipends up to GBP 24,000 per academic year per Beneficiary (indexed annually to UK CPI).\n\n4. CAPITAL VESTING AND FINAL DISTRIBUTION\n4.1 Subject to prior educational advancements, each Beneficiary shall become absolutely and indefeasibly entitled to their remaining proportionate half share of the capital and accumulated income of the Trust Fund upon attaining the age of twenty-five (25) years.\n4.2 Prior to age twenty-five, the Trustees may advance up to 25% of a Beneficiary's presumptive capital share after age twenty-one solely toward a deposit on a primary residential property purchase.\n4.3 If a Beneficiary dies before attaining age twenty-five without issue, their unvested share shall accrue to the surviving Beneficiary upon identical terms.\n\n5. RETIREMENT AND APPOINTMENT OF SUCCESSOR TRUSTEES\n5.1 The power to appoint new or additional Trustees is vested in the Settlor during his lifetime and thereafter in the continuing Trustees.\n5.2 Upon the Settlor's resignation, incapacity, or death, his son WILLEM VAN DER BERG (of 18 Clifton Hill, Bristol BS8 4AA) is hereby nominated as Successor Trustee to act jointly with Claire Henderson.\n\nIN WITNESS WHEREOF this Deed has been executed and delivered on 19 May 2024.\nSigned as a deed by Hendrik van der Berg in the presence of A. de Groot (Witness).\nSigned as a deed by Claire Henderson in the presence of P. Davies (Witness)."
+  },
+  "d-zielinski-employment-contract": {
+   "owner": "c-lukasz-zielinski",
+   "language": "pl",
+   "title": "Kontrakt_KronoMed_2025.pdf",
+   "content": "UMOWA O PRACĘ NA CZAS NIEOKREŚLONY (STANOWISKO KIEROWNICZE)\nzawarta w Krakowie dnia 01 marca 2025 r. pomiędzy:\n\n1. KRONO-MED KLINIKA KARDIOLOGICZNA SP. Z O.O. z siedzibą w Krakowie, ul. Lea 114, 30-133 Kraków, wpisaną do KRS pod numerem 0000619482, NIP 677-239-41-08, reprezentowaną przez Prezesa Zarządu Marka Kowalczyka, zwaną dalej „Pracodawcą”,\na\n2. Dr. n. med. ŁUKASZEM ZIELIŃSKIM, zamieszkałym w Krakowie, ul. Królowej Jadwigi 98/4, 30-209 Kraków, PESEL 82091404819, zwanym dalej „Pracownikiem”.\n\n§ 1. PRZEDMIOT UMOWY I STANOWISKO\n1. Pracodawca zatrudnia Pracownika na stanowisku Ordynatora Oddziału Kardiologii Inwazyjnej oraz Dyrektora ds. Klinicznych w pełnym wymiarze czasu pracy.\n2. Miejscem wykonywania pracy jest siedziba Kliniki w Krakowie przy ul. Lea 114 oraz ośrodek diagnostyczny w Katowicach (do dwóch dni w miesiącu).\n3. Pracownik zobowiązuje się do wykonywania zabiegów koronarografii i angioplastyki wieńcowej, nadzoru nad zespołem lekarskim oraz wdrażania standardów jakości medycznej.\n\n§ 2. CZAS PRACY I URLOP WYPOCZYNKOWY\n1. Pracownik podlega zadaniowemu systemowi czasu pracy w ramach norm określonych w Kodeksie pracy i ustawie o działalności leczniczej.\n2. Pracownikowi przysługuje 26 dni roboczych płatnego urlopu wypoczynkowego rocznie oraz 10 dni płatnego urlopu szkoleniowego na udział w międzynarodowych kongresach kardiologicznych (ESC, EuroPCR).\n\n§ 3. WYNAGRODZENIE I PREMIA ROCZNA\n1. Za wykonywanie obowiązków Pracownik otrzymuje stałe wynagrodzenie zasadnicze w wysokości 42.000,00 PLN brutto miesięcznie, płatne do ostatniego dnia roboczego każdego miesiąca na wskazany rachunek bankowy.\n2. Pracownikowi przysługuje dodatek funkcyjny w kwocie 6.500,00 PLN brutto miesięcznie.\n3. Ponadto Pracownik uczestniczy w rocznym programie premiowym uzależnionym od wyniku EBITDA Oddziału Kardiologii (premia docelowa do 25 % rocznego wynagrodzenia zasadniczego, wypłacana do 31 marca kolejnego roku po zatwierdzeniu sprawozdania finansowego).\n\n§ 4. POUFNOŚĆ I OCHRONA DANYCH PACJENTÓW\nPracownik zobowiązuje się do zachowania ścisłej tajemnicy przedsiębiorstwa, w tym stawek kontraktowych z NFZ, cenników procedur komercyjnych, baz pacjentów oraz planów ekspansji sieci klinik przez cały okres zatrudnienia oraz przez 5 lat po jego ustaniu.\n\n§ 5. ZAKAZ KONKURENCJI PO USTANIU STOSUNKU PRACY (ART. 101² KODEKSU PRACY)\n1. Z uwagi na dostęp Pracownika do szczególnie ważnych informacji klinicznych i handlowych, strony ustanawiają zakaz działalności konkurencyjnej obowiązujący przez okres 12 (dwunastu) miesięcy od dnia rozwiązania lub wygaśnięcia niniejszej umowy.\n2. W okresie obowiązywania zakazu Pracownik nie może świadczyć usług kardiologii inwazyjnej ani pełnić funkcji zarządczych w prywatnych podmiotach leczniczych na terenie województw małopolskiego i śląskiego.\n3. Z tytułu powstrzymywania się od działalności konkurencyjnej Pracodawca wypłacać będzie Pracownikowi miesięczne odszkodowanie w wysokości 50 % średniego miesięcznego wynagrodzenia brutto otrzymywanego w ostatnich 12 miesiącach przed ustaniem zatrudnienia (płatne w 12 równych ratach miesięcznych do 10. dnia każdego miesiąca).\n4. Naruszenie zakazu skutkuje prawem Pracodawcy do dochodzenia kary umownej w wysokości 150.000,00 PLN oraz wstrzymania dalszych rat odszkodowania.\n\n§ 6. POSTANOWIENIA KOŃCOWE\nOkres wypowiedzenia umowy wynosi 3 miesiące. Wszelkie zmiany wymagają formy pisemnej pod rygorem nieważności. Umowę sporządzono w dwóch jednobrzmiących egzemplarzach.\nPodpisy: Marek Kowalczyk (Pracodawca) | Łukasz Zieliński (Pracownik)."
+  },
+  "d-zielinski-payslip": {
+   "owner": "c-lukasz-zielinski",
+   "language": "pl",
+   "title": "SKAN_20261102_004.pdf",
+   "content": "KRONO-MED KLINIKA KARDIOLOGICZNA SP. Z O.O.\nul. Lea 114, 30-133 Kraków | NIP: 677-239-41-08\nPASEK WYNAGRODZEŃ — PAŹDZIERNIK 2026\nData wypłaty: 30.10.2026 | Nr ewidencyjny pracownika: KM-0148\n\nPracownik: Łukasz Zieliński | Stanowisko: Ordynator Oddziału Kardiologii\nWymiar etatu: 1/1 | Dni przepracowane: 22 / 22\n\nSKŁADNIKI WYNAGRODZENIA BRUTTO:\nWynagrodzenie zasadnicze:                               42.000,00 PLN\nDodatek funkcyjny:                                       6.500,00 PLN\nDyżury medyczne sobotnie (2 x 12h):                      3.200,00 PLN\nRAZEM PRZYCHÓD BRUTTO:                                  51.700,00 PLN\n\nPOTRĄCENIA I SKŁADKI (FINANSOWANE PRZEZ PRACOWNIKA):\nSkładka emerytalna ZUS (limit 30-krotności osiągnięty):      0,00 PLN\nSkładka rentowa ZUS (limit 30-krotności osiągnięty):         0,00 PLN\nSkładka chorobowa ZUS (2,45 %):                         -1.266,65 PLN\nSkładka zdrowotna NFZ (9,00 %):                         -4.539,00 PLN\nZaliczka na podatek dochodowy PIT (II próg 32 %):      -16.128,00 PLN\nWpłata pracownika PPK (2,00 %):                         -1.034,00 PLN\n\nDO WYPŁATY NETTO NA RACHUNEK BANKOWY:                   28.732,35 PLN\nKonto bankowe: PL61 1140 2004 0000 3102 7849 1205 (mBank S.A.)."
+  },
+  "d-zielinski-risk-questionnaire": {
+   "owner": "c-lukasz-zielinski",
+   "language": "en",
+   "title": "MiFID_Suitability_Profile_2026.pdf",
+   "content": "VERDANT PRIVATE WEALTH EUROPE S.A.\nMiFID II CLIENT SUITABILITY & RISK TOLERANCE ASSESSMENT\nClient: Dr. Łukasz Zieliński | Assessment Date: 12 October 2026 | Ref: MIFID-2026-4410\n\n1. KNOWLEDGE & INVESTMENT EXPERIENCE\n- Listed Equities & Equity ETFs: Extensive (>10 years active trading, >20 trades/year)\n- Corporate & Government Bonds: Moderate (held via mutual funds)\n- Structured Notes & Derivatives: Basic (understands payoff profiles; does not trade options)\n\n2. FINANCIAL CAPACITY TO BEAR LOSS\nAnnual Gross Earned Income: ~EUR 155,000 equivalent (medical salary + clinic dividends)\nLiquid Investable Assets: EUR 740,000 | Real Estate Equity: EUR 420,000 (unencumbered)\nEmergency Cash Reserve Held Outside Portfolio: EUR 65,000 (>12 months living costs)\nMaximum Acceptable Temporary Drawdown: Up to 25% over a 12-month market downturn.\n\n3. INVESTMENT HORIZON & OBJECTIVES\nPrimary Objective: Long-term capital appreciation (10+ years, no planned withdrawals).\nReaction to a 20% Market Decline: 'Maintain allocation and deploy surplus savings.'\n\n4. COMPUTED SUITABILITY OUTCOME\nComposite Risk Score: 84 / 100 — PROFILE 5 OF 6: DYNAMIC GROWTH\nPermitted Equity Range: 70%–90% | Maximum Single-Theme Exposure: 20%\nSustainability Preference: No binding SFDR minimum requested.\nSigned by Client: Łukasz Zieliński (12/10/2026) | Reviewed by Advisor: K. Novak."
+  },
+  "d-bjerregaard-residence-permit": {
+   "owner": "c-soren-bjerregaard",
+   "language": "en",
+   "title": "IMG_7403.pdf",
+   "content": "UK VISAS AND IMMIGRATION — HOME OFFICE\nIMMIGRATION STATUS & BIOMETRIC RESIDENCE RECORD (eVISA PRINT COPY)\nShare Code Verification Ref: W8K-492-J7P | Generated: 04 November 2026\n\nHOLDER IDENTITY DETAILS\nSurname:                BJERREGAARD\nGiven Name(s):          SØREN\nDate of Birth:          27 NOVEMBER 1979\nNationality:            DNK (DENMARK)\nSex:                    M\nDocument / Permit No.:  RZ4819204\nLinked Passport No.:    209481756 (Kingdom of Denmark)\n\nIMMIGRATION PERMISSION\nRoute:                  Global Business Mobility — Senior or Specialist Worker\nSponsor Licence No.:    FWE99481X (FjordWind Energy UK Ltd)\nValid From:             01 March 2024\nValid Until:            28 February 2029\n\nCONDITIONS OF STAY\n- Permitted to work for licensed sponsor FjordWind Energy UK Ltd (SOC 1122).\n- Right to rent residential premises in England without restriction during validity.\n- No recourse to public funds.\nElectronic record verified via gov.uk/view-prove-immigration-status."
+  },
+  "d-bjerregaard-crs": {
+   "owner": "c-soren-bjerregaard",
+   "language": "en",
+   "title": "CRS_Tax_Residency_Form_2026.pdf",
+   "content": "OECD COMMON REPORTING STANDARD (CRS)\nINDIVIDUAL TAX RESIDENCY SELF-CERTIFICATION FORM\nFinancial Institution: Verdant Private Wealth Europe S.A. | Form Ref: CRS-IND-2026-882\n\nPART 1 — ACCOUNT HOLDER IDENTIFICATION\nFull Name:              Søren Bjerregaard\nDate of Birth:          27/11/1979 | Place of Birth: Aarhus, Denmark\nCurrent Residence:      Strandvejen 148, 2900 Hellerup, Denmark\nSecondary Work Base:    Canary Wharf, London (under 110 days/year in UK)\n\nPART 2 — COUNTRY / JURISDICTION OF TAX RESIDENCY & TIN\n1. Jurisdiction of Tax Residence:   Denmark\n   Taxpayer Identification Number (CPR): 271179-4813\n2. Additional Tax Residence:        None (confirmed non-UK statutory tax resident for\n                                    2025/26 under UK Statutory Residence Test)\nUS Person Status:                   No (not a US citizen or Green Card holder)\n\nPART 3 — DECLARATION AND SIGNATURE\nI declare that all statements made in this declaration are, to the best of my knowledge and belief, correct and complete. I undertake to advise Verdant Private Wealth Europe S.A. within 30 days of any change in circumstances affecting my tax residency status.\nSigned: Søren Bjerregaard | Date: 19 September 2026."
+  },
+  "d-bjerregaard-fee-agreement": {
+   "owner": "c-soren-bjerregaard",
+   "language": "en",
+   "title": "Discretionary_Fee_Schedule_2026.pdf",
+   "content": "VERDANT PRIVATE WEALTH EUROPE S.A.\nDISCRETIONARY PORTFOLIO MANAGEMENT — REMUNERATION SCHEDULE & ENGAGEMENT TERMS\nClient: Søren Bjerregaard | Account ID: VPW-DK-2026-0311 | Effective: 01 October 2026\n\n1. ANNUAL DISCRETIONARY MANAGEMENT REMUNERATION (TIERED ON AUM)\nAssets Under Management Band (EUR)                  Annual Rate (excl. VAT)\nUp to EUR 2,000,000                                 0.65% per annum\nEUR 2,000,001 to EUR 5,000,000                      0.50% per annum\nAbove EUR 5,000,000                                 0.35% per annum\nMinimum Quarterly Management Remuneration:          EUR 1,500.00\n\n2. CUSTODY, EXECUTION & THIRD-PARTY COSTS\n- Global Safekeeping & Custody Tariff: 0.12% p.a. on market value of securities.\n- Brokerage Execution: Pass-through external broker ticket (EUR 25 min / 0.08% equities).\n- FX Conversion Spread: Interbank mid-rate plus 0.15%.\n- Performance Remuneration: None (0.00%).\n- Retrocessions / Inducements: Zero; clean institutional share classes only.\n\n3. BILLING & TERMINATION\nAccrued quarterly in arrears based on average month-end net asset value and debited from the EUR cash account within 10 business days of quarter-end. Either party may terminate this mandate upon 30 calendar days' written notice without exit penalty.\nAgreed & Accepted: Søren Bjerregaard | Date: 25 September 2026."
+  },
+  "d-lefevre-passport": {
+   "owner": "c-celine-lefevre-dubois",
+   "language": "fr",
+   "title": "IMG_4812.pdf",
+   "content": "UNION EUROPÉENNE — RÉPUBLIQUE FRANÇAISE\nPASSEPORT / PASSPORT\n\nType: P | Code du pays: FRA | Passeport N°: 21CH84921\nNom / Surname:              LEFÈVRE-DUBOIS\nPrénoms / Given names:      CÉLINE MARIE\nNationalité / Nationality:  FRANÇAISE\nDate de naissance:          09 MAI 1984\nSexe:                       F\nLieu de naissance:          LYON 6E ARRONDISSEMENT\nTaille / Height:            1,68 m | Couleur des yeux: NOISETTE\nDate de délivrance:         14 AVR 2021\nDate d'expiration:          13 AVR 2031\nAutorité / Authority:       PRÉFECTURE DU RHÔNE — LYON\n\nP<FRALEFEVRE<DUBOIS<<CELINE<MARIE<<<<<<<<<<<\n21CH849214FRA8405092F3104137<<<<<<<<<<<<<<04"
+  },
+  "d-lefevre-gas-bill": {
+   "owner": "c-celine-lefevre-dubois",
+   "language": "fr",
+   "title": "Scan 2026-10-14.pdf",
+   "content": "RHÔNE ÉNERGIE — FOURNISSEUR DE GAZ NATUREL\nCS 40912, 69289 Lyon Cedex 02 | Service client : 09 69 32 48 10\nFacture N° FG-2026-7731904 | Émise le 12 octobre 2026\n\nMme Céline Lefèvre-Dubois\n27 Rue Malesherbes\n69006 Lyon\nFrance\n\nFACTURE BIMESTRIELLE DE GAZ NATUREL — OFFRE SÉRÉNITÉ GAZ\nRéférence client : 304918275 | Point de Comptage et d'Estimation (PCE) : GI294810374621\nLieu de consommation : 27 Rue Malesherbes, Appartement 4B, 69006 Lyon\nPériode facturée : du 10 août 2026 au 09 octobre 2026 (relevé Gazpar télérelevé)\n\nDÉTAIL DE LA CONSOMMATION\nIndex début : 14 820 m³ | Index fin : 14 962 m³ | Volume : 142 m³ (coeff. 11,18) = 1 588 kWh\nAbonnement gaz (2 mois x 21,40 EUR HT) :                        42,80 EUR HT\nConsommation 1 588 kWh x 0,0945 EUR HT :                       150,07 EUR HT\nContribution Tarifaire d'Acheminement (CTA) :                    6,92 EUR HT\nAccise sur le gaz naturel (TICGN) :                             25,99 EUR HT\nTotal Hors Taxes :                                             225,78 EUR HT\nTVA (5,5 % sur abonnement/CTA ; 20 % sur conso/TICGN) :         37,94 EUR\nMONTANT TOTAL TTC À PAYER :                                    263,72 EUR TTC\n\nPrélèvement automatique SEPA prévu le 27 octobre 2026 sur le compte FR76 3000 3011 8000 0504 8291 044 (RUM : REG-304918275)."
+  },
+  "d-lefevre-power-of-attorney": {
+   "owner": "c-celine-lefevre-dubois",
+   "language": "fr",
+   "title": "Procuration_Bancaire_Lyon.pdf",
+   "content": "BANQUE RHÔNE-ALPES PRIVÉE S.A.\nPlace Bellecour 14, 69002 Lyon | RCS Lyon 412 890 331\nPROCURATION BANCAIRE SPÉCIALE SUR COMPTE COURANT ET COMPTE-TITRES\nRéférence dossier : PRO-69-2026-0418 | Date d'effet : 03 juin 2026\n\nARTICLE 1 — IDENTITÉ DU MANDANT\nMadame Céline Marie Lefèvre-Dubois, née le 09 mai 1984 à Lyon 6e, résidant au 27 Rue Malesherbes, 69006 Lyon, titulaire des comptes ouverts dans les livres de l'agence Lyon Bellecour :\n- Compte courant EUR n° FR76 3000 3011 8000 0504 8291 044\n- Compte-titres ordinaire n° CTO-69002-481920\nci-après dénommée « le Mandant ».\n\nARTICLE 2 — IDENTITÉ DU MANDATAIRE\nMonsieur Antoine Lefèvre-Dubois, né le 18 novembre 1981 à Lyon 6e, directeur financier, résidant au 8 Quai Général Sarrail, 69006 Lyon (frère du Mandant), porteur de la carte nationale d'identité n° 190469204811, ci-après dénommé « le Mandataire ».\n\nARTICLE 3 — OBJET ET ÉTENDUE DES POUVOIRS\nLe Mandant donne pouvoir au Mandataire, qui l'accepte, pour effectuer au nom et pour le compte du Mandant, notamment durant les déplacements professionnels prolongés du Mandant à l'étranger, les opérations suivantes sur les comptes visés à l'article 1 :\na) Consulter les soldes, extraits de compte, avis d'opérés et relevés fiscaux annuels.\nb) Émettre des virements SEPA domestiques et européens au profit de fournisseurs, administrations fiscales et bénéficiaires préalablement enregistrés.\nc) Encaisser des chèques et remettre des effets à l'encaissement.\nd) Transmettre des ordres de souscription ou de rachat sur des fonds monétaires EUR.\n\nARTICLE 4 — OPÉRATIONS EXCLUES\nLa présente procuration n'autorise en aucun cas le Mandataire à :\n- Clôturer l'un des comptes ou modifier les coordonnées de résidence fiscale du Mandant ;\n- Souscrire un crédit, un découvert autorisé ou un nantissement de titres ;\n- Déléguer tout ou partie de ses pouvoirs à une tierce personne (subdélégation interdite) ;\n- Passer des ordres sur produits dérivés ou actions non cotées.\n\nARTICLE 5 — PLAFOND FINANCIER ET CONTRÔLES DE SÉCURITÉ\n1. Tout ordre de virement ou de retrait initié par le Mandataire est strictement limité à un plafond unitaire de CINQUANTE MILLE EUROS (50 000,00 EUR) par opération, avec un plafond cumulé glissant de CENT MILLE EUROS (100 000,00 EUR) sur trente jours calendaires.\n2. Toute instruction dépassant 50 000,00 EUR requiert impérativement la double validation écrite et téléphonique directe du Mandant.\n3. Une notification électronique instantanée est adressée au Mandant pour chaque mouvement supérieur à 5 000,00 EUR exécuté par le Mandataire.\n\nARTICLE 6 — DURÉE, RÉVOCATION ET FIN DU MANDAT\nLa présente procuration est consentie pour une durée indéterminée. Le Mandant peut la révoquer à tout moment et sans motif par lettre recommandée avec accusé de réception ou déclaration signée en agence ; la révocation prend effet dès réception par la Banque (au plus tard le jour ouvré suivant). Le Mandataire peut également y renoncer par écrit. Conformément à l'article 2003 du Code civil, la procuration cesse de plein droit en cas de décès ou d'ouverture d'une mesure de protection juridique du Mandant ou du Mandataire.\n\nFait à Lyon, le 03 juin 2026, en deux exemplaires originaux.\nSignature du Mandant (bon pour pouvoir) : Céline Lefèvre-Dubois\nSignature du Mandataire (bon pour acceptation) : Antoine Lefèvre-Dubois\nVisa de l'agence Lyon Bellecour : S. Chopard, Directeur de Clientèle Privée."
+  },
+  "d-lefevre-w8ben": {
+   "owner": "c-celine-lefevre-dubois",
+   "language": "en",
+   "title": "Form_W8BEN_Signed_2026.pdf",
+   "content": "DEPARTMENT OF THE TREASURY — INTERNAL REVENUE SERVICE\nFORM W-8BEN (Rev. October 2021)\nCertificate of Foreign Status of Beneficial Owner for United States Tax Withholding and Reporting (Individuals)\n\nPART I — IDENTIFICATION OF BENEFICIAL OWNER\n1. Name of individual who is the beneficial owner: Céline Marie Lefèvre-Dubois\n2. Country of citizenship: France\n3. Permanent residence address: 27 Rue Malesherbes, 69006 Lyon, France\n4. Mailing address: Same as above\n5. U.S. taxpayer identification number (SSN or ITIN): N/A\n6a. Foreign tax identifying number (Numéro Fiscal): 18 40 969 204 812\n7. Reference number(s): Custodian Account CTO-69002-481920\n8. Date of birth (MM-DD-YYYY): 05-09-1984\n\nPART II — CLAIM OF TAX TREATY BENEFITS\n9. I certify that the beneficial owner is a resident of FRANCE within the meaning of the income tax treaty between the United States and that country.\n10. Special rates and conditions: The beneficial owner is claiming the provisions of Article 10(2)(b) of the US–France Income Tax Convention to claim a 15% rate of withholding on U.S.-source corporate dividends (Nasdaq / NYSE listed equities).\n\nPART III — CERTIFICATION\nUnder penalties of perjury, I declare that I have examined the information on this form and to the best of my knowledge and belief it is true, correct, and complete.\nSign Here: Céline Lefèvre-Dubois | Date (MM-DD-YYYY): 02-11-2026\nValidity Period: Through 31 December 2029 unless a change in circumstances occurs."
+  },
+  "d-gallagher-passport": {
+   "owner": "c-thomas-gallagher",
+   "language": "en",
+   "title": "Irish_Passport_Gallagher.pdf",
+   "content": "AN tAONTAS EORPACH / EUROPEAN UNION — ÉIRE / IRELAND\nPAS / PASSPORT\n\nType / Cineál: P | Code / Cód: IRL | Passport No.: PT9482716\nSurname / Sloinne:          GALLAGHER\nForenames / Céadainmneacha: THOMAS PATRICK\nNationality / Náisiúntacht: IRISH\nDate of Birth:              16 AUG 1978\nSex / Gnéas:                M\nPlace of Birth:             CORK\nDate of Issue:              22 MAY 2022\nDate of Expiry:             21 MAY 2032\nAuthority / Údarás:         PASSPORT OFFICE DUBLIN\n\nP<IRLGALLAGHER<<THOMAS<PATRICK<<<<<<<<<<<<<<\nPT94827165IRL7808161M3205218<<<<<<<<<<<<<<06"
+  },
+  "d-gallagher-electricity-bill": {
+   "owner": "c-thomas-gallagher",
+   "language": "en",
+   "title": "2026-11-01_scan.pdf",
+   "content": "HIBERNIA POWER RETAIL LIMITED\nSwift Square, Santry, Dublin 9, D09 A0E4 | Tel: 1800 372 372\nInvoice No: HP-88412903 | Issue Date: 29 October 2026\n\nMr. Thomas Gallagher\n19 Sandymount Avenue\nBallsbridge, Dublin 4\nD04 Y2N8, Ireland\n\nBI-MONTHLY ELECTRICITY ACCOUNT — SMART DAY/NIGHT TARIFF\nAccount Number: 409182746 | MPRN: 10004829173 | DG1 Urban Domestic\nBilling Period: 28 August 2026 to 27 October 2026 (61 days)\n\nCHARGES BREAKDOWN\nDay Units (Smart Meter Read):    684 kWh @ EUR 0.3120             EUR 213.41\nNight Units (Smart Meter Read):  242 kWh @ EUR 0.1640             EUR  39.69\nUrban Standing Charge:            61 days @ EUR 0.7420            EUR  45.26\nPSO Levy (2 months):                                              EUR   6.46\nSubtotal Excluding VAT:                                           EUR 304.82\nVAT @ 9.0% (Reduced Energy Rate):                                 EUR  27.43\nTOTAL AMOUNT DUE:                                                 EUR 332.25\n\nPayment Method: SEPA Direct Debit from AIB account ending 4819 on 12 November 2026.\nFuel Mix 2025: 62% Renewable, 34% Natural Gas, 4% Other (218 g CO2/kWh)."
+  },
+  "d-gallagher-tax-return": {
+   "owner": "c-thomas-gallagher",
+   "language": "en",
+   "title": "Revenue_Form11_Summary_2025.pdf",
+   "content": "OFFICE OF THE REVENUE COMMISSIONERS — IRELAND\nROS ELECTRONIC FILING — FORM 11 INCOME TAX RETURN SUMMARY (TAX YEAR 2025)\nSubmission Reference: ROS-2026-10-8841920 | Filing Date: 26 October 2026\nTaxpayer: Thomas Patrick Gallagher | PPSN: 6491827W | Filing Status: Single Assessment\n\n1. DECLARED INCOME SOURCES (2025)\nSchedule E Employment Salary (Emerald BioPharma Ltd):             EUR 185,000.00\nVested Restricted Stock Units (RSU) — Taxable Gain:               EUR 112,400.00\nIrish & Foreign Deposit Interest (DIRT / Case III):               EUR   2,850.00\nTotal Assessable Gross Income:                                    EUR 300,250.00\n\n2. RELIEFS & TAX CREDITS\nApproved Occupational Pension Contributions (25% age band cap):   EUR -28,750.00\nPersonal & Employee PAYE Tax Credits:                             EUR   4,000.00\nMedical Expenses Relief (20% of EUR 1,450):                       EUR     290.00\n\n3. TAX LIABILITY & WITHHOLDING RECONCILIATION\nIncome Tax Payable (20% standard / 40% higher band):              EUR  96,310.00\nUniversal Social Charge (USC):                                    EUR  19,842.00\nPay Related Social Insurance (PRSI Class A):                      EUR  12,010.00\nTotal Liability for 2025:                                         EUR 128,162.00\nLess PAYE / USC / PRSI Withheld at Source (Payroll + RSU):       EUR -127,480.00\nBalancing Tax Payment Remitted via ROS (26 Oct 2026):             EUR     682.00\nStatus: Settled in full; Notice of Self-Assessment issued."
+  },
+  "d-gallagher-mortgage-offer": {
+   "owner": "c-thomas-gallagher",
+   "language": "en",
+   "title": "BOI_Mortgage_Offer_Kerry.pdf",
+   "content": "BANK OF IRELAND MORTGAGES\nNew Century Plaza, Mayor Street Lower, IFSC, Dublin 1 | Regulated by the Central Bank of Ireland\nLETTER OF LOAN OFFER — RESIDENTIAL INVESTMENT / HOLIDAY HOME MORTGAGE\nOffer Reference: BOI-MTG-2026-591042 | Issue Date: 03 November 2026\nOffer Valid For Acceptance Until: 03 May 2027\n\nAPPLICANT: Thomas Patrick Gallagher\nCURRENT ADDRESS: 19 Sandymount Avenue, Ballsbridge, Dublin 4, D04 Y2N8\nSECURITY PROPERTY: Sea View Cottage, Sheen Falls Road, Kenmare, Co. Kerry, V93 X4K2\n\nPART 1 — SUMMARY OF LOAN TERMS\nPurchase Price / Market Valuation:                        EUR 800,000.00\nApproved Loan Facility Amount:                            EUR 520,000.00\nLoan-to-Value (LTV) Ratio:                                65.00%\nLoan Term:                                                20 Years (240 monthly payments)\nInterest Rate Option:                                     5-Year Fixed Rate (3.85% p.a.)\nAnnual Percentage Rate of Charge (APRC):                  4.21%\nInitial Monthly Repayment (Months 1–60):                  EUR 3,110.42\nFollow-On Variable Rate (Months 61–240, indicative):      4.35% p.a. (EUR 3,221.18/mo)\nTotal Amount Repayable Over Full Term (illustrative):     EUR 765,128.40\n\nPART 2 — SECURITY & PRE-DRAWDOWN CONDITIONS\n1. First legal charge registered in favor of Bank of Ireland over the freehold title of Sea View Cottage, Kenmare, Co. Kerry, certified with good marketable title by the Borrower's solicitor.\n2. Evidence of balance of purchase funds (EUR 280,000.00 plus stamp duty and legal outlays) held in an EU/EEA regulated credit institution in the Borrower's sole name.\n3. Satisfactory final buildings insurance schedule noting Bank of Ireland's interest as mortgagee for minimum reinstatement value of EUR 610,000.00.\n4. Verification of most recent quarterly payslip from Emerald BioPharma Ltd prior to closing.\n\nPART 3 — SPECIAL CONDITIONS, PREPAYMENT BREAKAGE & INSURANCE ASSIGNMENT\n5. EARLY REPAYMENT CHARGE (ERC) DURING FIXED RATE PERIOD:\n   The Borrower may overpay up to 10% of the scheduled annual monthly repayment without charge in each calendar year. If the Borrower redeems the loan in full, switches out of the 5-Year Fixed Rate period, or makes a lump-sum capital reduction exceeding the permitted 10% allowance prior to Month 60, a Breakage / Early Repayment Charge (ERC) calculated as the lesser of (a) the Bank's wholesale funding rate differential or (b) 2.00% of the prepaid principal balance shall become immediately payable. No ERC applies once the loan reverts to the standard variable rate after Month 60.\n6. MORTGAGE PROTECTION LIFE COVER CONDITION:\n   Prior to drawdown, the Borrower must assign to Bank of Ireland a decreasing or level term life assurance policy covering at least EUR 520,000.00 for the full 20-year term under Section 126 of the Consumer Credit Act 1995 (unless an eligible statutory waiver for a non-principal private residence is executed in writing).\n7. RENTAL RESTRICTION:\n   Short-term holiday letting exceeding 90 nights per year requires prior written consent from the Lender.\n\nWARNING: YOUR HOME OR PROPERTY IS AT RISK IF YOU DO NOT KEEP UP PAYMENTS ON A MORTGAGE.\nSigned for Bank of Ireland Mortgages: D. O'Sullivan, Senior Credit Underwriter."
+  },
+  "d-nowak-brokerage-statement": {
+   "owner": "c-tomasz-nowak",
+   "language": "en",
+   "title": "Alpine_Brokerage_Oct2026.pdf",
+   "content": "ALPINE SECURITIES & EXECUTION AG\nTalstrasse 82, 8001 Zurich, Switzerland | FINMA Regulated Securities Firm\nMONTHLY BROKERAGE ACTIVITY & POSITION STATEMENT — OCTOBER 2026\nClient: Tomasz Nowak | Account ID: ASE-CH-904812 | Base Currency: CHF\nStatement Delivery: Electronic Client Portal Only\n\n1. NET ACCOUNT VALUE SUMMARY (AS OF 31 OCTOBER 2026)\nComponent                                                   Amount (CHF)\nLong Market Value — Equities & ETFs                           568,420.00\nCash Balance (USD sub-account, CHF equivalent)                 18,950.00\nCollateralised Debit Facility (CHF sub-account)               -42,500.00\nAccrued Financing Interest (October 2026)                        -175.10\nNET LIQUIDATION VALUE                                         544,694.90\n\n2. OPEN SECURITIES POSITIONS\nTicker   Security Name                           Qty    Price      Value (CHF)\nSMH      VanEck Semiconductor UCITS ETF        3,200   44.80       143,360.00\nNESN     Nestlé S.A. Registered                1,100   86.20        94,820.00\nNOVN     Novartis AG Registered                1,050   95.40       100,170.00\nZURN     Zurich Insurance Group AG               210  512.00       107,520.00\nMSFT     Microsoft Corp (USD, converted)         310  395.32       122,550.00\n\n3. EXECUTED TRADES — OCTOBER 2026\n06/10/2026  SELL  400 SMH @ CHF 45.90 | Gross: 18,360.00 | Comm: -18.50\n14/10/2026  BUY   150 NOVN @ CHF 94.10 | Gross: -14,115.00 | Comm: -14.20\n22/10/2026  DIV   MSFT Quarterly Cash Dividend (net of 15% US WHT): +214.80 CHF\n\n4. REALIZED GAIN / LOSS SUMMARY (YTD 2026)\nTotal Realized Equity Gains YTD:                              +34,820.00 CHF\nTotal Commissions & Exchange Stamp Taxes YTD:                    -912.40 CHF\n\n5. COLLATERALISED LENDING & FINANCING SCHEDULE\nFacility Type: Lombard / Securities-Backed Credit Line (Multi-Currency)\nApproved Credit Ceiling (based on 65% LTV on eligible blue chips): CHF 310,000.00\nCurrent Drawn Debit Balance (CHF):                                  CHF 42,500.00\nApplicable Reference Rate: SARON (1.35%) + Spread (3.50%) =         4.85% p.a.\nOctober 2026 Financing Interest Charged (31/360 basis):             CHF 175.10\nMaintenance Collateral Requirement:                                 CHF 142,105.00\nExcess Liquidity Cushion Above Maintenance Call Threshold:          CHF 402,589.90\nCollateral Alert: No call pending. Financing interest is capitalized to the CHF debit ledger on the first Zurich business day of each month. Clients may repay any portion of the CHF 42,500.00 credit utilization at any time without breakage fee.\n\n6. REGULATORY NOTICE\nSwiss federal stamp duty (Umsatzabgabe) has been applied to secondary market trades in accordance with the Swiss Stamp Duty Act. Report discrepancies within 15 days."
+  },
+  "d-nowak-client-email": {
+   "owner": "c-tomasz-nowak",
+   "language": "en",
+   "title": "RE: quick question before Friday",
+   "content": "From: Tomasz Nowak <t.nowak@helvetia-quant.ch>\nTo: Advisor Desk <advisory@verdant-wealth.eu>\nDate: Wed, 18 Nov 2026 08:42:19 +0100\nSubject: RE: quick question before Friday\n\nHi Martin,\n\nThanks for sending over the Q3 attribution pack yesterday. Before our Friday call, two quick things I want to line up:\n\n1. My offer on the 3.5-room apartment in Zurich Seefeld (Mühlebachstrasse) was accepted verbally last night. If the notary confirms the purchase schedule next week, I will need CHF 180,000 wired to the escrow account around 15 December for the equity down payment. I would rather raise that by selling down the VanEck semiconductor ETF and trimming Microsoft than increasing the CHF credit line.\n\n2. Once the apartment deposit is out of the way, I want to keep the remaining portfolio tilted toward defensive Swiss dividend payers (Zurich Insurance, Novartis, Swisscom) while I settle into the new mortgage.\n\nCan you model the CGT/stamp-duty impact and exact cash proceeds before Friday 10:00?\n\nBest,\nTomasz"
+  },
+  "d-ferreira-inheritance": {
+   "owner": "c-ines-ferreira-costa",
+   "language": "en",
+   "title": "Probate_Estate_Distribution_Douro.pdf",
+   "content": "CERTIFIED ENGLISH TRANSLATION — DEED OF PARTITION AND ESTATE DISTRIBUTION\nOriginal Executed Before: Cartório Notarial do Porto — Dra. Beatriz Almeida\nProtocol Ref: 418-B/2026 | Date of Partition: 22 April 2026\nPortuguese Tax Authority (AT) Stamp Duty Filing Ref: IS-2026-4910283\n\nIN THE ESTATE OF: ANTÓNIO MANUEL FERREIRA COSTA (Deceased 19 November 2025)\nLate of Quinta da Ribeira Alta, Peso da Régua, Vila Real, Portugal\n\nHEIRS & EXECUTORS:\n1. Inês Ferreira Costa (Daughter, Head of Estate / Cabeça de Casal), NIF 219482710\n2. Miguel Ferreira Costa (Son), NIF 224819034\n\nINVENTORY & VALUATION OF NET RESIDUARY ESTATE\nA. Quinta da Ribeira Alta Vineyard & Cellars (48 ha DOC Douro):       EUR 3,100,000.00\nB. Listed Portuguese & Eurozone Sovereign Bonds (Millennium BCP):     EUR   840,000.00\nC. Cash Deposits (EUR & GBP accounts at Porto & London):              EUR   410,000.00\nLess Funeral Costs, Legal Administration & Estate Liabilities:        EUR  -150,000.00\nTOTAL NET DISTRIBUTABLE ESTATE:                                       EUR 4,200,000.00\n\nFINAL DISTRIBUTION SCHEDULE (50% EQUAL SHARES)\n- Share Allotted to Inês Ferreira Costa (EUR 2,100,000.00):\n  * 60% controlling ownership stake in Quinta da Ribeira Alta:        EUR 1,860,000.00\n  * Cash equalization and liquid bond proceeds wired to her account:  EUR   240,000.00\n- Share Allotted to Miguel Ferreira Costa (EUR 2,100,000.00):\n  * 40% non-operating stake in Quinta da Ribeira Alta:                EUR 1,240,000.00\n  * Liquid securities and cash distributions:                         EUR   860,000.00\n\nTax Note: Under Article 6(e) of the Portuguese Stamp Duty Code (CIS), transfers to direct descendants are exempt from Imposto do Selo (0% rate). Certified translation by L. Monteiro, Sworn Translator, Porto, 04 May 2026."
+  },
+  "d-ferreira-bank-statement": {
+   "owner": "c-ines-ferreira-costa",
+   "language": "en",
+   "title": "export_20261108.pdf",
+   "content": "THAMES & SEVERN PRIVATE BANK LIMITED\n12 Charles II Street, St James's, London SW1Y 4QU | PRA & FCA Regulated\nMULTI-CURRENCY PRIVATE BANK ACCOUNT STATEMENT — OCTOBER 2026\nStatement Date: 03 November 2026 | Sheet No: 14\n\nAccount Holder:\nMs. Inês Ferreira Costa\nRua de Cedofeita 418, 2.º Esq.\n4050-174 Porto\nPortugal\n\nGBP ACCOUNT — Sort Code: 16-90-44 | Account No: 48192037\nIBAN: GB42 TSPB 1690 4448 1920 37\nOpening Balance (01 Oct 2026):                              GBP 142,810.40\n\nDATE        DETAILS                                         PAID OUT       PAID IN\n04/10/2026  Berry & Rudd Wine Importers UK — Invoice 412                  28,450.00\n09/10/2026  Pembroke Gardens Management — Q4 Service Chg    2,180.00\n15/10/2026  Royal Borough Kensington Council Tax              214.00\n21/10/2026  FX Spot Conversion to EUR Sub-Account          15,000.00\n31/10/2026  Monthly Credit Interest (3.65% AER)                              419.85\n\nClosing Balance GBP (31 Oct 2026):                          GBP 154,286.25\nLinked EUR Call Sub-Account (IBAN GB18 TSPB 1690 4499 1024 88): EUR 318,450.00\nFSCS Protection: Eligible deposits are protected up to GBP 85,000."
+  },
+  "d-ferreira-will": {
+   "owner": "c-ines-ferreira-costa",
+   "language": "en",
+   "title": "Last_Will_UK_Assets_Ferreira.pdf",
+   "content": "LAST WILL AND TESTAMENT OF INÊS FERREIRA COSTA\n(LIMITED TO PROPERTY AND ASSETS SITUATE IN ENGLAND AND WALES)\n\nI, INÊS FERREIRA COSTA of Rua de Cedofeita 418, 4050-174 Porto, Portugal, and 14 Pembroke Gardens, Kensington, London W8 6HT, DECLARE this to be my Last Will solely in respect of my real and personal estate situate in England and Wales.\n\n1. REVOCATION AND SCOPE\nI revoke all former wills and testamentary dispositions made by me ONLY insofar as they relate to assets located in England and Wales. This Will shall not revoke or affect my Portuguese notarial will dated 12 May 2026 governing my Douro vineyard and continental European assets.\n\n2. APPOINTMENT OF EXECUTORS\nI appoint my brother MIGUEL FERREIRA COSTA and HUGH CALLAGHAN (Partner, Callaghan Private Client Solicitors, Lincoln's Inn, London) to be the Executors and Trustees of this Will.\n\n3. SPECIFIC DEVISE OF LONDON RESIDENTIAL PROPERTY\nI give, devise, and bequeath all my leasehold estate and interest in Flat 3, 14 Pembroke Gardens, Kensington, London W8 6HT (HM Land Registry Title NGL849210), together with its contents and furnishings, free of UK inheritance tax, to my niece SOFIA FERREIRA COSTA absolutely if she survives me by twenty-eight days.\n\n4. RESIDUARY ENGLISH ESTATE\nSubject to payment of UK funeral, administration expenses, and UK inheritance tax, I give the remainder of my bank balances and investments held in England and Wales (including accounts at Thames & Severn Private Bank) to my brother MIGUEL FERREIRA COSTA.\n\nIN WITNESS WHEREOF I have set my hand this 08 June 2026.\nSigned by the Testatrix: Inês Ferreira Costa\nWitnesses: E. Thornton (Solicitor, London WC2) and R. Patel (Trainee Solicitor, London WC2)."
+  },
+  "d-lombardi-pep-screening": {
+   "owner": "c-chiara-lombardi",
+   "language": "en",
+   "title": "Compliance_Screening_Report_2026.pdf",
+   "content": "MERIDIAN COMPLIANCE SOLUTIONS — AUTOMATED WATCHLIST & ADVERSE MEDIA SCREENING\nCase ID: MCS-2026-88412 | Screening Timestamp: 14 October 2026 11:24 UTC\nOrdering Institution: Verdant Private Wealth Europe S.A. (Onboarding Review)\n\nSUBJECT PROFILE\nFull Name:          Chiara Lombardi\nDate of Birth:      12 April 1981 | Nationality: Italian | City: Milan, Italy\nOccupation:         Founding Partner, Studio Lombardi Industrial Design S.r.l.\n\nDATABASES QUERIED\n- EU Consolidated Financial Sanctions List (CFSP):         0 hits\n- US Treasury OFAC SDN & Non-SDN Consolidated Lists:        0 hits\n- UN Security Council Consolidated Sanctions List:          0 hits\n- UK HM Treasury Consolidated List:                         0 hits\n- Global PEP & State-Owned Enterprise Registry:             1 potential name match\n- Global Adverse Media (English / Italian, 10-year window): 0 material hits\n\nPOTENTIAL MATCH RESOLUTION\nHit Record ID: WC-PEP-449102 — 'Chiara Maria Lombardi', DOB 03 October 1968, former Municipal Councillor in Bari, Apulia (Domestic PEP Tier 3).\nAnalyst Review: Clear mismatch on date of birth (1981 vs. 1968), middle name, and region of activity (Milan design entrepreneur vs. Bari local politics). Confirmed independent identity via Italian Carta d'Identità Elettronica CA94812KL.\n\nFINAL COMPLIANCE DISPOSITION: CLEARED — FALSE POSITIVE\nClient Risk Rating: Standard (Next Scheduled Periodic Rescreening: October 2027)\nSigned Off By: A. Rossi, Financial Crime Compliance Officer (14 October 2026)."
+  },
+  "d-lombardi-life-insurance": {
+   "owner": "c-chiara-lombardi",
+   "language": "en",
+   "title": "Generali_Term_Life_Policy_2026.pdf",
+   "content": "GENERALI INTERNATIONAL LIFE ASSURANCE DAC\n25–28 North Wall Quay, Dublin 1, Ireland | Branch Supervision: IVASS Italy\nPOLICY SCHEDULE — LEVEL TERM ASSURANCE & CRITICAL ILLNESS PROTECTION\nPolicy Number: GIL-IT-2026-491820 | Commencement Date: 01 July 2026\n\nLIFE ASSURED & POLICYHOLDER\nName:               Chiara Lombardi\nDate of Birth:      12 April 1981 | Smoker Status: Non-Smoker (Preferred Class)\nCorrespondence:     Via Solferino 24, 20121 Milano, Italy\n\nSCHEDULE OF BENEFITS\n1. Level Term Life Benefit (Sum Assured):             EUR 1,000,000.00\n   Payable as a single tax-free lump sum upon demise of the Life Assured during the policy term or upon diagnosis of a terminal illness with under 12 months prognosis.\n2. Accelerated Serious Illness Rider (38 conditions): EUR   250,000.00\n   Covers invasive cancer, myocardial infarction, stroke, and coronary bypass.\nPolicy Term:        20 Years (Expiry Date: 30 June 2046)\nGuaranteed Monthly Premium: EUR 142.50 (SEPA Direct Debit on 1st of each month)\n\nNOMINATED BENEFICIARIES\n- Marco Lombardi (Brother, DOB 08/02/1984): 50%\n- Elena Lombardi (Mother, DOB 21/11/1954):  50%\n\nKEY EXCLUSIONS & CLAIMS\nStandard 12-month suicide exclusion from commencement date; unsupervised mountaineering or deep-water diving excluded unless endorsed. Claims notification within 90 days to claims@generali-intl-life.eu quoting Policy GIL-IT-2026-491820."
+  }
+ },
+ "queries": [
+  {
+   "id": "neon-q17",
+   "q": "pensoin statement"
+  },
+  {
+   "id": "neon-q36",
+   "q": "w-8ben"
+  },
+  {
+   "id": "neon-q25",
+   "q": "how much is borrowed on margin"
+  },
+  {
+   "id": "neon-q13",
+   "q": "soren bjerregard"
+  },
+  {
+   "id": "neon-q01",
+   "q": "carmen martínez-soler"
+  },
+  {
+   "id": "neon-q03",
+   "q": "nordlicht-maschinen.de"
+  },
+  {
+   "id": "neon-q35",
+   "q": "passport"
+  },
+  {
+   "id": "neon-q04",
+   "q": "chiara.lombardi@studio-lombardi.it"
+  },
+  {
+   "id": "neon-q45",
+   "q": "jürgen böttcher custody"
+  },
+  {
+   "id": "neon-q11",
+   "q": "atlantico-vinhos"
+  },
+  {
+   "id": "neon-q51",
+   "q": "krmptv 99412"
+  },
+  {
+   "id": "neon-q18",
+   "q": "proof of address"
+  },
+  {
+   "id": "neon-q24",
+   "q": "bond maturing soon"
+  },
+  {
+   "id": "neon-q08",
+   "q": "sabine b"
+  },
+  {
+   "id": "neon-q15",
+   "q": "celine lefevre"
+  },
+  {
+   "id": "neon-q16",
+   "q": "morgage offer"
+  },
+  {
+   "id": "neon-q38",
+   "q": "utility bill"
+  },
+  {
+   "id": "neon-q21",
+   "q": "early exit penalty on the house loan"
+  },
+  {
+   "id": "neon-q53",
+   "q": "crypto wallet statement"
+  },
+  {
+   "id": "neon-q33",
+   "q": "valencia building sale proceeds"
+  },
+  {
+   "id": "neon-q06",
+   "q": "emerald-biopharma.ie"
+  },
+  {
+   "id": "neon-q50",
+   "q": "zqxj florb"
+  },
+  {
+   "id": "neon-q40",
+   "q": "crs self certification"
+  },
+  {
+   "id": "neon-q43",
+   "q": "zielinski risk profile"
+  },
+  {
+   "id": "neon-q02",
+   "q": "van der berg"
+  },
+  {
+   "id": "neon-q34",
+   "q": "hamburg income tax balance due"
+  },
+  {
+   "id": "neon-q30",
+   "q": "power of attorney transfer limit"
+  },
+  {
+   "id": "neon-q12",
+   "q": "jurgen bottcher"
+  },
+  {
+   "id": "neon-q49",
+   "q": "estate"
+  },
+  {
+   "id": "neon-q29",
+   "q": "hypothekenangebot"
+  },
+  {
+   "id": "neon-q46",
+   "q": "böttcher"
+  },
+  {
+   "id": "neon-q20",
+   "q": "anti money laundering check"
+  },
+  {
+   "id": "neon-q05",
+   "q": "inês ferreira costa"
+  },
+  {
+   "id": "neon-q37",
+   "q": "bank statement"
+  },
+  {
+   "id": "neon-q23",
+   "q": "investment restrictions and banned sectors"
+  },
+  {
+   "id": "neon-q32",
+   "q": "monthly payslip"
+  },
+  {
+   "id": "neon-q54",
+   "q": "divorce decree"
+  },
+  {
+   "id": "neon-q22",
+   "q": "when do the grandchildren inherit the education money"
+  },
+  {
+   "id": "neon-q48",
+   "q": "tax"
+  },
+  {
+   "id": "neon-q55",
+   "q": "private jet lease"
+  },
+  {
+   "id": "neon-q44",
+   "q": "nowak email"
+  },
+  {
+   "id": "neon-q39",
+   "q": "investment policy statement"
+  },
+  {
+   "id": "neon-q28",
+   "q": "seguro de vida"
+  },
+  {
+   "id": "neon-q14",
+   "q": "lukasz zielinsky"
+  },
+  {
+   "id": "neon-q42",
+   "q": "sabine böttcher pension"
+  },
+  {
+   "id": "neon-q09",
+   "q": "tomasz"
+  },
+  {
+   "id": "neon-q27",
+   "q": "who gets the london flat after death"
+  },
+  {
+   "id": "neon-q41",
+   "q": "gallagher passport"
+  },
+  {
+   "id": "neon-q26",
+   "q": "how much do we charge for portfolio management"
+  },
+  {
+   "id": "neon-q47",
+   "q": "statements"
+  },
+  {
+   "id": "neon-q52",
+   "q": "vbnm plokij"
+  },
+  {
+   "id": "neon-q19",
+   "q": "life insurance payout"
+  },
+  {
+   "id": "neon-q07",
+   "q": "zielin"
+  },
+  {
+   "id": "neon-q10",
+   "q": "tgallagher"
+  },
+  {
+   "id": "neon-q31",
+   "q": "non compete compensation"
+  }
+ ]
+}
