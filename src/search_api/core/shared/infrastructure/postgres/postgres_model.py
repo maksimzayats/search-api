@@ -1,3 +1,5 @@
+"""Shared SQLAlchemy declarative base and constraint naming convention."""
+
 from sqlalchemy import MetaData
 from sqlalchemy.orm import DeclarativeBase
 
@@ -15,6 +17,12 @@ NAMING_CONVENTION = {
 
 
 class PostgresModel(DeclarativeBase, Model):
-    """Base class of all ORM models. Its metadata lists every table for Alembic."""
+    """Base class of all ORM models. Its metadata lists every table for Alembic.
+
+    Example:
+        `DocumentModel(PostgresModel)` registers the `documents` table on
+        `PostgresModel.metadata`, and its FK to `clients.id` automatically gets the name
+        `"fk_documents_client_id_clients"`.
+    """
 
     metadata = MetaData(naming_convention=NAMING_CONVENTION)

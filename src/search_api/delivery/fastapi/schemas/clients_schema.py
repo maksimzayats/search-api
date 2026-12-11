@@ -1,3 +1,5 @@
+"""Pydantic HTTP request and response schemas for client and document endpoints."""
+
 from typing import Self
 
 from pydantic import ConfigDict, Field
@@ -22,17 +24,27 @@ from search_api.foundation.schema import Schema
 
 
 class CreateClientRequestSchema(Schema):
-    """Body of `POST /clients`."""
+    """JSON request body of `POST /clients`.
+
+    Example:
+        `{"first_name": "John", "last_name": "Doe", "email": "john.doe@neviswealth.com"}`.
+    """
 
     first_name: FirstName
     last_name: LastName
     email: Email
+    # SkipJsonSchema[None] keeps OpenAPI showing a string field (matching TASK.md) while optional.
     description: ClientDescription | SkipJsonSchema[None] = None
     social_links: SocialLinks = ()
 
 
 class ClientResponseSchema(Schema):
-    """A client in HTTP responses."""
+    """A client in HTTP responses (published as `Client` in OpenAPI).
+
+    Example:
+        `{"id": "8d0c1a52-...", "first_name": "John", "last_name": "Doe",
+        "email": "john.doe@neviswealth.com", "social_links": []}`.
+    """
 
     model_config = ConfigDict(title="Client")
 
@@ -40,6 +52,7 @@ class ClientResponseSchema(Schema):
     first_name: FirstName
     last_name: LastName
     email: Email
+    # Omit `description` from JSON when unset instead of emitting `"description": null`.
     description: ClientDescription | SkipJsonSchema[None] = Field(
         default=None,
         exclude_if=lambda description: description is None,
@@ -48,7 +61,7 @@ class ClientResponseSchema(Schema):
 
     @classmethod
     def from_dto(cls, *, dto: ClientDTO) -> Self:
-        """Build the response from a client DTO."""
+        """Build the HTTP response schema from a `ClientDTO`."""
         return cls(
             id=dto.id,
             first_name=dto.first_name,
@@ -60,14 +73,23 @@ class ClientResponseSchema(Schema):
 
 
 class CreateDocumentRequestSchema(Schema):
-    """Body of `POST /clients/{id}/documents`."""
+    """JSON request body of `POST /clients/{id}/documents`.
+
+    Example:
+        `{"title": "Utility bill, March 2026", "content": "Electricity bill for 12 Baker St."}`.
+    """
 
     title: DocumentTitle
     content: DocumentContent
 
 
 class DocumentResponseSchema(Schema):
-    """A document in HTTP responses."""
+    """A document in HTTP responses (published as `Document` in OpenAPI), including `summary`.
+
+    Example:
+        `{"id": "5b7e9c1d-...", "client_id": "8d0c1a52-...", "title": "Utility bill",
+        "content": "...", "summary": "Usable as proof of address.", "created_at": "..."}`.
+    """
 
     model_config = ConfigDict(title="Document")
 
@@ -80,7 +102,7 @@ class DocumentResponseSchema(Schema):
 
     @classmethod
     def from_dto(cls, *, dto: DocumentDTO) -> Self:
-        """Build the response from a document DTO."""
+        """Build the HTTP response schema from a `DocumentDTO`."""
         return cls(
             id=dto.id,
             client_id=dto.client_id,

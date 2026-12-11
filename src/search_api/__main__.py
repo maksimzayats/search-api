@@ -1,4 +1,8 @@
-"""Composition root: builds the container and the app. Run with `python -m search_api`."""
+"""Composition root: builds the DI container, warms up models, and starts the FastAPI app.
+
+Run with `uv run python -m search_api` (serves on `http://127.0.0.1:8000`, Swagger at `/docs`).
+Only this module resolves from the container and closes it at shutdown.
+"""
 
 import logging
 import time
@@ -23,8 +27,13 @@ container = create_container()
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     """Load the local models before the app takes requests; close the container at shutdown.
 
-    uvicorn accepts connections only after the startup part, so no request waits for a model.
-    Closing the container disposes the Postgres engine and releases the models.
+    uvicorn accepts connections only after the startup part finishes, so no request waits for
+    a model download. Closing the container in `finally` disposes the Postgres pool and
+    Anthropic client even if startup fails partway through.
+
+    Example:
+        Startup logs `"Loaded BAAI/bge-small-en-v1.5 and the reranker in 12.4 s. The API is
+        ready."`, yields to serve HTTP requests, then awaits `container.aclose()` on SIGTERM.
     """
     try:
         logger.info("Loading the local models. The first start downloads about 1.2 GB.")

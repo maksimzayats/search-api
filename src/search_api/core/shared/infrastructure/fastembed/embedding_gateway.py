@@ -1,3 +1,5 @@
+"""Local CPU implementation of `EmbeddingGateway` backed by fastembed."""
+
 import asyncio
 from dataclasses import dataclass
 
@@ -21,6 +23,11 @@ class FastembedEmbeddingGateway(EmbeddingGateway):
 
     The model computes in a worker thread, so requests do not block the event loop.
     onnxruntime sessions are safe to call from several threads at once.
+
+    Example:
+        `embed_passages(texts=["Utility bill..."])` -> `[(0.012, -0.034, ...)]` (384 floats).
+        `embed_query(text="address proof")` -> embeds
+        `"Represent this sentence for searching relevant passages: address proof"`.
     """
 
     _model: Injected[AsyncProvider[FastembedEmbeddingModel]]
@@ -34,14 +41,25 @@ class FastembedEmbeddingGateway(EmbeddingGateway):
         return EMBEDDING_MODEL_NAME
 
     async def embed_passages(self, *, texts: list[EmbeddingText]) -> list[Embedding]:
-        """Return one normalized 384-dimension embedding per text, in the same order."""
+        r"""Return one normalized 384-dimension embedding per text, in the same order.
+
+        Example:
+            `texts=["Utility bill...\n\nElectricity bill for 12 Baker Street."]` ->
+            `[(0.012, -0.034, ...)]`. Empty list `[]` returns `[]` without loading the model.
+        """
         if not texts:
             return []
         model = await self._model()  # The same model every time; loaded on the first call.
         return await asyncio.to_thread(self._embed, model=model, texts=texts)
 
     async def embed_query(self, *, text: EmbeddingText) -> Embedding:
-        """Return the embedding of a search query, with the model's query instruction."""
+        """Return the embedding of a search query, with the bge query instruction prepended.
+
+        Example:
+            `text="address proof"` -> runs the model on
+            `"Represent this sentence for searching relevant passages: address proof"` and
+            returns its 384-float unit tuple.
+        """
         model = await self._model()
         embeddings = await asyncio.to_thread(
             self._embed,
@@ -56,5 +74,8 @@ class FastembedEmbeddingGateway(EmbeddingGateway):
         model: FastembedEmbeddingModel,
         texts: list[EmbeddingText],
     ) -> list[Embedding]:
-        """Run the model (blocking). fastembed normalizes bge vectors to length 1."""
+        """Run the blocking model and convert numpy arrays to plain Python float tuples.
+
+        fastembed already normalizes bge vectors to unit length (norm = 1.0).
+        """
         return [tuple(float(component) for component in vector) for vector in model.embed(texts)]

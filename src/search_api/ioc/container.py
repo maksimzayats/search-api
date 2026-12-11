@@ -1,3 +1,5 @@
+"""Explicit dependency-injection wiring for every settings, resource, port, and controller."""
+
 from diwire import Container, DependencyRegistrationPolicy, MissingPolicy
 
 from search_api.core.clients.gateways.summary_gateway import SummaryGateway
@@ -67,12 +69,19 @@ from search_api.delivery.fastapi.factory import FastAPIFactory
 
 
 def create_container() -> Container:
-    """Create the app container.
+    """Create and wire the application DI container.
 
-    Every component is registered here with `container.add(...)`, and a resource that must be
-    closed with `container.add_context_manager(...)`. The container does not register anything
-    on its own: resolving a class that is not listed here is an error. Every resolved object
-    lives as long as the container. `container.aclose()` closes the resources.
+    Every component is registered explicitly with `container.add(...)`, and every resource
+    that opens connections or loads models lazily with `container.add_context_manager(...)`.
+    Auto-registration is disabled (`MissingPolicy.ERROR`), so resolving an unregistered type
+    fails immediately. Every resolved object lives as long as the container;
+    `container.aclose()` closes all managed resources.
+
+    Example:
+        Production: `container = create_container(); app = container.resolve(FastAPIFactory)...`
+        Tests: `container.add_instance(FakeRerankerGateway(scores=[0.25]),
+        provides=RerankerGateway)` overrides only the external gateway while keeping real
+        Postgres repositories.
     """
     container = Container(
         missing_policy=MissingPolicy.ERROR,

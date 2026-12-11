@@ -1,3 +1,5 @@
+"""SQLAlchemy ORM model for the `clients` table."""
+
 from uuid import UUID
 
 from sqlalchemy import Index, String, Text, text
@@ -12,7 +14,15 @@ CLIENT_EMAIL_UNIQUE_INDEX = "uq_clients_email_lower"
 
 
 class ClientModel(PostgresModel):
-    """Row of the `clients` table. Maps to ClientEntity in PostgresClientRepository."""
+    """Row of the `clients` table. Maps to `ClientEntity` in `PostgresClientRepository`.
+
+    Enforces case-insensitive email uniqueness via `uq_clients_email_lower`.
+
+    Example:
+        Row `(id=8d0c1a52-..., first_name="John", last_name="Doe",
+        email="john.doe@neviswealth.com", description="Retired engineer.",
+        social_links=["https://www.linkedin.com/in/johndoe"])`.
+    """
 
     __tablename__ = "clients"
     __table_args__ = (Index(CLIENT_EMAIL_UNIQUE_INDEX, text("lower(email)"), unique=True),)

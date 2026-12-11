@@ -1,3 +1,5 @@
+"""FastAPI controller for the unified `GET /search` endpoint."""
+
 from dataclasses import dataclass
 from typing import Annotated
 
@@ -13,12 +15,17 @@ from search_api.foundation.controller import Controller
 
 @dataclass(kw_only=True, slots=True)
 class SearchController(Controller[APIRouter]):
-    """HTTP route for search across clients and documents."""
+    """HTTP route for search across clients and documents.
+
+    Example:
+        `GET /search?q=NevisWealth` -> `[{"type": "client", "score": 1.0, ...}]`.
+        `GET /search?q=address%20proof&limit=5` -> `[{"type": "document", "score": 0.365, ...}]`.
+    """
 
     _search_use_case: Injected[SearchUseCase]
 
     def register(self, *, registry: APIRouter) -> None:
-        """Register the search route."""
+        """Register the `GET /search` route on `registry`."""
         registry.add_api_route(
             path="/search",
             endpoint=self.search,
@@ -38,6 +45,11 @@ class SearchController(Controller[APIRouter]):
         q: Annotated[SearchText, Query(description="Free-text search query.")],
         limit: Annotated[SearchLimit, Query(description="Maximum number of hits.")] = 10,
     ) -> list[SearchHitResponseSchema]:
-        """Search clients and documents."""
+        """Search clients and documents, returning up to `limit` ranked hits.
+
+        Example:
+            `q="address proof", limit=10` -> calls `SearchUseCase.execute` and serializes
+            each `SearchHitDTO` as a `SearchHitResponseSchema`.
+        """
         result = await self._search_use_case.execute(query=SearchQuery(text=q, limit=limit))
         return [SearchHitResponseSchema.from_dto(dto=hit) for hit in result.hits]

@@ -1,3 +1,5 @@
+"""FastAPI controller for client and client-document CRUD endpoints."""
+
 from dataclasses import dataclass
 from typing import Annotated, Any
 
@@ -34,7 +36,15 @@ from search_api.foundation.controller import Controller
 
 @dataclass(kw_only=True, slots=True)
 class ClientsController(Controller[APIRouter]):
-    """HTTP routes for clients and their documents."""
+    """HTTP routes for clients and their documents.
+
+    Translates HTTP requests into use-case commands/queries, sets `Location` headers on 201
+    responses, and maps domain errors to 404 or 409 responses.
+
+    Example:
+        `POST /clients` with John Doe -> 201 + `Location: /clients/<uuid>`.
+        `POST /clients/<uuid>/documents` with utility bill -> 201 + `summary` field.
+    """
 
     _create_client_use_case: Injected[CreateClientUseCase]
     _get_client_use_case: Injected[GetClientUseCase]
@@ -42,7 +52,7 @@ class ClientsController(Controller[APIRouter]):
     _get_client_document_use_case: Injected[GetClientDocumentUseCase]
 
     def register(self, *, registry: APIRouter) -> None:
-        """Register the client routes."""
+        """Register the four full-path client and document routes on `registry`."""
         registry.add_api_route(
             path="/clients",
             endpoint=self.create_client,
@@ -107,7 +117,13 @@ class ClientsController(Controller[APIRouter]):
         request: CreateClientRequestSchema,
         response: Response,
     ) -> ClientResponseSchema:
-        """Create a client."""
+        """Create a client and return it with a `Location` header.
+
+        Example:
+            `POST /clients` `{"first_name": "John", "last_name": "Doe",
+            "email": "john.doe@neviswealth.com"}` -> HTTP 201 with `Location: /clients/<id>`
+            (or HTTP 409 if the email already exists in any case).
+        """
         try:
             result = await self._create_client_use_case.execute(
                 command=CreateClientCommand(
@@ -131,7 +147,11 @@ class ClientsController(Controller[APIRouter]):
         *,
         client_id: Annotated[ClientId, Path(alias="id", description="ID of the client.")],
     ) -> ClientResponseSchema:
-        """Return a client."""
+        """Return a stored client by ID, or HTTP 404 if not found.
+
+        Example:
+            `GET /clients/8d0c1a52-...` -> HTTP 200 with John Doe's JSON body (or HTTP 404).
+        """
         try:
             result = await self._get_client_use_case.execute(
                 query=GetClientQuery(client_id=client_id),
@@ -150,7 +170,13 @@ class ClientsController(Controller[APIRouter]):
         request: CreateDocumentRequestSchema,
         response: Response,
     ) -> DocumentResponseSchema:
-        """Add a document to an existing client."""
+        """Add a document to an existing client, summarize and embed it, and set `Location`.
+
+        Example:
+            `POST /clients/<id>/documents` `{"title": "Utility bill", "content": "..."}` ->
+            HTTP 201 with `Location: /clients/<id>/documents/<doc_id>` and generated `summary`
+            (or HTTP 404 if the client does not exist).
+        """
         try:
             result = await self._add_client_document_use_case.execute(
                 command=AddClientDocumentCommand(
@@ -175,7 +201,12 @@ class ClientsController(Controller[APIRouter]):
         client_id: Annotated[ClientId, Path(alias="id", description="ID of the client.")],
         document_id: Annotated[DocumentId, Path(description="ID of the document.")],
     ) -> DocumentResponseSchema:
-        """Return a document of a client."""
+        """Return one document belonging to the client, or HTTP 404.
+
+        Example:
+            `GET /clients/<id>/documents/<doc_id>` -> HTTP 200 with title, content, and
+            summary (or HTTP 404 if missing or owned by another client).
+        """
         try:
             result = await self._get_client_document_use_case.execute(
                 query=GetClientDocumentQuery(client_id=client_id, document_id=document_id),
@@ -193,7 +224,7 @@ class ClientsController(Controller[APIRouter]):
         description: str,
         location_example: str,
     ) -> dict[str, Any]:
-        """Return the OpenAPI entry of a 201 response with its `Location` header."""
+        """Build the OpenAPI `201` response entry documenting the `Location` header."""
         return {
             "description": description,
             "headers": {

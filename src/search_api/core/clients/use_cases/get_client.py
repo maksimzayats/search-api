@@ -1,3 +1,5 @@
+"""Use case for fetching a single client by UUID."""
+
 from dataclasses import dataclass
 
 from diwire import Injected
@@ -14,26 +16,43 @@ from search_api.foundation.use_case import UseCase
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class GetClientQuery(Query):
-    """Input for reading one client."""
+    """Input for reading one client.
+
+    Example:
+        `GetClientQuery(client_id=UUID("8d0c1a52-4b6e-4f2a-9d43-1c2f3e4a5b6c"))`.
+    """
 
     client_id: ClientId
 
 
 class GetClientResult(Result):
-    """Output of reading one client."""
+    """Output of reading one client.
+
+    Example:
+        `GetClientResult(client=ClientDTO(id=..., first_name="John", ...))`.
+    """
 
     client: ClientDTO
 
 
 @dataclass(kw_only=True, slots=True)
 class GetClientUseCase(UseCase):
-    """Return one stored client."""
+    """Return one stored client by ID.
+
+    Example:
+        `GetClientQuery(client_id=john_id)` -> `GetClientResult(client=john_dto)`, or
+        `ClientNotFoundError` when absent.
+    """
 
     _client_repository: Injected[ClientRepository]
     _transaction_factory: Injected[TransactionFactory]
 
     async def execute(self, *, query: GetClientQuery) -> GetClientResult:
         """Return the client with the given ID.
+
+        Example:
+            Known `client_id` -> `GetClientResult(client=ClientDTO(...))`.
+            Unknown `client_id` -> raises `ClientNotFoundError`.
 
         Raises:
             ClientNotFoundError: If the client does not exist.

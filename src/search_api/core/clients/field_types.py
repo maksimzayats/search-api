@@ -1,7 +1,12 @@
-"""Typed fields of the clients scope.
+r"""Typed fields of the clients scope.
 
 Entities, DTOs, commands, and HTTP schemas use these aliases, so every layer shares one type
-per field. Pydantic reads the metadata for validation and OpenAPI. Stdlib dataclasses ignore it.
+per field. Pydantic reads the metadata for validation and OpenAPI; stdlib dataclasses ignore it.
+
+Example:
+    `FirstName` strips whitespace and enforces 1..100 chars (`"  John  "` -> `"John"`).
+    `DocumentContent` keeps original whitespace so chunk borders stay exact, while rejecting
+    blank-only strings via `pattern=r"\S"`.
 """
 
 from datetime import datetime
