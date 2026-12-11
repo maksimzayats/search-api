@@ -116,6 +116,9 @@ before you change the test.
   (`search_by_full_text`), and the cross-encoder is the `reranker` (`RerankerGateway`).
 - **API documentation** (`test_openapi.py`): schema fields and parameters use the type aliases in
   `core/<scope>/field_types.py`, so every field has a description and examples in `/openapi.json`.
+  FastAPI and pydantic publish the docstrings of routes, schemas, and enums there too. Keep
+  such a docstring to what an API user needs, and put an `Example:` for code readers in a
+  comment below it.
 - **Test style** (`test_test_style.py`): write plain pytest functions. Resolve components in
   fixtures and pass them into tests. HTTP tests are `async def`. Register fakes with
   `container.add_instance(...)` first, then

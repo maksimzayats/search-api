@@ -38,6 +38,24 @@ def _resolve(*, schema: dict[str, Any], components: dict[str, Any]) -> dict[str,
         schema = components[schema["$ref"].rpartition("/")[2]]
 
 
+def _descriptions(*, node: object, path: str) -> list[tuple[str, str]]:
+    """Return every `description` text of the OpenAPI document, with the path to it."""
+    if isinstance(node, list):
+        return [
+            found
+            for index, child in enumerate(node)
+            for found in _descriptions(node=child, path=f"{path}[{index}]")
+        ]
+    if not isinstance(node, dict):
+        return []
+    # A schema can have a property named `description`: that one is a dict, not a text.
+    text = node.get("description")
+    found = [(f"{path}.description", text)] if isinstance(text, str) else []
+    for key, child in node.items():
+        found += _descriptions(node=child, path=f"{path}.{key}")
+    return found
+
+
 def test_checks_the_public_components_from_the_task(fields: dict[str, Any]) -> None:
     assert {"Client.email", "Document.summary", "SearchHitResponseSchema.score"} <= fields.keys()
 
@@ -68,3 +86,15 @@ def test_parameters_are_documented(
             assert _resolve(schema=parameter["schema"], components=components).get("examples"), (
                 f"{name} has no examples"
             )
+
+
+def test_descriptions_have_no_code_examples(openapi: dict[str, Any]) -> None:
+    descriptions = _descriptions(node=openapi, path="openapi")
+
+    assert descriptions
+    found = [path for path, text in descriptions if "Example:" in text]
+    assert not found, (
+        f"{found} contain 'Example:'. FastAPI and pydantic publish the docstrings of routes, "
+        "schemas, and enums in /openapi.json. Keep the docstring to what an API user needs, "
+        "and put the example for code readers in a comment below it"
+    )
