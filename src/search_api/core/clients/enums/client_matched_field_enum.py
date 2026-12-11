@@ -4,12 +4,10 @@ from search_api.foundation.enumeration import Enum
 
 
 class ClientMatchedFieldEnum(Enum):
-    """Field of a client that matched a search query best.
+    """Field of a client that matched a search query best."""
 
-    Example:
-        Query `"NevisWealth"` against `john.doe@neviswealth.com` ->
-        `ClientMatchedFieldEnum.EMAIL` (`"email"`).
-    """
+    # The docstring above is published in /openapi.json, so the example stays in a comment:
+    # the query "NevisWealth" against john.doe@neviswealth.com -> EMAIL ("email").
 
     NAME = "name"
     EMAIL = "email"

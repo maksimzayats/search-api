@@ -24,11 +24,11 @@ from search_api.foundation.schema import Schema
 
 
 class CreateClientRequestSchema(Schema):
-    """JSON request body of `POST /clients`.
+    """JSON request body of `POST /clients`."""
 
-    Example:
-        `{"first_name": "John", "last_name": "Doe", "email": "john.doe@neviswealth.com"}`.
-    """
+    # The docstring above is published in /openapi.json, so the example stays in a comment.
+    # Example body: {"first_name": "John", "last_name": "Doe",
+    #                "email": "john.doe@neviswealth.com"}
 
     first_name: FirstName
     last_name: LastName
@@ -39,12 +39,11 @@ class CreateClientRequestSchema(Schema):
 
 
 class ClientResponseSchema(Schema):
-    """A client in HTTP responses (published as `Client` in OpenAPI).
+    """A client in HTTP responses."""
 
-    Example:
-        `{"id": "8d0c1a52-...", "first_name": "John", "last_name": "Doe",
-        "email": "john.doe@neviswealth.com", "social_links": []}`.
-    """
+    # Published as `Client` in OpenAPI (the name from TASK.md). Example:
+    # {"id": "8d0c1a52-...", "first_name": "John", "last_name": "Doe",
+    #  "email": "john.doe@neviswealth.com", "social_links": []}
 
     model_config = ConfigDict(title="Client")
 
@@ -73,23 +72,20 @@ class ClientResponseSchema(Schema):
 
 
 class CreateDocumentRequestSchema(Schema):
-    """JSON request body of `POST /clients/{id}/documents`.
+    """JSON request body of `POST /clients/{id}/documents`."""
 
-    Example:
-        `{"title": "Utility bill, March 2026", "content": "Electricity bill for 12 Baker St."}`.
-    """
+    # Example body: {"title": "Utility bill, March 2026", "content": "Electricity bill."}
 
     title: DocumentTitle
     content: DocumentContent
 
 
 class DocumentResponseSchema(Schema):
-    """A document in HTTP responses (published as `Document` in OpenAPI), including `summary`.
+    """A document in HTTP responses, with its summary."""
 
-    Example:
-        `{"id": "5b7e9c1d-...", "client_id": "8d0c1a52-...", "title": "Utility bill",
-        "content": "...", "summary": "Usable as proof of address.", "created_at": "..."}`.
-    """
+    # Published as `Document` in OpenAPI (the name from TASK.md). Example:
+    # {"id": "5b7e9c1d-...", "client_id": "8d0c1a52-...", "title": "Utility bill",
+    #  "content": "...", "summary": "Usable as proof of address.", "created_at": "..."}
 
     model_config = ConfigDict(title="Document")
 

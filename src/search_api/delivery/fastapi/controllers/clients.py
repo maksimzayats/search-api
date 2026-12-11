@@ -117,13 +117,11 @@ class ClientsController(Controller[APIRouter]):
         request: CreateClientRequestSchema,
         response: Response,
     ) -> ClientResponseSchema:
-        """Create a client and return it with a `Location` header.
-
-        Example:
-            `POST /clients` `{"first_name": "John", "last_name": "Doe",
-            "email": "john.doe@neviswealth.com"}` -> HTTP 201 with `Location: /clients/<id>`
-            (or HTTP 409 if the email already exists in any case).
-        """
+        """Create a client and return it with a `Location` header."""
+        # FastAPI publishes the docstring as the route description, so the example is here.
+        # Example: POST /clients with John Doe's name and email -> HTTP 201 with
+        # `Location: /clients/<id>`, or HTTP 409 if another client has this email (any
+        # letter case).
         try:
             result = await self._create_client_use_case.execute(
                 command=CreateClientCommand(
@@ -147,11 +145,8 @@ class ClientsController(Controller[APIRouter]):
         *,
         client_id: Annotated[ClientId, Path(alias="id", description="ID of the client.")],
     ) -> ClientResponseSchema:
-        """Return a stored client by ID, or HTTP 404 if not found.
-
-        Example:
-            `GET /clients/8d0c1a52-...` -> HTTP 200 with John Doe's JSON body (or HTTP 404).
-        """
+        """Return a stored client by ID, or HTTP 404 if not found."""
+        # Example: GET /clients/8d0c1a52-... -> HTTP 200 with John Doe's JSON body.
         try:
             result = await self._get_client_use_case.execute(
                 query=GetClientQuery(client_id=client_id),
@@ -170,13 +165,10 @@ class ClientsController(Controller[APIRouter]):
         request: CreateDocumentRequestSchema,
         response: Response,
     ) -> DocumentResponseSchema:
-        """Add a document to an existing client, summarize and embed it, and set `Location`.
-
-        Example:
-            `POST /clients/<id>/documents` `{"title": "Utility bill", "content": "..."}` ->
-            HTTP 201 with `Location: /clients/<id>/documents/<doc_id>` and generated `summary`
-            (or HTTP 404 if the client does not exist).
-        """
+        """Add a document to an existing client, summarize and embed it, and set `Location`."""
+        # Example: POST /clients/<id>/documents {"title": "Utility bill", "content": "..."} ->
+        # HTTP 201 with `Location: /clients/<id>/documents/<doc_id>` and the generated
+        # `summary`, or HTTP 404 if the client does not exist.
         try:
             result = await self._add_client_document_use_case.execute(
                 command=AddClientDocumentCommand(
@@ -201,12 +193,9 @@ class ClientsController(Controller[APIRouter]):
         client_id: Annotated[ClientId, Path(alias="id", description="ID of the client.")],
         document_id: Annotated[DocumentId, Path(description="ID of the document.")],
     ) -> DocumentResponseSchema:
-        """Return one document belonging to the client, or HTTP 404.
-
-        Example:
-            `GET /clients/<id>/documents/<doc_id>` -> HTTP 200 with title, content, and
-            summary (or HTTP 404 if missing or owned by another client).
-        """
+        """Return one document belonging to the client, or HTTP 404."""
+        # Example: GET /clients/<id>/documents/<doc_id> -> HTTP 200 with title, content, and
+        # summary, or HTTP 404 if the document is missing or belongs to another client.
         try:
             result = await self._get_client_document_use_case.execute(
                 query=GetClientDocumentQuery(client_id=client_id, document_id=document_id),

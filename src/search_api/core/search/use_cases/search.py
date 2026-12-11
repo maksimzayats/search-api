@@ -157,14 +157,14 @@ class SearchUseCase(UseCase):
         query_embedding: Embedding | None,
         transaction: Transaction,
     ) -> list[DocumentCandidateDTO]:
-        """Retrieve chunks, fuse into top documents via RRF, and hydrate documents + owners.
+        """Retrieve chunks, fuse them into top documents (RRF), and load documents and owners.
 
         A candidate whose document or owner disappears concurrently after the chunk query is
         skipped, so one deleted row never fails the whole search.
 
         Example:
             20 full-text chunks + 20 vector chunks -> fused to top 10 `FusedDocumentDTO`s ->
-            hydrated into up to 10 `DocumentCandidateDTO`s with full `DocumentEntity` + owner.
+            up to 10 `DocumentCandidateDTO`s, each with its `DocumentEntity` and owner.
         """
         ranked_lists = await self._retrieve_chunks(
             text=text,

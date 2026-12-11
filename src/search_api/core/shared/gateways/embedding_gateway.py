@@ -10,8 +10,8 @@ class EmbeddingGateway(Gateway):
     """Port to a text embedding model. Never call it inside a transaction.
 
     Passages (stored text) and queries (search input) are embedded differently: some models,
-    such as bge, prepend a retrieval instruction to queries so query vectors align with
-    passage vectors in cosine space.
+    such as bge, put an instruction in front of a query, so that a query and the passages
+    that answer it get similar vectors.
 
     Example:
         `embed_query(text="address proof")` -> 384-float unit vector `(0.012, -0.034, ...)`.

@@ -27,8 +27,9 @@ class FastembedEmbeddingModelResource(Resource[FastembedEmbeddingModel]):
     blocking work, so it runs in a thread and does not stop the event loop.
 
     Example:
-        First `await self._model()` -> downloads/loads `BAAI/bge-small-en-v1.5` into
-        `cache_dir` and returns the shared `TextEmbedding` instance.
+        The first `await self._model()` in `FastembedEmbeddingGateway` downloads
+        `BAAI/bge-small-en-v1.5` into `cache_dir` (first run only), loads it, and returns the
+        shared `TextEmbedding` instance. Later calls return the same instance.
     """
 
     _settings: Injected[FastembedSettings]

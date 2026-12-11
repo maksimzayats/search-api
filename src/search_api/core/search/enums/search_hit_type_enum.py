@@ -4,12 +4,11 @@ from search_api.foundation.enumeration import Enum
 
 
 class SearchHitTypeEnum(Enum):
-    """Kind of object that a search hit points to.
+    """Kind of object that a search hit points to."""
 
-    Example:
-        `SearchHitTypeEnum.CLIENT` -> `"client"` (hit has `document=None`).
-        `SearchHitTypeEnum.DOCUMENT` -> `"document"` (hit carries `document` and its owner).
-    """
+    # The docstring above is published in /openapi.json, so the example stays in a comment:
+    # CLIENT -> "client" (the hit has `document=None`).
+    # DOCUMENT -> "document" (the hit carries the document and its owner).
 
     CLIENT = "client"
     DOCUMENT = "document"

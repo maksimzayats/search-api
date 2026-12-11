@@ -59,8 +59,9 @@ class AnthropicSummaryGateway(SummaryGateway):
 
         Example:
             With API key + valid bill -> `"Electricity bill for 12 Baker Street; usable as
-            proof of address."`. On timeout, refusal (`stop_reason != "end_turn"`), or blank
-            reply -> logs a warning and returns `None`.
+            proof of address."`. On an API error (for example a timeout) or an early stop
+            (`stop_reason != "end_turn"`: a refusal or a cut-off reply) -> logs a warning and
+            returns `None`. A blank reply also returns `None`.
         """
         if self._anthropic_settings.api_key is None:
             return None

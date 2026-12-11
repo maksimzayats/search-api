@@ -45,11 +45,8 @@ class SearchController(Controller[APIRouter]):
         q: Annotated[SearchText, Query(description="Free-text search query.")],
         limit: Annotated[SearchLimit, Query(description="Maximum number of hits.")] = 10,
     ) -> list[SearchHitResponseSchema]:
-        """Search clients and documents, returning up to `limit` ranked hits.
-
-        Example:
-            `q="address proof", limit=10` -> calls `SearchUseCase.execute` and serializes
-            each `SearchHitDTO` as a `SearchHitResponseSchema`.
-        """
+        """Search clients and documents, returning up to `limit` ranked hits."""
+        # Example: `q="address proof", limit=10` -> calls `SearchUseCase.execute` and
+        # serializes each `SearchHitDTO` as a `SearchHitResponseSchema`.
         result = await self._search_use_case.execute(query=SearchQuery(text=q, limit=limit))
         return [SearchHitResponseSchema.from_dto(dto=hit) for hit in result.hits]

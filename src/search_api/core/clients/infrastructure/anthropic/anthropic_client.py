@@ -22,8 +22,9 @@ class AnthropicClientResource(Resource[AnthropicClient]):
     running without a key never opens an HTTP pool or raises here.
 
     Example:
-        First `await self._client()` with `ANTHROPIC_API_KEY=sk-ant-...` -> returns a shared
-        `AsyncAnthropic` client; `container.aclose()` closes its underlying `httpx` pool.
+        The first `await self._client()` in `AnthropicSummaryGateway`, with
+        `ANTHROPIC_API_KEY=sk-ant-...` set, creates the shared `AsyncAnthropic` client.
+        `container.aclose()` closes its underlying `httpx` pool.
     """
 
     _settings: Injected[AnthropicSettings]

@@ -117,7 +117,8 @@ class PostgresClientRepository(ClientRepository):
         email_score = type_coerce(func.word_similarity(text, ClientModel.email), Float).label(
             "email_score",
         )
-        # Coalesce NULL description to "" so GREATEST(...) does not drop rows or misbehave.
+        # A NULL description would give a NULL score. "" gives 0.0, so every row has three
+        # floats for `_client_match_from_row` to compare.
         description_score = type_coerce(
             func.word_similarity(text, func.coalesce(ClientModel.description, "")),
             Float,
@@ -166,7 +167,7 @@ class PostgresClientRepository(ClientRepository):
         return ClientMatchDTO(
             client=self._to_entity(model=model),
             matched_field=matched_field,
-            # Clamp float rounding drift (e.g. 1.0000001 from Postgres) into [0.0, 1.0].
+            # Keep the score inside the 0..1 range that `ClientMatchScore` promises.
             score=min(1.0, max(0.0, score)),
         )
 

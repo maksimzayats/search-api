@@ -42,12 +42,11 @@ DOCUMENT_EXAMPLE = {
 
 
 class SearchHitClientResponseSchema(Schema):
-    """The client of a search hit: the matched client, or the owner of a matched document.
+    """The client of a search hit: the matched client, or the owner of a matched document."""
 
-    Example:
-        `{"id": "8d0c1a52-...", "first_name": "John", "last_name": "Doe",
-        "email": "john.doe@neviswealth.com"}`.
-    """
+    # Example:
+    # {"id": "8d0c1a52-...", "first_name": "John", "last_name": "Doe",
+    #  "email": "john.doe@neviswealth.com"}
 
     id: ClientId
     first_name: FirstName
@@ -61,12 +60,11 @@ class SearchHitClientResponseSchema(Schema):
 
 
 class SearchHitDocumentResponseSchema(Schema):
-    """The matched document, with a snippet of its best-matching chunk.
+    """The matched document, with a snippet of its best-matching part."""
 
-    Example:
-        `{"id": "5b7e9c1d-...", "title": "Utility bill, March 2026", "created_at": "...",
-        "summary": "Usable as proof of address.", "snippet": "Electricity bill..."}`.
-    """
+    # Example:
+    # {"id": "5b7e9c1d-...", "title": "Utility bill, March 2026", "created_at": "...",
+    #  "summary": "Usable as proof of address.", "snippet": "Electricity bill..."}
 
     id: DocumentId
     title: DocumentTitle
@@ -87,14 +85,14 @@ class SearchHitDocumentResponseSchema(Schema):
 
 
 class SearchHitResponseSchema(Schema):
-    """One item of the `GET /search` JSON array: a client, or a document with its owner.
+    """One item of the `GET /search` response: a client, or a document with its owner."""
 
-    Example:
-        Client hit: `{"type": "client", "score": 1.0, "matched_by": ["trigram"],
-        "matched_field": "email", "client": {...}, "document": null}`.
-        Document hit: `{"type": "document", "score": 0.365, "matched_by": ["vector"],
-        "matched_field": null, "client": {...}, "document": {...}}`.
-    """
+    # Client hit:
+    # {"type": "client", "score": 1.0, "matched_by": ["trigram"],
+    #  "matched_field": "email", "client": {...}, "document": null}
+    # Document hit:
+    # {"type": "document", "score": 0.365, "matched_by": ["vector"],
+    #  "matched_field": null, "client": {...}, "document": {...}}
 
     type: SearchHitType
     score: SearchScore

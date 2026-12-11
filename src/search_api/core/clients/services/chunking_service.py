@@ -29,8 +29,11 @@ class TextPieceDTO(DTO):
     `starts_paragraph` preserves blank-line breaks when pieces are joined back into a chunk.
 
     Example:
-        Two-sentence paragraph -> `[TextPieceDTO(text="Sent 1.", starts_paragraph=True),
-        TextPieceDTO(text="Sent 2.", starts_paragraph=False)]`.
+        A paragraph of up to 1200 characters is one piece, whatever its sentences:
+        `[TextPieceDTO(text="Sent 1. Sent 2.", starts_paragraph=True)]`.
+        A longer paragraph gives one piece per sentence:
+        `[TextPieceDTO(text="Sent 1.", starts_paragraph=True),
+        TextPieceDTO(text="Sent 2.", starts_paragraph=False), ...]`.
     """
 
     text: str
@@ -46,8 +49,10 @@ class ChunkingService(Service):
 
     Example:
         Short bill `"Electricity bill for 12 Baker Street."` -> 1 chunk (unchanged).
-        2000-char contract with 2 paragraphs -> `[chunk_0 (<=1200 chars), chunk_1]` where
-        `chunk_1` starts by repeating the trailing sentence(s) of `chunk_0` up to 200 chars.
+        One 2000-char paragraph of short sentences -> `[chunk_0 (<=1200 chars), chunk_1]`
+        where `chunk_1` starts by repeating the last sentences of `chunk_0`, up to 200 chars.
+        Two 1000-char paragraphs -> one chunk each, with no overlap: the overlap repeats
+        whole pieces only, and a 1000-char paragraph is one piece.
     """
 
     def split(self, *, text: DocumentContent) -> list[ChunkContent]:
@@ -74,8 +79,8 @@ class ChunkingService(Service):
 
         Example:
             `"Line 1\n  line 2.\n\nPara 2."` ->
-            `[TextPieceDTO("Line 1 line 2.", starts_paragraph=True),
-            TextPieceDTO("Para 2.", starts_paragraph=True)]`.
+            `[TextPieceDTO(text="Line 1 line 2.", starts_paragraph=True),
+            TextPieceDTO(text="Para 2.", starts_paragraph=True)]`.
         """
         pieces: list[TextPieceDTO] = []
         for paragraph in PARAGRAPH_BORDER.split(text):

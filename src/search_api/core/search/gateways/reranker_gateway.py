@@ -10,9 +10,9 @@ from search_api.foundation.gateway import Gateway
 class RerankerGateway(Gateway):
     """Port to a reranker (cross-encoder) that scores passages against a query.
 
-    Never call it inside a transaction. Unlike bi-encoder embeddings, a cross-encoder reads
-    the query and each passage jointly, making it accurate enough to filter out weak or
-    nonsense matches with one score threshold (`min_rerank_score`).
+    Never call it inside a transaction. An embedding model reads the query and a passage
+    separately. A cross-encoder reads them together, so its score is accurate enough to drop
+    weak or nonsense matches with one threshold (`min_rerank_score`).
 
     Example:
         `rerank(query="address proof", passages=[utility_bill_passage, passport_passage])` ->

@@ -12,11 +12,10 @@ class TransactionFactory(Factory, ABC):
 
     `begin()` yields a `Transaction`. On normal exit it commits; on an error it rolls back
     and re-raises. Network calls (LLM, embeddings, reranker) stay outside the `async with`
-    block so they never hold a DB connection open.
+    block so they never hold a DB connection open. A use case writes:
 
-    Example:
-        `async with self._transaction_factory.begin() as tx:` ->
-        `await self._client_repository.add(client=client, transaction=tx)` commits on exit.
+        async with self._transaction_factory.begin() as transaction:
+            client = await self._client_repository.add(client=client, transaction=transaction)
     """
 
     __slots__ = ()
