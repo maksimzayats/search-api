@@ -1,9 +1,9 @@
 import pytest
 
 from tests._support.benchmark_labels import LabelReview
-from tests._support.benchmark_slice import SLICE_NAMES, BenchmarkSlice
+from tests._support.benchmark_slice import ALL_SLICE_NAMES, BenchmarkSlice
 
-SLICE_CASES = [pytest.param(name, id=name) for name in SLICE_NAMES]
+SLICE_CASES = [pytest.param(name, id=name) for name in ALL_SLICE_NAMES]
 
 
 @pytest.fixture
@@ -38,5 +38,4 @@ def test_final_labels_follow_the_label_review(
     problems = label_review.problems(benchmark_slice=benchmark_slice)
 
     assert label_review.slice == slice_name
-    assert label_review.generator == slice_name
     assert not problems

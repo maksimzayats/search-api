@@ -13,6 +13,9 @@ from tests._support.benchmark_slice import BENCHMARK_ROOT, BenchmarkQuery, Bench
 
 SUMMARIES_PATH = BENCHMARK_ROOT / "summaries.json"
 RESULTS_ROOT = BENCHMARK_ROOT / "results"
+# Runs of the code before the search fixes of 11 December 2026 (commit 99c29ec), kept so that
+# the report can show before and after. To freeze a new baseline, copy the result files here.
+BASELINE_ROOT = RESULTS_ROOT / "baseline"
 
 # A variant switches one part of the pipeline off, to measure what that part adds or costs.
 # - default: the system as shipped. Only this run is the benchmark result.
@@ -92,6 +95,10 @@ class SliceRun(BaseModel):
     @classmethod
     def load(cls, *, name: str, variant: BenchmarkVariant = DEFAULT_VARIANT) -> Self:
         return cls.model_validate_json(cls.path(name=name, variant=variant).read_bytes())
+
+    @classmethod
+    def load_baseline(cls, *, name: str) -> Self:
+        return cls.model_validate_json((BASELINE_ROOT / f"{name}.json").read_bytes())
 
     def save(self) -> None:
         path = self.path(name=self.slice, variant=self.variant)

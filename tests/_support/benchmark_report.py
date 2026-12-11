@@ -10,8 +10,15 @@ from tests._support.benchmark_metrics import (
     QueryOutcome,
     nearest_rank_percentile,
 )
-from tests._support.benchmark_run import DEFAULT_VARIANT, BenchmarkVariant, SliceRun
+from tests._support.benchmark_run import (
+    BASELINE_ROOT,
+    DEFAULT_VARIANT,
+    BenchmarkVariant,
+    SliceRun,
+)
 from tests._support.benchmark_slice import (
+    ALL_SLICE_NAMES,
+    HOLDOUT_SLICE_NAMES,
     LONG_DOCUMENT_CHARS,
     SLICE_NAMES,
     BenchmarkSlice,
@@ -20,12 +27,22 @@ from tests._support.benchmark_slice import (
 
 QUERY_TYPES: tuple[str, ...] = get_args(QueryType.__value__)
 VARIANTS: tuple[BenchmarkVariant, ...] = get_args(BenchmarkVariant.__value__)
+# The two sets of slices that the report keeps apart: rules were chosen on the first only.
+SLICE_SETS: dict[str, tuple[str, ...]] = {
+    "benchmark": SLICE_NAMES,
+    "holdout": HOLDOUT_SLICE_NAMES,
+}
 METRICS_HEADER = (
     "| Group | Queries | "
     + " | ".join(f"Recall@{cut}" for cut in RECALL_CUTS)
     + " | MRR@10 | nDCG@10 | Precision | Failed | p50 ms | p95 ms |\n"
     + "|---|---:|"
     + "---:|" * (len(RECALL_CUTS) + 6)
+)
+CHANGE_RECALL_CUTS = (1, 3, 10)
+CHANGE_HEADER = (
+    "| Type | Queries | Recall@1 | Recall@3 | Recall@10 | MRR@10 | Precision | Failed | p50 ms |\n"
+    "|---|---:|---:|---:|---:|---:|---:|---:|---:|"
 )
 FAILURE_HITS_SHOWN = 5
 
@@ -37,14 +54,15 @@ class BenchmarkReport:
     slices: dict[str, BenchmarkSlice]
     runs: dict[str, SliceRun]
     outcomes: dict[str, list[QueryOutcome]]
-    # All slices pooled, for every variant that has results for all slices (default included).
+    # The same queries on the code before the search fixes, for the slices that have such a run.
+    baseline: dict[str, list[QueryOutcome]]
+    # The benchmark slices pooled, for every variant that has results for all of them.
     variant_outcomes: dict[BenchmarkVariant, list[QueryOutcome]]
 
     @classmethod
     def load(cls) -> Self:
-        slices = {name: BenchmarkSlice.load(name=name) for name in SLICE_NAMES}
-        runs = {name: SliceRun.load(name=name) for name in SLICE_NAMES}
-        outcomes = {name: runs[name].outcomes(benchmark_slice=slices[name]) for name in SLICE_NAMES}
+        slices = {name: BenchmarkSlice.load(name=name) for name in ALL_SLICE_NAMES}
+        runs = {name: SliceRun.load(name=name) for name in ALL_SLICE_NAMES}
         variant_outcomes = {
             variant: [
                 outcome
@@ -56,7 +74,19 @@ class BenchmarkReport:
             for variant in VARIANTS
             if all(SliceRun.path(name=name, variant=variant).exists() for name in SLICE_NAMES)
         }
-        return cls(slices=slices, runs=runs, outcomes=outcomes, variant_outcomes=variant_outcomes)
+        return cls(
+            slices=slices,
+            runs=runs,
+            outcomes={
+                name: runs[name].outcomes(benchmark_slice=slices[name]) for name in ALL_SLICE_NAMES
+            },
+            baseline={
+                name: SliceRun.load_baseline(name=name).outcomes(benchmark_slice=slices[name])
+                for name in ALL_SLICE_NAMES
+                if (BASELINE_ROOT / f"{name}.json").exists()
+            },
+            variant_outcomes=variant_outcomes,
+        )
 
     def markdown(self) -> str:
         first_run = next(iter(self.runs.values()))
@@ -67,21 +97,19 @@ class BenchmarkReport:
                 "[EVALS.md](../../../../../EVALS.md) explains the method."
             ),
             f"Run on {first_run.ran_on}. Summaries by `{first_run.summary_model}`.",
+            (
+                "`benchmark` is the three slices that the search rules were chosen on. "
+                "`holdout` is the slices that were frozen before those rules existed."
+            ),
             "## Corpus",
             self._corpus_table(),
             "## Queries with an answer, per slice",
-            self._metrics_table(groups={name: self._positive(name=name) for name in SLICE_NAMES}),
-            "## Queries with an answer, per query type",
-            self._metrics_table(
-                groups={
-                    query_type: self._of_type(query_type=query_type)
-                    for query_type in QUERY_TYPES
-                    if query_type != "negative"
-                }
-            ),
+            self._metrics_table(groups=self._groups_per_slice(positive_only=True)),
+            *self._per_type_sections(),
             "## Negative queries (nothing in the slice answers them)",
             self._negative_table(),
-            "## Diagnostic variants, all slices pooled",
+            *self._change_sections(),
+            "## Diagnostic variants, benchmark slices pooled",
             self._variants_table(),
             "## Failed queries per slice and type (failed/all)",
             self._failure_matrix(),
@@ -90,14 +118,27 @@ class BenchmarkReport:
         ]
         return "\n\n".join(parts) + "\n"
 
-    def _all(self) -> list[QueryOutcome]:
-        return [outcome for name in SLICE_NAMES for outcome in self.outcomes[name]]
+    def _pooled(self, *, names: tuple[str, ...]) -> list[QueryOutcome]:
+        return [outcome for name in names for outcome in self.outcomes[name]]
 
-    def _positive(self, *, name: str) -> list[QueryOutcome]:
-        return [outcome for outcome in self.outcomes[name] if outcome.query.relevant]
+    def _pooled_baseline(self, *, names: tuple[str, ...]) -> list[QueryOutcome]:
+        return [outcome for name in names for outcome in self.baseline[name]]
 
-    def _of_type(self, *, query_type: str) -> list[QueryOutcome]:
-        return [outcome for outcome in self._all() if outcome.query.type == query_type]
+    def _groups_per_slice(self, *, positive_only: bool) -> dict[str, list[QueryOutcome]]:
+        """Return every slice, and after the slices of a set the set pooled."""
+        groups: dict[str, list[QueryOutcome]] = {}
+        for set_name, names in SLICE_SETS.items():
+            groups.update({name: self.outcomes[name] for name in names})
+            groups[f"**{set_name}**"] = self._pooled(names=names)
+        if not positive_only:
+            return groups
+        return {group: self._positive(outcomes=outcomes) for group, outcomes in groups.items()}
+
+    def _positive(self, *, outcomes: list[QueryOutcome]) -> list[QueryOutcome]:
+        return [outcome for outcome in outcomes if outcome.query.relevant]
+
+    def _of_type(self, *, outcomes: list[QueryOutcome], query_type: str) -> list[QueryOutcome]:
+        return [outcome for outcome in outcomes if outcome.query.type == query_type]
 
     def _corpus_table(self) -> str:
         lines = [
@@ -107,7 +148,7 @@ class BenchmarkReport:
             ),
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         ]
-        for name in SLICE_NAMES:
+        for name in ALL_SLICE_NAMES:
             documents = self.slices[name].documents.values()
             run = self.runs[name]
             lines.append(
@@ -119,11 +160,24 @@ class BenchmarkReport:
             )
         return "\n".join(lines)
 
+    def _per_type_sections(self) -> list[str]:
+        sections: list[str] = []
+        for set_name, names in SLICE_SETS.items():
+            pooled = self._positive(outcomes=self._pooled(names=names))
+            groups = {
+                query_type: self._of_type(outcomes=pooled, query_type=query_type)
+                for query_type in QUERY_TYPES
+            }
+            sections += [
+                f"## Queries with an answer, per query type: {set_name}",
+                self._metrics_table(groups={**groups, "**all**": pooled}),
+            ]
+        return sections
+
     def _metrics_table(self, *, groups: dict[str, list[QueryOutcome]]) -> str:
-        pooled = [outcome for outcomes in groups.values() for outcome in outcomes]
         rows = [
             MetricsRow.of_positive(group=group, outcomes=outcomes)
-            for group, outcomes in {**groups, "**all**": pooled}.items()
+            for group, outcomes in groups.items()
             if outcomes
         ]
         return "\n".join([METRICS_HEADER, *(self._metrics_line(row=row) for row in rows)])
@@ -141,21 +195,99 @@ class BenchmarkReport:
             "| Slice | Queries | Returned nothing | Returned something | Hits returned | p50 ms |",
             "|---|---:|---:|---:|---:|---:|",
         ]
-        for name in [*SLICE_NAMES, "**all**"]:
-            outcomes = [
-                outcome
-                for outcome in (self._all() if name == "**all**" else self.outcomes[name])
-                if not outcome.query.relevant
-            ]
+        for group, all_outcomes in self._groups_per_slice(positive_only=False).items():
+            outcomes = [outcome for outcome in all_outcomes if not outcome.query.relevant]
             clean = sum(not outcome.hits for outcome in outcomes)
             p50_ms = nearest_rank_percentile(
                 numbers=[outcome.latency_ms for outcome in outcomes], percent=50
             )
             lines.append(
-                f"| {name} | {len(outcomes)} | {clean} | {len(outcomes) - clean} | "
+                f"| {group} | {len(outcomes)} | {clean} | {len(outcomes) - clean} | "
                 f"{sum(len(outcome.hits) for outcome in outcomes)} | {p50_ms:.0f} |"
             )
         return "\n".join(lines)
+
+    def _change_sections(self) -> list[str]:
+        """Compare this run with the baseline run, for every set that has a full baseline."""
+        sections: list[str] = []
+        for set_name, names in SLICE_SETS.items():
+            if not all(name in self.baseline for name in names):
+                continue
+            before = self._pooled_baseline(names=names)
+            after = self._pooled(names=names)
+            sections += [
+                f"## Before and after the search fixes: {set_name}",
+                "Every cell is `before -> after`. Before: the code at commit 99c29ec.",
+                self._change_table(before=before, after=after),
+                self._changed_queries(before=before, after=after),
+            ]
+        return sections
+
+    def _change_table(self, *, before: list[QueryOutcome], after: list[QueryOutcome]) -> str:
+        lines = [CHANGE_HEADER]
+        lines += [
+            self._change_line(
+                group=query_type,
+                before=self._of_type(outcomes=before, query_type=query_type),
+                after=self._of_type(outcomes=after, query_type=query_type),
+            )
+            for query_type in QUERY_TYPES
+            if query_type != "negative"
+        ]
+        lines.append(
+            self._change_line(
+                group="**all with an answer**",
+                before=self._positive(outcomes=before),
+                after=self._positive(outcomes=after),
+            )
+        )
+        lines.append(
+            self._negative_change_line(
+                before=self._of_type(outcomes=before, query_type="negative"),
+                after=self._of_type(outcomes=after, query_type="negative"),
+            )
+        )
+        return "\n".join(lines)
+
+    def _change_line(
+        self, *, group: str, before: list[QueryOutcome], after: list[QueryOutcome]
+    ) -> str:
+        old = MetricsRow.of_positive(group=group, outcomes=before)
+        new = MetricsRow.of_positive(group=group, outcomes=after)
+        recall = " | ".join(
+            f"{old.recall[cut]:.2f} -> {new.recall[cut]:.2f}" for cut in CHANGE_RECALL_CUTS
+        )
+        return (
+            f"| {group} | {new.queries} | {recall} | {old.mrr:.2f} -> {new.mrr:.2f} | "
+            f"{old.precision or 0:.2f} -> {new.precision or 0:.2f} | "
+            f"{old.failures} -> {new.failures} | {old.p50_ms:.0f} -> {new.p50_ms:.0f} |"
+        )
+
+    def _negative_change_line(
+        self, *, before: list[QueryOutcome], after: list[QueryOutcome]
+    ) -> str:
+        """For queries without an answer, `Failed` counts the ones that returned something."""
+        old_p50 = statistics.median(outcome.latency_ms for outcome in before)
+        new_p50 = statistics.median(outcome.latency_ms for outcome in after)
+        return (
+            f"| negative | {len(after)} | - | - | - | - | - | "
+            f"{sum(bool(outcome.hits) for outcome in before)} -> "
+            f"{sum(bool(outcome.hits) for outcome in after)} | {old_p50:.0f} -> {new_p50:.0f} |"
+        )
+
+    def _changed_queries(self, *, before: list[QueryOutcome], after: list[QueryOutcome]) -> str:
+        """List the queries whose verdict changed between `ok` and failed."""
+        was_ok = {outcome.query.id: outcome.verdict() == "ok" for outcome in before}
+        fixed = [o for o in after if o.verdict() == "ok" and not was_ok[o.query.id]]
+        broken = [o for o in after if o.verdict() != "ok" and was_ok[o.query.id]]
+        return (
+            f"Fixed ({len(fixed)}): {self._query_names(outcomes=fixed)}\n\n"
+            f"Regressions ({len(broken)}): {self._query_names(outcomes=broken)}"
+        )
+
+    def _query_names(self, *, outcomes: list[QueryOutcome]) -> str:
+        names = [f"{outcome.query.id} `{outcome.query.q}`" for outcome in outcomes]
+        return ", ".join(names) or "none"
 
     def _variants_table(self) -> str:
         """Compare the shipped pipeline with runs that switch one part off."""
@@ -173,9 +305,7 @@ class BenchmarkReport:
             ),
         ]
         for variant, outcomes in self.variant_outcomes.items():
-            row = MetricsRow.of_positive(
-                group=variant, outcomes=[outcome for outcome in outcomes if outcome.query.relevant]
-            )
+            row = MetricsRow.of_positive(group=variant, outcomes=self._positive(outcomes=outcomes))
             negative = [outcome for outcome in outcomes if not outcome.query.relevant]
             clean = sum(not outcome.hits for outcome in negative)
             quality = self._metrics_line(row=row).rsplit(" | ", 2)[0]
@@ -183,22 +313,20 @@ class BenchmarkReport:
         return "\n".join(lines)
 
     def _failure_matrix(self) -> str:
-        lines = ["| Type | " + " | ".join(SLICE_NAMES) + " | all |", "|---|" + "---:|" * 4]
+        lines = [
+            "| Type | " + " | ".join(ALL_SLICE_NAMES) + " |",
+            "|---|" + "---:|" * len(ALL_SLICE_NAMES),
+        ]
         for query_type in QUERY_TYPES:
             cells = [
                 self._failed_share(
-                    outcomes=[o for o in self.outcomes[name] if o.query.type == query_type]
+                    outcomes=self._of_type(outcomes=self.outcomes[name], query_type=query_type)
                 )
-                for name in SLICE_NAMES
+                for name in ALL_SLICE_NAMES
             ]
-            total = self._failed_share(outcomes=self._of_type(query_type=query_type))
-            lines.append(f"| {query_type} | " + " | ".join(cells) + f" | {total} |")
-        total_cells = [self._failed_share(outcomes=self.outcomes[name]) for name in SLICE_NAMES]
-        lines.append(
-            "| **all** | "
-            + " | ".join(total_cells)
-            + f" | {self._failed_share(outcomes=self._all())} |"
-        )
+            lines.append(f"| {query_type} | " + " | ".join(cells) + " |")
+        totals = [self._failed_share(outcomes=self.outcomes[name]) for name in ALL_SLICE_NAMES]
+        lines.append("| **all** | " + " | ".join(totals) + " |")
         return "\n".join(lines)
 
     def _failed_share(self, *, outcomes: list[QueryOutcome]) -> str:
@@ -218,7 +346,7 @@ class BenchmarkReport:
         ]
         lines += [
             self._failure_line(outcome=outcome)
-            for outcome in self._all()
+            for outcome in self._pooled(names=ALL_SLICE_NAMES)
             if outcome.verdict() != "ok"
         ]
         return "\n".join(lines)

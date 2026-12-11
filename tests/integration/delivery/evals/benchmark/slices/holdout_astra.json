@@ -1,0 +1,746 @@
+{
+  "slice": "holdout_astra",
+  "clients": {
+    "c-ruta-svelme": {
+      "first_name": "Rūta",
+      "last_name": "Svelme",
+      "email": "ruta@marginlantern.ie",
+      "description": "Writes live captions for the theatre. Married to Oskars and wants separate mandates on their accounts.",
+      "social_links": [
+        "https://marginlantern.ie/company/ruta"
+      ]
+    },
+    "c-oskars-svelme": {
+      "first_name": "Oskars",
+      "last_name": "Svelme",
+      "email": "os.svelme@foldedpost.ie",
+      "description": "Rūta's husband. Kept the restoration business when his two partners retired."
+    },
+    "c-ioana-nemes-varga": {
+      "first_name": "Ioana",
+      "last_name": "Nemeș-Varga",
+      "email": "ioana@stavefen.ie",
+      "description": "Moved from Brașov to work for an instrument maker. Review the cash buffer after her first season."
+    },
+    "c-iona-cairnwell": {
+      "first_name": "Iona",
+      "last_name": "Cairnwell",
+      "email": "iona.c@pleatmail.uk"
+    },
+    "c-nelia-de-vale-frio": {
+      "first_name": "Nélia",
+      "last_name": "de Vale Frio",
+      "email": "nelia@linhaopal.pt",
+      "description": "Lives between Funchal and Cork. Wants to keep the Portuguese and Irish accounts in their original currencies."
+    },
+    "c-thijs-rietkade": {
+      "first_name": "Thijs",
+      "last_name": "Rietkade",
+      "email": "thijs@drieklei.nl",
+      "description": "Runs a small ceramics workshop. Prefers a call before the first firing of the day.",
+      "social_links": [
+        "https://drieklei.nl/atelier"
+      ]
+    },
+    "c-abel-korisvari": {
+      "first_name": "Ábel",
+      "last_name": "Kőrisvári",
+      "email": "abel@borokapost.hu"
+    },
+    "c-solveig-myrholt": {
+      "first_name": "Solveig",
+      "last_name": "Myrholt",
+      "email": "solveig@foldvikpost.no",
+      "description": "Works offshore in short rotations. Her sister handles the school run while she is away."
+    },
+    "c-salome-brevalin": {
+      "first_name": "Salomé",
+      "last_name": "Brévalin",
+      "email": "salome@pliposte.fr",
+      "description": "Moved her workshop to a former tram depot. Keeps business receipts in a separate account."
+    },
+    "c-levent-akcadere": {
+      "first_name": "Levent",
+      "last_name": "Akçadere",
+      "email": "levent@limanfolio.eu",
+      "description": "Retired marine draughtsman. Wants most of his income in euros."
+    }
+  },
+  "documents": {
+    "d-svelme-banking-authority": {
+      "owner": "c-ruta-svelme",
+      "language": "en",
+      "title": "Banking authority – executed counterpart",
+      "content": "FENLIGHT QUAY NOTARIAL OFFICE\nDeed 18/26 · engrossment B · pages 1–4\nExecuted at Unit 7, Little Bobbin Court, Kilrindle, on 16 September 2026.\n\nI, Rūta Svelme, of 24 Shuttle Steps, Kilrindle, appoint my sister, Maija Pelcene of 18 Copper Garth, Kilrindle, as my attorney on the following terms. I make this appointment in my own name. My interest in the business trading as Margin Lantern is outside this instrument.\n\n1. Accounts. The mandate extends to my current and notice accounts at Nine Arches Mutual described in Schedule A. The attorney may obtain account balances and copies of entries and may question an entry on my behalf. Statements will continue to issue to me in the usual way. The attorney will receive a duplicate only if she asks the branch for one.\n\n2. Outgoings. My attorney may pay demands for rates, services, repairs and personal expenditure from the current account. A transfer from the notice account must first be lodged to the current account and identified in the ledger as a transfer between my own accounts. My attorney must present the original mandate at the branch before the first withdrawal. The clerk may retain a certified counterpart.\n\n3. Records. Keep the receipt or the invoice for every outgoing. Where a tradesperson supplies neither, write the date of the visit, the work done and the sum received in the blue cash book. Sign each page at the foot, even if the last line is blank. I have lodged the current book with the branch cashier in a sealed envelope marked RS/18. The book is to come back to me when this authority ends.\n\n4. No borrowing. The attorney has no authority to open a credit facility, offer an indemnity, charge my home or sign a guarantee. A debit that exceeds the cleared balance must be referred to me. A branch charge already due may be settled from the notice account through the transfer procedure above.\n\n5. Personal payments. My sister may give up to EUR 120 in total each calendar year to our goddaughter for her birthday. She may make no other gift from either account, including to herself. An unused allowance lapses at the end of December. It cannot be carried forward or divided between other recipients.\n\n6. Term. The appointment takes effect on receipt by the branch of the completed signature card. I may withdraw it by signed notice delivered to the branch or to my attorney. Return unused cheques to the cashier and attach the receipt for their return to the last ledger page.\n\nSchedule A, copied from the passbooks in my presence:\nCurrent account, Kilrindle office, NA-24-718-R\nFourteen-day notice account, same office, NA-24-907-N\nSchedule closed after the second entry. No manuscript additions.\n\nSigned Rūta Svelme                      Initials to schedules RS\nAccepted Maija Pelcene                  Witness Torin Baleg\nCertified copy no. 2 · embossed seal crosses folios 3 and 4."
+    },
+    "d-svelme-passport": {
+      "owner": "c-ruta-svelme",
+      "language": "en",
+      "title": "IMG_4827.pdf",
+      "content": "ÉIRE / IRELAND     PAS / PASSPORT\nType P     Issuing state IRL     Book no. PA7641823\nSurname: SVELME\nGiven names: RŪTA\nNationality: Irish     Place of birth: Liepāja\nDate of birth: 18 FEB 1982       Sex: F\nDate of issue: 07 APR 2023       Date of expiry: 06 APR 2033\nAuthority: Passport Office. Holder's signature: R Svelme.\nPage 3 / Observations: the holder's name contains a macron over the letter U.\nP<IRLSVELME<<RUTA<<<<<<<<<<<<<<<<<<<<<<<<<<<"
+    },
+    "d-svelme-meter-account": {
+      "owner": "c-ruta-svelme",
+      "language": "en",
+      "title": "September home electricity",
+      "content": "WICKLEAF ELECTRIC | Account WE-7184\nBilled to Rūta Svelme, 24 Shuttle Steps, Kilrindle\nSupply point: upper flat, same address. Bill issued 5 October 2026.\nNight meter 4412 to 4490   78 kWh at EUR 0.18     14.04\nDay meter  8100 to 8294   194 kWh at EUR 0.31     60.14\nStanding charge inclusive of tax                  11.70\nAmount for collection on 19 October               85.88\nBoth closing readings were submitted by the householder on 30 September. Your previous balance was cleared in full.\n\nReading history, lower dial / upper dial\n31 July          4,339     7,926     read by field officer\n31 August        4,412     8,100     read by householder\n30 September     4,490     8,294     read by householder\nA stripe across the upper window can hide the final digit. The clerk confirmed the September entry against the photograph sent on 2 October.\nPayment stub detached. Office use: combined invoice requested for this supply from November."
+    },
+    "d-svelme-benefit-estimate": {
+      "owner": "c-oskars-svelme",
+      "language": "en",
+      "title": "Your annual benefit statement 2026",
+      "content": "SHUTTLE YARD RETIREMENT SCHEME\nMember services | scheme SY/37 | statement date 31 August 2026\nPrivate to Oskars Svelme. Member 37-118. Deferred section.\n\nYour employment in the yard ended on 28 February 2017. You have an entitlement under the final earnings section for service before that date. Your former employer does not pay further contributions for you. We keep your deferred pension in the scheme until it comes into payment or a transfer is completed.\n\nService record, as agreed on leaving\nDate admitted to section B                   1 March 1999\nLast day of pensionable service              28 February 2017\nComplete years and additional months         18 years 0 months\nFinal pensionable pay at date of leaving     EUR 38,640\nPart-time adjustment                         none\nPension recorded at leaving                  EUR 8,694 a year\n\nThe increase posted to your record on 1 March is already included in the figure below. We calculate increases for a whole period and round the end result to the nearest cent. Figures in the annual circular are examples for members with other dates of service. Please use the amount beside your own member number in any correspondence with the office.\n\nAmount at this statement date                EUR 10,326 a year\nNormal pension date used in this statement   1 September 2032\nPayment interval                             monthly in arrears\n\nWhen payment starts we will ask for instructions for a euro account held in your name, or in your name jointly with another person. The first instalment includes any odd days between commencement and the regular payment date. Subsequent advice slips are issued only when the amount changes. Any deductions from payment appear on that slip.\n\nMember enquiry received 18 August. You asked us for a quotation on the basis of leaving the benefit here and drawing it on 1 September 2030. On the rates agreed by the trustees at their July meeting, bringing the start forward those two years cuts the annual amount by 11 per cent. Applied to the figure above that leaves EUR 9,190.14 a year before any further increases. The reduction stays in place after your normal pension date. The trustees will use the rates in force when you make the election.\n\nTo request a firm quotation write to the administrator with the month and year you wish payments to begin. A request for figures does not start payment. A signed election and the administrator's acceptance must be on file before a benefit is released. Quote the member number printed at the head of this page if your form crosses with a later statement.\n\nPrepared by Eda Ferrow, member services, Alder Bobbin House, Kilrindle.\nControl total for despatch SY37/0826 · enclosures: change of particulars slip and prepaid envelope."
+    },
+    "d-svelme-auction-account": {
+      "owner": "c-oskars-svelme",
+      "language": "en",
+      "title": "Vendor account 501 · autumn sale",
+      "content": "MARL FINCH AUCTIONS  /  vendor Oskars Svelme  /  sale 11 Sep 2026\nLot 501: pair of cork bird decoys, teal, lead keels. Sold  EUR 740.00\nLot 502: brass tally hook with yard mark. Passed, no bid.\nVendor fee on sold lot 88.80       Net to vendor EUR 651.20\nFunds released on 24 Sep to the account on the signed entry slip. The cork birds left with the room carrier on sale day. The hook remains on shelf G4 pending return. Clerk: M. Fenne.\n\nAuctioneer's pencil notes, retained with white copy:\n501 — Old ink initials on underside of both keels. No stand. Front bird repainted at neck. Photograph B on printed list shows back of same pair, no extra bird.\n502 — Hook length on label corrected from 8 in. to 6 in. before viewing. Vendor asked to leave reserve in place. Return wrapping paper with hook."
+    },
+    "d-svelme-advice-fees": {
+      "owner": "c-oskars-svelme",
+      "language": "en",
+      "title": "Advice fee letter",
+      "content": "NARROW SPINDLE ADVISORY     Agreement NS-481\nDear Oskars Svelme,\nFrom 1 January our fee for the annual review and one interim appointment will be EUR 960, collected in four instalments of EUR 240. A valuation requested between these dates carries no separate charge. Work for the restoration business requires a new engagement letter.\nPlease keep the white copy. Blue copy signed O Svelme, received 12 December at the Kilrindle office. No initial fee due."
+    },
+    "d-nemes-varga-work-agreement": {
+      "owner": "c-ioana-nemes-varga",
+      "language": "en",
+      "title": "Stavefen | terms of engagement",
+      "content": "STAVEFEN INSTRUMENT WORKS\nArticles agreed between Stavefen Instrument Works of 9 Teasel Jetty, Kilrindle and Ioana Nemeș-Varga, hereafter the employee. Counterpart signed 3 July 2026. Job number SF-82.\n\n1 / Appointment. The employee joins the stringing room as a regulation technician on 14 July. The post reports to the bench foreman. The foreman assigns each instrument a numbered tray before any part is removed. Mark loose parts with the tray number. Complete the bench card in pencil and sign the finished instrument out to the voicing room.\n\n2 / Place. The normal place of work is the Teasel Jetty shop. Visits to a customer's hall within the county count as work from the time of departure from the shop until return. Mileage on a private vehicle requires the foreman's agreement in advance. The works van is available on request. Its keys are kept in the green cabinet by the tuning door.\n\n3 / Hours. The standard week is 36 hours, Monday to Thursday, with a meal break of half an hour each day. The bench foreman posts the rota a fortnight ahead. A change after posting requires agreement with the employee. Work at a concert on a Friday is recorded on the next time sheet even if the fee from the hall has not arrived.\n\n4 / Remuneration. Gross monthly salary EUR 3,240 payable on the last banking day. Time beyond the standard week earns time off at the same rate by agreement. The employer supplies bench tools, ear defenders, a tuning lever and two sets of work clothes. Return the tools issued against the tool register when employment ends.\n\n5 / Materials. Keep all customer measurements with the tray until the repaired action leaves the works. A customer who asks for a photograph must first obtain the agreement of the foreman. Photographs taken while adjusting the action form part of the repair record and the works retains a copy under the job number.\n\n6 / Release. On six Thursday afternoons per season the employee may leave the bench to practise with the quay ensemble. Normal salary continues for those hours. Enter a P against the hours in the attendance book. Give the foreman the dates before the rota closes. An unused afternoon does not carry into the next season.\n\n7 / Notice. Either party may give six weeks' written notice after the first three months. The employee will hand outstanding bench cards to the foreman, mark the stage reached on each action and list any parts still with a supplier. The office will acknowledge return of tools and keys on the employee's copy of the register.\n\nSigned for the works: Merel Bantray, director\nEmployee: Ioana Nemeș-Varga\nTwo counterparts initialled on every leaf. The correction of 'Tuesday' to 'Thursday' in clause six bears both sets of initials. Office stamp SF 03 JUL."
+    },
+    "d-nemes-varga-pay-slip": {
+      "owner": "c-ioana-nemes-varga",
+      "language": "en",
+      "title": "Jul_SF82_employee_copy",
+      "content": "STAVEFEN INSTRUMENT WORKS   Pay slip   July 2026\nEmployee SF-82     Ioana Nemeș-Varga      Room: stringing\nPeriod 14–31 July     Pay date 31 July     Currency EUR\nPart month salary         1,885.00\nTax withheld                288.10\nEmployee contributions       96.30\nNet credit                1,500.60\nTransferred to account ending 8821. Year-to-date figures agree with this slip. Tool allowance nil. Next payroll closes on 24 August."
+    },
+    "d-nemes-varga-dividend": {
+      "owner": "c-ioana-nemes-varga",
+      "language": "ro",
+      "title": "Hotărârea asociaților — extras",
+      "content": "ATELIERUL NOD DE ARC SRL • Brașov • extras din registrul de plăți\nBeneficiar: Ioana Nemeș-Varga. Hotărârea nr. 18 din 12 iunie 2026.\nDin profitul reportat se repartizează dividende în sumă brută de 6.400 lei pentru cele 32 de părți sociale ale beneficiarei. Impozitul reținut la sursă figurează pe fila anexă. Plata diferenței se face prin virament la 25 iunie. Semnături: casier Lida Mălinu, administrator S. Noroian. Exemplar pentru asociat.\n\nAnexă la fila 18 / Sume în lei\nDividende brute aprobate                      6.400\nImpozit reținut                               1.024\nDe virat în contul comunicat                  5.376\nSold după efectuarea plății                       0\nOrdinul 147 a fost înregistrat la bancă în dimineața zilei de 25 iunie. Mențiune pe exemplarul de la casierie: semnătura nu se mai cere la ghișeu, suma fiind virată integral."
+    },
+    "d-cairnwell-passport": {
+      "owner": "c-iona-cairnwell",
+      "language": "en",
+      "title": "Scan 14a",
+      "content": "IRELAND / ÉIRE     PASSPORT / PAS       Page 2\nP  IRL   PC2037418\nSurname CAIRNWELL          Given names IONA\nNationality IRISH          Place of birth DUNDEE\nBorn 24 JUN 1979           Sex F\nIssued 18 NOV 2021         Expires 17 NOV 2031\nHolder's signature: I. Cairnwell. Authority: Passport Office.\nObservations page: no endorsements. Code printed at foot of biodata page:\nP<IRLCAIRNWELL<<IONA<<<<<<<<<<<<<<<<<<<<<<<<"
+    },
+    "d-cairnwell-electric-account": {
+      "owner": "c-iona-cairnwell",
+      "language": "en",
+      "title": "Mains electricity – final bill",
+      "content": "BRACKEN WHEEL ENERGY\nFinal account BW-189 · 8 November 2026\nIona Cairnwell, 8 Hornbeam Fold, East Kettleshyre\nElectricity supplied to the rear cottage, 1 Oct to 31 Oct.\nMeter EW71491: actual 06314 less 06104 = 210 kWh. Energy £52.50, daily charges £14.88, VAT £3.37. Total £70.75. Credit brought forward £72.00. Refund to follow £1.25. We removed your direct debit instruction after taking the closing reading."
+    },
+    "d-cairnwell-pledge-ticket": {
+      "owner": "c-iona-cairnwell",
+      "language": "en",
+      "title": "Pink counterfoil 82",
+      "content": "WREN PIN PAWNBROKERS | pledge ticket WP-82 | 4 November 2026\nPledger Iona Cairnwell. Advance £1,150. Article deposited: one small-bodied viola, label “L. Fenwyth 1931”, with chipped ebony chin rest and green-lined hard case. Bow not deposited. The article remains in our strongroom until redemption. First monthly charge £19.50. Present the signed ticket to redeem by 4 May. Clerk's mark JN. Duplicate issued to pledger at 11.40."
+    },
+    "d-vale-frio-electricidade": {
+      "owner": "c-nelia-de-vale-frio",
+      "language": "pt",
+      "title": "Digitalização (4)",
+      "content": "LUZ DA VEREDA — Fatura n.º LV/6118\nTitular: Nélia de Vale Frio. Local de consumo: Travessa da Eira Violeta 23, Funchal.\nPeríodo de 1 a 30 de setembro de 2026. Energia elétrica, leitura real: 12938 − 12754 = 184 kWh. Energia: 36,80 €. Potência contratada: 8,40 €. Taxas e impostos: 9,23 €. Total a debitar: 54,43 € em 18 de outubro. Sem saldo anterior. Para comunicar a próxima leitura, indique o número de contador VE-83024."
+    },
+    "d-vale-frio-partilha": {
+      "owner": "c-nelia-de-vale-frio",
+      "language": "pt",
+      "title": "Partilha amigável · verba 3",
+      "content": "CARTÓRIO DA LOMBA DE LINHO | Livro 24, fl. 37\nPartilha por óbito de Elvira de Vale Frio. Os dois filhos, Nélia de Vale Frio e Silvano de Vale Frio, deram o seu acordo perante a escrivã. A casa de férias, sita no Beco das Talas 18, artigo 714, fica por inteiro para Nélia. Silvano recebe as verbas um e dois, já descritas na folha anterior. Não há tornas a pagar. Lido o auto em voz alta, assinaram ambos. Cópia conferida em 8 de julho de 2026."
+    },
+    "d-vale-frio-mortgage-offer": {
+      "owner": "c-nelia-de-vale-frio",
+      "language": "en",
+      "title": "Mortgage offer | Tern Pleat Mutual",
+      "content": "TERN PLEAT MUTUAL    Offer TP-50/26\nApplicant Nélia de Vale Frio. Security: Flat 4, 6 Mourning Thread Row, Cork. Advance EUR 148,000 for 17 years, repayment by monthly instalments. Fixed interest 3.65% for the first 36 months. Drawdown requires the solicitor's signed report on title. The valuation charge has been paid. Offer valid to 30 November 2026. Case officer: Nola Firane. Borrower's acceptance box on the office copy is blank.\n\nOffer conditions, carried from page two\n1. The borrower will provide EUR 42,000 plus the purchase expenses from cleared funds before completion. Money from an unsecured facility will not count towards this amount.\n2. The solicitor will confirm that the lease of the flat has at least 85 years to run on completion. Send the original certificate of title under the reference above within ten working days of registration.\n3. Set the first collection for the fifth day of the month after release of funds. Interest for the remaining days of the month of release is shown separately on the first advice.\n\nRelease instruction: send one payment to the client account of the purchaser’s solicitor. Solicitor name and client account details to be confirmed on the signed request. Internal copy marked “hold for acceptance”, 26 August, NF."
+    },
+    "d-rietkade-review-minute": {
+      "owner": "c-thijs-rietkade",
+      "language": "en",
+      "title": "FW: copy with your correction",
+      "content": "From: Cary Wenner, Narrow Spindle Advisory\nTo: Thijs Rietkade\nFollow-up to our call of 22 October 2026 | Minute 83/C\nThijs, I have put the correction from your voice message into the last section. Please keep this copy with the figures we looked at on screen. CW\n\nAttendance: TR and CW by telephone. The shop was closing early for a delivery so we took the workshop figures first and came back to the household after lunch. The screen share cut out before the second call. Amounts in the household section below were read back to TR individually.\n\nWorkshop / TR keeps the business float in a separate account. We used the balance after the October rent went through. The glaze supplier sent its invoice in duplicate but collected only once. The figure on the older sheet included both copies. Cross out the pencilled deduction of 418 on the copy with the blue dot. The corrected balance agrees with the cashbook through Friday. TR has the cashbook and will carry the balance forward himself.\n\nThe kiln hire continues as a shop expense. TR prefers to leave the debit on the workshop account although an instalment occasionally falls on a weekend. CW used the dates on the bank entries to compare spending over two months. TR will keep the supplier's dates in the workshop ledger so the annual totals can differ slightly at the year end.\n\nHousehold / The standing transfer covers normal groceries and travel. Insurance for the delivery bicycle is a shop cost and came off this list during the call. The renewed amount does not enter the calculation on this sheet. TR asked for the monthly household transfer to stay at its current amount through the winter, with one review after the spring orders have been invoiced. No changes were sent to the bank during either call.\n\nPersonal reserve / Correction to first draft: the children are twins. They will start their courses the same September. The EUR 18,600 in the violet passbook is for both of their first-year rooms and deposits. Keep all of it on instant access until two places are confirmed. We had previously shown only one room deposit and a year between payments. TR crossed both figures off his copy while we spoke. Furniture and travel are outside this reserve and he will price those separately.\n\nActions / TR to bring the violet passbook and the revised order ledger in February. CW to use the figure above as a single outgoing in that review, then enter the two actual debits when TR knows them. We did not place any investment instructions. The fee for today's meeting is included in the autumn retainer.\n\nDictated after the second call; correction agreed orally at 14.35. File copy printed double-sided. Cary."
+    },
+    "d-rietkade-ovenhuur": {
+      "owner": "c-thijs-rietkade",
+      "language": "nl",
+      "title": "Huurovereenkomst keramiekoven",
+      "content": "DRIE LUSSEN VERHUUR | contract DL-24\nHuurder: Thijs Rietkade. Object: keramiekoven type Veder 80, serienummer K-418, met twee ovenplaten. De huur loopt van 1 februari 2026 tot en met 31 januari 2028. Na afloop haalt verhuurder de oven op afspraak op bij het atelier aan de Rietspoelsteeg 8. Maandbedrag € 126 exclusief btw. De huurder tekent voor ontvangst van beide platen en de losse sleutel. Handtekeningen op het gele exemplaar."
+    },
+    "d-rietkade-keuring": {
+      "owner": "c-thijs-rietkade",
+      "language": "nl",
+      "title": "Foto 0823",
+      "content": "KEURBLAD — werkplaats Drieklei, Rietspoelsteeg 8\nOpdrachtgever Thijs Rietkade. Toestel: elektrische keramiekoven Veder 80, K-418. Keuring uitgevoerd op 13 november 2026 door Jente Vlasbrug van Slingerkeur. Aardleiding en uitschakeling bij geopende deur in orde. Stekker vervangen wegens scheurtje in de huls. Na herhaalde meting vrijgegeven voor gebruik. Volgende controle vóór 13 november 2027. Paraaf keurmeester: JV.\nMeetstaat K-418\nContinuïteit beschermingsleiding, gemeten aan frame: 0,14 Ω. Scharnier van het deksel: geen speling bij koude oven. De beveiliging schakelde bij de eerste proef af. Na montage van de nieuwe stekker nogmaals beproefd in aanwezigheid van de huurder. Zwarte kabelbinder aan de achterzijde verwijderd; kabel ligt nu vrij van de warme wand. Afschrift bij het logboek in de kast naast de spoelbak."
+    },
+    "d-korisvari-custody-quarter": {
+      "owner": "c-abel-korisvari",
+      "language": "en",
+      "title": "Custody account | quarter ended September",
+      "content": "BOBBIN STRAIT CUSTODY\nInternational desk / account BS-20-441 / quarterly valuation in EUR\nBeneficial holder: Ábel Kőrisvári                       Statement 3 of 4\nBusiness at close on 30 September 2026\n\nPortfolio totals\nSecurities held at quoted closing prices                         71,460.00\nUninvested funds                                                  2,188.40\nTotal including cash                                             73,648.40\nFigures carry no allowance for dealing expenses on disposal. A price followed by a dagger is the most recent price supplied by the listing venue before the statement date. We have kept the same price basis for the opening and closing positions.\n\nStock record                   units       price           market amount\nMallow Bridge Stores            800        42.30             33,840.00\nAlder Quay Cable                600        35.20             21,120.00\nCopper Weft Milling             500        33.00             16,500.00\nThe unit figures refer to whole ordinary shares. None of these lines is held on margin. For holdings carried at an overseas office the local agent keeps the legal register and we maintain the link to your account.\n\nCash ledger\n01 July        balance brought forward                          2,338.40\n31 August      custody service charge                            -150.00\n30 September   balance carried forward                          2,188.40\nNo purchases or sales settled during the statement period. No distributions fell due. Pending instructions entered after noon on the final day are carried on the next activity sheet. See the continuation note below before entering an instruction for delivery out.\n\nBooked and available units\nMallow Bridge Stores           800 booked        800 available\nCopper Weft Milling            500 booked        500 available\nAlder Quay Cable               600 booked          0 available\n\nAgent's continuation note, received 28 September: the registrar is exchanging the original numbered certificates for a single electronic entry. The local office sent the certificates for all 600 Alder Quay units under courier receipt AQ-45. Deliveries and sales of that line are suspended until the registrar posts the replacement entry. The holding still belongs to this account. The registrar gave no completion date. There is no charge to the holder for the exchange.\n\nCorrespondence on positions goes to the international desk quoting both the account number and the line concerned. If you ask for a historical price please give a dealing date. We keep daily closes separately from the month-end prices used on these sheets. Amendments received after printing appear as a dated note in the next statement.\n\nPrepared by Della Whint, operations; second check initialled BG. Page 2/2. Paper copy selected."
+    },
+    "d-korisvari-berjegyzek": {
+      "owner": "c-abel-korisvari",
+      "language": "hu",
+      "title": "Októberi bérjegyzék",
+      "content": "SZIROMÍV MŰHELY KFT.   Bérjegyzék   2026. október\nMunkavállaló: Kőrisvári Ábel, törzsszám 024. Munkakör: műszaki rajzoló.\nAlapbér: 620 000 Ft. Rendkívüli munkavégzés pótléka: 32 000 Ft. Bruttó járandóság: 652 000 Ft. Levonások összesen: 218 420 Ft. Utalandó nettó összeg: 433 580 Ft. Utalás napja: november 5. Készpénzes kifizetés nem történt. A bérszámfejtő kézjegye az eredeti példányon szerepel."
+    },
+    "d-korisvari-osztalek": {
+      "owner": "c-abel-korisvari",
+      "language": "hu",
+      "title": "Kivonat (2)",
+      "content": "BÁRSONYRÉV FÉMMŰ KFT. | Taggyűlési határozat, 2026/7.\nA taggyűlés a jóváhagyott beszámoló alapján osztalék kifizetéséről döntött. Kőrisvári Ábel tagot üzletrésze után bruttó 480 000 Ft illeti meg. A társaság a levonások utáni összeget augusztus 14-én utalja a bejelentett bankszámlára. Az átvételi elismervény száma BR-37. Kelt július 20-án. A kivonat hiteléül: Hanga Pelyhes, jegyzőkönyvvezető."
+    },
+    "d-myrholt-pensjonsoversikt": {
+      "owner": "c-solveig-myrholt",
+      "language": "no",
+      "title": "Pensjonsoversikt per 31.12",
+      "content": "MELVIK SPARELAG | Årlig pensjonsoversikt\nMedlem: Solveig Myrholt, avtalenummer MS-8307. Pensjonskapital 1. januar: 418 200 kr. Innskudd fra arbeidsgiver: 28 800 kr. Avkastning etter kostnader: 13 450 kr. Saldo per 31. desember 2025: 460 450 kr. Midlene står i fondet Melvik Balanse. Årets forvaltningskostnad er trukket før beregning av avkastning. Oversikten ble sendt til medlemmets digitale postkasse 22. januar 2026."
+    },
+    "d-myrholt-incapacity-schedule": {
+      "owner": "c-solveig-myrholt",
+      "language": "en",
+      "title": "Monthly benefit schedule · rider 4",
+      "content": "WINDLE RIBBON ASSURANCE   Certificate WR-455\nInsured: Solveig Myrholt. If certified unfit for her own occupation through sickness or accident, the insured receives EUR 2,100 a month after the first sixty days. Maximum payment period twenty-four months per claim. Endorsement 4: disorder of the right shoulder and treatment arising from it are excluded. All other terms dated 2 May 2025 stand. Accepted by the insured 17 May. Renewal due 1 June.\nClaim instructions, member copy\nThe attending practitioner must state the first date of continuous absence and the date of the next appointment. For each later month send the signed continuation slip by the fifteenth. A return to the same occupation for fewer than ten consecutive working days does not start a new waiting period. The desk will acknowledge receipt to the insured at her current contact address.\nHandwritten on reverse: original with me offshore; copy filed at home, SM."
+    },
+    "d-myrholt-standing-order": {
+      "owner": "c-solveig-myrholt",
+      "language": "en",
+      "title": "Transfer instruction – term fares",
+      "content": "REED BIGHT BANK   Standing order advice RBB-204\nSolveig Myrholt, debit account ending 3841. Transfer EUR 65 on the third working day of each month to the school transport office, reference pupil pass 441. Start 3 August 2026. Omit July each year. Review after twelve payments. No transfer fee. Received at the Heddle Quay counter at 09:16 and entered by N. Semble. Customer copy, no signature required."
+    },
+    "d-brevalin-consignment": {
+      "owner": "c-salome-brevalin",
+      "language": "en",
+      "title": "Counterpart B — signed inventory attached",
+      "content": "HOLLOW TEASEL ROOMS | goods received on consignment\nAgreement HT-23, made 8 October 2026 between Salomé Brévalin (the owner) and Hollow Teasel Rooms (the rooms). The duplicate retained by the owner carries the same red inventory stamp as the copy held at the desk.\n\nGoods received: seven hand-cut marsh bird decoys in a pine travelling rack. Five have glass eyes, two have painted eyes. The owner counted the birds with the porter on arrival. The rack has a split in its left runner, marked in white pencil. One cloth sleeve per bird was present. An eighth sleeve came loose in the box and was returned at once.\n\n1. Entry. The rooms will offer the birds together with their rack as one lot in the November sporting sale. They may change the running order on the day. The reserve agreed with the owner is GBP 3,800 for the whole lot. No individual bird is to be sold separately. If the lot is withdrawn before printing, the rooms will charge only the carrier's account if already incurred.\n\n2. Display. Keep the rack on a low stand and secure the front pin after viewing. Prospective purchasers may handle a bird at the desk with a porter present. Photographs taken by the rooms may appear in the printed list and the sale archive. The owner supplied no maker attribution and the catalogue must leave the maker line blank. The painted dates are to be transcribed as seen.\n\n3. Account. The rooms deduct commission of twelve per cent from the hammer price. There is a fixed photography charge of GBP 46 including the rack and detail views. Remit the balance to the owner within fourteen banking days of cleared payment. If funds have not cleared in that period, notify the owner and retain the goods in the locked store. Do not release part of the lot against a payment on account.\n\n4. Handover. A purchaser collecting in person must bring a second porter. Two people must carry the loaded rack from the store to the van, one at each end. The storekeeper will open the loading door and witness the handover but does not count towards the pair. Record both carriers' names on the collection docket. The rooms will refuse collection by one person even if the purchaser signs a waiver.\n\n5. Unsold goods. If bidding stops below reserve the owner may take the rack away after the last sale session or leave it for ten days without storage charge. After ten days a charge of GBP 4 a day applies unless a new entry has been agreed in writing. The rooms will obtain instructions before moving the lot to another building.\n\nSignature of owner: Salomé Brévalin. For the rooms: Iven Mardle. Split to runner acknowledged SB / IM. Inventory stamp in red, lower right corner. One copy to owner by ordinary post."
+    },
+    "d-brevalin-carte-identite": {
+      "owner": "c-salome-brevalin",
+      "language": "fr",
+      "title": "recto verso 001",
+      "content": "RÉPUBLIQUE FRANÇAISE — CARTE NATIONALE D'IDENTITÉ\nNom : BRÉVALIN. Prénoms : Salomé. Sexe : F. Nationalité : française.\nNée le 20.09.1986 à Saint-Lysandre-sur-Orbe. N° du titre : FP82VL371.\nDélivrée le 14.06.2022. Date de fin de validité : 13.06.2032.\nVerso — Adresse : 18, allée des Bobines-Pâles, Saint-Lysandre-sur-Orbe. Taille : 1,70 m. Signature du titulaire : S. Brévalin. Marque en relief sur le bord de la photographie."
+    },
+    "d-brevalin-beneficiaire": {
+      "owner": "c-salome-brevalin",
+      "language": "fr",
+      "title": "Avenant à la clause bénéficiaire",
+      "content": "MUTUELLE DU PLI D'ORBE | Contrat d'assurance-vie PO-451\nSouscriptrice : Salomé Brévalin. Avenant reçu le 8 mars 2026.\nAu décès de l'assurée, verser le capital à Léonille Sairon, ma fille, à défaut à ses descendants par parts égales. Cette désignation remplace la clause portée au bulletin du 11 mai 2018. Le reste du contrat demeure inchangé. Fait en deux exemplaires. Paraphe de la souscriptrice en marge de la rature à la deuxième ligne."
+    },
+    "d-akcadere-risk-profile": {
+      "owner": "c-levent-akcadere",
+      "language": "en",
+      "title": "Investment risk questionnaire",
+      "content": "PINSEL INLET ADVICE | Client Levent Akçadere | form PI-118\nTime before first planned withdrawal: within two years [X]. If the account fell 15% in a quarter: sell a portion [X]. Have you previously held listed equities? Yes. Are you willing to tie up the whole account for five years? No.\nAdviser entry: cautious band, score 8 of 24. Client amended answer 3 in blue ink before signing. Dated 28 October 2026. Copy initialled LA."
+    },
+    "d-akcadere-consent-order": {
+      "owner": "c-levent-akcadere",
+      "language": "en",
+      "title": "Sealed order / financial division",
+      "content": "NORTH WHORL FAMILY COURT   File FC-4526\nBy consent, on dissolution of the marriage of Levent Akçadere and Merya Tezkal, the parties shall divide the proceeds of the workshop unit at 9 Plover Shuttle Road in equal shares after discharge of the secured balance. The conveyancer shall give each party a separate completion account. Each party bears their own costs. Order sealed 18 April 2024. Deputy registrar E. Kelmor.\n\nSchedule signed in chambers\nA. The unit includes the locked yard numbered 9A on the plan initialled by both parties. The two drawing tables are personal chattels and remain with the applicant. He shall remove them at least two days before vacant possession is due.\nB. Neither party shall give a separate direction to the selling agent to reduce the asking price. Either party may apply to the court for directions concerning the conduct of the sale.\nC. After completion the conveyancer shall send a copy of the closing entries to both solicitors within five working days. No further order as to contents."
+    },
+    "d-akcadere-mail-instruction": {
+      "owner": "c-levent-akcadere",
+      "language": "en",
+      "title": "Re: the envelopes",
+      "content": "From: Levent Akçadere\nTo: Miri at Pinsel Inlet\n18 November, 08:42\nMiri, the caretaker found the second envelope under the old office door. I gave up that room in August. Put everything you send me on paper through the slot at Flat 6, 50 Velvet Slip, Quillhaven from now on. Leave the address on my workshop sale file as it was at completion. My daughter checks the flat even when I am away. Could you initial my copy when I come in on Friday? Levent"
+    }
+  },
+  "queries": [
+    {
+      "id": "holdout_astra-q01",
+      "type": "exact_name",
+      "q": "rūta svelme",
+      "relevant": {
+        "c-ruta-svelme": 2,
+        "d-svelme-passport": 1
+      },
+      "note": "The full name identifies Rūta and her passport confirms her identity."
+    },
+    {
+      "id": "holdout_astra-q02",
+      "type": "exact_name",
+      "q": "stavefen.ie",
+      "relevant": {
+        "c-ioana-nemes-varga": 2
+      },
+      "note": "Ioana uses this company domain."
+    },
+    {
+      "id": "holdout_astra-q03",
+      "type": "exact_name",
+      "q": "de vale frio",
+      "relevant": {
+        "c-nelia-de-vale-frio": 2
+      },
+      "note": "The complete compound surname identifies Nélia."
+    },
+    {
+      "id": "holdout_astra-q04",
+      "type": "exact_name",
+      "q": "salome@pliposte.fr",
+      "relevant": {
+        "c-salome-brevalin": 2,
+        "d-brevalin-carte-identite": 1
+      },
+      "note": "This is Salomé’s email and her identity card is the related identity record."
+    },
+    {
+      "id": "holdout_astra-q05",
+      "type": "exact_name",
+      "q": "rietkade",
+      "relevant": {
+        "c-thijs-rietkade": 2
+      },
+      "note": "Only Thijs has this surname."
+    },
+    {
+      "id": "holdout_astra-q06",
+      "type": "exact_name",
+      "q": "iona cairnwell",
+      "relevant": {
+        "c-iona-cairnwell": 2,
+        "d-cairnwell-passport": 1
+      },
+      "note": "The name identifies Iona and her passport is her identity document."
+    },
+    {
+      "id": "holdout_astra-q07",
+      "type": "partial",
+      "q": "os.sv",
+      "relevant": {
+        "c-oskars-svelme": 2
+      },
+      "note": "These are the first characters of Oskars’s email address."
+    },
+    {
+      "id": "holdout_astra-q08",
+      "type": "partial",
+      "q": "bréva",
+      "relevant": {
+        "c-salome-brevalin": 2,
+        "d-brevalin-carte-identite": 1
+      },
+      "note": "The surname fragment points to Salomé and her identity card."
+    },
+    {
+      "id": "holdout_astra-q09",
+      "type": "partial",
+      "q": "myrho",
+      "relevant": {
+        "c-solveig-myrholt": 2
+      },
+      "note": "Only Solveig’s surname starts this way."
+    },
+    {
+      "id": "holdout_astra-q10",
+      "type": "partial",
+      "q": "io",
+      "relevant": {
+        "c-ioana-nemes-varga": 2,
+        "c-iona-cairnwell": 2,
+        "d-cairnwell-passport": 1
+      },
+      "note": "Ioana and Iona share this prefix and Iona has a passport on file."
+    },
+    {
+      "id": "holdout_astra-q11",
+      "type": "partial",
+      "q": "limanfo",
+      "relevant": {
+        "c-levent-akcadere": 2
+      },
+      "note": "The fragment identifies Levent’s email domain."
+    },
+    {
+      "id": "holdout_astra-q12",
+      "type": "typo",
+      "q": "korisvari",
+      "relevant": {
+        "c-abel-korisvari": 2
+      },
+      "note": "Ábel’s surname has accents on three vowels."
+    },
+    {
+      "id": "holdout_astra-q13",
+      "type": "typo",
+      "q": "cairnewll",
+      "relevant": {
+        "c-iona-cairnwell": 2,
+        "d-cairnwell-passport": 1
+      },
+      "note": "The transposed letters point to Iona and her passport."
+    },
+    {
+      "id": "holdout_astra-q14",
+      "type": "typo",
+      "q": "akc adere",
+      "relevant": {
+        "c-levent-akcadere": 2
+      },
+      "note": "The split surname and plain c point to Levent."
+    },
+    {
+      "id": "holdout_astra-q15",
+      "type": "typo",
+      "q": "ruta svelme",
+      "relevant": {
+        "c-ruta-svelme": 2,
+        "d-svelme-passport": 1
+      },
+      "note": "The name without the macron points to Rūta and her passport."
+    },
+    {
+      "id": "holdout_astra-q16",
+      "type": "typo",
+      "q": "nemeş varga",
+      "relevant": {
+        "c-ioana-nemes-varga": 2
+      },
+      "note": "The cedilla and space stand in for the comma-below letter and hyphen in Ioana’s surname."
+    },
+    {
+      "id": "holdout_astra-q17",
+      "type": "typo",
+      "q": "pensoin statement",
+      "relevant": {
+        "d-myrholt-pensjonsoversikt": 2,
+        "d-svelme-benefit-estimate": 2
+      },
+      "note": "Both retirement plans issued benefit statements."
+    },
+    {
+      "id": "holdout_astra-q18",
+      "type": "semantic",
+      "q": "can her sister make gifts",
+      "relevant": {
+        "d-svelme-banking-authority": 2
+      },
+      "note": "The instrument appointing Rūta’s sister sets a specific limit on giving her money away."
+    },
+    {
+      "id": "holdout_astra-q19",
+      "type": "semantic",
+      "q": "cost of retiring early",
+      "relevant": {
+        "d-svelme-benefit-estimate": 2
+      },
+      "note": "Oskars’s plan quotes the reduction for drawing his benefit ahead of schedule."
+    },
+    {
+      "id": "holdout_astra-q20",
+      "type": "semantic",
+      "q": "paid time for rehearsals",
+      "relevant": {
+        "d-nemes-varga-work-agreement": 2
+      },
+      "note": "Ioana’s contract allows her to keep her normal earnings during ensemble practice."
+    },
+    {
+      "id": "holdout_astra-q21",
+      "type": "semantic",
+      "q": "cash set aside for twins",
+      "relevant": {
+        "d-rietkade-review-minute": 2
+      },
+      "note": "The meeting minute records the reserve for the two children."
+    },
+    {
+      "id": "holdout_astra-q22",
+      "type": "semantic",
+      "q": "why are the shares frozen",
+      "relevant": {
+        "d-korisvari-custody-quarter": 2
+      },
+      "note": "The custodian explains the restriction on the Alder Quay holding."
+    },
+    {
+      "id": "holdout_astra-q23",
+      "type": "semantic",
+      "q": "can the buyer collect alone",
+      "relevant": {
+        "d-brevalin-consignment": 2
+      },
+      "note": "The consignment contract gives the minimum crew for collection by a purchaser."
+    },
+    {
+      "id": "holdout_astra-q24",
+      "type": "semantic",
+      "q": "where should his letters go",
+      "relevant": {
+        "d-akcadere-mail-instruction": 2
+      },
+      "note": "Levent gives the delivery address for all future paper correspondence."
+    },
+    {
+      "id": "holdout_astra-q25",
+      "type": "semantic",
+      "q": "what replaces lost earnings during illness",
+      "relevant": {
+        "d-myrholt-incapacity-schedule": 2
+      },
+      "note": "Solveig’s policy pays a monthly benefit during certified incapacity."
+    },
+    {
+      "id": "holdout_astra-q26",
+      "type": "semantic",
+      "q": "which instrument is collateral",
+      "relevant": {
+        "d-cairnwell-pledge-ticket": 2
+      },
+      "note": "The pawnbroker describes the instrument held against Iona’s advance."
+    },
+    {
+      "id": "holdout_astra-q27",
+      "type": "semantic",
+      "q": "who used to draw ship plans",
+      "relevant": {
+        "c-levent-akcadere": 2
+      },
+      "note": "Levent’s notes say he retired from marine draughting."
+    },
+    {
+      "id": "holdout_astra-q28",
+      "type": "multilingual",
+      "q": "durée de location du four",
+      "relevant": {
+        "d-rietkade-ovenhuur": 2
+      },
+      "note": "The Dutch lease fixes the term of the kiln hire."
+    },
+    {
+      "id": "holdout_astra-q29",
+      "type": "multilingual",
+      "q": "uitkering aan aandeelhouders",
+      "relevant": {
+        "d-korisvari-osztalek": 2,
+        "d-nemes-varga-dividend": 2
+      },
+      "note": "Both company notices give the distributions to shareholders."
+    },
+    {
+      "id": "holdout_astra-q30",
+      "type": "multilingual",
+      "q": "hvem arver sommerhuset",
+      "relevant": {
+        "d-vale-frio-partilha": 2
+      },
+      "note": "The Portuguese inheritance division assigns the holiday cottage to a named heir."
+    },
+    {
+      "id": "holdout_astra-q31",
+      "type": "multilingual",
+      "q": "schouder uitgesloten van dekking",
+      "relevant": {
+        "d-myrholt-incapacity-schedule": 2
+      },
+      "note": "The English policy excludes a condition affecting the right shoulder."
+    },
+    {
+      "id": "holdout_astra-q32",
+      "type": "multilingual",
+      "q": "who inspected the kiln",
+      "relevant": {
+        "d-rietkade-keuring": 2
+      },
+      "note": "The Dutch inspection sheet names the person who examined the kiln."
+    },
+    {
+      "id": "holdout_astra-q33",
+      "type": "document_type",
+      "q": "passport",
+      "relevant": {
+        "d-cairnwell-passport": 2,
+        "d-svelme-passport": 2,
+        "d-brevalin-carte-identite": 1
+      },
+      "note": "Rūta and Iona have passports and Salomé has the related national identity card."
+    },
+    {
+      "id": "holdout_astra-q34",
+      "type": "document_type",
+      "q": "electricity bills",
+      "relevant": {
+        "d-cairnwell-electric-account": 2,
+        "d-svelme-meter-account": 2,
+        "d-vale-frio-electricidade": 2
+      },
+      "note": "Three suppliers billed household electricity."
+    },
+    {
+      "id": "holdout_astra-q35",
+      "type": "document_type",
+      "q": "payslips",
+      "relevant": {
+        "d-korisvari-berjegyzek": 2,
+        "d-nemes-varga-pay-slip": 2
+      },
+      "note": "Ioana and Ábel each have an employer’s pay slip."
+    },
+    {
+      "id": "holdout_astra-q36",
+      "type": "document_type",
+      "q": "power of attorney",
+      "relevant": {
+        "d-svelme-banking-authority": 2
+      },
+      "note": "Rūta signed an instrument naming her sister as attorney."
+    },
+    {
+      "id": "holdout_astra-q37",
+      "type": "document_type",
+      "q": "pension statements",
+      "relevant": {
+        "d-myrholt-pensjonsoversikt": 2,
+        "d-svelme-benefit-estimate": 2
+      },
+      "note": "The Irish and Norwegian plans each issued an individual benefit statement."
+    },
+    {
+      "id": "holdout_astra-q38",
+      "type": "document_type",
+      "q": "risk questionnaire",
+      "relevant": {
+        "d-akcadere-risk-profile": 2
+      },
+      "note": "Levent completed the investment risk questions."
+    },
+    {
+      "id": "holdout_astra-q39",
+      "type": "scoped",
+      "q": "rūta electricity",
+      "relevant": {
+        "d-svelme-meter-account": 2,
+        "c-ruta-svelme": 1
+      },
+      "note": "Rūta’s electricity bill and her client card are relevant."
+    },
+    {
+      "id": "holdout_astra-q40",
+      "type": "scoped",
+      "q": "cairnwell passport",
+      "relevant": {
+        "d-cairnwell-passport": 2,
+        "c-iona-cairnwell": 1
+      },
+      "note": "The passport and client card belong to Iona."
+    },
+    {
+      "id": "holdout_astra-q41",
+      "type": "scoped",
+      "q": "kőrisvári payslip",
+      "relevant": {
+        "d-korisvari-berjegyzek": 2,
+        "c-abel-korisvari": 1
+      },
+      "note": "Ábel’s employer issued the payslip and his card identifies him."
+    },
+    {
+      "id": "holdout_astra-q42",
+      "type": "scoped",
+      "q": "salomé dépôt vente",
+      "relevant": {
+        "d-brevalin-consignment": 2,
+        "c-salome-brevalin": 1
+      },
+      "note": "Salomé placed goods on consignment and her client card identifies her."
+    },
+    {
+      "id": "holdout_astra-q43",
+      "type": "scoped",
+      "q": "oskars pension",
+      "relevant": {
+        "d-svelme-benefit-estimate": 2,
+        "c-oskars-svelme": 1
+      },
+      "note": "Oskars’s benefit statement and his client card answer the scoped request."
+    },
+    {
+      "id": "holdout_astra-q44",
+      "type": "ambiguous",
+      "q": "svelme",
+      "relevant": {
+        "c-oskars-svelme": 2,
+        "c-ruta-svelme": 2,
+        "d-svelme-passport": 1
+      },
+      "note": "Both spouses have this surname and Rūta’s passport is a related identity record."
+    },
+    {
+      "id": "holdout_astra-q45",
+      "type": "ambiguous",
+      "q": "the kiln",
+      "relevant": {
+        "d-rietkade-keuring": 2,
+        "d-rietkade-ovenhuur": 2,
+        "d-rietkade-review-minute": 1
+      },
+      "note": "The hire and inspection concern the kiln itself and the meeting covers its costs in passing."
+    },
+    {
+      "id": "holdout_astra-q46",
+      "type": "ambiguous",
+      "q": "bird decoys",
+      "relevant": {
+        "d-brevalin-consignment": 2,
+        "d-svelme-auction-account": 2
+      },
+      "note": "Two different lots of carved birds appear in the sale records."
+    },
+    {
+      "id": "holdout_astra-q47",
+      "type": "ambiguous",
+      "q": "pay from work",
+      "relevant": {
+        "d-korisvari-berjegyzek": 2,
+        "d-nemes-varga-pay-slip": 2,
+        "d-nemes-varga-work-agreement": 1
+      },
+      "note": "The two slips show actual earnings and the employment agreement sets contractual pay."
+    },
+    {
+      "id": "holdout_astra-q48",
+      "type": "negative",
+      "q": "drulvak zinnip",
+      "relevant": {},
+      "note": "These invented words do not identify anything in the book."
+    },
+    {
+      "id": "holdout_astra-q49",
+      "type": "negative",
+      "q": "floating rate yacht finance",
+      "relevant": {},
+      "note": "There is no loan on a yacht."
+    },
+    {
+      "id": "holdout_astra-q50",
+      "type": "negative",
+      "q": "mepjolux",
+      "relevant": {},
+      "note": "No record contains or suggests this invented term."
+    },
+    {
+      "id": "holdout_astra-q51",
+      "type": "negative",
+      "q": "patent royalty schedule",
+      "relevant": {},
+      "note": "There is no patent licensing income in the book."
+    },
+    {
+      "id": "holdout_astra-q52",
+      "type": "negative",
+      "q": "uvvax prondle",
+      "relevant": {},
+      "note": "This nonsense phrase has no corresponding record."
+    },
+    {
+      "id": "holdout_astra-q53",
+      "type": "negative",
+      "q": "vineyard crop insurance",
+      "relevant": {},
+      "note": "No policy covers a vineyard harvest."
+    }
+  ]
+}

@@ -12,7 +12,11 @@ from pydantic import BaseModel, ConfigDict
 from search_api.delivery.fastapi.schemas.clients_schema import CreateClientRequestSchema
 
 BENCHMARK_ROOT = Path(__file__).resolve().parents[1] / "integration/delivery/evals/benchmark"
+# The first benchmark. The search rules of 11 December 2026 were chosen on these slices.
 SLICE_NAMES = ("fable", "astra", "neon")
+# Written and frozen before those rules existed. No rule or threshold was chosen on them.
+HOLDOUT_SLICE_NAMES = ("holdout_astra", "holdout_fable")
+ALL_SLICE_NAMES = (*SLICE_NAMES, *HOLDOUT_SLICE_NAMES)
 
 type QueryType = Literal[
     "exact_name",

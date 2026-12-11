@@ -27,10 +27,10 @@ from tests._support.benchmark_run import (
     RecordedSummaries,
     SliceRun,
 )
-from tests._support.benchmark_slice import BENCHMARK_ROOT, SLICE_NAMES, BenchmarkSlice
+from tests._support.benchmark_slice import ALL_SLICE_NAMES, BENCHMARK_ROOT, BenchmarkSlice
 from tests._support.search_corpus import CorpusSummaryGateway
 
-SLICE_CASES = [pytest.param(name, id=name) for name in SLICE_NAMES]
+SLICE_CASES = [pytest.param(name, id=name) for name in ALL_SLICE_NAMES]
 
 
 @pytest.fixture
