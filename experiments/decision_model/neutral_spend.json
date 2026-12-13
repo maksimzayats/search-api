@@ -1,0 +1,10 @@
+{
+  "usage_usd": 3.08177518,
+  "runs_usd": 3.06934878,
+  "probe_usd": 0,
+  "other_received_usd": 0.012426400000000282,
+  "stop_reasons": {
+    "end_turn": 9915
+  },
+  "max_input": 17531
+}
