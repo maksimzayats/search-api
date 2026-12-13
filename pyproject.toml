@@ -103,3 +103,6 @@ dev = [
     "scipy>=1.18.1",
     "testcontainers[postgres]>=4.15.0",
 ]
+experiments = [
+    "anthropic>=2.19.0",
+]

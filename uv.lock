@@ -1699,6 +1699,9 @@ dev = [
     { name = "scipy" },
     { name = "testcontainers" },
 ]
+experiments = [
+    { name = "anthropic" },
+]
 
 [package.metadata]
 requires-dist = [
@@ -1735,6 +1738,7 @@ dev = [
     { name = "scipy", specifier = ">=1.18.1" },
     { name = "testcontainers", extras = ["postgres"], specifier = ">=4.15.0" },
 ]
+experiments = [{ name = "anthropic", specifier = ">=2.19.0" }]
 
 [[package]]
 name = "sniffio"

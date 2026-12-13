@@ -1,0 +1,10 @@
+# Evaluation scripts keep the repo checks but allow reporting, assertions and longer steps.
+extend = "../../pyproject.toml"
+
+[lint.extend-per-file-ignores]
+"*.py" = ["D101", "D102", "D103", "INP001", "T201", "S101", "PLR2004", "PLR1702", "PLR0914"]
+"retrieve.py" = ["PLR0915"]
+"score.py" = ["C901"]
+
+[lint.isort]
+known-first-party = ["experiments", "tests", "search_api"]
