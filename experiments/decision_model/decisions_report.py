@@ -98,6 +98,7 @@ def leaders(db: Archive) -> dict:
             scores[job.alias] = m["ndcg"]
         else:
             assert any("error" in r for r in calls)
+    # Apply the same top-three rule across the expanded dev field.
     top = sorted(scores, key=scores.get, reverse=True)[:3]
     assert len(top) == 3
     return {
@@ -105,6 +106,9 @@ def leaders(db: Archive) -> dict:
         "ranking": asdict(MIX),
         "dev_ndcg": scores,
         "finalists": list(dict.fromkeys([*top, "jev"])),
+        "limited": sorted(
+            j.alias for j in development() if any(c.get("status") == 429 for c in db.calls[j.name])
+        ),
         "jev": "cascade, also report its input rankings without extra model calls",
     }
 

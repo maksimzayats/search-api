@@ -1,0 +1,40 @@
+{
+  "format": {
+    "kind": "score",
+    "size": 10,
+    "first": false,
+    "detailed": false,
+    "width": 100
+  },
+  "ranking": {
+    "mode": "continuous",
+    "cutoff": 0.1,
+    "weight": 0.25
+  },
+  "dev_ndcg": {
+    "jev": 0.9167946777776796,
+    "drex": 0.9306359035216873,
+    "gemini": 0.9095663931014161,
+    "luna": 0.868623945860495,
+    "liquid": 0.9370449290741191,
+    "pplx": 0.9435593040216816,
+    "paid": 0.9355306244456759,
+    "flash": 0.9061662025875022,
+    "morph": 0.9244104303337923,
+    "solar": 0.9054316988105049,
+    "clef": 0.7851167089217382,
+    "ms": 0.7290477004113316
+  },
+  "finalists": [
+    "pplx",
+    "liquid",
+    "paid",
+    "jev"
+  ],
+  "limited": [
+    "bison",
+    "liquid",
+    "morph"
+  ],
+  "jev": "cascade, also report its input rankings without extra model calls"
+}

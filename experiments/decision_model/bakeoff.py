@@ -27,17 +27,28 @@ def finalists() -> list[Job]:
     ]
 
 
+async def measure_finalists() -> None:
+    selected = finalists()
+    limited = json.loads((ART / "selection.json").read_bytes())["limited"]
+    for job in selected:
+        await execute([job], limit=2 if job.alias in limited else 10)
+        if len(records(job.path)) != 115:
+            raise RuntimeError(job.name)
+        if job.alias == "jev":
+            await run(job.name)
+
+
 if __name__ == "__main__":
     split = sys.argv[1]
-    assert split in ("dev", "resume", "test")
-    if split == "resume":
-        interrupted = {r["run"] for r in records(LEDGER) if r.get("status") == 402}
-        asyncio.run(execute([job for job in development() if job.name in interrupted]))
+    assert split in ("dev", "resume", "retry", "paid", "test")
+    if split in ("resume", "retry"):
+        status = 402 if split == "resume" else 429
+        interrupted = {r["run"] for r in records(LEDGER) if r.get("status") == status}
+        jobs = [job for job in development() if job.name in interrupted]
+        asyncio.run(execute(jobs, limit=2 if status == 429 else 10))
+    elif split == "paid":
+        asyncio.run(execute([j for j in development() if j.alias in ("paid", "flash")]))
     elif split == "dev":
         asyncio.run(execute(development()))
     else:
-        jobs = finalists()
-        asyncio.run(execute(jobs))
-        for job in jobs:
-            if job.alias == "jev":
-                asyncio.run(run(job.name))
+        asyncio.run(measure_finalists())

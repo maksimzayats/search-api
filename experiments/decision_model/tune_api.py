@@ -28,6 +28,8 @@ MODELS = {
     "luna": "openai/gpt-6-luna-decisions",
     "liquid": "liquid/d1.3-ultra",
     "pplx": "perplexity/pplx-decider-v1.3:free",
+    "paid": "perplexity/pplx-decider-v1.2",
+    "flash": "perplexity/pplx-decider-flash-v1.2",
     "morph": "morph/reflex",
     "solar": "upstage/solar-decide",
     "bison": "baseten/bison-1",
@@ -117,7 +119,8 @@ class Meter:
 
     @classmethod
     def load(cls) -> Meter:
-        return cls(sum(r["charge"] for r in records(LEDGER)))
+        # The account ledger confirmed HTTP 402 rejections incurred no charges.
+        return cls(sum(r["charge"] for r in records(LEDGER) if r.get("status") != 402))
 
     async def send(self, api: httpx.AsyncClient, body: dict, row: dict) -> dict:
         if self.spent + (self.pending + 1) * 0.01 > 12:
@@ -162,8 +165,10 @@ def checked_decode(reply: dict, batch: tuple[Passage, ...], kind: str, row: dict
     return []
 
 
-def terminal(row: dict, attempt: int) -> bool:
-    return row.get("status") in (400, 401, 402, 403, 404, 429) or attempt == 3
+def terminal(row: dict, attempt: int, split: str) -> bool:
+    if split == "dev" and row.get("status") == 429:
+        return True
+    return row.get("status") in (400, 401, 402, 403, 404) or attempt == 3
 
 
 def check_errors(replies: list) -> None:
@@ -222,9 +227,9 @@ class Job:
             append(LEDGER, row)
             if "error" not in row:
                 return parsed
-            if terminal(row, attempt):
+            if terminal(row, attempt, self.split):
                 raise UnavailableError((self.name, row.get("status"), row["error"]))
-            await asyncio.sleep(attempt)
+            await asyncio.sleep({429: 20}.get(row.get("status"), attempt))
         raise AssertionError
 
     async def collect(
@@ -248,7 +253,7 @@ class Job:
             {"id": query.id, "latency_ms": elapsed, "answers": list(chain.from_iterable(replies))},
         )
 
-    async def run(self, api: httpx.AsyncClient, meter: Meter) -> None:
+    async def run(self, api: httpx.AsyncClient, meter: Meter, limit: int) -> None:
         book = Dataset.load_unjudged(root=BOOK, variant=self.corpus)
         prepared = candidates(book, self.fmt.width)
         self.save_config()
@@ -259,7 +264,7 @@ class Job:
         if not done:
             first = next(pending)
             await self.collect(api, meter, first, prepared[first.id])
-        workers = min(10, max(1, 90 // math.ceil(self.fmt.width / self.fmt.size)))
+        workers = min(limit, max(1, 90 // math.ceil(self.fmt.width / self.fmt.size)))
         stopped = asyncio.Event()
 
         async def worker() -> None:
@@ -276,7 +281,7 @@ class Job:
         check_errors(replies)
 
 
-async def execute(jobs: list[Job]) -> None:
+async def execute(jobs: list[Job], *, limit: int = 10) -> None:
     catalog = json.loads((LOCAL / "models.json").read_text())["data"]
     assert set(MODELS.values()) <= {r["id"] for r in catalog}
     meter = Meter.load()
@@ -284,7 +289,7 @@ async def execute(jobs: list[Job]) -> None:
         for job in jobs:
             print("starting", job, round(meter.spent, 4))
             try:
-                await job.run(api, meter)
+                await job.run(api, meter, limit)
             except UnavailableError as exc:
                 print("unavailable", exc)
             print("finished", job.name, len(records(job.path)), round(meter.spent, 4))
