@@ -30,7 +30,7 @@ def run(*, program: str, arguments: list[str]) -> str:
     if not executable:
         raise FileNotFoundError(program)
     result = subprocess.run(  # noqa: S603
-        [executable, *arguments], check=True, stdout=subprocess.PIPE
+        [executable, *arguments], check=True, timeout=60, stdout=subprocess.PIPE
     )
     return result.stdout.decode()
 

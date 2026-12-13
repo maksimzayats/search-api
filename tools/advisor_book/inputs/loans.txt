@@ -1,0 +1,10 @@
+9|loft conversion|72000|425|Dormer works and structural survey
+12|garden flat|93000|380|Separate entrance and utilities
+16|climbing studio|36000|510|Personal share of leasehold improvements
+20|heat pump retrofit|42000|345|Ground loop and new radiators
+24|bindery equipment|28000|475|Hand press and guillotine
+25|studio refurbishment|66000|420|Acoustic partition and roof lights
+30|postgraduate tuition|21000|395|Course fees and study leave
+37|cabin repairs|54000|585|Cedar cladding and septic tank
+40|practice acquisition|135000|545|Initial payment for the optical practice
+43|geothermal installation|48000|490|Borehole and circulation pump

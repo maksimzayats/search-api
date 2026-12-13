@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 from tools.advisor_book.records import BUILD, TOOLS, File, digest, run
 
-VISION = BUILD / "vision"
+VISION = BUILD / "ocr"
 LANGUAGES = {
     "de": "de-DE",
     "en": "en-US",
