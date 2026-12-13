@@ -43,6 +43,7 @@ markers = [
     "eval: search quality on the real pipeline (about 15 minutes)",
 ]
 testpaths = ["tests"]
+pythonpath = ["."] # Import offline builders from tools/ in eval unit tests.
 anyio_mode = "auto"
 
 [tool.ruff]

@@ -109,7 +109,8 @@ have long documents among its labels (`address proof` lists every bank statement
 `family` joins queries with the same information need, such as a name and its typo.
 `metadata.note` states the need without naming records. `split` is `unassigned` until a
 script assigns dev and test by household and family, so the writer did not choose it.
-Until then the harness loader rejects the file on that field alone.
+The two TASK.md queries and the README negative have `dev_only: true`. The harness
+can read this unjudged manifest for pooling. Scoring requires splits and final qrels.
 
 ### The writer's labels
 
@@ -137,6 +138,24 @@ These are one model's judgments and not yet the qrels. The 220 positive queries 
 disagreements. Words of a query can occur in unlisted records on purpose (`trust deed`
 against fund names with "Trust", `muller` against bakeries in German statements).
 
+### Assigning splits after adjudication
+
+Supply a JSONL file with one `query_id` and `labels` map per query. For a trial only,
+substitute `generator.jsonl` and add `--output /tmp/advisor-trial`. Without that option
+the command updates this directory's manifest and writes both qrels files.
+
+```sh
+uv run python -m tools.advisor_book.split tests/evals/datasets/advisor_book/annotations/final.jsonl
+```
+
+When all grade 2 records belong to one household, that household determines the split.
+Families follow their first such query and link any other households they touch through
+single-household queries. A dev reservation applies to the whole group. The script orders
+household groups by SHA-256, halves the list and swaps groups to balance query counts.
+It places the remaining families, including negatives, by the type of their first query,
+balancing each type in family hash order after reserved and shared families.
+Only grades 1 and 2 appear in the TSVs.
+
 ## Rebuild from the checkout
 
 Use Python 3.14, uv and Poppler (`pdftotext` on PATH). From the repository root run
@@ -150,7 +169,7 @@ clean text, simulates Office errors, verifies the PDF and frozen OCR hashes and 
 the register, all three corpora, inventory and manifest. The two committed OCR corpora and
 manifest must be present for a non-OCR rebuild. No original archives, credentials, model
 downloads or running API are needed. Build dependencies live in the separate `dataset`
-group. Include that group when syncing a fresh environment for mypy on `tools`.
+group. Use that group for full type checking of the optional document libraries.
 
 The build starts from the [reviewed text inputs](../../../../tools/advisor_book/inputs/).
 The 18 private Sinabis ledgers were transcribed from layout extracts and reconciled to
