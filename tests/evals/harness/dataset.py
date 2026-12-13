@@ -52,11 +52,32 @@ class Document(Record):
         return hashlib.sha256(self.text.encode()).hexdigest()
 
 
+type QueryType = Literal[
+    "exact_name",
+    "partial",
+    "typo",
+    "email_domain",
+    "description",
+    "semantic",
+    "multilingual",
+    "document_type",
+    "scoped",
+    "ambiguous",
+    "identifier",
+    "near_duplicate",
+    "long",
+    "table",
+    "noisy",
+    "negative",
+]
+
+
 class QueryMetadata(BaseModel):
-    type: str
+    type: QueryType
     level: int
     lang: str
-    split: Literal["dev", "test"]
+    split: Literal["dev", "test", "unassigned"]
+    dev_only: bool = False
     family: str
     expect_empty: bool
     note: str
@@ -88,15 +109,31 @@ class Dataset(BaseModel):
     queries: list[Query]
 
     @classmethod
-    def load(cls, *, root: Path, variant: str = "clean") -> Self:
+    def load_unjudged(cls, *, root: Path, variant: str = "clean") -> Self:
+        """Read the corpus and query manifest for pooling or splitting, without qrels."""
         clients = _records(path=root / "clients.jsonl", schema=Client)
         documents = _records(path=root / "corpus" / f"{variant}.jsonl", schema=Document)
         queries = _records(path=root / "queries.jsonl", schema=Query)
         if variant != "clean":
             _check_variant(root=root, documents=documents)
         assert clients.keys().isdisjoint(documents)
-        labels = clients.keys() | documents.keys()
         assert all(doc.metadata.client_id in clients for doc in documents.values())
+        return cls(
+            root=root,
+            variant=variant,
+            clients=clients,
+            documents=documents,
+            queries=list(queries.values()),
+        )
+
+    @classmethod
+    def load(cls, *, root: Path, variant: str = "clean") -> Self:
+        book = cls.load_unjudged(root=root, variant=variant)
+        queries = {query.id: query for query in book.queries}
+        labels = book.clients.keys() | book.documents.keys()
+        for query in book.queries:
+            assert query.metadata.split != "unassigned", query.id
+            assert not query.metadata.dev_only or query.metadata.split == "dev", query.id
         for split in {query.metadata.split for query in queries.values()}:
             _read_qrels(root=root, split=split, queries=queries)
         for query in queries.values():
@@ -106,13 +143,7 @@ class Dataset(BaseModel):
                 assert not query.metadata.require_hit, query.id
             else:
                 assert TOP_GRADE in query.relevant.values(), query.id
-        return cls(
-            root=root,
-            variant=variant,
-            clients=clients,
-            documents=documents,
-            queries=list(queries.values()),
-        )
+        return book
 
     def name(self) -> str:
         return (

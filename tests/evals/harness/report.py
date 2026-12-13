@@ -14,6 +14,7 @@ from tests.evals.harness.dataset import (
     SLICE_NAMES,
     SYNTHETIC,
     Dataset,
+    QueryType,
 )
 from tests.evals.harness.metrics import (
     RECALL_CUTS,
@@ -27,17 +28,7 @@ from tests.evals.harness.run import RUNS, Pipeline, QueryResult, Run
 
 ARCHIVE = RUNS / "synthetic_v1/archive"
 LONG_DOCUMENT_CHARS = 2500
-QUERY_TYPES = (
-    "exact_name",
-    "partial",
-    "typo",
-    "semantic",
-    "multilingual",
-    "document_type",
-    "scoped",
-    "ambiguous",
-    "negative",
-)
+QUERY_TYPES: tuple[str, ...] = get_args(QueryType.__value__)
 VARIANTS: tuple[Pipeline, ...] = get_args(Pipeline.__value__)
 # The two sets of slices that the report keeps apart: rules were chosen on the first only.
 SLICE_SETS: dict[str, tuple[str, ...]] = {
@@ -319,7 +310,7 @@ class BenchmarkReport:
                 after=self._of_type(outcomes=after, query_type=query_type),
             )
             for query_type in QUERY_TYPES
-            if query_type != "negative"
+            if query_type != "negative" and self._of_type(outcomes=after, query_type=query_type)
         ]
         lines.append(
             self._change_line(
@@ -416,7 +407,10 @@ class BenchmarkReport:
             "| Type | " + " | ".join(ALL_SLICE_NAMES) + " |",
             "|---|" + "---:|" * len(ALL_SLICE_NAMES),
         ]
+        present = {obs.query.metadata.type for obs in self._pooled(names=ALL_SLICE_NAMES)}
         for query_type in QUERY_TYPES:
+            if query_type not in present:
+                continue
             cells = [
                 self._failed_share(
                     outcomes=self._of_type(outcomes=self.outcomes[name], query_type=query_type)
