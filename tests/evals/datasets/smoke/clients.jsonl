@@ -1,0 +1,3 @@
+{"_id": "c-john", "first_name": "John", "last_name": "Doe", "email": "john.doe@neviswealth.com", "description": "Retired engineer. Prefers low-risk ETFs.", "metadata": {"household": "h-john", "level": 1, "source": "own"}}
+{"_id": "c-jane", "first_name": "Jane", "last_name": "Roe", "email": "jane.roe@example.com", "metadata": {"household": "h-jane", "level": 1, "source": "own"}}
+{"_id": "c-maria", "first_name": "Maria", "last_name": "Garcia", "email": "maria.garcia@example.com", "metadata": {"household": "h-maria", "level": 1, "source": "own"}}

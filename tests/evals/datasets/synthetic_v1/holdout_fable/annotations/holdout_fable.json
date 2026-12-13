@@ -1,0 +1,170 @@
+{
+  "slice": "holdout_fable",
+  "generator": "fable",
+  "checker": "astra",
+  "adjudicator": "neon",
+  "pairs_compared": 101,
+  "pairs_agreed": 85,
+  "disagreements": [
+    {
+      "query_id": "holdout_fable-q02",
+      "q": "evidence of home address",
+      "record": "d-capraru-tenancy",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "A current signed residential tenancy agreement naming Matei Căpraru as tenant at 9 Palomino Mews is standard KYC evidence of home address."
+    },
+    {
+      "query_id": "holdout_fable-q03",
+      "q": "ragnh",
+      "record": "d-thorvaldsdottir-settled-status",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "On a partial person query for Ragnheiður Þorvaldsdóttir, her official Home Office identity and settled-status record takes grade 1."
+    },
+    {
+      "query_id": "holdout_fable-q04",
+      "q": "passport",
+      "record": "d-hribar-meldezettel",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "An Austrian Meldezettel is a municipal address registration certificate, not a passport, even though it cites a passport number."
+    },
+    {
+      "query_id": "holdout_fable-q04",
+      "q": "passport",
+      "record": "d-nguyen-niederlassungserlaubnis",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "A German Niederlassungserlaubnis is a permanent residence permit valid only alongside a separate passport, not a passport itself."
+    },
+    {
+      "query_id": "holdout_fable-q04",
+      "q": "passport",
+      "record": "d-thorvaldsdottir-settled-status",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "A UK GOV.UK settled-status printout is an immigration-status record, not a passport."
+    },
+    {
+      "query_id": "holdout_fable-q05",
+      "q": "thorvaldsdottir",
+      "record": "d-thorvaldsdottir-settled-status",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "On a person query for Ragnheiður Þorvaldsdóttir, her official Home Office identity and settled-status record takes grade 1."
+    },
+    {
+      "query_id": "holdout_fable-q12",
+      "q": "residence permit",
+      "record": "d-hribar-meldezettel",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "An Austrian Meldezettel is a municipal address registration confirmation required of all residents, not an immigration residence permit."
+    },
+    {
+      "query_id": "holdout_fable-q20",
+      "q": "statement",
+      "record": "d-dellacqua-polizza-vita",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Primarily a life assurance contract, but it includes an 'Ultimo estratto conto' valuation summary as of 31/12/2025, so it is related at grade 1."
+    },
+    {
+      "query_id": "holdout_fable-q21",
+      "q": "counsil tax",
+      "record": "d-capraru-tenancy",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "This is a tenancy agreement that only mentions in passing that the tenant pays council tax and utilities; it is not a council tax bill."
+    },
+    {
+      "query_id": "holdout_fable-q23",
+      "q": "tax assessment",
+      "record": "d-legoff-succession",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "This is a notary's estate settlement letter rather than a tax authority's tax assessment, even though section 4 summarizes estate duty."
+    },
+    {
+      "query_id": "holdout_fable-q23",
+      "q": "tax assessment",
+      "record": "d-thorvaldsdottir-council-tax",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "An Aberdeen council tax notice is an official local property tax bill rather than an income tax assessment, so it is related at grade 1."
+    },
+    {
+      "query_id": "holdout_fable-q40",
+      "q": "maelle legof",
+      "record": "c-tiago-vasconcelos-de-almeida",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "The query specifically searches for Maëlle Le Goff-Vasconcelos, so her husband's separate client record is noise."
+    },
+    {
+      "query_id": "holdout_fable-q44",
+      "q": "inheritance from her father",
+      "record": "d-legoff-meeting-notes",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Most of this review note directly covers Maëlle's settled father's estate, the EUR 58k payout, and how the inherited funds are allocated."
+    },
+    {
+      "query_id": "holdout_fable-q53",
+      "q": "dividend advice",
+      "record": "d-zemaitis-bank-statement",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "This is a general monthly current-account bank statement with one dividend credit entry among everyday transactions, not a dividend advice."
+    },
+    {
+      "query_id": "holdout_fable-q54",
+      "q": "beneficiaries",
+      "record": "d-legoff-meeting-notes",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "The meeting notes explicitly state they have no wills and name no policy, pension, or estate beneficiaries."
+    },
+    {
+      "query_id": "holdout_fable-q54",
+      "q": "beneficiaries",
+      "record": "d-legoff-succession",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "It names Maëlle and her brother as heirs and life-policy beneficiaries of her late father's estate, though it is not a living client's own beneficiary designation."
+    }
+  ]
+}

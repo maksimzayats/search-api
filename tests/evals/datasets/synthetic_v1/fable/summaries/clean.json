@@ -1,0 +1,126 @@
+{
+  "model": "claude-haiku-5-5",
+  "recorded_on": "2026-12-11",
+  "summaries": {
+    "d-lindqvist-spa": {
+      "content_sha256": "f5fbbae4e2b8ddae44f256820379afffe16e106807f33bf859a4ec01082f99bf",
+      "summary": "This is an extract from a share purchase agreement dated 14 June 2024 under which Henrik Erik Lindqvist sells all 50,000 shares of Lindqvist Marine AB to Nordhav Propulsion ASA for SEK 184 million, with SEK 18.4 million held in escrow for 18 months and a possible earn-out of up to SEK 22 million tied to 2025 EBITDA. The advisor can use it as evidence of the source of the client's wealth from the sale of a business, and as a record of the escrow release date, earn-out terms, and the seller's Swedish tax residence."
+    },
+    "d-lindqvist-passport": {
+      "content_sha256": "1e98690841c68e67da714ca6c2b9fe64fc5564509bc6b3b78ac3a4be8e994269",
+      "summary": "A Swedish passport issued on 22 January 2025 by the Polismyndigheten (Swedish Police Authority) and valid until 22 January 2030, in the name of Henrik Erik Lindqvist. An advisor can use it as proof of identity and as proof of nationality for client due diligence and onboarding records."
+    },
+    "d-lindqvist-lisbon-water-bill": {
+      "content_sha256": "eb995fc7ba0173fc292940dd594121c8485107c120f6252b3589cbc7b8e0374f",
+      "summary": "This is a Portuguese water utility bill from EPAL, issued 6 October 2026 for the period 4 September to 3 October 2026, totalling 29.96 EUR and addressed to Henrik Erik Lindqvist at a Lisbon address. It can serve as proof of residential address in Lisbon, dated within the last few months."
+    },
+    "d-lindqvist-ips": {
+      "content_sha256": "0cd1d1be5b1f24776ec241ee88b648994d21eed50f1aaed62ea457bcb714c435",
+      "summary": "This is version 2 of the investment policy statement for a joint portfolio held by Henrik Lindqvist and Inês Carvalho, approved 9 December 2025 and effective from 1 January 2026. It sets the client's objectives, risk limits, allowed holdings and target allocation, and the adviser can use it as the governing reference for managing the portfolio and checking trades and rebalancing against."
+    },
+    "d-carvalho-citizen-card": {
+      "content_sha256": "4b86f7f3724dab137f290665c3557fdbafc9aa83a881e91fca4d89d019c62fc4",
+      "summary": "This is the front and back of a Portuguese Citizen Card (Cartão de Cidadão) issued to Inês Maria Carvalho, with a document number and an expiry date of 17 May 2031. It can be used as proof of identity and nationality, and it also gives the client's tax, social security, and health service numbers."
+    },
+    "d-carvalho-porto-lease": {
+      "content_sha256": "4d266479aeab3239c8675bb894e9dfb6bc1d2c3804c9661f55dfc60e12e6a8db",
+      "summary": "A three-year residential lease for flat F on the second floor of 301 Rua de Cedofeita in Porto, signed 20 February 2025 and running from 1 March 2025 to 29 February 2028, with monthly rent of €1,150. The client is the tenant, and the document can serve as proof of residential address and evidence of a recurring housing cost."
+    },
+    "d-mueller-j-handelsregister": {
+      "content_sha256": "ad75847bbb47c76f1274fd0fd93b5223322a2944f22ff41b04a06c01038e829b",
+      "summary": "This is a printout of an extract from the commercial register (Handelsregister B, Stuttgart local court, retrieved 2 February 2026) for Müller Präzisionstechnik GmbH, a precision turning parts maker with registered capital of EUR 500,000. It shows the managing director and 90% shareholder, Jürgen Müller, and his 10% co-shareholder Renate Müller, and can be used as proof of the company's legal form, registered address, ownership structure and who may represent it."
+    },
+    "d-mueller-j-steuerbescheid": {
+      "content_sha256": "4aced9c9109ec32e76e5232a4c6042473a363d4b7f48b7fb380c69bf0b0e74fc",
+      "summary": "This is a German tax assessment notice from the Stuttgart III tax office, dated 14 August 2025, for income tax, solidarity surcharge and church tax for 2024, issued to Jürgen and Renate Müller. It shows their 2024 income from employment, capital gains and rental property, a total tax of about 435,500 EUR, and 17,066 EUR income tax plus 938.63 EUR solidarity surcharge still due by 17 September 2025. An advisor can use it as evidence of the clients' annual income and tax position, and for planning cash flow around the upcoming payment and future advance payments."
+    },
+    "d-mueller-j-succession-notes": {
+      "content_sha256": "fc4b13a5bd1a6c6553948c95cf7195dfd1baca2cd4e501c9e75cd55a2708784b",
+      "summary": "This is a set of meeting notes dated 18 September 2026 from a Stuttgart meeting between the client Jürgen Müller, his family, the advisor R. Okafor, and tax adviser Dr. Bernd Seidel, covering the company's business update, portfolio performance, and a planned two-step handover of the GmbH shares to Katharina Müller along with compensation for their son Tobias. An advisor can use it as a record of the client's business outlook, estate and succession intentions, and agreed follow-up actions with a due date of 30 October 2026 and a next meeting on 12 November 2026."
+    },
+    "d-mueller-j-lombard": {
+      "content_sha256": "ae923b212e6306474e6fc6f165ca0f4fc4c68a3f7a2f32893e6276a7cc8ab191",
+      "summary": "This is a Lombard credit facility agreement dated 3 March 2025 between Privatbank Reuter & Cie. AG and the client, Jürgen Müller, granting a revolving credit line of up to EUR 2,500,000 secured by pledged assets in custody account 40-203315. It can be used as evidence of the client's borrowing capacity, the margin-call and collateral terms, and the annual tax assessment and company accounts he must provide to the bank."
+    },
+    "d-mueller-k-payslip": {
+      "content_sha256": "4b737cd4b9504e8b0b3f528cfa482eae8d839d30d5a1db5e1a4b85241a09179f",
+      "summary": "This is a monthly payslip for October 2026 from Klinikum München-Schwabing gGmbH, issued to the client, a full-time specialist physician employed since April 2022. It shows gross pay of €9,211.92, a net payout of €5,008.77, and year-to-date gross income of €89,774.10, so it can serve as evidence of the client's employment income and current earnings for the risk profile and cash-flow assessment."
+    },
+    "d-mueller-k-risk-questionnaire": {
+      "content_sha256": "83ad2bc71f0c66925f5f70fd728ae4eb116a571076eb9aeb5485f83c3bbb6917",
+      "summary": "This investor profile questionnaire, completed with the client on 7 May 2026, records Dr Katharina Müller's knowledge, financial situation, investment goals, and risk tolerance. Advisers can use it as the basis for suitability assessment, showing the client's dynamic risk profile (score 78 of 100) and an equity allocation of up to 90%."
+    },
+    "d-garcia-lopez-divorce": {
+      "content_sha256": "78154a42738a0ba35a9641a7563dcbb153e12335b15f02022b70f210b2f0a7fe",
+      "summary": "A court-approved divorce settlement (Sentencia 301/2022, Valencia court no. 9, dated 3 October 2022) between the client and her former spouse. It sets child custody and support arrangements, the family home, a €600 monthly child-support payment, and the split of a joint bank account, so it can evidence the client's marital status and an agreed division of assets."
+    },
+    "d-garcia-lopez-esg-email": {
+      "content_sha256": "d7fc8803971f4bb10d90a7b8570b465a494b267cc4e1e726b0c28128f62924e0",
+      "summary": "This is an email from María García López to advisor R. Okafor, sent 12 May 2026, asking for a revised portfolio proposal. She rejects a global fund holding TotalEnergies and Shell, excludes all fossil fuel extraction and airlines (nuclear acceptable), and asks that at least half the equity allocation go into Article 9 \"dark green\" funds, accepting possible lower returns. She approves the green bond holdings and asks for a new version this week."
+    },
+    "d-garcia-mario-w9": {
+      "content_sha256": "1fcb3ebb87f8367d244e6f2a6195a892c4ce25ec4439070e6bd9111d61bebfbe",
+      "summary": "A signed IRS Form W-9 (March 2024 revision) from Mario A. Garcia, dated 01/19/2026, certifying his U.S. taxpayer identification number and U.S. person status. The advisor can use it as the client's tax ID record for reporting and withholding, but the listed address is in Milan, Italy, so the residency and citizenship claims should be checked."
+    },
+    "d-garcia-mario-rsu": {
+      "content_sha256": "cd08c1f97c1046c171c15cfa370794cc2b0133d2638dfbe89af303ddcbc30924",
+      "summary": "This is a Charles Schwab Equity Award Center release confirmation and quarterly summary for Mario A. Garcia, covering July 1 to September 30, 2026, showing 420 restricted stock units released and about $78,474 in taxable income. An advisor can use it as evidence of the client's equity compensation and source of wealth, and to account for unvested awards and the employee stock purchase plan in the client's income and risk profile."
+    },
+    "d-garcia-mario-permesso": {
+      "content_sha256": "7d8c69ace30737f5e1af5498324817d90a96c41abaa9b65732f27c3c73c199ee",
+      "summary": "This is an Italian residence permit (permesso di soggiorno) for Mario Anthony Garcia, a U.S. citizen, issued by the Milan Questura on 11 March 2025 and valid until 10 March 2027 for employment under an EU Blue Card. It can serve as proof of identity, legal right to reside and work in Italy, and of the registered address in Milan."
+    },
+    "d-wojcik-pep-screening": {
+      "content_sha256": "6995f33ebccb7c7d06cdf9f96a5f1498c2aae397408d8a5d3157e3954be8eeba",
+      "summary": "This screening report, dated 2 June 2026, covers Łukasz Piotr Wójcik of Wrocław, Poland, and finds no sanctions matches but flags a politically exposed person link: his brother-in-law is a serving Polish member of parliament. The client is rated high risk, and the report shows the relationship was approved on 9 June 2026 with conditions, so it can be used as evidence of enhanced due diligence and compliance sign-off, with the next review due 1 June 2027."
+    },
+    "d-wojcik-sow-declaration": {
+      "content_sha256": "1539b6879fa64941b6f242faa5b70d59420bf7156cab84435166b63ba9088fc6",
+      "summary": "A declaration of origin of assets signed by Łukasz Piotr Wójcik, dated 4 June 2026, in which he explains how he built his wealth (a haulage business founded in 2004 and now run as Wójcik Transport sp. z o.o.) and the sources of the PLN 9,000,000 he plans to bring to the bank. It can be used as evidence of source of wealth for the client, with supporting attachments listed for verification."
+    },
+    "d-wojcik-bank-statement": {
+      "content_sha256": "5fe6751e525b311c71aa0d17cd381f2775b696b6c1841304fdf04982fada5f9e",
+      "summary": "This is a September 2026 current account statement (nr 9/2026, 01.09–30.09.2026) from Bank Odrzański S.A., Wrocław branch, for the client Łukasz Piotr Wójcik, showing an opening balance of 412,880.17 PLN and a closing balance of 446,866.70 PLN. It can be used as proof of address (Parkowa 14, Wrocław), evidence of income from a company (a salary payment and a 810,000 PLN dividend advance), and as a record of the client's liquid savings and mortgage repayments."
+    },
+    "d-nguyen-remittance": {
+      "content_sha256": "b3d97fa1fc1996ebed390ac47b8a64a0612497867d0bf6c7fc8a95584bef120f",
+      "summary": "A transfer confirmation dated 3 November 2026 for a 1,500.00 EUR payment from Thi Lan Nguyen to a recipient in Vietnam, sent through a Lyon-based account. It can serve as evidence of the client's outgoing remittances and total of 16,500.00 EUR sent to this recipient in 2026, relevant to cash-flow review and source-of-funds or cross-border payment checks."
+    },
+    "d-nguyen-edf-bill": {
+      "content_sha256": "c8e5e978a5292030514a8bebb965e84b4a99210d4cd01b71e01619fa16341b8e",
+      "summary": "This is an EDF electricity bill dated 2 October 2026 for the period ending 28 September 2026, issued to Mme Nguyen Thi Lan for her flat at 18 rue Mercière, 2nd floor, 69002 Lyon, totalling €315.02. It can be used as proof of the client's residential address in Lyon, and as a recent, dated utility bill showing the service is in her name."
+    },
+    "d-hartley-brooks-will": {
+      "content_sha256": "e87e3b8e786edf13cf78b924c278e7f948fd892bb454512230f4b4dbd95b96ed",
+      "summary": "This is a certified copy of the last will and testament of Oliver James Hartley-Brooks of London, signed on 6 February 2024 and witnessed by two solicitors at Marlowe Fenwick LLP. It can be used to show the client's wishes for distributing the estate between his children, specific bequests, charitable legacies, and the named executors and trustees, Rupert Hartley-Brooks and Imogen Ashdown."
+    },
+    "d-hartley-brooks-probate": {
+      "content_sha256": "300e61550e39caca870619d704d87b27cff595855d89aa17511afdf7a63dabf1",
+      "summary": "A Grant of Probate issued by the High Court (Probate Registry of Wales) on 22 November 2023 confirms that Oliver James Hartley-Brooks is the executor of the late Eleanor Margaret Hartley-Brooks, who died on 9 June 2023. It shows an estate valued at GBP 2,340,000 net, and it can be used to verify the executor's authority and the estate's value."
+    },
+    "d-hartley-brooks-council-tax": {
+      "content_sha256": "93ef388be440849c7b918edf68a37f548337d6ed78051fdc7e9bbb129dc05155",
+      "summary": "A Royal Borough of Kensington and Chelsea council tax bill for the period 1 April 2026 to 31 March 2027, issued 11 March 2026, for Flat 1, 14 Pelham Crescent, London SW7 2NP, showing the client's address and the annual charge after a 25% single person discount. It can be used as proof of the client's residential address and as evidence of their annual property tax obligation."
+    },
+    "d-hartley-brooks-lpa": {
+      "content_sha256": "f692820abe94284e4c2295de9ef6b692facadaaa715a819496da435ab837b802",
+      "summary": "A registered lasting power of attorney (property and financial affairs, form LP1F) for Mr Oliver James Hartley-Brooks, registered by the Office of the Public Guardian on 19 August 2024. It names Rupert Charles Hartley-Brooks and Imogen Claire Ashdown as attorneys who can act jointly and severally, and only once the client lacks mental capacity; advisers can use it as evidence of who may act for the client on financial matters."
+    },
+    "d-aagaard-pension": {
+      "content_sha256": "a716a30b5327f78c032e31b70c6397f46ebcdb8a2b6b4ac999deac7f7ef9727d",
+      "summary": "This Danish pension statement from Nordlys Pension A/S, dated 31 December 2025, shows the client Søren Aagaard's total savings of about 9.07 million DKK, with a planned retirement at 67 in May 2033. It can be used as evidence of the client's accumulated pension wealth and expected retirement income, and as a source for the client's risk profile and insurance cover."
+    },
+    "d-aagaard-custody-statement": {
+      "content_sha256": "c8bbfcfd8574091b3c6336525cb0740234f73ff6ac672767129fbf6f4c4ad8da",
+      "summary": "This is a custody account statement from Nordvind Bank for the quarter 1 July to 30 September 2026, held by the client Søren Aagaard, showing a portfolio value of about DKK 19.15 million at quarter end. An advisor can use it as evidence of the client's current holdings, quarterly return and income, and fees paid, and as a basis for reviewing the risk profile and allocation."
+    },
+    "d-de-luca-life-policy": {
+      "content_sha256": "4d777843df61a224393c0bdc37a0c68c9d3109b54765805a7624924baedaaaf7",
+      "summary": "This is a life insurance policy (n. 7741920) issued by Assicurazioni Adriatica S.p.A. in Trieste, with the client Chiara De Luca as policyholder and insured person, running from 1 April 2018 to 1 April 2038 with annual premiums of EUR 12,000. The advisor can use it to show the client's insurance assets, which stood at EUR 301,774.12 in capital and EUR 96,210.40 in surrender value as of 1 April 2026, and to note that the policy is unpledged and not assigned."
+    },
+    "d-de-luca-fee-agreement": {
+      "content_sha256": "a55c107ff7a936c7495c1f5b3a3ae928540f19cab38e5863090d9196f0bd8748",
+      "summary": "This is Schedule 2 to the advisory agreement dated 20 January 2026 for portfolio 40-552310, held by Chiara De Luca, setting out the all-in fee (0.85% on the first EUR 2,000,000 and 0.65% above, with a EUR 6,000 minimum), what it covers, and a no-commissions commitment. An advisor can use it as evidence of the agreed fee terms and the client's signed consent to them."
+    }
+  }
+}

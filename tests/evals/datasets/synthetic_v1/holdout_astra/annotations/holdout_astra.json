@@ -1,0 +1,9 @@
+{
+  "slice": "holdout_astra",
+  "generator": "astra",
+  "checker": "neon",
+  "adjudicator": null,
+  "pairs_compared": 75,
+  "pairs_agreed": 75,
+  "disagreements": []
+}

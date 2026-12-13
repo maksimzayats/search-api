@@ -1,0 +1,134 @@
+{
+  "model": "claude-haiku-5-5",
+  "recorded_on": "2026-12-11",
+  "summaries": {
+    "d-bottcher-j-tax-assessment": {
+      "content_sha256": "ddd4162e88513df8c5e909bea3c8a7d9a71667c08dc2320d1c20d16289f85ba4",
+      "summary": "This is the 2025 income tax and solidarity surcharge assessment notice from the Hamburg-Altona tax office for Jürgen Böttcher, dated 18.05.2026. It sets a final payment of €14,820.00 due 22.06.2026 and shows total taxable income of €338,280.00, useful for documenting the client's income and tax position, including business profit, salary, rental income and foreign investment income."
+    },
+    "d-bottcher-j-electricity-bill": {
+      "content_sha256": "db2220af21460a7abf71bcc84db21485f98c82a603c46880f331f146e742a2e1",
+      "summary": "This is an annual electricity bill from Hanse Strom Energie GmbH, Hamburg, dated 24 October 2026, for the supply address Elbchaussee 312, 22609 Hamburg, covering 15 October 2025 to 14 October 2026 with 5,410 kWh consumed and a gross total of EUR 2,260.02. Advisors can use it as proof of the client's residential address and as evidence of recurring utility costs and payment history."
+    },
+    "d-bottcher-j-custody-statement": {
+      "content_sha256": "f3888ffac9e58fd3ad5381b34269bb6ea6969c6e8f0646511d8df322672dead8",
+      "summary": "This is a Q3 2026 quarterly portfolio and custody valuation statement from Helvetia Private Custody AG in Zurich, covering 1 July to 30 September 2026 for the client Jürgen Böttcher, with a total portfolio value of EUR 2,243,770. An advisor can use it as evidence of the client's current holdings and asset allocation, for the risk profile review, and to track a bond maturity due 15 February 2027 that needs reinvestment instructions."
+    },
+    "d-bottcher-s-pension": {
+      "content_sha256": "b1ed5a92c3915d2c4398618221a5e44ab6eb900fc9e227d7e6d4d633fbe6a92d",
+      "summary": "This is the 2026 annual pension statement from the Hamburg dentists' pension fund (Versorgungswerk der Zahnärztekammer Hamburg), dated 21 October 2026, for Dr. Sabine Böttcher. It shows her contributions and projected retirement income, useful to an advisor as evidence of the client's pension entitlements and retirement income planning, including the expected monthly gross pension of EUR 4,180 from August 2039."
+    },
+    "d-bottcher-s-meeting-notes": {
+      "content_sha256": "79ac4db0b8ec9c01ce1bc4ad608e8592498ec5ee47a54ad48ed44fb0b3b4b7c4",
+      "summary": "This is a client review meeting note dated 9 November 2026 (video conference) covering Dr. Sabine Böttcher's EUR 680,000 European equity mandate, ESG preferences, a EUR 50,000 cash ring-fence for a Lübeck property refurbishment, and joint estate planning with her spouse and notary. It can be used to evidence the client's agreed investment instructions, sustainability preferences, liquidity planning, and the action items for the advisor and notary."
+    },
+    "d-martinez-property-sale": {
+      "content_sha256": "af83ea25b94315c604b3067b5a89a8f75a61befacc5b5f020ee9a15d50b3ac41",
+      "summary": "This is a public deed of sale, dated 14 July 2026 (protocol no. 1.842/2026, Notaría de Alfonso Navarro Beltrán, Valencia), by which Carmen Martínez-Soler sold a 412 m² commercial premises and office mezzanine at Calle de Jorge Juan 21 to Levante Patrimonio Comercial S.L. for €1,650,000. An advisor can use it as evidence of a large property disposal and the client's source of wealth, with the net amount of €1,420,000 paid to the client's account at Banco Iberia shown in the deed."
+    },
+    "d-martinez-council-tax": {
+      "content_sha256": "18748b2bebf21589a7a4a5c312bcb13f0ffd11b729ca0fe603d7ec36ae18dc1e",
+      "summary": "This is a 2026 Valencia city council (Ajuntament de València) annual property tax (IBI) bill, issued 15/09/2026, for a residential home at Calle de Cirilo Amorós 62 in Valencia, showing a total of €1,547.80 to be direct-debited on 20/10/2026. For the advisor, it can serve as proof of the client's residential address, and as evidence of the property's official cadastral value of €218,450, which is relevant to assessing the client's real estate holdings."
+    },
+    "d-martinez-ips": {
+      "content_sha256": "c0e047a1ac74d7562eb6b0a59388193d55ce06f51fdca9c63d0d7640b9290e30",
+      "summary": "This Investment Policy Statement for a discretionary balanced mandate, effective 1 September 2026 with annual review, was issued by Verdant Private Wealth Europe S.A. for Carmen Martínez-Soler with EUR 1,200,000 initial capital. The advisor can use it as the governing reference for portfolio construction, risk level, liquidity needs, asset allocation limits, and ESG exclusions, and as evidence of the client's signed acknowledgement dated 28 August 2026."
+    },
+    "d-van-der-berg-bank-statement": {
+      "content_sha256": "c79d87df41268cd21b8982d9e867363f44ff695c9f1ce26420d2ed0ed460d564",
+      "summary": "This is a October 2026 monthly current account statement from Maasland Private Bank N.V. in Rotterdam, dated 2 November 2026, for Mr. Hendrik van der Berg, showing an opening balance of EUR 48,920.15 and a closing balance of EUR 54,940.85. It can serve as proof of address and as evidence of the client's regular income sources, including pension and bond coupon payments."
+    },
+    "d-van-der-berg-pension": {
+      "content_sha256": "9af3d0586d8eb3ef810a2f5e44a0263b482c0e63c9b2b864160c3714d60b4021",
+      "summary": "This is the 2026 annual pension benefit statement from Stichting Pensioenfonds Maritiem for participant Hendrik van der Berg, a retired pensioner, showing a gross adjusted annual pension of EUR 69,274.85 and a net monthly payout. An advisor can use it to establish the client's guaranteed pension income for retirement planning and cash-flow modelling, noting that indexation is conditional and not guaranteed."
+    },
+    "d-van-der-berg-trust-deed": {
+      "content_sha256": "ae7fab03b4d622aef18925a7a291057a97cafeb67c8b3762178df32324e09acc",
+      "summary": "This is a deed of settlement dated 19 May 2024, drafted under English and Welsh law, creating an irrevocable education trust with GBP 350,000 for two named UK-resident grandchildren, with Hendrik van der Berg as settlor and Claire Henderson as original trustee. An advisor can use it as evidence of the trust's legal structure, beneficiaries, funding amount, distribution terms, and trustee arrangements, including the TRS registration number for compliance checks."
+    },
+    "d-zielinski-employment-contract": {
+      "content_sha256": "7968ff317fba780b9bffb5843b9b99538b1522ccc6241dc8992bc4331e4a1e70",
+      "summary": "This is a permanent employment contract for a senior management post, signed in Kraków on 1 March 2025 between KRONO-MED Klinika Kardiologiczna Sp. z o.o. and Dr. Łukasz Zieliński, who is appointed Head of the Invasive Cardiology Department and Clinical Director. It sets a base salary of 42,000 PLN gross per month plus a 6,500 PLN function allowance, an annual bonus of up to 25% of base salary, and a 12-month non-compete with monthly compensation. It can be used as proof of the client's employment, a verifiable source of recurring income, and evidence for income and cash-flow planning."
+    },
+    "d-zielinski-payslip": {
+      "content_sha256": "c911985b8d19c97fd8a01a15824bdd9739c8623a38f1fd7f3c24b701a242abdb",
+      "summary": "This is a October 2026 payslip from Krono-Med Klinika Kardiologiczna Sp. z o.o., issued 30 October 2026, for Łukasz Zieliński, Head of the Cardiology Department, showing gross monthly pay of 51,700.00 PLN and net pay of 28,732.35 PLN. It can serve as proof of the client's current employment and recent income, supporting the client's income level and source of wealth in the risk profile."
+    },
+    "d-zielinski-risk-questionnaire": {
+      "content_sha256": "fb8932c95cc2e2a77896a5122140091c9c76164214132150d1f54097220f70b9",
+      "summary": "This MiFID II suitability assessment, dated 12 October 2026, records the client's investment knowledge, financial capacity to bear loss, and horizon, and it places Dr. Łukasz Zieliński in the Dynamic Growth profile (5 of 6, risk score 84/100). An advisor can use it as the required record for setting the client's permitted equity range (70%–90%) and maximum single-theme exposure (20%)."
+    },
+    "d-bjerregaard-residence-permit": {
+      "content_sha256": "37a1219ed63483a7455bd465432caf2acc6968a296c44a2356b62fa79030f285",
+      "summary": "This is a UK Home Office eVISA immigration status record, generated 4 November 2026, for a Danish national holding a Global Business Mobility Senior or Specialist Worker permission valid from 1 March 2024 to 28 February 2029 with sponsor FjordWind Energy UK Ltd. The advisor can use it as proof of the client's right to live and work in the UK and right to rent in England, and as a check that the permission is current."
+    },
+    "d-bjerregaard-crs": {
+      "content_sha256": "253bc9fb6e72d02c42e5768fd193bb29650ca1424c48cdaab0743f43dd1e780a",
+      "summary": "This is a CRS individual tax residency self-certification form for Søren Bjerregaard, dated 19 September 2026, filed with Verdant Private Wealth Europe S.A. It declares Denmark as the sole tax residence, with a Danish taxpayer ID, no US person status, and a commitment to report changes within 30 days. The advisor can use it to confirm the client's tax residency for CRS reporting and to know whether any other jurisdiction's reporting or obligations apply."
+    },
+    "d-bjerregaard-fee-agreement": {
+      "content_sha256": "93073eb5f078113e03d5a4e623207dc6521750b14488c388a89e7a434c2ca1dd",
+      "summary": "This is a discretionary portfolio management fee schedule issued by Verdant Private Wealth Europe S.A. for client Søren Bjerregaard, account VPW-DK-2026-0311, effective 1 October 2026 and accepted on 25 September 2026. An advisor can use it to show the fee terms the client agreed to, including tiered management rates, custody and FX costs, and the 30-day no-penalty termination clause."
+    },
+    "d-lefevre-passport": {
+      "content_sha256": "ce08fd6a2a70559da5e6ff12ced72cf888b15003ad3dfe3357ca3a351df6578e",
+      "summary": "A French passport issued on 14 April 2021 by the Préfecture du Rhône in Lyon, expiring 13 April 2031, for Céline Marie Lefèvre-Dubois (born 9 May 1984). It can be used as proof of identity and nationality, and as a government-issued photo ID for client due diligence."
+    },
+    "d-lefevre-gas-bill": {
+      "content_sha256": "82dd2fbbac93ac8863870fe90c185202b6ee5b9c9a08f37c7e38ee5cbaf366ab",
+      "summary": "This is a natural gas bill from Rhône Énergie, issued 12 October 2026 for the period 10 August to 9 October 2026, addressed to Mme Céline Lefèvre-Dubois at 27 Rue Malesherbes, Lyon, for a total of 263.72 EUR incl. VAT. It can serve as proof of the client's residential address, with its recent issue date and matching service location, and as evidence of recurring utility expenses."
+    },
+    "d-lefevre-power-of-attorney": {
+      "content_sha256": "098afbe20a453b154f852d5d86717015522e3f8b486cff6d5f58779e07eeab5a",
+      "summary": "A special banking power of attorney dated 3 June 2026 from Banque Rhône-Alpes Privée, under which the client, Céline Lefèvre-Dubois, authorizes her brother Antoine Lefèvre-Dubois to act on her current account and securities account during extended business trips abroad. The advisor can use it to confirm who may give banking instructions on these accounts, including the limits: 50,000 EUR per transaction and 100,000 EUR over 30 days, with double written and phone confirmation required above 50,000 EUR."
+    },
+    "d-lefevre-w8ben": {
+      "content_sha256": "749d258e341bd00cbf607f95b9fbbd887e28dbf88dedb968ec4a34aae1773dc4",
+      "summary": "This is a signed IRS Form W-8BEN dated 11 February 2026 from Céline Marie Lefèvre-Dubois, a French citizen and resident, certifying her foreign status for US tax withholding. The advisor can use it as proof of the client's foreign tax status and French residence, to apply the reduced 15% US dividend withholding rate under the US–France treaty, and as valid through 31 December 2029 unless her circumstances change."
+    },
+    "d-gallagher-passport": {
+      "content_sha256": "40eb79cc23b7ab6e2056f860c9e41db91d5d8a8fb8b9644305fec7ea934603f0",
+      "summary": "An Irish passport issued on 22 May 2022 in the name of Thomas Patrick Gallagher, valid until 21 May 2032. The advisor can use it as government-issued proof of identity and nationality, and as a check that the client's name and date of birth match other records."
+    },
+    "d-gallagher-electricity-bill": {
+      "content_sha256": "4e428219dcd812594e591233ea56f4b06279c6d78b51f718332c5eeb5e54fad8",
+      "summary": "This is a bi-monthly electricity bill issued by Hibernia Power Retail Limited on 29 October 2026 to Mr. Thomas Gallagher at a Ballsbridge, Dublin address, covering 28 August to 27 October 2026, with a total due of EUR 332.25. It can serve as proof of the client's residential address and as evidence of recent utility spending and payment method (direct debit, to be paid 12 November 2026)."
+    },
+    "d-gallagher-tax-return": {
+      "content_sha256": "1a6ac713e17d10668724d3057362181ea1f8265945a6d915846a929de8922193",
+      "summary": "This is a Form 11 income tax return summary filed via Revenue's ROS system on 26 October 2026 for tax year 2025, submitted by Thomas Patrick Gallagher as a single assessment. It shows declared income of about EUR 300,250 from employment salary, restricted stock unit gains, and deposit interest, and it confirms the tax liability was settled in full, so an advisor can use it as evidence of the client's annual income level and of tax compliance for the risk profile and source-of-wealth review."
+    },
+    "d-gallagher-mortgage-offer": {
+      "content_sha256": "2e4645e10899242085d566e832c2d33c109a0b41df3fcb00b83931ad18e5153a",
+      "summary": "This is a Bank of Ireland mortgage loan offer dated 3 November 2026 to Thomas Patrick Gallagher for EUR 520,000 over 20 years, secured on Sea View Cottage in Kenmare, Co. Kerry, as a holiday home or investment property. The advisor can use it as evidence of the client's borrowing commitments, the property's EUR 800,000 valuation, and the lender's pre-drawdown conditions, including the EUR 280,000 deposit funds and the required life cover. The offer is valid for acceptance until 3 May 2027."
+    },
+    "d-nowak-brokerage-statement": {
+      "content_sha256": "ac97c6ad9b9648700ed561c989ea4081c1faa027be54377a994047f871469bf3",
+      "summary": "This is a October 2026 monthly brokerage statement from Alpine Securities & Execution AG, a FINMA-regulated Zurich securities firm, for client Tomasz Nowak (account ASE-CH-904812). It shows a net liquidation value of about CHF 544,695, open equity and ETF positions, October trades, and a CHF 42,500 Lombard credit line drawn against the portfolio. An advisor can use it to verify the client's holdings, trading activity, and borrowing for the risk profile and source-of-wealth records."
+    },
+    "d-nowak-client-email": {
+      "content_sha256": "899d93547e2bf903538f775c53835f5f8537f0edac4ecab65831ad9aed592ae7",
+      "summary": "This email from client Tomasz Nowak to the advisory desk, dated 18 November 2026, asks for modelling of capital gains tax and stamp duty impact on selling VanEck semiconductor ETF and Microsoft holdings to fund a CHF 180,000 down payment on a Zurich apartment around 15 December. It can be used as evidence of the client's planned liquidity needs, source of funds, and a stated shift toward defensive Swiss dividend holdings relevant to the risk profile."
+    },
+    "d-ferreira-inheritance": {
+      "content_sha256": "3fe7acd6bbd19bab691c8bb1e61068a04f79ad68a34dc9bc5b1fcfaabc823248",
+      "summary": "This certified English translation of a Portuguese notarial deed of partition, dated 22 April 2026, distributes the estate of the late António Manuel Ferreira Costa (died 19 November 2025) equally between his two children, Inês and Miguel Ferreira Costa. The client file can use it as evidence of inheritance and of the heirs' entitlement to a EUR 2.1 million share each, including the vineyard stakes and liquid assets."
+    },
+    "d-ferreira-bank-statement": {
+      "content_sha256": "798a4e1015ab1ae83fbaab16da1a814f2cfcc23062238df6a2c693b8ea907e09",
+      "summary": "This October 2026 monthly statement from Thames & Severn Private Bank Limited is for a GBP account held by Ms. Inês Ferreira Costa, with a Porto, Portugal address, and shows an opening balance of GBP 142,810.40 and a closing balance of GBP 154,286.25. It can serve as proof of address and evidence of the client's banking relationship and liquid assets, including a large incoming payment from a wine importer and a linked EUR sub-account holding EUR 318,450.00."
+    },
+    "d-ferreira-will": {
+      "content_sha256": "5f89fdd8147c8eac162a3676e561733268a3b06aac0a7ce6fa478ffadadefdff",
+      "summary": "This is a English-and-Welsh-limited will of Inês Ferreira Costa, dated 8 June 2026, appointing Miguel Ferreira Costa and Hugh Callaghan as executors. It gives the client's London flat to her niece Sofia and the residue of her UK bank balances and investments to Miguel, and it is usable as evidence of succession wishes and of the UK assets the advisor must account for."
+    },
+    "d-lombardi-pep-screening": {
+      "content_sha256": "1d56d10d61590c759ce2bd4f1e64eb00d96fe57634f29bc24a49834f2dcb09b3",
+      "summary": "This compliance screening report, dated 14 October 2026 and issued by Meridian Compliance Solutions for Verdant Private Wealth Europe S.A., shows that the client, Chiara Lombardi, was checked against major sanctions lists and adverse media with no material hits. One politically exposed person match was cleared as a false positive, so an advisor can use it as evidence of the client's standard risk rating and of the completed onboarding screening."
+    },
+    "d-lombardi-life-insurance": {
+      "content_sha256": "e0c89eb3b31cccaaae2bdc2a124d872af6a82e64e9d48885b0804fd8c1c2ffcb",
+      "summary": "This is a 20-year term life and critical illness policy issued by Generali International Life Assurance DAC to Chiara Lombardi, commencing 1 July 2026, with a EUR 1,000,000 death benefit and a EUR 250,000 serious illness rider. The advisor can use it as evidence of the client's life cover and existing insurance commitments, including the EUR 142.50 monthly premium, when assessing her protection needs and overall financial plan."
+    }
+  }
+}

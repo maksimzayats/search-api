@@ -1,0 +1,183 @@
+{
+  "slice": "astra",
+  "labelled_by": "neon",
+  "labels": {
+    "astra-q01": {
+      "c-cian-fallow": 2,
+      "d-cian-travel-book": 1
+    },
+    "astra-q02": {
+      "c-edith-kervelec": 2
+    },
+    "astra-q03": {
+      "c-matej-havelka": 2
+    },
+    "astra-q04": {
+      "c-silvio-nardi": 2
+    },
+    "astra-q05": {
+      "c-nora-szentesi": 2,
+      "d-nora-card": 1
+    },
+    "astra-q06": {
+      "c-aya-ben-salem": 2
+    },
+    "astra-q07": {
+      "c-edie-fallow": 2,
+      "c-edith-kervelec": 2,
+      "d-edie-travel-book": 1
+    },
+    "astra-q08": {
+      "c-ines-moura-leal": 2
+    },
+    "astra-q09": {
+      "c-zofia-brzezinska": 2
+    },
+    "astra-q10": {
+      "c-greta-holzel": 2
+    },
+    "astra-q11": {
+      "c-silvio-nardi": 2
+    },
+    "astra-q12": {
+      "c-matej-havelka": 2
+    },
+    "astra-q13": {
+      "c-aya-ben-salem": 2
+    },
+    "astra-q14": {
+      "c-nora-szentesi": 2,
+      "d-nora-card": 1
+    },
+    "astra-q15": {
+      "c-greta-holzel": 2
+    },
+    "astra-q16": {
+      "c-zofia-brzezinska": 2
+    },
+    "astra-q17": {
+      "d-edie-travel-book": 2,
+      "d-cian-travel-book": 2
+    },
+    "astra-q18": {
+      "d-greta-lease-authority": 2
+    },
+    "astra-q19": {
+      "d-cian-share-transfer": 2
+    },
+    "astra-q20": {
+      "d-silvio-drawdown": 2
+    },
+    "astra-q21": {
+      "d-edith-life-cover": 2
+    },
+    "astra-q22": {
+      "d-nora-piano": 2
+    },
+    "astra-q23": {
+      "d-matej-option-letter": 2
+    },
+    "astra-q24": {
+      "d-zofia-callback": 2
+    },
+    "astra-q25": {
+      "d-edie-nominee": 2
+    },
+    "astra-q26": {
+      "d-aya-adviser-fees": 2
+    },
+    "astra-q27": {
+      "d-edie-power": 2,
+      "d-ines-eletricidade": 2
+    },
+    "astra-q28": {
+      "d-greta-tax": 2,
+      "d-ines-irs": 2
+    },
+    "astra-q29": {
+      "d-matej-september-wages": 2
+    },
+    "astra-q30": {
+      "d-zofia-flat": 2
+    },
+    "astra-q31": {
+      "d-silvio-bond-interest": 2
+    },
+    "astra-q32": {
+      "d-edie-travel-book": 2,
+      "d-cian-travel-book": 2
+    },
+    "astra-q33": {
+      "d-edie-nominee": 2
+    },
+    "astra-q34": {
+      "d-nora-annuity": 2
+    },
+    "astra-q35": {
+      "d-edith-life-cover": 2
+    },
+    "astra-q36": {
+      "d-silvio-dividend": 2
+    },
+    "astra-q37": {
+      "d-aya-bank": 2
+    },
+    "astra-q38": {
+      "d-edie-power": 2,
+      "c-edie-fallow": 1
+    },
+    "astra-q39": {
+      "d-edith-estate": 2,
+      "c-edith-kervelec": 1
+    },
+    "astra-q40": {
+      "d-ines-home-finance": 2,
+      "c-ines-moura-leal": 1
+    },
+    "astra-q41": {
+      "d-matej-service-contract": 2,
+      "c-matej-havelka": 1
+    },
+    "astra-q42": {
+      "d-greta-transfer": 2,
+      "c-greta-holzel": 1
+    },
+    "astra-q43": {
+      "c-edie-fallow": 2,
+      "c-cian-fallow": 2,
+      "d-edie-travel-book": 1,
+      "d-cian-travel-book": 1
+    },
+    "astra-q44": {
+      "d-zofia-pension": 2,
+      "d-nora-annuity": 2
+    },
+    "astra-q45": {
+      "d-greta-tax": 2,
+      "d-ines-irs": 2
+    },
+    "astra-q46": {
+      "d-edie-power": 2,
+      "d-edith-water": 2,
+      "d-ines-eletricidade": 2
+    },
+    "astra-q47": {},
+    "astra-q48": {},
+    "astra-q49": {},
+    "astra-q50": {},
+    "astra-q51": {},
+    "astra-q52": {},
+    "astra-q53": {
+      "d-aya-mandate": 2
+    },
+    "astra-q54": {
+      "c-edie-fallow": 2
+    },
+    "astra-q55": {
+      "d-edith-water": 2
+    },
+    "astra-q56": {
+      "d-cian-loss-form": 2
+    }
+  }
+}

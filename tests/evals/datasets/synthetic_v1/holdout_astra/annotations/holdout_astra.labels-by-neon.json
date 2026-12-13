@@ -1,0 +1,181 @@
+{
+  "slice": "holdout_astra",
+  "labelled_by": "neon",
+  "labels": {
+    "holdout_astra-q01": {
+      "c-ruta-svelme": 2,
+      "d-svelme-passport": 1
+    },
+    "holdout_astra-q02": {
+      "c-ioana-nemes-varga": 2
+    },
+    "holdout_astra-q03": {
+      "c-nelia-de-vale-frio": 2
+    },
+    "holdout_astra-q04": {
+      "c-salome-brevalin": 2,
+      "d-brevalin-carte-identite": 1
+    },
+    "holdout_astra-q05": {
+      "c-thijs-rietkade": 2
+    },
+    "holdout_astra-q06": {
+      "c-iona-cairnwell": 2,
+      "d-cairnwell-passport": 1
+    },
+    "holdout_astra-q07": {
+      "c-oskars-svelme": 2
+    },
+    "holdout_astra-q08": {
+      "c-salome-brevalin": 2,
+      "d-brevalin-carte-identite": 1
+    },
+    "holdout_astra-q09": {
+      "c-solveig-myrholt": 2
+    },
+    "holdout_astra-q10": {
+      "c-ioana-nemes-varga": 2,
+      "c-iona-cairnwell": 2,
+      "d-cairnwell-passport": 1
+    },
+    "holdout_astra-q11": {
+      "c-levent-akcadere": 2
+    },
+    "holdout_astra-q12": {
+      "c-abel-korisvari": 2
+    },
+    "holdout_astra-q13": {
+      "c-iona-cairnwell": 2,
+      "d-cairnwell-passport": 1
+    },
+    "holdout_astra-q14": {
+      "c-levent-akcadere": 2
+    },
+    "holdout_astra-q15": {
+      "c-ruta-svelme": 2,
+      "d-svelme-passport": 1
+    },
+    "holdout_astra-q16": {
+      "c-ioana-nemes-varga": 2
+    },
+    "holdout_astra-q17": {
+      "d-svelme-benefit-estimate": 2,
+      "d-myrholt-pensjonsoversikt": 2
+    },
+    "holdout_astra-q18": {
+      "d-svelme-banking-authority": 2
+    },
+    "holdout_astra-q19": {
+      "d-svelme-benefit-estimate": 2
+    },
+    "holdout_astra-q20": {
+      "d-nemes-varga-work-agreement": 2
+    },
+    "holdout_astra-q21": {
+      "d-rietkade-review-minute": 2
+    },
+    "holdout_astra-q22": {
+      "d-korisvari-custody-quarter": 2
+    },
+    "holdout_astra-q23": {
+      "d-brevalin-consignment": 2
+    },
+    "holdout_astra-q24": {
+      "d-akcadere-mail-instruction": 2
+    },
+    "holdout_astra-q25": {
+      "d-myrholt-incapacity-schedule": 2
+    },
+    "holdout_astra-q26": {
+      "d-cairnwell-pledge-ticket": 2
+    },
+    "holdout_astra-q27": {
+      "c-levent-akcadere": 2
+    },
+    "holdout_astra-q28": {
+      "d-rietkade-ovenhuur": 2
+    },
+    "holdout_astra-q29": {
+      "d-nemes-varga-dividend": 2,
+      "d-korisvari-osztalek": 2
+    },
+    "holdout_astra-q30": {
+      "d-vale-frio-partilha": 2
+    },
+    "holdout_astra-q31": {
+      "d-myrholt-incapacity-schedule": 2
+    },
+    "holdout_astra-q32": {
+      "d-rietkade-keuring": 2
+    },
+    "holdout_astra-q33": {
+      "d-svelme-passport": 2,
+      "d-cairnwell-passport": 2,
+      "d-brevalin-carte-identite": 1
+    },
+    "holdout_astra-q34": {
+      "d-svelme-meter-account": 2,
+      "d-cairnwell-electric-account": 2,
+      "d-vale-frio-electricidade": 2
+    },
+    "holdout_astra-q35": {
+      "d-nemes-varga-pay-slip": 2,
+      "d-korisvari-berjegyzek": 2
+    },
+    "holdout_astra-q36": {
+      "d-svelme-banking-authority": 2
+    },
+    "holdout_astra-q37": {
+      "d-svelme-benefit-estimate": 2,
+      "d-myrholt-pensjonsoversikt": 2
+    },
+    "holdout_astra-q38": {
+      "d-akcadere-risk-profile": 2
+    },
+    "holdout_astra-q39": {
+      "d-svelme-meter-account": 2,
+      "c-ruta-svelme": 1
+    },
+    "holdout_astra-q40": {
+      "d-cairnwell-passport": 2,
+      "c-iona-cairnwell": 1
+    },
+    "holdout_astra-q41": {
+      "d-korisvari-berjegyzek": 2,
+      "c-abel-korisvari": 1
+    },
+    "holdout_astra-q42": {
+      "d-brevalin-consignment": 2,
+      "c-salome-brevalin": 1
+    },
+    "holdout_astra-q43": {
+      "d-svelme-benefit-estimate": 2,
+      "c-oskars-svelme": 1
+    },
+    "holdout_astra-q44": {
+      "c-ruta-svelme": 2,
+      "c-oskars-svelme": 2,
+      "d-svelme-passport": 1
+    },
+    "holdout_astra-q45": {
+      "d-rietkade-ovenhuur": 2,
+      "d-rietkade-keuring": 2,
+      "d-rietkade-review-minute": 1
+    },
+    "holdout_astra-q46": {
+      "d-svelme-auction-account": 2,
+      "d-brevalin-consignment": 2
+    },
+    "holdout_astra-q47": {
+      "d-nemes-varga-pay-slip": 2,
+      "d-korisvari-berjegyzek": 2,
+      "d-nemes-varga-work-agreement": 1
+    },
+    "holdout_astra-q48": {},
+    "holdout_astra-q49": {},
+    "holdout_astra-q50": {},
+    "holdout_astra-q51": {},
+    "holdout_astra-q52": {},
+    "holdout_astra-q53": {}
+  }
+}

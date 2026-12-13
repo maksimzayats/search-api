@@ -1,0 +1,138 @@
+{
+  "model": "claude-haiku-5-5",
+  "recorded_on": "2026-12-11",
+  "summaries": {
+    "d-thorvaldsdottir-settled-status": {
+      "content_sha256": "0a20fba3c26d8f827a5e0d42ba26b0070edce2020cb27ce659b53980421567e5",
+      "summary": "This is a captured screen from the UK government's online service showing the client's immigration status: settled status (indefinite leave to remain under the EU Settlement Scheme) valid from 14 March 2021, with no expiry, recorded as of 6 November 2025. An advisor can use it as proof of right to live and work in the UK and as evidence of residency status and linked Icelandic passport details, but the share code expires after 90 days."
+    },
+    "d-thorvaldsdottir-council-tax": {
+      "content_sha256": "c24244116db1c717ee491a0bd1dedd8d7bf1500a30da803cbe1f951b1def9521",
+      "summary": "This is a 2026/2027 Council Tax and water service charges notice issued by Aberdeen City Council on 12 March 2026 to Ms R Thorvaldsdottir for Flat 2/1, 38 Skerryvore Terrace, Aberdeen, showing a total payable of £1,635.79 after a 25% single occupancy discount. The advisor can use it as proof of the client's current residential address and as evidence of recurring property-related charges and the single-occupancy status claimed."
+    },
+    "d-thorvaldsdottir-payslip": {
+      "content_sha256": "5c35a34f18a9653abcc5f9e27ec08f3b091dea30da89c1592c9e406068cf80ea",
+      "summary": "This is a monthly payslip from Norhaven Subsea Services Ltd, pay date 30 October 2026, showing gross pay of £7,071.67 and net pay of £4,389.12 for the client. It can be used to verify the client's current employment income and deductions, for example in assessing cash flow, the regular income figure for the risk profile, and pension contributions."
+    },
+    "d-thorvaldsdottir-pension": {
+      "content_sha256": "9873cc0280fed6771a95aed9a7ae11fc27e556d9b408d5bf9d6deb7ab24b3fff",
+      "summary": "This is the 2026 annual pension statement for Ms Ragnheiður Þorvaldsdóttir from the Cairnwell Master Trust, showing a plan value of £148,212.40 at 5 April 2026, with a projected retirement value and a nominated beneficiary split. An advisor can use it as evidence of the client's pension assets, contribution history, self-selected investment choices, and retirement planning position, and to confirm the email address on file."
+    },
+    "d-vasconcelos-cartao-cidadao": {
+      "content_sha256": "ee7b46101767eb8c4588851b5c74f4b6640d638e98867780e44666abe7c42f56",
+      "summary": "This is a Portuguese Citizen Card (Cartão de Cidadão), front and back, for Tiago Miguel Vasconcelos de Almeida, issued by the Portuguese Republic and valid until 19 November 2030. It is a certified photocopy made by the Portuguese Consulate-General in Luxembourg on 9 January 2025, so the advisor can use it as proof of identity and nationality, and the tax and social security numbers on it can be recorded for client due diligence."
+    },
+    "d-vasconcelos-irs": {
+      "content_sha256": "e98763430095250d1df2cd7286a8e9402cb47dc5d33214f647127ac73f43a84f",
+      "summary": "This is a Portuguese Tax Authority (AT) IRS settlement notice dated 14 July 2026 for income year 2025, addressed to Tiago Miguel Vasconcelos de Almeida, a non-resident (Luxembourg) with rental income from a Porto apartment, showing 3,126.60 EUR payable by 31 August 2026. An advisor can use it as evidence of the client's Portuguese rental income and tax liability for 2025, and to confirm the client's non-resident tax status and the property holding."
+    },
+    "d-vasconcelos-w8ben": {
+      "content_sha256": "9d35ed321581a775daafb181efed7ed376c0ec60506fa069414eca166d1d5e91",
+      "summary": "A W-8BEN certificate of foreign status for Tiago Miguel Vasconcelos de Almeida, a Portuguese citizen resident in Luxembourg, signed on 22 January 2025. It can be used as evidence of the client's non-U.S. tax status and Luxembourg treaty residence, supporting a 15% withholding rate on dividends from Daltrey Marine Inc. stock plan holdings."
+    },
+    "d-legoff-facture-electricite": {
+      "content_sha256": "0a1030328ae05ceaa672d6798c894f4224d059f3bc19151190ddf8df573463d4",
+      "summary": "This is an electricity bill from Luxwatt Énergie S.A. dated 3 October 2026, covering the period 1 to 30 September 2026 for the house at 27, rue des Tanneurs in Luxembourg, addressed to Maëlle Le Goff-Vasconcelos and Tiago Vasconcelos de Almeida. An advisor can use it as proof of residential address, since it is a recent utility bill in the clients' names showing the same property."
+    },
+    "d-legoff-succession": {
+      "content_sha256": "ec2858440768dce7045b03d11bfafb9ac0b048d44f31253936be82a97cbf799c",
+      "summary": "This is a letter dated 12 March 2025 from the notarial office Kerbrat & Tanguy in Quimper to the client, Maëlle Le Goff-Vasconcelos, about the estate of her late father, Yann-Fañch Le Goff (died 3 November 2024). It sets out the estate's assets and liabilities, the inheritance tax due, the client's net share of about 286,540 EUR, and the planned estate division signing on 17 April 2025. An advisor can use it as evidence of an inheritance received, including its amount and timing, for the source of wealth and to update the client's liquidity and asset picture."
+    },
+    "d-legoff-meeting-notes": {
+      "content_sha256": "5f8dd738457150177653dba019476255d166fdd62a899fffd701804bd141d8b1",
+      "summary": "This is a meeting note from 18 June 2026 recording the annual review with Maëlle Le Goff-Vasconcelos and Tiago Vasconcelos de Almeida, covering the settled EUR 286.5k estate from her father, the agreed split of her money into cash, a children's education pot, and a 40/60 mandate, Tiago's phased sale of Daltrey Marine shares, and open actions including a risk questionnaire for Maëlle alone and a notary consultation on wills. The note is useful for an adviser as a record of agreed investment decisions, client-specific risk tolerance, and the actions and timeline for the next review on 24 September 2026."
+    },
+    "d-hribar-meldezettel": {
+      "content_sha256": "336af618b465708f9e6702a5faf7710c36b9e1988e32cbb1a29ffc689a818106",
+      "summary": "An Austrian residence registration certificate issued by the City of Graz on 20.01.2026 from the Central Register of Residents, confirming the client's main residence at Schörgelgasse 71 in Graz since 02.05.2019, with no other residences in Austria. The advisor can use it as proof of address and to confirm identity details, including the reference to the client's Slovenian passport."
+    },
+    "d-hribar-dienstvertrag": {
+      "content_sha256": "a8becde21a13754bc8ab1f58742437a3642cc3b824b084369d9dc37ec6219061",
+      "summary": "The document is a signed employment contract dated 14 February 2022 between Alpenseil Förderanlagen GmbH in Graz and the client, Matej Hribar, a project engineer for cable-car drive and brake systems, with a gross monthly salary of EUR 6,450 paid 14 times a year. An advisor can use it as evidence of the client's employment and income, including the bonus and pension terms, and as a source-of-wealth document."
+    },
+    "d-hribar-risk-questionnaire": {
+      "content_sha256": "85ebade48804301308fd1c5c087ee18aa167686c128c515d16edbcad9579cb7e",
+      "summary": "The client, Matej Hribar, completed an investor risk profile questionnaire on 9 February 2026 and confirmed the answers by email on 10 February, scoring 34 of 50 for a \"Balanced growth\" profile (4 of 6). The file is useful as the basis for suitability: it sets the client's time horizon, experience, capacity for loss and attitude to risk, and records the agreed split of a defensive profile 2 for the flat deposit and profile 4 for the long-term pot."
+    },
+    "d-capraru-passport": {
+      "content_sha256": "b82f55857ede3bdbe70f7f0a1b1f1fc9a3ffdae586d00e7f884a6c2ee0c6f4a7",
+      "summary": "A certified copy of a Romanian passport issued to Matei-Andrei Căpraru (described as Dr Matei-Andrei Căpraru) on 3 September 2021 and valid until 3 September 2031. A solicitor, A. Whitcombe, attested on 11 September 2025 that it is a true copy, so the advisor can use it as proof of identity and nationality for client onboarding."
+    },
+    "d-capraru-tenancy": {
+      "content_sha256": "4d8f1d02e3e31bb529c887d59a5b7e1f0fb31ef6ad964d13703ee3a612d36959",
+      "summary": "An assured shorthold tenancy agreement dated 26 January 2026 for 9 Palomino Mews, Exning, Newmarket, between Mrs Honor Tattersfield (landlord, via Brookvale Lettings) and Dr Matei-Andrei Căpraru (tenant), running 1 February 2026 to 31 January 2027 at £1,475 per month. It can be used as proof of the client's current residential address and as evidence of a monthly rental obligation of £1,475 and a £1,700 deposit."
+    },
+    "d-capraru-tax-calculation": {
+      "content_sha256": "25a405433ac004b88d459253acd7f462991d3b848cdf69c611813cca406bd47c",
+      "summary": "This is HM Revenue and Customs Self Assessment tax calculation for the 2024-25 tax year (year ended 5 April 2025), issued for Dr M-A Capraru and based on a return received online on 19 January 2026. It shows the client's total income of £76,672 from employment, self-employed locum work and bank interest, and can serve as official evidence of annual income and tax position."
+    },
+    "d-lindqvist-aino-crs": {
+      "content_sha256": "aea3433d491010268d2b7c2603cb1a80dc9812b9fd0f7f3acf8f719abc15a3fe",
+      "summary": "A signed CRS self-certification form from Brandsholm Privatbank, dated 3 February 2026, in which Aino Margareta Lindqvist declares Belgium as her sole country of tax residence (TIN supplied). The advisor can use it to confirm the client's tax residency for automatic exchange of account information, and as evidence that the bank has her current residence address and tax status on file."
+    },
+    "d-lindqvist-aino-email": {
+      "content_sha256": "86688f083c4f7cdec7bccdf3a0425ebd529a7f67b99a0aa2d49ec5eb48292587",
+      "summary": "Internal email from wealth advisor Rasmus Brandl to colleague Jana Sedlák, forwarding a message from client Aino Lindqvist, a freelance conference interpreter. The client plans to move to Finland from April 2027 and asks about the tax timing and whether the bank form with her Belgian national number must be redone. She also asks to exclude two European fund holdings with weapons links and to hold off on a monthly transfer. The email can be used as a record of client instructions and the tax-residency question that needs follow-up."
+    },
+    "d-lindqvist-casper-spa": {
+      "content_sha256": "823a5f1b597823a3cab882b3d0792881696577db212fdef8478f251f9f08368b",
+      "summary": "This is an extract of an execution-version share purchase agreement dated 17 May 2024 between Tallvik Invest AB (seller) and Hollenbeck Instruments B.V. (buyer) for all 50,000 shares in Frostlink Sensing AB, for a fixed price of SEK 318,000,000 on a locked box basis. An advisor can use it as evidence of the client's transaction terms, sale proceeds and escrow arrangements, including the conditions, completion date and any earn-out."
+    },
+    "d-lindqvist-casper-source-of-wealth": {
+      "content_sha256": "f5e8d335523fb000ed36becc0aa64813583dab95a82187b01b1dacb41f04ed2e",
+      "summary": "This is the signed source of wealth and source of funds declaration for private client Casper Erik Lindqvist (Swedish national, resident in Malta), dated 11 February 2025 and approved by compliance on 19 February 2025. It explains that his wealth comes mainly from the 2024 sale of his founded company, Frostlink Sensing AB, and is supported by share purchase documents, annual reports and a general meeting minute, so the advisor can use it as evidence of source of wealth and source of funds for the EUR 11.5 million to be transferred."
+    },
+    "d-lindqvist-casper-custody-statement": {
+      "content_sha256": "183daece3ed1c138e87464ed0f87ac116dd3ed35420430b6adb95913c824ed34",
+      "summary": "This quarterly statement from Brandsholm Privatbank, dated 30 September 2026, shows the client's portfolio valued at EUR 11,482,930.17, with a Q3 2026 net performance of +2.79 %. An advisor can use it to evidence the client's current asset holdings, allocation across bonds, equities, private credit funds and precious metals, and the current status of the portfolio."
+    },
+    "d-lindqvist-casper-screening": {
+      "content_sha256": "7b199cbb5e7d96918c767274a52fd2820a6a0949770f94e1b361ad2227f84f1e",
+      "summary": "This annual name screening report, case SCR-2026-118840, was run on 2 October 2026 for Casper Erik Lindqvist, a Swedish national residing in Malta, and covered sanctions, politically exposed person (PEP), enforcement, and adverse media lists. It found no true match: a single PEP hit was judged a false positive and discounted, and the client's HIGH risk rating was kept unchanged. The advisor can use it as evidence of the client's completed compliance screening and as support for the file's risk assessment, with the next full review due October 2027."
+    },
+    "d-nguyen-niederlassungserlaubnis": {
+      "content_sha256": "b9471e61cef62746c0196765a0ab1c29782db4275500dc0097042f94a46d7257",
+      "summary": "The document is a German residence permit (Niederlassungserlaubnis, a settlement permit) issued by the Leipzig foreigners' office on 19 June 2023 and valid until 18 June 2033, held by Thi Hanh Nguyen. It can serve as proof of the client's identity and legal right to reside and work in Germany, and it is only valid together with the linked Vietnamese passport."
+    },
+    "d-nguyen-gehaltsabrechnung": {
+      "content_sha256": "b714176dff60430792d3f72d0a80117dfbdff245de93e7e2044823e193764ff3",
+      "summary": "This is a monthly payslip from Pleißenaue-Klinikum Leipzig for October 2026, issued to the client, Dr. med. Thi Hanh Nguyen, an senior physician in anesthesiology and intensive care, employed since 2018. It shows gross pay of about 11,320 EUR and net pay of about 6,970 EUR, with year-to-date gross of 109,884 EUR, so it can serve as evidence of the client's employment income and as a basis for assessing her cash flow and risk profile."
+    },
+    "d-macgiollabhride-mortgage-offer": {
+      "content_sha256": "15bced4c8007ec808c2a91ec7c99c0e21cd7d305fe4611aa844908a7a0d683ed",
+      "summary": "This is a mortgage letter of offer from Corrib Home Loans DAC, dated 4 November 2026, to Oisín Mac Giolla Bhríde for €612,000 over 25 years to buy 22 Ashgrove Terrace, Dublin 6, at a 3.45% fixed rate until 2031. An advisor can use it as evidence of the client's borrowing commitments and of the required €153,000 own-funds contribution, and to note the conditions, including the divorce decree maintenance obligation of €1,100 per month and a planned payment of the Canalside Credit Union loan."
+    },
+    "d-macgiollabhride-will": {
+      "content_sha256": "41f5dbd6b720004261b3d1111bbca7d3f84c7a7911529a4f0cf6d0656e4ecda5",
+      "summary": "A signed Irish will dated 3 September 2025 by Oisín Mac Giolla Bhríde, a solicitor, naming executors and trustees, setting out specific gifts, a charitable legacy, residue for his daughter, and a guardian for her, witnessed by two people at 9 Fitzwilliam Lane, Dublin 2. An advisor can use it to understand the client's estate plan, beneficiaries, and any succession or family arrangements, but it does not show current assets or values."
+    },
+    "d-macgiollabhride-fee-agreement": {
+      "content_sha256": "5143911cb3c459ec1cad5a3cab6dbb12aedfdb3cddacb9ca748a911747eed07a",
+      "summary": "A countersigned engagement letter dated 16 June 2025 between Brandl Sedlák Wealth Advisers S.A. and the client, Oisín Mac Giolla Bhríde (client no. 2025-0193), setting out the planning and ongoing advice services, the fee schedule, and the terms for ending the agreement. An advisor can use it as evidence of the client's agreed advisory scope and fee arrangements, and as a record that the client accepted these terms on 19 June 2025."
+    },
+    "d-macgiollabhride-gas-bill": {
+      "content_sha256": "707c4b413ff2a6b277e20f43b9710f01808bb961b8b04d3d369caa51f38ab905",
+      "summary": "This is a gas utility bill from Tolka Energy, issued 21 October 2026 to Mr Oisín Mac Giolla Bhríde at an Apartment 14, Portobello Wharf address in Dublin 8, covering 19 August to 18 October 2026 with a total due of €105.95. An advisor can use it as proof of the client's residential address, since it is a recent utility bill in the client's name."
+    },
+    "d-dellacqua-bolletta": {
+      "content_sha256": "532d90311532b03028fa2906338bec276bebbe4b29d3ed05309aff85a6081a2a",
+      "summary": "This is a gas utility bill dated 3 December 2026 from Isontina Energia S.p.A. for the period 1 October to 30 November 2026, for the residential supply address Via del Lazzaretto Vecchio 18, Trieste, in the name of Beatrice Dell'Acqua. It totals 278.67 EUR, shows 249 cubic metres consumed and 1,184 cubic metres over the last twelve months, and can be used as proof of the client's residential address and as evidence of recent utility payments."
+    },
+    "d-dellacqua-polizza-vita": {
+      "content_sha256": "9dbede123d4beee5aa685e89ee37a5d189e532b22633cd437752ddeb97316a6a",
+      "summary": "This is a whole-life single-premium insurance policy (No. 0048-771203) issued by Adriatica Vita S.p.A., dated 15/05/2019, with a EUR 250,000 premium and a revalued capital of EUR 271,384.12 at 31/12/2025. An advisor can use it as evidence of a sizeable insurance-based savings asset and its source of funds, to assess the client's liquidity, surrender penalties until year 5, and the named beneficiary."
+    },
+    "d-dellacqua-dividend-advice": {
+      "content_sha256": "f111dbadc168724bd6814fa3b410e6f830d0da30b296d68c1f7b4e5cae0c73d1",
+      "summary": "This dividend credit advice from Brandsholm Privatbank's securities services, dated 25 November 2026, records a EUR 2,929.66 net interim dividend paid to Beatrice Dell'Acqua on 18,500 shares of Rete Adriatica Trasmissione S.p.A. after 26% Italian withholding tax. An advisor can use it as evidence of the client's investment income and tax withheld, for tax-related reporting, and for confirming the holding and its cash credit."
+    },
+    "d-zemaitis-passport": {
+      "content_sha256": "d01b10870ff4bd1f8699ee4adbf4dffd02f9ae79e1928249f931cb9d8dd7221a",
+      "summary": "This is a Lithuanian passport (No. 25419087) issued to Kęstutis Žemaitis on 14 March 2023 and valid until 13 March 2033, copied at a meeting on 12 May 2026 with the original seen. It can be used as proof of identity and nationality for the client."
+    },
+    "d-zemaitis-bank-statement": {
+      "content_sha256": "0e427f7a3bf6429af26e6ab6ad9bd848fcac2cb396fe158395b8057b8d0297df",
+      "summary": "This is a October 2026 monthly account statement from Baltijos Kredito Bankas AB for a private EUR current account held by the client Kęstutis Žemaitis, with an address in Kulautuva, Lithuania. It can serve as proof of address and as evidence of the client's income and cash flows, including a salary and a 2025 dividend payment of €45,000 from UAB Nemuno Medija."
+    }
+  }
+}

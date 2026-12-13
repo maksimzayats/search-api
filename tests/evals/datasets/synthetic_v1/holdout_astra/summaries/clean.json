@@ -1,0 +1,126 @@
+{
+  "model": "claude-haiku-5-5",
+  "recorded_on": "2026-12-11",
+  "summaries": {
+    "d-svelme-banking-authority": {
+      "content_sha256": "fd8d318ae64f74d3230cc3d32cc4ca3de02a18c0acbc87c3717c4dd5c6c91c6d",
+      "summary": "This is a notarised banking authority, executed 16 September 2026 at Kilrindle, under which Rūta Svelme appoints her sister Maija Pelcene as attorney over two named accounts at Nine Arches Mutual. It limits her to paying routine outgoings, forbids borrowing or guarantees, and caps personal gifts at EUR 120 a year. An advisor can use it as evidence of who may transact on the client's accounts and within what limits."
+    },
+    "d-svelme-passport": {
+      "content_sha256": "f44ed2ca2ea7cb51e4b28c1cb6d1c530347e37830284cc743c8ec374802a7f23",
+      "summary": "This is an Irish passport (book no. PA7641823) for Rūta Svelme, born 18 February 1982 in Liepāja, issued 7 April 2023 and valid until 6 April 2033. An advisor can use it as proof of identity and nationality, and to confirm the client's name and date of birth for onboarding and anti-money-laundering checks."
+    },
+    "d-svelme-meter-account": {
+      "content_sha256": "a9247759f84e74ec6f0481c3ab58abddbfd3f97fee759101c5592160803a8d5a",
+      "summary": "A Wickleaf Electric bill for account WE-7184, issued 5 October 2026 to Rūta Svelme at 24 Shuttle Steps, Kilrindle, covering the September meter readings and an amount of EUR 85.88. An advisor can use it as proof of the client's residential address for the upper flat and as a record of recent utility payments and household running costs."
+    },
+    "d-svelme-benefit-estimate": {
+      "content_sha256": "02a29cc0d2d959dbb06ed81534ede5348977b2a958f38e839ab65c972bf6c83b",
+      "summary": "This is a deferred pension statement from the Shuttle Yard Retirement Scheme for Oskars Svelme, dated 31 August 2026, showing a current annual entitlement of EUR 10,326 payable from 1 September 2032 for 18 years of service ending in 2017. It can serve as evidence of the client's pension entitlement and expected retirement income, and the early-payment option (EUR 9,190.14 a year from 2030) is useful for planning."
+    },
+    "d-svelme-auction-account": {
+      "content_sha256": "f5cb3d9bc95b54a4642b62575372ef3526675d2dee8394e970e3bd6c6ffb1ea2",
+      "summary": "This is an auction house vendor record from Marl Finch Auctions for sale on 11 September 2026, showing that vendor Oskars Svelme sold lot 501, a pair of cork bird decoys, for EUR 740.00, with EUR 651.20 net to the vendor after fees, released 24 September. An advisor could use it as evidence of a sale of collectibles and realised proceeds, though the handwritten notes on condition and provenance mean it should be checked against the client's other records."
+    },
+    "d-svelme-advice-fees": {
+      "content_sha256": "5224e0956183441b5f0af3f83895b3ebde6a6168e6ff53c6bc098839495f59fd",
+      "summary": "This is a fee letter from Narrow Spindle Advisory (agreement NS-481) to the client Oskars Svelme, setting the annual review and interim appointment fee at EUR 960 from 1 January, payable in four EUR 240 instalments. It can be used as evidence of the agreed advisory fee terms and of the signed copy received on 12 December at the Kilrindle office, and it notes that work for the restoration business needs a new engagement letter."
+    },
+    "d-nemes-varga-work-agreement": {
+      "content_sha256": "b373d9ca4479684824dd317b75d7e0d27ffdf5cea60a2d788227ab0264846ef0",
+      "summary": "This is an employment contract between Stavefen Instrument Works and Ioana Nemeș-Varga, signed on 3 July 2026 for a regulation technician post starting 14 July. It sets a 36-hour standard week, a gross monthly salary of EUR 3,240, six Thursday afternoons per season for ensemble practice, and six weeks' notice after the first three months. For the client file, it can serve as evidence of employment, income, and working terms relevant to the client's occupation and expected earnings."
+    },
+    "d-nemes-varga-pay-slip": {
+      "content_sha256": "07a2bc8425760528f34c7390e1fb19cfa929ba23e1dcba58aa4441e753f4fc29",
+      "summary": "This is a July 2026 pay slip from Stavefen Instrument Works for the client, covering the part-month period 14 to 31 July, with a net credit of EUR 1,500.60 paid into an account ending 8821. It can be used as evidence of the client's employment and recent income, for example in income verification, affordability checks, or the risk profile."
+    },
+    "d-nemes-varga-dividend": {
+      "content_sha256": "3f1a914f4a94c2937e3d91c8f06f2196c7a71e392399bd74fa789673cb78eead",
+      "summary": "This is a Romanian shareholders' resolution extract from ATELIERUL NOD DE ARC SRL (Brașov), Resolution no. 18 of 12 June 2026, approving gross dividends of 6,400 lei on the client Ioana Nemeș-Varga's 32 shares, with 1,024 lei withheld at source and 5,376 lei transferred on 25 June 2026. The advisor can use it as evidence of the client's dividend income from this company and of the tax withheld, which supports the client's income picture and source-of-wealth documentation."
+    },
+    "d-cairnwell-passport": {
+      "content_sha256": "1f6bff40cca2c3bb694597628a9ea29241805270c02886e9fa4f69f96771925e",
+      "summary": "An Irish passport (biodata page) issued to Iona Cairnwell, born 24 June 1979 in Dundee, valid from 18 November 2021 to 17 November 2031. It can serve as proof of identity and nationality, and as a government-issued photo ID for client due diligence checks."
+    },
+    "d-cairnwell-electric-account": {
+      "content_sha256": "5355d201dbe9b850404a4c89e6f9daef861469d8e45d046d60cd373bdeab38fe",
+      "summary": "A final electricity bill from Bracken Wheel Energy, dated 8 November 2026, for Iona Cairnwell's rear cottage at 8 Hornbeam Fold, covering 1 to 31 October 2026 (210 kWh, total £70.75, with a £1.25 refund due). It can serve as proof of the client's residential address and of a utility account in use until the end of October 2026."
+    },
+    "d-cairnwell-pledge-ticket": {
+      "content_sha256": "b44095d3e6d399938f79a98c518c49a55698cdbd9aa1d2434c06d0afac3d2b35",
+      "summary": "A pawnbroker's pledge ticket dated 4 November 2026, issued to Iona Cairnwell for an £1,150 advance against a viola with a \"L. Fenwyth 1931\" label, and due for redemption by 4 May. It can serve as evidence of a short-term secured loan and of a non-financial asset the client has pledged, which may bear on liquidity and source-of-wealth questions."
+    },
+    "d-vale-frio-electricidade": {
+      "content_sha256": "5b673a11c3c685d06fde0fd2b52e88617001380e2117b6a401d920c3df69386f",
+      "summary": "This is an electricity bill from Luz da Vereda for the period 1 to 30 September 2026, addressed to Nélia de Vale Frio at Travessa da Eira Violeta 23, Funchal, for a total of €54.43. It can serve as proof of the client's residential address, though its utility-bill format may need to be checked against the advisor's documentation requirements."
+    },
+    "d-vale-frio-partilha": {
+      "content_sha256": "226c41c6e99c8a7fd90f372eaabf2db809f5b662a2161f60c7b4611551a98ff6",
+      "summary": "This is a certified copy of an amicable estate division, dated 8 July 2026, from the Cartório da Lomba de Linho, recording that the two heirs of Elvira de Vale Frio agreed that Nélia de Vale Frio receives the holiday house at Beco das Talas 18 and Silvano de Vale Frio receives items one and two, with no balancing payment. The advisor can use it as evidence of how the estate was divided and of the client's ownership of the property if the client is Nélia or Silvano."
+    },
+    "d-vale-frio-mortgage-offer": {
+      "content_sha256": "3bb63178c9a68213cd7bd5457a794ca6ab3a1ccd5ce375e7e48ec920ebd1b4f7",
+      "summary": "This is a mortgage offer from Tern Pleat Mutual for a EUR 148,000 advance over 17 years at a fixed 3.65% for the first 36 months, secured on a flat in Cork, valid to 30 November 2026. The file shows the offer is not yet accepted, since the borrower's acceptance box is blank. An advisor can use it to evidence the client's borrowing commitment and property security, and to track the conditions still open, such as the EUR 42,000 deposit from cleared funds and the solicitor's title report."
+    },
+    "d-rietkade-review-minute": {
+      "content_sha256": "84c7d8177bd992743e20334f268095f963b2f433816297cf00a824fc88c96975",
+      "summary": "This is a follow-up email from advisor Cary Wenner to client Thijs Rietkade, dated after a 22 October 2026 call, recording agreed corrections to the workshop balance, household transfers, and a personal reserve of EUR 18,600 held for the client's twins' first-year university costs. An advisor can use it as a record of agreed figures and actions, including the reserve held on instant access and a February review."
+    },
+    "d-rietkade-ovenhuur": {
+      "content_sha256": "6a7bcae9ed9ef8507b32cd3dab8103fd1abb481f5e5d009a138cb47e070faadb",
+      "summary": "This is a rental agreement from DRIE LUSSEN VERHUUR (contract DL-24) for a kiln rented by Thijs Rietkade, running from 1 February 2026 to 31 January 2028 at €126 per month excluding VAT. The advisor can use it as evidence of a recurring business expense or fixed monthly commitment, and as a record of the client's workshop address at Rietspoelsteeg 8."
+    },
+    "d-rietkade-keuring": {
+      "content_sha256": "09c041ffc52d88d442994f27e6f4d39a9927be55fb7985bdbfa6be27517658b4",
+      "summary": "This is a safety inspection record from a workshop called Drieklei, dated 13 November 2026, for an electric ceramic oven (Veder 80, K-418) belonging to Thijs Rietkade. It shows the oven passed a repeat test after the plug was replaced, with a next inspection due by 13 November 2027, so it could serve as evidence that a household appliance was checked for safety."
+    },
+    "d-korisvari-custody-quarter": {
+      "content_sha256": "bbf78a0adc7bf55e0b6b0f5cd0c0cfc7b58858c69682d1363a6caa9e83927148",
+      "summary": "This quarterly custody statement for account BS-20-441 from Bobbin Strait Custody, valued in EUR as of 30 September 2026, shows the client holds securities worth about 71,460 EUR plus 2,188 EUR cash, a total of 73,648 EUR. The advisor can use it as evidence of the client's investment holdings and cash position. Note that 600 Alder Quay Cable units are currently frozen while the registrar replaces their certificates, so they cannot be sold."
+    },
+    "d-korisvari-berjegyzek": {
+      "content_sha256": "adec08be2c401b82399ee749e0f9021e8370cab9a9da2ea00c60ec72f1ed59e5",
+      "summary": "This is an October 2026 payslip from Szirom ív Műhely Kft. for Ábel Kőrisvári, a technical draughtsman, showing gross pay of 652,000 Ft and net pay of 433,580 Ft. An advisor can use it as proof of the client's employment and monthly income when assessing cash flow or the source of wealth."
+    },
+    "d-korisvari-osztalek": {
+      "content_sha256": "08ab0f149df5dac0970d888217d993be466ba081186ccd36a71dbe15f26726b6",
+      "summary": "A resolution of the shareholders' meeting of Bársonyrév Fémmű Kft., dated 20 July 2026, approving a gross dividend of HUF 480,000 for the client Ábel Kőrisvári, paid to his registered bank account on 14 August. It can serve as evidence of dividend income and of the client's shareholding in the company."
+    },
+    "d-myrholt-pensjonsoversikt": {
+      "content_sha256": "64933ac6650ba9188d7307e2995049adfe98469c9385a3c1e2907a3c8119bb43",
+      "summary": "This is the annual pension statement from Melvik Sparelag for Solveig Myrholt (agreement MS-8307), showing a balance of 460 450 kr at 31 December 2025, after employer contributions of 28 800 kr and net returns of 13 450 kr. An advisor can use it to confirm the client's current pension capital and its annual growth when reviewing retirement savings and the client's risk profile."
+    },
+    "d-myrholt-incapacity-schedule": {
+      "content_sha256": "f3e856887f22a410b3cb0efc76e26d926efecf07d95e478f1f32dc151c43eafa",
+      "summary": "This is a disability income insurance certificate (WR-455, Windle Ribbon Assurance) for Solveig Myrholt, dated from 2 May 2025 and accepted 17 May, paying EUR 2,100 a month after a sixty-day wait for up to twenty-four months per claim if she is certified unfit for her own occupation. An advisor can use it as evidence of the client's insured monthly income protection and its exclusion for right-shoulder disorders, which matters for assessing her risk profile and cover gaps; the renewal is due 1 June."
+    },
+    "d-myrholt-standing-order": {
+      "content_sha256": "c29613b1174e02aa84193bee13fc9d5d612dee581e9f1c69cd408b7b767dbae8",
+      "summary": "This is a standing order advice from Reed Bight Bank for the client Solveig Myrholt's debit account ending 3841, instructing a monthly EUR 65 transfer to a school transport office (pupil pass reference 441). It starts 3 August 2026, skips July each year, and is to be reviewed after twelve payments. The advisor can use it as evidence of a recurring commitment and regular outgoing expense for cash flow and budgeting in the client's financial plan."
+    },
+    "d-brevalin-consignment": {
+      "content_sha256": "557fa8e866ffb79e266d5c0fe025923e3d59abbfae69c97a3edddae0c78851bb",
+      "summary": "This is the counterpart copy of a consignment agreement (HT-23, dated 8 October 2026) between Salomé Brévalin, the owner, and Hollow Teasel Rooms, covering seven marsh bird decoys in a pine rack for the November sale at a GBP 3,800 reserve. It can be used as evidence of the client's consignment arrangement and the agreed sale terms, and as a record of the signed inventory and condition notes."
+    },
+    "d-brevalin-carte-identite": {
+      "content_sha256": "5a1bb6e42e898a2c81b37241d4e922db80abc892bcc95ba084335d797bc2024c",
+      "summary": "A French national identity card issued to Salomé Brévalin on 14 June 2022, valid until 13 June 2032, with an address in Saint-Lysandre-sur-Orbe on the reverse. An advisor can use it as proof of identity and proof of address for the client's file."
+    },
+    "d-brevalin-beneficiaire": {
+      "content_sha256": "7a6351e37108abb7acf31ccb5f07b42ad3646cb95b249838e300c5e49603d458",
+      "summary": "This is an amendment dated 8 March 2026 to life insurance contract PO-451 issued by Mutuelle du Pli d'Orbe, signed by the policyholder Salomé Brévalin. It replaces the beneficiary clause from the 11 May 2018 form, naming Léonille Sairon as beneficiary of the capital on death, with descendants as alternates, which an advisor can use to confirm the current beneficiary designation."
+    },
+    "d-akcadere-risk-profile": {
+      "content_sha256": "f66de9ac1db391bc1b2140bbd4759f67cb5fc4ab317b21dd78bbce986b6561d2",
+      "summary": "This investment risk questionnaire from Pinsel Inlet Advice (form PI-118), completed by the client Levent Akçadere and dated 28 October 2026, records a first planned withdrawal within two years, a plan to sell part of the holdings after a 15% quarterly fall, and prior experience with listed equities. The advisor scored the client in the cautious band (8 of 24), so the form can be used to set the suitable risk level and asset allocation for the account."
+    },
+    "d-akcadere-consent-order": {
+      "content_sha256": "96e2733c980483331838fea7c30b5a126fa3e11547661d853ed31e25e9e71841",
+      "summary": "This is a sealed family court order, dated 18 April 2024 (file FC-4526), dividing the proceeds of a workshop unit at 9 Plover Shuttle Road between the parties to a dissolved marriage, Levent Akçadere and Merya Tezkal, after the secured mortgage is paid. For the advisor, it is evidence of a court-ordered division of property and of how the sale proceeds are to be split, and it should be checked against the client's own completion statement."
+    },
+    "d-akcadere-mail-instruction": {
+      "content_sha256": "c7697d9e413a796112923483908dcc21b093f213fe73708b2958f1ddec717a2e",
+      "summary": "An email from client Levent Akçadere to advisor Miri at Pinsel Inlet, dated 18 November, asking that all paper correspondence be sent to Flat 6, 50 Velvet Slip, Quillhaven, since he gave up the old office in August, and that the workshop sale file keep the address as it was at completion. This is a change-of-address instruction, useful as the client's current correspondence address and as a record of the old office address on the sale file."
+    }
+  }
+}

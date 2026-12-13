@@ -1,0 +1,126 @@
+{
+  "model": "claude-haiku-5-5",
+  "recorded_on": "2026-12-11",
+  "summaries": {
+    "d-edie-power": {
+      "content_sha256": "587ba5d02b3861ab54e33d47e078ecc6d3a4f048cf2d2a446e1afb61157bc99d",
+      "summary": "This is a quarterly electricity bill from Peatwick Power, printed 6 October 2026, for the ground-floor flat at 4 Sedge Dial Mews, Reedmere, addressed to Edie Fallow and covering meter readings from 3 July to 2 October 2026. The total of £149.77 is due for collection on 22 October. An advisor can use it as proof of the client's residential address and as a record of household energy costs."
+    },
+    "d-edie-travel-book": {
+      "content_sha256": "00cbf734caed100a687568911284e4a2f505178bc34a5bb1d7259f232d10a36f",
+      "summary": "This is a British passport in the name of Edie Fallow, issued on 12 March 2022 and valid until 12 March 2032, with the photo and personal details page scanned. The advisor can use it as proof of identity and nationality for the client's file, subject to checking the original and any expiry-related reminders."
+    },
+    "d-edie-nominee": {
+      "content_sha256": "ca41c3064e61ac500b508a96efdb73581a4c5d26b7e9127e91563cd91ec5b1cc",
+      "summary": "This is a quarterly custody statement for Edie Fallow's nominee account MS-0730-E, as of 30 September 2026, showing £20,206.00 in quoted securities across four holdings. It can serve as evidence of the client's current listed holdings and their valuation, though the advisor should note that 120 Copper Latch shares are out on loan to Plover Bend Markets and a pending instruction (MS730/119) is unresolved."
+    },
+    "d-cian-travel-book": {
+      "content_sha256": "72a15fdacc93d39c72f8b6aa3e5b4f8cc13b7ed6a8ef1d1d28a92d7bd16d59e6",
+      "summary": "A copy of an Irish passport issued to Cian Fallow on 10 June 2021 and valid until 9 June 2031. It can serve as proof of identity and nationality for the client, and as a verified identity document for onboarding and due diligence files."
+    },
+    "d-cian-loss-form": {
+      "content_sha256": "55401848ad6dee5775d9b928a666c856ab40e2e741ff22ec348ca170d1d6b4bd",
+      "summary": "This is a signed investor questionnaire for Cian Fallow, dated 8 October 2026, that records his investment time horizon (more than seven years), his response to a fall from £100,000 to £85,000 (hold and call the office), and about six to ten years of experience with quoted investments. An advisor can use it to set the client's risk profile and check that the recommended investments suit his circumstances."
+    },
+    "d-cian-share-transfer": {
+      "content_sha256": "4dd7e520cad8e9b0c6b8205af290078d7fcd8e86300651b3f4a9cf6ea9c1c0ed",
+      "summary": "This is a share sale agreement dated 18 May 2026, with completion on 29 May 2026, under which Cian Fallow of Reedmere sells all 8,000 ordinary shares in Spindle Apron Tools Limited to Barley Wick Mechanical Limited for £860,000, with £85,000 retained until 30 November 2026. An advisor can use it as evidence of the client's source of wealth and the amount the client received from the sale."
+    },
+    "d-edith-water": {
+      "content_sha256": "439a9640906ed0d963ad2527bf41362cf06bedfce7059f0248d38a69674a8296",
+      "summary": "This is a water utility bill from the Régie des Eaux de la Petite Anse, dated 14 October 2026, for 25 cubic metres used at the property at 6 impasse des Salicornes Basses, Keravelot, with a total of €99.64 to be direct-debited on 4 November. It can serve as proof of the client Édith Kervelec's residential address, usable as proof of address."
+    },
+    "d-edith-estate": {
+      "content_sha256": "30dfefd47346e19d351240f19b414e2acbe6d15fbeb9fdb85dd39cd96e717c5c",
+      "summary": "This is a notarial copy of an amicable estate division (partage amiable) dated 8 June, concerning the succession of Maël Kervelec, who died in Keravelot on 2 February 2026. It allocates the plot \"Pré du Canot\" (cadastral section J, no. 417), valued at 48,000 euros, to Édith Kervelec, with a 6,400 euro balancing payment due on handover of the keys. It can be used to evidence the client's inheritance-related asset transfers and any cash obligation, and as a record of the estate's division for the client file."
+    },
+    "d-edith-life-cover": {
+      "content_sha256": "8edda98cbb83e7a6bf3c12eefd46dc69edf29f88a18470ba1ae93db92daa94e8",
+      "summary": "This is a term life insurance schedule issued by Larch Seam Assurance on 3 September 2026 to Édith Kervelec, running from 1 September 2026 to 31 August 2041 with a level £240,000 sum assured and a £31.80 monthly premium. An advisor can use it as evidence of the client's life cover, its term and premium obligations, and the death-benefit payees set by Endorsement 3 (three quarters to Loïc Penvarin and one quarter to Alix Penvarin)."
+    },
+    "d-ines-eletricidade": {
+      "content_sha256": "d72a6793682aa3afbd104a4c1501e529a94750d91295a7115b61483e6682e876",
+      "summary": "This is an electricity bill from Luz da Ribeira Curta, issued 7 October 2026 for consumption between 2 September and 2 October, addressed to Inês Moura Leal at a residential address in Vale da Azenhinha. The advisor can use it as proof of the client's address and as evidence of current utility-account activity to confirm residence."
+    },
+    "d-ines-irs": {
+      "content_sha256": "14051d1b420e2118d5af9c3ebffac94f7ea773916df08c75fff9e770be5f06eb",
+      "summary": "This is the Portuguese IRS income tax settlement notice for the 2025 income year, issued by the Vale da Azenhinha tax office (liquidação 2026 004871), showing taxable income of €38,460.00 and a balance payable of €634.20, due by 31 August 2026. The advisor can use it as evidence of the client's declared taxable income and tax position for 2025, for example when assessing annual income or cash-flow needs."
+    },
+    "d-ines-home-finance": {
+      "content_sha256": "8f731ea9feec3cad0ee9cd1de6f339d6dbee085cebb8303595ca963ff21320fa",
+      "summary": "This document is a binding home loan offer (number 6R-192, issued 12 June 2026 by Westbank Wick Building Society) to Inês Moura Leal for EUR 168,000 over twenty years, secured on Apartment 2E in Vale da Azenhinha, valued at EUR 245,000. It can be used to show the client's committed borrowing, its terms and its acceptance deadline of 24 July, and it supports the advisor's review of the client's liabilities and property security."
+    },
+    "d-matej-september-wages": {
+      "content_sha256": "6daee42bd955938885cca954cdfd0029939a498b4744b9b1fa2571d664287f4e",
+      "summary": "This is a September 2026 payslip from TKALCOVSKÉ MĚŘIČE s.r.o. for Matěj Havelka, showing a gross monthly wage of 62,200 CZK (including night-shift supplements) and a net wage of 47,797 CZK paid to an account ending in 0723. An advisor can use it as evidence of the client's employment income and as a basis for assessing their monthly cash flow."
+    },
+    "d-matej-option-letter": {
+      "content_sha256": "6ae2b75485614b0e5e621575553857f1c1568c573a8bacf25035df040627e703",
+      "summary": "This is an employee stock option award letter from Weft Relay Holdings (grant WR/26-17), giving the client options over 1,200 ordinary shares at EUR 6 per share, vesting in four annual instalments from 1 March 2027. An advisor can use it as evidence of equity compensation and the client's potential future holdings when assessing the client's wealth, liquidity, and concentration risk."
+    },
+    "d-matej-service-contract": {
+      "content_sha256": "dc729e414d5f55f76b87d43e81cbb72cf277f4e6727fa45a2a8a233685dabbcf",
+      "summary": "This is a signed English counterpart of a service agreement with Matěj Havelka, a night service supervisor at the Brno assembly works, effective 1 April 2026. It sets out duties, reporting lines, equipment, travel, and a weekend attendance payment rider, so an advisor can use it as evidence of the client's employment terms and recurring income."
+    },
+    "d-zofia-pension": {
+      "content_sha256": "983d57621b2cdf2372a2cee10f6a633bb3fd4856ea27d92edb2b173c0f2330e7",
+      "summary": "This is the annual statement of a Polish pension savings account (Kasa Emerytalna Srebrny Wiąz) for the client, Zofia Brzezińska, as of 31 December 2025. It shows a closing balance of 105,124.60 zł, with 7,200.00 zł in contributions during the year. The advisor can use it as evidence of the client's retirement savings and their current pension assets when reviewing her overall wealth and retirement plan."
+    },
+    "d-zofia-flat": {
+      "content_sha256": "935960412fc266e016b88220d35490da830c799523d5d2bd59a491e8ab97f76f",
+      "summary": "This is a residential lease agreement dated for the period 1 June to 31 August 2026 for flat no. 7 at ul. Cichej Szpulki 12 in Łódź, between landlord Aldona Serwak and tenant Zofia Brzezińska, with monthly rent of 2,400 zł. It can be used as evidence of the client's rental address and housing costs, and as proof of the tenancy terms."
+    },
+    "d-zofia-callback": {
+      "content_sha256": "a1c679fc3897040e42a11f5624954162c1df5c22bbbf47f4d671e04342a3fcd7",
+      "summary": "This is an email from Zofia Brzezińska to the Desk Four team at Thread Quay Advisers, dated 21 October 2026, arranging a phone call for Friday between 4:30 and 5 pm English time. It gives the client's availability and a return of a green folder, but it is not an identity, address, income or wealth document, so the advisor can use it only as a record of scheduling and contact arrangements."
+    },
+    "d-nora-card": {
+      "content_sha256": "110100007ce618a3ad7105ade2dc1ca98c72dfd683ac040fc9ec3838da83bf0b",
+      "summary": "A Hungarian national identity card (személyazonosító igazolvány) issued to Nóra Szentesi by the Kőrévi Járási Hivatal, valid until 31 August 2030. It can be used as proof of identity and of Hungarian citizenship, and as proof of the client's full name and date of birth for KYC checks."
+    },
+    "d-nora-annuity": {
+      "content_sha256": "f62465e0973761cf4326a2c9c3b45380ec79450826fd14c5982b154135b2978c",
+      "summary": "A quotation from Willow Notch Retirement Office, reference Q-8814, dated 19 October 2026, for a lifetime single-life annuity bought with a £90,000 payment, indicating a level monthly income of £458.30 from 1 May 2028 with no guarantee period, no capital protection, and no increases. It lapses on 18 November 2026 unless accepted, so the advisor can use it to show the client's projected retirement income option and compare it with drawdown from savings."
+    },
+    "d-nora-piano": {
+      "content_sha256": "1e3217ed9a9c7e83205200c37d4919aabbce7a0c9b3b76bee5d58ce59e26861e",
+      "summary": "This is an insurance schedule for the client, Nóra Szentesi, covering a Bracken studio grand piano (serial 5B014) at an agreed value of £18,400 from 1 September 2026 to 1 September 2027. An advisor can use it as evidence of the client's insured valuation and the cover terms for accidental damage and transit, noting the £150 excess and the humidity exclusion."
+    },
+    "d-greta-tax": {
+      "content_sha256": "861b64511831a7555d87c429d0f95d4b9ed001dfa50ae56c3c6f38ae5f47d3b6",
+      "summary": "This is a German income tax assessment notice (Einkommensteuerbescheid) for the 2025 tax year, issued by the Finanzamt Kammufer to Greta Hölzel, showing a total tax of 12,870.00 EUR, 930.00 EUR still payable, due by 18 November 2026. An advisor can use it as evidence of the client's income level and tax position for the 2025 tax year, and as proof of the client's address on file with the tax authority."
+    },
+    "d-greta-lease-authority": {
+      "content_sha256": "ec2cc60bc09e10ae5629140e023048c340a3d38d60158707a0e8244c8a604470",
+      "summary": "A special power of attorney made by Greta Hölzel on 14 September 2026 at Salt Spool Chambers, appointing Maren Tewel to sign the lease of Unit F at Needle Wharf, initial the plan and receive the entrance key. It limits her authority to that task, ending on receipt of the key or noon on 30 October 2026, so an advisor can use it to confirm the agent's scope and that the client's property deal was properly authorised."
+    },
+    "d-greta-transfer": {
+      "content_sha256": "155185f827f45aaa72a06b466c8f5a8992a264e676b8433d2b0467f876fd29ab",
+      "summary": "This is a customer copy of a SEPA credit transfer of EUR 2,760.00 from Greta Hölzel's account ending 4910 to Patter Reed Framing GmbH, executed on 23 October 2026 and carrying booking reference BPC-775-1139. The advisor can use it as evidence of a specific outgoing payment for a business purchase (invoice PRF-1028), which may help document the client's spending or a source of funds trail."
+    },
+    "d-silvio-dividend": {
+      "content_sha256": "d2cc19e73a69ab6289ea358d7e53ca1fec2213ac30346b36eaeff2809916de75",
+      "summary": "This is a bank notice crediting a dividend from Vela di Rame S.p.A. to Silvio Nardi's account, dated for value 16 June 2026: 800 ordinary shares at EUR 0.42 each, gross EUR 336.00, net EUR 248.64 after withholding. The advisor can use it as evidence of dividend income and of the client's holding in that company."
+    },
+    "d-silvio-drawdown": {
+      "content_sha256": "557f7a4f03cc0cb8915dce53982e8446a1e9a58c4000a0a9c598c9541185fe64",
+      "summary": "This is Drawdown Notice 06 from the East Basin Quay Partnership, addressed to limited partner Silvio Nardi, asking for a EUR 12,800 capital call payable by 12 November 2026 against a EUR 160,000 commitment. For an advisor, it is evidence of the client's partnership commitment and the capital drawn, useful for tracking investment exposure and remaining undrawn commitment (EUR 71,200 after payment)."
+    },
+    "d-silvio-bond-interest": {
+      "content_sha256": "41508d6d504b0b68787a05eda19ec68e9f950ebb4529c7a67923f3457cb7825b",
+      "summary": "This is a half-yearly interest distribution statement from Narrow Spit Trust Company for EUR 40,000 nominal of Nettlespur Cable 3.75% notes due 2029, paid on 15 October 2026 for the period 15 April to 15 October. The interest of EUR 750.00 was sent to the client's external account at Merle Arch Bank, which an advisor can use as evidence of income from the holding and to confirm the payment destination."
+    },
+    "d-aya-bank": {
+      "content_sha256": "7a81806100efe3073ab7c44fcb168995c2668a95024de62853b1fe241305e423",
+      "summary": "This is a September 2026 bank statement for a sterling current account (ending 6701) held at Ochre Quay Mutual, in the name of Aya Ben-Salem, showing a closing balance of £10,059.87. An advisor can use it as proof of the client's address and as evidence of regular income, such as the £620.00 session fee received on 6 September, when assessing cash flow and source of funds."
+    },
+    "d-aya-adviser-fees": {
+      "content_sha256": "0848b66084a93c46fb2ea868f2d73854d38db8cd981f67b22330e186e163e2e1",
+      "summary": "This is a signed ongoing service election in which the client, Aya Ben-Salem, instructs the platform operator to pay Thread Quay Advisers a fee of 0.45 per cent a year of portfolio value, paid quarterly in arrears from cash. It is dated 12 August 2026 and accepted by the platform on 14 August. An advisor can use it as evidence of the agreed fee terms and of the client's authorisation for those fees."
+    },
+    "d-aya-mandate": {
+      "content_sha256": "dda5a8f10886a7af00284460e2dbfb6dc9b9ec5438428efb77c5a8168429d361",
+      "summary": "This investment policy revision 4, agreed on 12 August 2026 by Thread Quay Advisers, sets discretionary portfolio guidelines for the client Aya Ben-Salem. It can be used as evidence of the client's agreed asset allocation and tobacco exclusion, and it supersedes the February schedule."
+    }
+  }
+}

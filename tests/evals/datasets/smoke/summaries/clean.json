@@ -1,0 +1,34 @@
+{
+  "model": "handwritten",
+  "recorded_on": "2026-12-11",
+  "summaries": {
+    "d-london-bill": {
+      "content_sha256": "fac84bcc3e53328d744df1cc6ff4e5ac8bb3fce45edf8a76bbf548f6466b00ba",
+      "summary": "Electricity bill from British Gas for 12 Baker Street, London, for March 2026; usable as proof of address."
+    },
+    "d-portfolio": {
+      "content_sha256": "a887e92a80ee9fab4628affe475b75963dac0216e5f3031c7ebf3bc0aad25a9c",
+      "summary": "Annual review of the client's investment portfolio; shows asset allocation and returns, needed for the risk profile."
+    },
+    "d-meeting": {
+      "content_sha256": "d7cfa034479ed3d15b042ebabb7cc62d859631b0b27b1b8df6c4e1dfc6081583",
+      "summary": "Notes from a client meeting about retirement plans; useful for financial planning."
+    },
+    "d-passport": {
+      "content_sha256": "eef4187496cafadd7cb3b15555700497bfb94b87d0a358e24134387f8b6bbeea",
+      "summary": "Copy of the client's UK passport; proof of identity."
+    },
+    "d-madrid-bill": {
+      "content_sha256": "f4030059477f60ffb9c18c79ba8ae36fbbaf1508bcd7555c6b9e3164948212af",
+      "summary": "October 2026 electricity bill from Iberdrola for the Madrid flat; evidence of residential address."
+    },
+    "d-dividend": {
+      "content_sha256": "95f6cb00d6156cded060097d93dcd7b106493b07a16fc5437b94bc17249a586d",
+      "summary": null
+    },
+    "d-payout": {
+      "content_sha256": "2c32212f07bd871dc4a839e67837037e4cdb3faca2ebc7a158f37ab97414c65c",
+      "summary": null
+    }
+  }
+}

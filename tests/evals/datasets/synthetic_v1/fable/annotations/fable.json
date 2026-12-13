@@ -1,0 +1,370 @@
+{
+  "slice": "fable",
+  "generator": "fable",
+  "checker": "astra",
+  "adjudicator": "neon",
+  "pairs_compared": 120,
+  "pairs_agreed": 84,
+  "disagreements": [
+    {
+      "query_id": "fable-q07",
+      "q": "lindq",
+      "record": "d-lindqvist-passport",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "On a partial person query for Henrik Lindqvist, his passport is an identity document and takes grade 1."
+    },
+    {
+      "query_id": "fable-q11",
+      "q": "mario g",
+      "record": "d-garcia-mario-permesso",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Mario Garcia's Italian residence permit is an official identity document, so it takes grade 1 on a person query."
+    },
+    {
+      "query_id": "fable-q15",
+      "q": "lindquist",
+      "record": "d-lindqvist-passport",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "On a misspelled name query for Henrik Lindqvist, his passport is an identity document and takes grade 1."
+    },
+    {
+      "query_id": "fable-q16",
+      "q": "pasport",
+      "record": "d-carvalho-citizen-card",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "A Portuguese Citizen Card is a national ID and EU travel document, related on a passport search though not a passport."
+    },
+    {
+      "query_id": "fable-q16",
+      "q": "pasport",
+      "record": "d-garcia-mario-permesso",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "An Italian work residence permit (Carta Blu UE) is an immigration permit, not a passport."
+    },
+    {
+      "query_id": "fable-q17",
+      "q": "garcia lopes",
+      "record": "c-mario-garcia",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "The second surname 'lopes' specifically targets María García López, not Mario Garcia."
+    },
+    {
+      "query_id": "fable-q18",
+      "q": "proof of address",
+      "record": "d-aagaard-custody-statement",
+      "generator": 0,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "This recent Q3 2026 private bank custody statement lists Søren Aagaard's home address and is acceptable secondary address proof."
+    },
+    {
+      "query_id": "fable-q18",
+      "q": "proof of address",
+      "record": "d-aagaard-pension",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "A private annual pension overview from December 2025 is not an accepted KYC proof of address."
+    },
+    {
+      "query_id": "fable-q18",
+      "q": "proof of address",
+      "record": "d-carvalho-porto-lease",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Inês Carvalho is the landlord renting out an investment flat in Porto, so this lease does not prove her own residence."
+    },
+    {
+      "query_id": "fable-q18",
+      "q": "proof of address",
+      "record": "d-garcia-mario-permesso",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "This valid official government residence permit states Mario Garcia's registered Milan address and works as secondary address proof."
+    },
+    {
+      "query_id": "fable-q18",
+      "q": "proof of address",
+      "record": "d-mueller-j-steuerbescheid",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "An official Finanzamt tax assessment bearing the client's Stuttgart home address is acceptable secondary proof of address."
+    },
+    {
+      "query_id": "fable-q18",
+      "q": "proof of address",
+      "record": "d-mueller-k-payslip",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "An employer payslip proves income and is not an accepted KYC proof of address."
+    },
+    {
+      "query_id": "fable-q19",
+      "q": "sold his company",
+      "record": "c-henrik-lindqvist",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "The client note states he sold his boat-engine company in 2024, while the share purchase agreement holds the sale details."
+    },
+    {
+      "query_id": "fable-q20",
+      "q": "rental income",
+      "record": "d-mueller-j-steuerbescheid",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "The tax assessment explicitly declares Jürgen Müller's EUR 21,360 Tegernsee rental income (Vermietung und Verpachtung)."
+    },
+    {
+      "query_id": "fable-q24",
+      "q": "what happens to the wine collection",
+      "record": "c-oliver-hartley-brooks",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "The client note only mentions he collects wine and does not answer what happens to the wine collection."
+    },
+    {
+      "query_id": "fable-q25",
+      "q": "sustainable investing preferences",
+      "record": "c-maria-garcia-lopez",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "The client note records that she asks for green funds only, while her email provides the detailed ESG preferences."
+    },
+    {
+      "query_id": "fable-q25",
+      "q": "sustainable investing preferences",
+      "record": "d-lindqvist-ips",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Section 7.1 sets ethical exclusions for tobacco and controversial weapons, which is related though narrower than a full ESG mandate."
+    },
+    {
+      "query_id": "fable-q26",
+      "q": "sending money to family abroad",
+      "record": "c-nguyen-thi-lan",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "The client note states she supports her parents in Da Nang every month, while the remittance receipt holds the transfer details."
+    },
+    {
+      "query_id": "fable-q27",
+      "q": "what are we not allowed to buy for him",
+      "record": "d-lindqvist-spa",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Clause 13.1 imposes a three-year non-compete barring Henrik from holding stakes in Nordic marine competitors."
+    },
+    {
+      "query_id": "fable-q27",
+      "q": "what are we not allowed to buy for him",
+      "record": "d-mueller-j-lombard",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Clause 1.3 only requires loan-funded securities to be held at the lending bank and does not restrict which investments may be bought."
+    },
+    {
+      "query_id": "fable-q28",
+      "q": "handing the business over to the next generation",
+      "record": "c-jurgen-mueller",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "The client note explicitly states his five-year goal to hand the firm over to his daughter, while the meeting notes hold the plan."
+    },
+    {
+      "query_id": "fable-q28",
+      "q": "handing the business over to the next generation",
+      "record": "d-mueller-j-handelsregister",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "The commercial register extract lists current officers and 2019 shareholdings and says nothing about business succession."
+    },
+    {
+      "query_id": "fable-q29",
+      "q": "Stromrechnung",
+      "record": "d-lindqvist-lisbon-water-bill",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Stromrechnung means electricity bill, whereas this document is a Portuguese water bill."
+    },
+    {
+      "query_id": "fable-q30",
+      "q": "tax assessment",
+      "record": "d-hartley-brooks-council-tax",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "A UK council tax bill is a local property tax notice rather than an income tax assessment, so it is related at grade 1."
+    },
+    {
+      "query_id": "fable-q35",
+      "q": "passport",
+      "record": "d-carvalho-citizen-card",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "A Portuguese Citizen Card is a national ID and EU travel document, related on a passport search though not a passport."
+    },
+    {
+      "query_id": "fable-q35",
+      "q": "passport",
+      "record": "d-garcia-mario-permesso",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "An Italian work residence permit is an immigration document, not a passport."
+    },
+    {
+      "query_id": "fable-q37",
+      "q": "risk questionnaire",
+      "record": "d-lindqvist-ips",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "The IPS is not a questionnaire itself, but Section 4 records the client's risk profile and December 2025 questionnaire outcome."
+    },
+    {
+      "query_id": "fable-q38",
+      "q": "power of attorney",
+      "record": "d-mueller-j-handelsregister",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "This is a German company register extract, not a power of attorney, even though it lists corporate Prokura for a manager."
+    },
+    {
+      "query_id": "fable-q42",
+      "q": "müller tax",
+      "record": "d-mueller-j-succession-notes",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "The succession meeting with the Müllers' tax adviser includes detailed gift-tax and business-relief analysis for the family."
+    },
+    {
+      "query_id": "fable-q42",
+      "q": "müller tax",
+      "record": "d-mueller-k-payslip",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 0,
+      "final": 1,
+      "reason": "A monthly salary payslip is an income document rather than a tax document, even though it lists standard payroll withholding."
+    },
+    {
+      "query_id": "fable-q43",
+      "q": "hartley-brooks probate",
+      "record": "d-hartley-brooks-will",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Oliver's own will is closely related estate documentation for the named client, though the advisor came for Eleanor's grant of probate."
+    },
+    {
+      "query_id": "fable-q47",
+      "q": "garcia",
+      "record": "d-garcia-mario-permesso",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Mario Garcia's residence permit is an official identity document of a client named Garcia, so it takes grade 1."
+    },
+    {
+      "query_id": "fable-q48",
+      "q": "statements",
+      "record": "d-garcia-mario-rsu",
+      "generator": 2,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "This quarterly Charles Schwab RSU release and unvested holdings summary functions similarly to an account statement."
+    },
+    {
+      "query_id": "fable-q50",
+      "q": "tax",
+      "record": "d-hartley-brooks-probate",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Although it is a grant of probate, its annex records inheritance tax spouse exemption and 92% transferable nil-rate band."
+    },
+    {
+      "query_id": "fable-q50",
+      "q": "tax",
+      "record": "d-wojcik-bank-statement",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "A general monthly bank statement containing one outgoing PIT transfer among everyday transactions is noise for a tax search."
+    },
+    {
+      "query_id": "fable-q50",
+      "q": "tax",
+      "record": "d-wojcik-sow-declaration",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "This source-of-wealth declaration contains no tax figures and only notes that PIT returns are attached separately."
+    }
+  ]
+}

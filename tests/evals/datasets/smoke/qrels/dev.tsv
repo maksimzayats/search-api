@@ -1,0 +1,15 @@
+query-id	corpus-id	score
+smoke-q01	c-john	2
+smoke-q02	c-john	2
+smoke-q03	c-maria	2
+smoke-q04	c-john	2
+smoke-q05	d-portfolio	2
+smoke-q06	d-meeting	2
+smoke-q07	d-passport	2
+smoke-q08	d-london-bill	2
+smoke-q08	d-madrid-bill	2
+smoke-q09	d-london-bill	2
+smoke-q10	d-madrid-bill	2
+smoke-q11	d-dividend	2
+smoke-q11	d-payout	2
+smoke-q12	d-madrid-bill	2
