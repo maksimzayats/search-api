@@ -119,6 +119,7 @@ class Meter:
     pending: int = 0
     ledger: Path = LEDGER
     cap: float = 12
+    reservation: float = 0.01
 
     @classmethod
     def load(cls) -> Meter:
@@ -126,7 +127,7 @@ class Meter:
         return cls(sum(r["charge"] for r in records(LEDGER) if r.get("status") != 402))
 
     async def send(self, api: httpx.AsyncClient, body: dict, row: dict) -> dict:
-        if self.spent + (self.pending + 1) * 0.01 > self.cap:
+        if self.spent + (self.pending + 1) * self.reservation > self.cap:
             msg = "budget"
             raise RuntimeError(msg)
         self.pending += 1
