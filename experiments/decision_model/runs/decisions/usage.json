@@ -1,5 +1,5 @@
 {
-  "usd": 4.917120998,
+  "usd": 8.6688612392,
   "jobs": {
     "choice": {
       "complete_queries": 120,
@@ -251,10 +251,10 @@
       "usd": 0.6230682
     },
     "dev_liquid": {
-      "complete_queries": 1,
-      "requests": 100,
+      "complete_queries": 120,
+      "requests": 1290,
       "status": {
-        "200": 83,
+        "200": 1273,
         "429": 17
       },
       "retries": 0,
@@ -262,15 +262,15 @@
         "api": 17
       },
       "provider": {
-        "Liquid": 83
+        "Liquid": 1273
       },
       "model": {
-        "liquid/d1.3-ultra-20261130": 83
+        "liquid/d1.3-ultra-20261130": 1273
       },
-      "input": 377276,
+      "input": 5820779,
       "cached": 0,
       "cache_reported": 0,
-      "usd": 0.015845592
+      "usd": 0.244472718
     },
     "dev_pplx": {
       "complete_queries": 120,
@@ -292,10 +292,10 @@
       "usd": 0
     },
     "dev_morph": {
-      "complete_queries": 1,
-      "requests": 100,
+      "complete_queries": 120,
+      "requests": 1290,
       "status": {
-        "200": 35,
+        "200": 1225,
         "429": 65
       },
       "retries": 0,
@@ -303,21 +303,21 @@
         "api": 65
       },
       "provider": {
-        "Morph": 35
+        "Morph": 1225
       },
       "model": {
-        "morph/reflex-20261103": 35
+        "morph/reflex-20261103": 1225
       },
-      "input": 176097,
-      "cached": 0,
-      "cache_reported": 35,
-      "usd": 0.007396074
+      "input": 6383238,
+      "cached": 385726,
+      "cache_reported": 1225,
+      "usd": 0.252666956
     },
     "dev_solar": {
-      "complete_queries": 74,
-      "requests": 810,
+      "complete_queries": 120,
+      "requests": 1270,
       "status": {
-        "200": 784,
+        "200": 1244,
         "402": 26
       },
       "retries": 0,
@@ -325,71 +325,357 @@
         "api": 26
       },
       "provider": {
-        "Upstage": 784
+        "Upstage": 1244
       },
       "model": {
-        "upstage/solar-decide-20260928": 784
+        "upstage/solar-decide-20260928": 1244
       },
-      "input": 37712538,
+      "input": 62174228,
       "cached": 0,
       "cache_reported": 0,
-      "usd": 1.8856269
+      "usd": 3.1087114
     },
     "dev_bison": {
       "complete_queries": 0,
-      "requests": 10,
+      "requests": 30,
       "status": {
-        "402": 10
+        "402": 10,
+        "429": 12,
+        "200": 8
       },
       "retries": 0,
       "errors": {
-        "api": 10
+        "api": 22
       },
-      "provider": {},
-      "model": {},
-      "input": 0,
+      "provider": {
+        "BaseTen": 8
+      },
+      "model": {
+        "baseten/bison-1-20261120": 8
+      },
+      "input": 48170,
       "cached": 0,
       "cache_reported": 0,
-      "usd": 0
+      "usd": 0.004817
     },
     "dev_clef": {
-      "complete_queries": 0,
-      "requests": 10,
+      "complete_queries": 120,
+      "requests": 1210,
       "status": {
         "402": 9,
-        "200": 1
+        "200": 1201
       },
       "retries": 0,
       "errors": {
         "api": 9
       },
       "provider": {
-        "PrimeIntellect": 1
+        "PrimeIntellect": 368,
+        "DeepInfra": 442,
+        "Cloudflare": 391
       },
       "model": {
-        "cloudflare/clef-flash": 1
+        "cloudflare/clef-flash": 1201
       },
-      "input": 6834,
+      "input": 6831998,
       "cached": 0,
       "cache_reported": 0,
-      "usd": 0.000259692
+      "usd": 0.2499760992
     },
     "dev_ms": {
-      "complete_queries": 0,
-      "requests": 10,
+      "complete_queries": 120,
+      "requests": 1210,
       "status": {
-        "402": 10
+        "402": 10,
+        "200": 1200
       },
       "retries": 0,
       "errors": {
         "api": 10
       },
-      "provider": {},
-      "model": {},
-      "input": 0,
+      "provider": {
+        "Azure": 1200
+      },
+      "model": {
+        "microsoft/microsoft-decision-1.1-20261117": 1200
+      },
+      "input": 6159291,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.258690222
+    },
+    "dev_paid": {
+      "complete_queries": 120,
+      "requests": 1200,
+      "status": {
+        "200": 1200
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "Perplexity": 1200
+      },
+      "model": {
+        "perplexity/pplx-decider-v1.2-20261016": 1200
+      },
+      "input": 6213164,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.12426328
+    },
+    "dev_flash": {
+      "complete_queries": 120,
+      "requests": 1200,
+      "status": {
+        "200": 1200
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "Perplexity": 1200
+      },
+      "model": {
+        "perplexity/pplx-decider-flash-v1.2-20261016": 1200
+      },
+      "input": 6213164,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.06213164
+    },
+    "clean_pplx": {
+      "complete_queries": 115,
+      "requests": 1150,
+      "status": {
+        "200": 1150
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "Perplexity": 1150
+      },
+      "model": {
+        "perplexity/pplx-decider-v1.3-20261112": 1150
+      },
+      "input": 5806533,
       "cached": 0,
       "cache_reported": 0,
       "usd": 0
+    },
+    "ocr_bad_pplx": {
+      "complete_queries": 115,
+      "requests": 1150,
+      "status": {
+        "200": 1150
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "Perplexity": 1150
+      },
+      "model": {
+        "perplexity/pplx-decider-v1.3-20261112": 1150
+      },
+      "input": 5758673,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0
+    },
+    "clean_liquid": {
+      "complete_queries": 115,
+      "requests": 1153,
+      "status": {
+        "200": 1150,
+        "429": 3
+      },
+      "retries": 3,
+      "errors": {
+        "api": 3
+      },
+      "provider": {
+        "Liquid": 1150
+      },
+      "model": {
+        "liquid/d1.3-ultra-20261130": 1150
+      },
+      "input": 5191774,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.218054508
+    },
+    "ocr_bad_liquid": {
+      "complete_queries": 115,
+      "requests": 1150,
+      "status": {
+        "200": 1150
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "Liquid": 1150
+      },
+      "model": {
+        "liquid/d1.3-ultra-20261130": 1150
+      },
+      "input": 5166651,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.216999342
+    },
+    "clean_paid": {
+      "complete_queries": 115,
+      "requests": 1150,
+      "status": {
+        "200": 1150
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "Perplexity": 1150
+      },
+      "model": {
+        "perplexity/pplx-decider-v1.2-20261016": 1150
+      },
+      "input": 5862883,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.11725766
+    },
+    "ocr_bad_paid": {
+      "complete_queries": 115,
+      "requests": 1150,
+      "status": {
+        "200": 1150
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "Perplexity": 1150
+      },
+      "model": {
+        "perplexity/pplx-decider-v1.2-20261016": 1150
+      },
+      "input": 5815023,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.11630046
+    },
+    "clean_jev": {
+      "complete_queries": 115,
+      "requests": 1150,
+      "status": {
+        "200": 1150
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "TypeSafe": 1150
+      },
+      "model": {
+        "typesafe/jev-1.14-20261014": 1150
+      },
+      "input": 6287043,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.264055806
+    },
+    "clean_jev_cascade": {
+      "complete_queries": 115,
+      "requests": 84,
+      "status": {
+        "200": 84
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "Anthropic": 30,
+        "Azure": 36,
+        "Google": 18
+      },
+      "model": {
+        "anthropic/claude-haiku-5.5": 84
+      },
+      "input": 244750,
+      "cached": 0,
+      "cache_reported": 84,
+      "usd": 0.0398815
+    },
+    "ocr_bad_jev": {
+      "complete_queries": 115,
+      "requests": 1150,
+      "status": {
+        "200": 1150
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "TypeSafe": 1150
+      },
+      "model": {
+        "typesafe/jev-1.14-20261014": 1150
+      },
+      "input": 6235455,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.26188911
+    },
+    "ocr_bad_jev_cascade": {
+      "complete_queries": 115,
+      "requests": 84,
+      "status": {
+        "200": 84
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "Google": 22,
+        "Azure": 37,
+        "Anthropic": 25
+      },
+      "model": {
+        "anthropic/claude-haiku-5.5": 84
+      },
+      "input": 237884,
+      "cached": 0,
+      "cache_reported": 84,
+      "usd": 0.0404254
+    },
+    "dev_flash13": {
+      "complete_queries": 120,
+      "requests": 1200,
+      "status": {
+        "200": 1200
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "Perplexity": 1200
+      },
+      "model": {
+        "perplexity/pplx-decider-flash-v1.3-20261112": 1200
+      },
+      "input": 6154364,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0
+    },
+    "ocr_bad_untuned": {
+      "complete_queries": 115,
+      "requests": 345,
+      "status": {
+        "200": 345
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "TypeSafe": 345
+      },
+      "model": {
+        "typesafe/jev-1.14-20261014": 345
+      },
+      "input": 1911319,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.080275398
     }
   }
 }

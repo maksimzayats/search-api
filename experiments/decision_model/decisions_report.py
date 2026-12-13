@@ -179,7 +179,9 @@ class Report:
             print(f"| {index}. {name} | {gate} | {ranking.weight} | {cells(m, 120)} |")
 
     def bake(self) -> None:
-        for name in ["wide", "wide_cascade", *[j.name for j in development()]]:
+        for name in ["wide", "wide_cascade", *[j.name for j in development()], "dev_flash13"]:
+            if name not in self.db.calls:
+                continue
             job, rows, calls = self.db.get(name)
             if len(rows) < 120:
                 print(
@@ -194,6 +196,23 @@ class Report:
             )
             print(f"| {name} | {cells(m, 120)} |")
 
+    def direct_pricing(self) -> None:
+        for name, rate in (
+            ("dev_pplx", 0.02),
+            ("dev_flash13", 0.01),
+            ("clean_pplx", 0.02),
+            ("ocr_bad_pplx", 0.02),
+        ):
+            if name not in self.db.calls:
+                continue
+            _, rows, calls = self.db.get(name)
+            if len(rows) not in (115, 120):
+                continue
+            tokens = sum(c.get("input") or 0 for c in calls) / len(rows)
+            print(
+                f"{name} {tokens:.2f} input per query at {rate}/M = {tokens * rate / 1000:.5f}/1k"
+            )
+
     def test_job(self, job: Job) -> None:
         names = [job.name]
         if job.alias == "jev":
@@ -202,10 +221,15 @@ class Report:
             m = self.add(name, MIX, "test_" + name)
             print(f"| {name} | {cells(m, 115)} |")
 
+    def reference(self, corpus: str, arm: str) -> dict:
+        if corpus == "ocr_bad" and arm == "untuned":
+            return self.add("ocr_bad_untuned", Ranking("argmax"), "test_ocr_bad_untuned")
+        return control(corpus, "test", arm)[0]
+
     def test(self) -> None:
         for corpus in ("clean", "ocr_bad"):
             for arm in ("default", "B", "untuned"):
-                m, _ = control(corpus, "test", arm)
+                m = self.reference(corpus, arm)
                 print(f"| {corpus} {arm} | {cells(m, 115)} |")
             for job in finalists():
                 if job.corpus == corpus:
@@ -246,6 +270,7 @@ def main() -> None:
     if mode not in ("dev", "checkpoint") and (ART / "selection.json").exists():
         assert leaders(db) == json.loads((ART / "selection.json").read_bytes())
         report.test()
+    report.direct_pricing()
     if report.export:
         (ART / "metrics.json").write_text(json.dumps(report.scores, indent=2) + "\n")
 

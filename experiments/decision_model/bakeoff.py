@@ -13,7 +13,9 @@ TUNED = Format(kind="score", width=100)
 
 
 def development() -> list[Job]:
-    return [Job("dev_" + alias, TUNED, alias) for alias in MODELS if alias != "jev"]
+    return [
+        Job("dev_" + alias, TUNED, alias) for alias in MODELS if alias not in ("jev", "flash13")
+    ]
 
 
 def finalists() -> list[Job]:
@@ -40,12 +42,16 @@ async def measure_finalists() -> None:
 
 if __name__ == "__main__":
     split = sys.argv[1]
-    assert split in ("dev", "resume", "retry", "paid", "test")
+    assert split in ("dev", "resume", "retry", "paid", "test", "flash13", "control")
     if split in ("resume", "retry"):
         status = 402 if split == "resume" else 429
         interrupted = {r["run"] for r in records(LEDGER) if r.get("status") == status}
         jobs = [job for job in development() if job.name in interrupted]
         asyncio.run(execute(jobs, limit=2 if status == 429 else 10))
+    elif split == "control":
+        asyncio.run(execute([Job("ocr_bad_untuned", Format(), "jev", "ocr_bad", "test")]))
+    elif split == "flash13":
+        asyncio.run(execute([Job("dev_flash13", TUNED, "flash13")]))
     elif split == "paid":
         asyncio.run(execute([j for j in development() if j.alias in ("paid", "flash")]))
     elif split == "dev":

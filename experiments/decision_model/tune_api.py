@@ -28,6 +28,7 @@ MODELS = {
     "luna": "openai/gpt-6-luna-decisions",
     "liquid": "liquid/d1.3-ultra",
     "pplx": "perplexity/pplx-decider-v1.3:free",
+    "flash13": "perplexity/pplx-decider-flash-v1.3:free",
     "paid": "perplexity/pplx-decider-v1.2",
     "flash": "perplexity/pplx-decider-flash-v1.2",
     "morph": "morph/reflex",

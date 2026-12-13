@@ -175,6 +175,8 @@ uv run --locked --group experiments python -um experiments.decision_model.bakeof
 uv run --locked --group experiments python -m experiments.decision_model.decisions_report dev
 uv run --locked --group experiments python -m experiments.decision_model.decisions_report freeze
 uv run --locked --group experiments python -um experiments.decision_model.bakeoff test
+uv run --locked --group experiments python -um experiments.decision_model.bakeoff flash13
+uv run --locked --group experiments python -um experiments.decision_model.bakeoff control
 uv run --locked --group experiments python -m experiments.decision_model.decisions_report export
 ```
 
@@ -183,8 +185,11 @@ Docker database, run `uv run --group experiments python -m experiments.decision_
 and, after model selection, `uv run --group experiments python -m experiments.decision_model.wide test clean ocr_bad`.
 This can change the approximate retrieval suffix. Original candidates are retained.
 
-After an HTTP 402 interruption, `bakeoff resume` runs only affected dev jobs
-and skips completed queries. `decisions_report checkpoint` exports current dev
+The separate Flash v1.3 dev addendum does not enter finalist selection. The
+control job measures untuned Jev on bad OCR only. The original dev sequence added the two paid Perplexity IDs after the other
+models. A fresh run now includes all the IDs. After an HTTP 402 interruption, `bakeoff resume` runs only affected dev jobs
+and skips completed queries. For HTTP 429, `bakeoff retry` retries incomplete
+dev jobs at two simultaneous queries. `decisions_report checkpoint` exports current dev
 results without freezing selection or scoring test. The export retains all billed
 attempts. The offline replay uses the saved checkpoint until selection and test
 results are available.

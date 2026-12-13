@@ -1,5 +1,7 @@
 # Search decisions on the advisor book
 
+See the [latest finalist results](#finalist-test) for the wider candidate pool, paid Perplexity and tuned Jev.
+
 **Pursue B for difficult searches.** It cut clean top-three failures from 26 to 11 at about $24/day for 10,000 searches. Keep fast local results for routine lookups. The extra two seconds at the median and occasional 30-second waits make B a poor default for every keystroke.
 
 **A is a useful recall benchmark.** It recovered all 26 baseline failures on clean, but pushed the client for `lisa kuster` below third and returned more noise. It sends the whole book on every query and depends on exceptional cache reuse. Reserve it for an explicit deep search on a small book.
@@ -266,7 +268,7 @@ All choices used **clean dev** with the [extended judgments](#blind-review-resul
 - **top** moves the query before the rules and passages. **single** also changes the batch size from ten to one. **desc** adds an example per choice. **rich** uses those same [descriptions](tune_api.py) with ordered scores. Otherwise the state contains the same rules and passages as before, with the query last.
 - **wide** uses the ordinal question on 100 candidates. **richwide** adds the examples. We kept the frozen prefix, then filled to 100 with unseen records from deeper app retrieval (400 chunks per list, HNSW ef_search 400). We used the search use case directly because the HTTP endpoint caps results at 50. Latency includes one warm retrieval, then parallel model calls. Each wide query sends ten batches of ten, with nine queries in flight. Narrow batches allow ten queries, single calls allow three.
 - **Gate** is the minimum normalized decision score before fusion. Higher scores rank first by `(1 − w) × decision + w / √retrieval_rank`. Ties keep retrieval order. The 30-candidate and 100-candidate comparisons use the same frozen summaries.
-- **wide_cascade** reuses the wide run. Haiku 5.5 at low effort regrades the five highest-ranked surviving passages with Jev confidence below 0.4, or fewer when available. We substitute Haiku’s grade divided by two, reapply the same gate and fusion, and add measured second-stage time to each query. In dev this covered 311 candidates on 87 searches. The extra $0.40 per thousand and 2.13 seconds mean added latency bought 0.0006 nDCG. The cascade won narrowly, so **jev-tuned** includes it. We also report the exact first-stage result for the same calls.
+- **wide_cascade** reuses the wide run. Haiku 5.5 at low effort regrades the five highest-ranked surviving passages with Jev confidence below 0.4, or fewer when available. We substitute Haiku’s grade divided by two, reapply the same gate and fusion, and add measured second-stage time to each query. In dev this covered 311 candidates on 87 searches. The cascade added $0.40 per thousand and 2.13 seconds per query on average for a gain of 0.0006 nDCG. The cascade won narrowly, so **jev-tuned** includes it. We also report the exact first-stage result for the same calls.
 
 | Dev variant | Gate | w | nDCG@10 | R@3 | R@10 | Failed | Precision | Empty | p50 / p95 ms | $/1k | Judged@10 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -310,17 +312,63 @@ All choices used **clean dev** with the [extended judgments](#blind-review-resul
 
 ### Clean dev bake-off
 
-We verified all ten requested IDs in the [Decisions catalog](https://openrouter.ai/api/v1/models?output_modalities=decisions). Every challenger used the same 100 records, ten passages per request, short ordered criteria, query last, gate 0.10 and retrieval weight 0.25. Only the named Jev cascade adds Haiku. Judged@10 counts actual returned hits in either pool. An unreviewed hit scores zero, which may depress precision, especially on the wider pool. The $/1k column uses API charges across the 120 dev searches. All latencies are under concurrent load.
+We verified all thirteen requested challenger IDs in the [Decisions catalog](https://openrouter.ai/api/v1/models?output_modalities=decisions). Every challenger used the same 100 records, ten passages per request, short ordered criteria, query last, gate 0.10 and retrieval weight 0.25. Only the named Jev cascade adds Haiku. Judged@10 counts actual returned hits in either pool. An unreviewed hit scores zero, which may depress precision, especially on the wider pool. The $/1k column uses API charges across the 120 dev searches. For the two free v1.3 routes it shows measured cost / estimated direct cost. All latencies are under concurrent load.
 
 | Model | nDCG@10 | R@3 | R@10 | Failed /112 | Precision | Empty /8 | p50 / p95 ms | $/1k | Judged@10 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `perplexity/pplx-decider-v1.3:free` | 0.9436 | 0.866 | 0.933 | 2 | 0.679 | 6 | 619 / 1259 | 0.00 | 88.3% |
+| `perplexity/pplx-decider-v1.3:free` | 0.9436 | 0.866 | 0.933 | 2 | 0.679 | 6 | 619 / 1259 | 0.00 / 1.03 | 88.3% |
+| `perplexity/pplx-decider-flash-v1.3:free` † | 0.9101 | 0.857 | 0.921 | 2 | 0.553 | 1 | 429 / 885 | 0.00 / 0.51 | 87.9% |
+| `perplexity/pplx-decider-v1.2` | 0.9355 | 0.866 | 0.933 | 2 | 0.600 | 6 | 736 / 1279 | 1.04 | 84.5% |
+| `perplexity/pplx-decider-flash-v1.2` | 0.9062 | 0.856 | 0.928 | 2 | 0.405 | 1 | 2589 / 3307 | 0.52 | 83.2% |
+| `liquid/d1.3-ultra` | 0.9370 | 0.875 | 0.932 | 1 | 0.641 | 8 | 519 / 949 | 2.04 | 84.5% |
 | `nace-ai/drex-max-finance` | 0.9306 | 0.865 | 0.923 | 2 | 0.485 | 6 | 13425 / 18230 | 3.11 | 73.8% |
+| `morph/reflex` | 0.9244 | 0.854 | 0.923 | 3 | 0.595 | 7 | 5458 / 6471 | 2.11 | 90.9% |
 | jev-tuned with Haiku | 0.9168 | 0.839 | 0.910 | 4 | 0.528 | 4 | 3063 / 4770 | 2.73 | 87.2% |
-| `typesafe/jev-1.14` first stage | 0.9162 | 0.847 | 0.918 | 3 | 0.503 | 4 | 327 / 1002 | 2.33 | 87.2% |
+| Jev 1.14 first stage | 0.9162 | 0.847 | 0.918 | 3 | 0.503 | 4 | 327 / 1002 | 2.33 | 87.2% |
 | `google/gemini-decision-1` | 0.9096 | 0.855 | 0.926 | 2 | 0.329 | 0 | 507 / 1232 | 5.45 | 77.9% |
+| `upstage/solar-decide` | 0.9054 | 0.836 | 0.913 | 5 | 0.360 | 1 | 11683 / 24760 | 25.91 | 63.1% |
 | `openai/gpt-6-luna-decisions` | 0.8686 | 0.820 | 0.899 | 6 | 0.479 | 4 | 666 / 1152 | 5.19 | 79.8% |
+| `cloudflare/clef-flash` | 0.7851 | 0.693 | 0.910 | 19 | 0.316 | 0 | 3328 / 4167 | 2.08 | 78.2% |
+| `microsoft/microsoft-decision-1.1` | 0.7290 | 0.649 | 0.727 | 24 | 0.466 | 3 | 737 / 1152 | 2.16 | 81.1% |
 
-**Rate limits.** `liquid/d1.3-ultra` and `morph/reflex` each completed one dev query (nDCG 1.0 on that query alone). We stopped after 17 and 65 HTTP 429s respectively in the first 100 requests. Morph reported **0 cached tokens out of 176,097 input** across 35 successful calls with the passages before the query. The short trial does not establish a long-run cache rate. Perplexity completed all 1,200 free dev calls without rate limiting.
+† **Direct price estimates.** Both free routes averaged 51,286.37 input tokens per dev search. [Perplexity’s posted prices](https://docs.perplexity.ai/docs/getting-started/pricing#decisions-api-pricing) charge $0.02 per million for standard v1.3 and $0.01 for Flash, with free output. Multiplying tokens per search by the rate and dividing by 1,000 gives $1.0257 and $0.5129 per thousand searches. These are estimates using OpenRouter token counts. No direct Perplexity calls were made. Flash v1.3 was added for dev only after the finalists were frozen.
 
-**Credit interruption.** The shared OpenRouter account exhausted its $10 funding partway through dev. `upstage/solar-decide` completed 74 searches (nDCG 0.8929 on those 74 only). HTTP 402 prevented complete queries for `baseten/bison-1`, `cloudflare/clef-flash` and `microsoft/microsoft-decision-1.1`. Incomplete runs are excluded from selection. Phase spend through this checkpoint was $4.9171, including the interrupted runs. The [receipts](runs/decisions/usage.json) reconcile with account usage. Finalists and held-out measurements are pending credit.
+**Selection.** The [frozen decision](runs/decisions/selection.json) at `d716ac9` took the three highest unrounded dev scores across the expanded field, plus jev-tuned. Paid Perplexity v1.2 earned third place on its own, 0.0080 behind free v1.3. Flash v1.2 trailed free v1.3 by 0.0374. Neither earned a special replacement slot. Free v1.3 succeeded on all 1,200 dev calls. That does not establish production capacity. This benchmark used synthetic data and did not verify any route’s suitability for real client records. [Provider logging and retention](https://openrouter.ai/docs/guides/privacy/provider-logging) require separate review even for paid routes.
+
+**Retries.** The account ran out of funds during Solar. After replenishment we resumed only unfinished searches for the four affected models. We retried HTTP 429 runs once at two concurrent queries. Liquid and Morph completed. We excluded `baseten/bison-1` because both funded attempts returned 429s before completing one query (12 of 20 requests rejected). The table includes billed attempts on interrupted queries. Latencies cover the completed attempts. Liquid kept the two-query limit for test. All runs used ten parallel requests per wide search.
+
+**Morph caching.** The instructions and passages preceded the query. Morph reported 385,726 cached tokens in 6,383,238 input tokens (6.0%). Counting only the first successful call for each query and batch gives 308,672 / 6,264,764 (4.9%), with cache reads in 371 of 1,200 batches. The remaining 77,054 cached tokens came from 25 repeated batches. The counters cannot distinguish reuse of instructions from reuse of passage text.
+
+
+### Finalist test
+
+The four finalists each saw the same 115 searches per corpus once, with 108 positives and seven negatives. We reused the existing default, Haiku B and clean untuned Jev runs. For bad OCR we measured the missing untuned Jev control once with its original 30-candidate setup. The first-stage rows reuse the cascade inputs. Judgments are extended. A failure means no grade 2 in the top three. Precision averages the share of grade 1 or 2 hits on nonempty positives. Free v1.3 cost is measured / estimated direct price.
+
+| Corpus · model | nDCG@10 | R@3 | R@10 | Failed /108 | Precision | Empty /7 | p50 / p95 ms | $/1k | Judged@10 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Clean · Default | 0.6672 | 0.638 | 0.683 | 26 | 0.741 | 7 | 1601 / 2117 | 0.00 | 100.0% |
+| Clean · Haiku B | 0.8388 | 0.780 | 0.846 | 11 | 0.721 | 6 | 3730 / 8835 | 2.38 | 100.0% |
+| Clean · Jev 1.14 untuned | 0.7261 | 0.669 | 0.754 | 21 | 0.815 | 7 | 279 / 401 | 0.70 | 100.0% |
+| Clean · Perplexity v1.3 free | 0.9017 | 0.823 | 0.901 | 7 | 0.686 | 3 | 608 / 1137 | 0.00 / 1.01 | 89.4% |
+| Clean · Perplexity v1.2 paid | 0.9047 | 0.824 | 0.915 | 6 | 0.537 | 6 | 771 / 1218 | 1.02 | 78.8% |
+| Clean · Liquid D1.3 Ultra | 0.8988 | 0.812 | 0.889 | 7 | 0.603 | 4 | 529 / 1024 | 1.90 | 86.7% |
+| Clean · Jev first stage | 0.8952 | 0.817 | 0.907 | 8 | 0.510 | 3 | 343 / 913 | 2.30 | 85.5% |
+| Clean · jev-tuned with Haiku | 0.8834 | 0.825 | 0.903 | 6 | 0.559 | 3 | 2836 / 4881 | 2.64 | 85.8% |
+| Bad OCR · Default | 0.6822 | 0.652 | 0.685 | 25 | 0.735 | 7 | 1673 / 2118 | 0.00 | 100.0% |
+| Bad OCR · Haiku B | 0.8445 | 0.789 | 0.846 | 11 | 0.765 | 7 | 3470 / 8263 | 2.37 | 100.0% |
+| Bad OCR · Jev 1.14 untuned | 0.7668 | 0.720 | 0.802 | 17 | 0.811 | 7 | 262 / 491 | 0.70 | 100.0% |
+| Bad OCR · Perplexity v1.3 free | 0.9062 | 0.823 | 0.900 | 7 | 0.709 | 2 | 593 / 1103 | 0.00 / 1.00 | 90.7% |
+| Bad OCR · Perplexity v1.2 paid | 0.9083 | 0.831 | 0.911 | 6 | 0.532 | 6 | 736 / 1183 | 1.01 | 79.0% |
+| Bad OCR · Liquid D1.3 Ultra | 0.9064 | 0.826 | 0.903 | 6 | 0.574 | 5 | 514 / 942 | 1.89 | 84.5% |
+| Bad OCR · Jev first stage | 0.8884 | 0.809 | 0.898 | 7 | 0.511 | 3 | 329 / 624 | 2.28 | 87.1% |
+| Bad OCR · jev-tuned with Haiku | 0.8881 | 0.812 | 0.900 | 8 | 0.538 | 3 | 2875 / 4792 | 2.63 | 86.2% |
+
+**Interpretation.** The paid v1.2, free v1.3 and Liquid nDCG differences were inconclusive on these queries (all paired p-values ≥ 0.44). Each beat Haiku B on both corpora (p < 0.007). This comparison changes retrieval depth as well as the reranker. In dev rows 10 and 18, widening alone raised Jev nDCG from 0.8331 to 0.8885 with the same threshold and retrieval weight. Paid v1.2 returned 127/599 clean and 124/591 bad-OCR hits outside both pools. Even crediting every such hit as useful would raise its precision only to 0.699 and 0.688, below Haiku B. The blind pool favors earlier runs. No additional pairs were labeled here.
+
+**Cost and reliability.** OpenRouter [usage](runs/decisions/usage.json) totaled **$8.6689 of $12** in this phase, including all dev experiments, retries, interrupted calls, test and the missing control. The estimates above do not count against spend. Liquid retried three clean test requests after HTTP 429. Every test batch completed with exactly one successful response. P95 can hide these rare waits. Standard free v1.3 averaged 50,492 input tokens on clean test and 50,075 on bad OCR. [Scores](runs/decisions/metrics.json) and [replay instructions](README.md#decision-model-tuning) cover all variants.
+
+### Interview recommendation
+
+1. Pilot paid Perplexity v1.2 on 100 candidates in batches of ten with ordered scores and 25% retrieval weight. It had six failures on each corpus, subsecond medians and about $1 per thousand.
+2. Review provider retention before using client records. Test a stricter inclusion threshold on fresh dev data to address the observed precision loss.
+3. For a tighter latency target, try Jev alone at 329–343 ms median. The Haiku cascade took about 2.9 seconds and failed to improve test nDCG on either corpus.
