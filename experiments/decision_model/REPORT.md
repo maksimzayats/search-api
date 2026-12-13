@@ -253,3 +253,57 @@ The [Jev 1.14 model page](https://openrouter.ai/typesafe/jev-1.14) and [Decision
 **Reliability and spend.** In 23,440 attempts across scored runs there were 195 output failures (non-stop endings, schema or passage-number errors), one HTTP 502 and 181 retries. Each batch had up to three attempts. After exhaustion we kept the query and returned no hits from that batch. Gemini lost nine clean and five bad-OCR batches, Qwen A rules lost one clean batch, and all others completed. Retries count toward latency and cost. [Usage and error counts](runs/openrouter/usage.json) include separate probes and discarded dev trials. The OpenRouter Luna trial hit a 20 RPM limit (989 HTTP 429 responses during the initial retry loop), so we stopped it and changed rate-limit handling to wait 35 seconds and abort on the third rejection. The earlier Codex CLI sample is separate. We also discarded the truncated Nemotron reasoning trial.
 
 OpenRouter reported **$5.5346** of key usage against the $15 cap. Per-call `usage.cost` sums to $5.5297, including $5.4707 for scored runs and $0.0590 for probes and discarded trials. The $0.0049 difference is unallocated. Interrupted dev calls may have been billed without a receipt. The table uses per-call charges.
+
+## Decision models: tuning and bake-off
+
+### Jev 1.14 tuning log
+
+All choices used **clean dev** with the [extended judgments](#blind-review-results), 112 positives and eight negatives. We optimized mean nDCG@10. That metric rewards useful results down the list and excludes negatives. The permissive winning cutoff hurt precision and abstentions.
+
+**How to read the log.** Each row changes one factor relative to its corresponding control. We reused responses when only the ranking changed. The cost column gives the cost of serving that configuration, so repeated rows do not represent additional spend. The original Jev file lacked probabilities. We reran dev with the same instructions and retained the distributions. The small difference between the previous run and row 1 is run variation.
+
+- **choice** asks for grades 0/1/2. Row 1 sorts by grade and confidence. Row 2 keeps the same positive choices and sorts by expected grade. Row 3 replaces the winning-choice filter with a threshold. To compare scales, use half the expected grade, `(P1 + 2×P2)/2`, half the ordered **ordinal** score or the raw **binary** noul probability of answering the query. See the [Decisions guide](https://openrouter.ai/docs/guides/features/decisions) and [schema](https://openrouter.ai/docs/guides/features/decisions-schema).
+- **top** moves the query before the rules and passages. **single** also changes the batch size from ten to one. **desc** adds an example per choice. **rich** uses those same [descriptions](tune_api.py) with ordered scores. Otherwise the state contains the same rules and passages as before, with the query last.
+- **wide** uses the ordinal question on 100 candidates. **richwide** adds the examples. We kept the frozen prefix, then filled to 100 with unseen records from deeper app retrieval (400 chunks per list, HNSW ef_search 400). We used the search use case directly because the HTTP endpoint caps results at 50. Latency includes one warm retrieval, then parallel model calls. Each wide query sends ten batches of ten, with nine queries in flight. Narrow batches allow ten queries, single calls allow three.
+- **Gate** is the minimum normalized decision score before fusion. Higher scores rank first by `(1 − w) × decision + w / √retrieval_rank`. Ties keep retrieval order. The 30-candidate and 100-candidate comparisons use the same frozen summaries.
+- **wide_cascade** reuses the wide run. Haiku 5.5 at low effort regrades the five highest-ranked surviving passages with Jev confidence below 0.4, or fewer when available. We substitute Haiku’s grade divided by two, reapply the same gate and fusion, and add measured second-stage time to each query. In dev this covered 311 candidates on 87 searches. The extra $0.40 per thousand and 2.13 seconds mean added latency bought 0.0006 nDCG. The cascade won narrowly, so **jev-tuned** includes it. We also report the exact first-stage result for the same calls.
+
+| Dev variant | Gate | w | nDCG@10 | R@3 | R@10 | Failed | Precision | Empty | p50 / p95 ms | $/1k | Judged@10 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Previous Jev | — | — | 0.7441 | 0.728 | 0.793 | 14 | 0.820 | 8 | 282 / 854 | 0.72 | 99.0% |
+| 1. choice | argmax | 0 | 0.7480 | 0.722 | 0.789 | 15 | 0.806 | 8 | 269 / 465 | 0.72 | 99.0% |
+| 2. choice | positive | 0 | 0.7330 | 0.707 | 0.780 | 16 | 0.808 | 8 | 269 / 465 | 0.72 | 99.5% |
+| 3. choice | 0.25 | 0 | 0.7786 | 0.751 | 0.825 | 11 | 0.773 | 8 | 269 / 465 | 0.72 | 98.9% |
+| 4. ordinal | 0.25 | 0 | 0.7924 | 0.742 | 0.825 | 12 | 0.737 | 8 | 258 / 373 | 0.69 | 99.2% |
+| 5. binary | 0.25 | 0 | 0.7479 | 0.738 | 0.789 | 15 | 0.811 | 8 | 253 / 448 | 0.63 | 99.2% |
+| 6. top | 0.25 | 0 | 0.7611 | 0.693 | 0.827 | 19 | 0.693 | 8 | 254 / 535 | 0.72 | 97.1% |
+| 7. single | 0.25 | 0 | 0.7526 | 0.689 | 0.825 | 20 | 0.621 | 8 | 380 / 1698 | 1.83 | 95.1% |
+| 8. desc | 0.25 | 0 | 0.7845 | 0.751 | 0.825 | 12 | 0.758 | 8 | 265 / 375 | 0.77 | 98.9% |
+| 9. ordinal | 0.25 | 0.1 | 0.8096 | 0.774 | 0.833 | 10 | 0.737 | 8 | 258 / 373 | 0.69 | 99.2% |
+| 10. ordinal | 0.25 | 0.25 | 0.8331 | 0.795 | 0.833 | 8 | 0.737 | 8 | 258 / 373 | 0.69 | 99.2% |
+| 11. ordinal | 0.25 | 0.5 | 0.8258 | 0.793 | 0.835 | 8 | 0.736 | 8 | 258 / 373 | 0.69 | 99.0% |
+| 12. rich | 0.25 | 0 | 0.7994 | 0.756 | 0.815 | 12 | 0.723 | 8 | 270 / 369 | 0.74 | 98.8% |
+| 13. rich | 0.25 | 0.1 | 0.8076 | 0.764 | 0.815 | 12 | 0.722 | 8 | 270 / 369 | 0.74 | 98.8% |
+| 14. rich | 0.25 | 0.25 | 0.8155 | 0.777 | 0.817 | 10 | 0.723 | 8 | 270 / 369 | 0.74 | 99.0% |
+| 15. rich | 0.25 | 0.5 | 0.8133 | 0.780 | 0.826 | 9 | 0.722 | 8 | 270 / 369 | 0.74 | 98.8% |
+| 16. wide | 0.25 | 0 | 0.8407 | 0.780 | 0.873 | 10 | 0.727 | 8 | 327 / 1002 | 2.33 | 93.4% |
+| 17. wide | 0.25 | 0.1 | 0.8668 | 0.803 | 0.890 | 7 | 0.728 | 8 | 327 / 1002 | 2.33 | 93.8% |
+| 18. wide | 0.25 | 0.25 | 0.8885 | 0.829 | 0.892 | 5 | 0.728 | 8 | 327 / 1002 | 2.33 | 93.9% |
+| 19. wide | 0.25 | 0.5 | 0.8765 | 0.829 | 0.891 | 5 | 0.725 | 8 | 327 / 1002 | 2.33 | 93.9% |
+| 20. richwide | 0.25 | 0 | 0.8605 | 0.769 | 0.881 | 11 | 0.702 | 7 | 324 / 1223 | 2.49 | 93.6% |
+| 21. richwide | 0.25 | 0.1 | 0.8732 | 0.806 | 0.881 | 8 | 0.703 | 7 | 324 / 1223 | 2.49 | 93.6% |
+| 22. richwide | 0.25 | 0.25 | 0.8828 | 0.824 | 0.890 | 6 | 0.703 | 7 | 324 / 1223 | 2.49 | 93.9% |
+| 23. richwide | 0.25 | 0.5 | 0.8681 | 0.824 | 0.890 | 5 | 0.700 | 7 | 324 / 1223 | 2.49 | 93.9% |
+| 24. wide | 0.1 | 0.25 | 0.9162 | 0.847 | 0.918 | 3 | 0.503 | 4 | 327 / 1002 | 2.33 | 87.2% |
+| 25. wide | 0.15 | 0.25 | 0.9040 | 0.838 | 0.901 | 4 | 0.598 | 7 | 327 / 1002 | 2.33 | 91.9% |
+| 26. wide | 0.2 | 0.25 | 0.9012 | 0.838 | 0.901 | 4 | 0.679 | 7 | 327 / 1002 | 2.33 | 92.2% |
+| 27. wide | 0.3 | 0.25 | 0.8754 | 0.829 | 0.891 | 5 | 0.754 | 8 | 327 / 1002 | 2.33 | 94.9% |
+| 28. wide | 0.35 | 0.25 | 0.8560 | 0.811 | 0.873 | 7 | 0.771 | 8 | 327 / 1002 | 2.33 | 95.5% |
+| 29. wide | 0.1 | 0 | 0.8659 | 0.798 | 0.899 | 8 | 0.502 | 4 | 327 / 1002 | 2.33 | 85.2% |
+| 30. wide | 0.1 | 0.1 | 0.8924 | 0.820 | 0.917 | 5 | 0.504 | 4 | 327 / 1002 | 2.33 | 86.6% |
+| 31. wide | 0.1 | 0.2 | 0.9146 | 0.847 | 0.918 | 3 | 0.504 | 4 | 327 / 1002 | 2.33 | 87.1% |
+| 32. wide | 0.1 | 0.3 | 0.9095 | 0.847 | 0.919 | 3 | 0.503 | 4 | 327 / 1002 | 2.33 | 87.6% |
+| 33. wide | 0.1 | 0.4 | 0.9069 | 0.848 | 0.920 | 3 | 0.502 | 4 | 327 / 1002 | 2.33 | 87.9% |
+| 34. wide | 0.1 | 0.5 | 0.8887 | 0.846 | 0.917 | 3 | 0.501 | 4 | 327 / 1002 | 2.33 | 88.0% |
+| 35. ordinal | 0.1 | 0.25 | 0.8549 | 0.804 | 0.843 | 7 | 0.518 | 5 | 258 / 373 | 0.69 | 94.3% |
+| 36. wide_cascade | 0.1 | 0.25 | 0.9168 | 0.839 | 0.910 | 4 | 0.528 | 4 | 3063 / 4770 | 2.73 | 87.2% |

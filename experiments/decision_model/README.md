@@ -141,3 +141,44 @@ attempt, including retries. Times are in milliseconds. [usage.json](runs/openrou
 aggregates these and includes the original probes and abandoned dev configurations.
 The commands above only repeat scored jobs. Routing can change the provider mix,
 latency and cost. Run the offline rescoring commands after a new export.
+
+## Decision model tuning
+
+To replay the tuning, bake-off and finalists **offline**, use the following command.
+It reads the [compressed responses and receipts](runs/decisions/measurements.json.gz),
+recreates rankings and checks the dev selection. Each run is also exported as a
+harness JSON in [runs/decisions/](runs/decisions/). Each saved answer index maps
+to the corresponding frozen candidate and chunk. The cascade replaces the
+reviewed scores in a separate file and retains the underlying Decisions answers.
+
+```sh
+uv run --locked --group experiments python -m experiments.decision_model.decisions_report
+```
+
+The following is the **paid** sequence. Use the original external credential setup
+and a single process with fresh checkpoints. The phase ledger lives under
+`local/tune/`. Prices and available routes can change. Make a new selection only
+in a separate copy without the existing selection file. The command refuses to
+overwrite a frozen selection. It orders complete dev runs by nDCG, including
+Jev with its Haiku stage, keeps the best three and appends Jev if necessary.
+
+```sh
+mkdir -p experiments/decision_model/local/tune
+curl -fsS 'https://openrouter.ai/api/v1/models?output_modalities=decisions' \
+  -o experiments/decision_model/local/tune/models.json
+uv run --locked --group experiments python -um experiments.decision_model.tune_api \
+  choice:choice:10:0:0:30 ordinal:score:10:0:0:30 binary:noul:10:0:0:30 \
+  top:choice:10:1:0:30 single:choice:1:1:0:30 desc:choice:10:0:1:30 \
+  rich:score:10:0:1:30 wide:score:10:0:0:100 richwide:score:10:0:1:100
+uv run --locked --group experiments python -um experiments.decision_model.cascade wide
+uv run --locked --group experiments python -um experiments.decision_model.bakeoff dev
+uv run --locked --group experiments python -m experiments.decision_model.decisions_report dev
+uv run --locked --group experiments python -m experiments.decision_model.decisions_report freeze
+uv run --locked --group experiments python -um experiments.decision_model.bakeoff test
+uv run --locked --group experiments python -m experiments.decision_model.decisions_report export
+```
+
+The commands use the saved candidate extensions. To regenerate them in an isolated
+Docker database, run `uv run --group experiments python -m experiments.decision_model.wide dev clean`
+and, after model selection, `uv run --group experiments python -m experiments.decision_model.wide test clean ocr_bad`.
+This can change the approximate retrieval suffix. Original candidates are retained.
