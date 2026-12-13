@@ -18,7 +18,7 @@ type RankedChunkLists = dict[SearchRetrieverEnum, list[DocumentChunkMatchDTO]]
 class RankFusionService(Service):
     """Merge ranked chunk lists of several retrievers into one document list (RRF).
 
-    Reciprocal rank fusion avoids comparing incompatible raw scores (`ts_rank_cd` vs cosine
+    Reciprocal rank fusion avoids comparing incompatible raw scores (`BM25` vs cosine
     similarity). Each document gets `1 / (k + rank)` from every list that contains it, where
     `rank` is the 1-based position of that document's best chunk in that list. A document
     found by both retrievers gets two terms and outranks single-list winners. Pure: no I/O.

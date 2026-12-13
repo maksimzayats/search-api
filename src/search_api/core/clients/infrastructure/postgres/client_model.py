@@ -2,8 +2,8 @@
 
 from uuid import UUID
 
-from sqlalchemy import Index, String, Text, text
-from sqlalchemy.dialects.postgresql import ARRAY
+from sqlalchemy import Computed, Index, String, Text, text
+from sqlalchemy.dialects.postgresql import ARRAY, TSVECTOR
 from sqlalchemy.orm import Mapped, mapped_column
 
 from search_api.core.shared.infrastructure.postgres.postgres_model import PostgresModel
@@ -25,7 +25,10 @@ class ClientModel(PostgresModel):
     """
 
     __tablename__ = "clients"
-    __table_args__ = (Index(CLIENT_EMAIL_UNIQUE_INDEX, text("lower(email)"), unique=True),)
+    __table_args__ = (
+        Index(CLIENT_EMAIL_UNIQUE_INDEX, text("lower(email)"), unique=True),
+        Index("ix_clients_profile_tsv", "profile_tsv", postgresql_using="gin"),
+    )
 
     id: Mapped[UUID] = mapped_column(primary_key=True)
     first_name: Mapped[str] = mapped_column(String(100))
@@ -33,3 +36,12 @@ class ClientModel(PostgresModel):
     email: Mapped[str] = mapped_column(String(320))
     description: Mapped[str | None] = mapped_column(Text)
     social_links: Mapped[list[str]] = mapped_column(ARRAY(Text), server_default="{}")
+    profile_tsv: Mapped[str] = mapped_column(
+        TSVECTOR,
+        Computed(
+            "advisor_terms(first_name || ' ' || last_name || ' ' || email) "
+            "|| setweight(advisor_terms(coalesce(description, '')), 'C')",
+            persisted=True,
+        ),
+        deferred=True,
+    )

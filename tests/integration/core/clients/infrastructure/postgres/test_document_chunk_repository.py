@@ -18,15 +18,19 @@ async def _add_chunks(
     *,
     stored_data: StoredData,
     contents_and_embeddings: list[tuple[str, Embedding]],
+    summary: str | None = None,
+    description: str | None = None,
 ) -> list[UUID]:
     """Store one client, one document, and one chunk per (content, embedding). Return chunk IDs."""
-    client = ClientEntity(id=uuid4(), first_name="John", last_name="Doe", email="j@x.com")
+    client = ClientEntity(
+        id=uuid4(), first_name="John", last_name="Doe", email="j@x.com", description=description
+    )
     document = DocumentEntity(
         id=uuid4(),
         client_id=client.id,
         title="Notes",
         content="\n\n".join(content for content, _ in contents_and_embeddings),
-        summary=None,
+        summary=summary,
         created_at=datetime(2026, 3, 14, 9, 30, tzinfo=UTC),
     )
     chunks = [
@@ -123,3 +127,79 @@ async def test_embedding_search_orders_by_cosine_similarity(
     assert [match.chunk_id for match in matches] == [closest, close]
     assert [match.score for match in matches] == pytest.approx([1.0, 0.6], abs=1e-6)
     assert far not in [match.chunk_id for match in matches]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        pytest.param("notes", id="title"),
+        pytest.param("residence", id="summary"),
+        pytest.param("John Doe", id="owner-name"),
+        pytest.param("j@x.com", id="owner-email"),
+        pytest.param("sao", id="folded-owner-description"),
+        pytest.param("10177.11", id="grouped-amount"),
+    ],
+)
+async def test_full_text_search_includes_header_and_owner(
+    chunk_repository: DocumentChunkRepository,
+    stored_data: StoredData,
+    transaction_factory: TransactionFactory,
+    text: str,
+) -> None:
+    chunk_ids = await _add_chunks(
+        stored_data=stored_data,
+        contents_and_embeddings=[("Balance 10,177.11", unit_vector(weights={0: 1.0}))],
+        summary="Proof of residence",
+        description="Born in São Paulo",
+    )
+
+    async with transaction_factory.begin() as transaction:
+        matches = await chunk_repository.search_by_full_text(
+            text=text, limit=10, transaction=transaction
+        )
+
+    assert [match.chunk_id for match in matches] == chunk_ids
+
+
+async def test_rare_term_outweighs_repeated_common_term(
+    chunk_repository: DocumentChunkRepository,
+    stored_data: StoredData,
+    transaction_factory: TransactionFactory,
+) -> None:
+    embedding = unit_vector(weights={0: 1.0})
+    rare, *_ = await _add_chunks(
+        stored_data=stored_data,
+        contents_and_embeddings=[
+            ("Boiler repair", embedding),
+            ("Payment payment payment", embedding),
+            ("Payment received", embedding),
+            ("Cash payment", embedding),
+        ],
+    )
+
+    async with transaction_factory.begin() as transaction:
+        matches = await chunk_repository.search_by_full_text(
+            text="boiler payment", limit=1, transaction=transaction
+        )
+
+    assert [match.chunk_id for match in matches] == [rare]
+
+
+async def test_title_counts_twice_and_description_counts_less_than_body(
+    chunk_repository: DocumentChunkRepository,
+    stored_data: StoredData,
+    transaction_factory: TransactionFactory,
+) -> None:
+    await _add_chunks(
+        stored_data=stored_data,
+        contents_and_embeddings=[("Pension", unit_vector(weights={0: 1.0}))],
+        description="Architect",
+    )
+
+    async with transaction_factory.begin() as transaction:
+        title, body, description = [
+            await chunk_repository.search_by_full_text(text=text, limit=1, transaction=transaction)
+            for text in ("notes", "pension", "architect")
+        ]
+
+    assert title[0].score > body[0].score > description[0].score > 0

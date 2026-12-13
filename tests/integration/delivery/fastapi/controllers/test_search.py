@@ -502,13 +502,13 @@ async def test_reranker_timeout_keeps_rrf_order_and_drops_nothing(
 
     assert response.status_code == status.HTTP_200_OK
     hits = response.json()
-    # Full-text: only the bill contains "address". Vector: bill, passport, portfolio.
+    # The bill matches both words. The passport summary also contains "proof".
     assert _titles(hits=hits) == [UTILITY_BILL_TITLE, PASSPORT_TITLE, PORTFOLIO_TITLE]
     assert hits[0]["matched_by"] == ["full_text", "vector"]
     assert [hit["score"] for hit in hits] == pytest.approx(
         [
             (1 / (K + 1) + 1 / (K + 1)) * (K + 1) / 2,
-            (1 / (K + 2)) * (K + 1) / 2,
+            (1 / (K + 2) + 1 / (K + 2)) * (K + 1) / 2,
             (1 / (K + 3)) * (K + 1) / 2,
         ],
     )
@@ -610,8 +610,8 @@ async def test_vector_search_off_does_not_embed_the_query(
 
     assert response.status_code == status.HTTP_200_OK
     hits = response.json()
-    assert _titles(hits=hits) == [UTILITY_BILL_TITLE]
-    assert hits[0]["matched_by"] == ["full_text"]
+    assert _titles(hits=hits) == [UTILITY_BILL_TITLE, PASSPORT_TITLE]
+    assert [hit["matched_by"] for hit in hits] == [["full_text"], ["full_text"]]
     assert hits[0]["score"] == 1.0
     assert embedding_gateway.received_queries == []
 

@@ -48,7 +48,7 @@ class DocumentChunkRepository(Repository):
 
         Example:
             `text="utility bill"`, `limit=20` -> chunks mentioning `"utility"` or `"bill"`,
-            highest `ts_rank_cd` first.
+            highest BM25 first. Matches may also come from title, summary or owner.
         """
 
     @abstractmethod

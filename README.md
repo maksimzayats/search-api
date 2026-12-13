@@ -109,9 +109,12 @@ model `BAAI/bge-small-en-v1.5`, and stores the document and its chunks in Postgr
    description. The best field wins. `NevisWealth` matches `john.doe@neviswealth.com` at 1.0,
    and the typo `NevisWelth` at 0.64. Clients under 0.5 are left out. Accents are ignored:
    `jurgen bottcher` finds Jürgen Böttcher. Equal scores have a fixed order: a match in the
-   name comes first, then a match in the email, then the lower ID.
-2. **Documents, two retrievers:** Postgres full-text search on the chunk text, and pgvector
-   cosine similarity between the query embedding and the chunk embeddings.
+   name comes first, then a match in the email, then the lower ID. A single adjacent letter
+   swap in a given name of four or more letters scores at least 0.8 with an exact surname.
+2. **Document retrieval.** Postgres ranks chunks using BM25 over the title, summary, body
+   and owner profile. Title occurrences count twice, owner notes count a quarter and other
+   fields count once. Rare terms get more weight. The length estimate counts distinct body
+   lexemes. The second retriever uses pgvector cosine similarity to the query embedding.
 3. **Fusion:** reciprocal rank fusion (k = 60) merges the two lists per document, so a document
    that both retrievers find ranks higher. The top 10 documents go on.
 4. **Reranking:** the local cross-encoder `BAAI/bge-reranker-base` scores each pair of query
@@ -167,8 +170,8 @@ summary.
 
 - Client search scores every client (no trigram index). This is fine for one advisor's book of
   clients, not for millions of rows.
-- Full-text search covers the chunk text, not the title or the summary. Vector search and the
-  reranker do read the title and the summary.
+- BM25 computes corpus size and average chunk length at query time. This scans the chunk
+  table once per search. The GIN indexes filter candidates for term frequency scoring.
 - At most 10 documents per search, and the models are English-only.
 - The reranker can discard the right document when it scores a weak match like noise.
   It also accounts for most of the CPU time per search.

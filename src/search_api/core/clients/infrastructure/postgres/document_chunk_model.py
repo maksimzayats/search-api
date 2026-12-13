@@ -11,9 +11,6 @@ from search_api.core.shared.infrastructure.postgres.postgres_model import Postgr
 
 # Length of the vectors of BAAI/bge-small-en-v1.5. Another model needs a migration.
 EMBEDDING_DIMENSIONS = 384
-# Full-text search configuration. The same value must be used in queries, so the GIN index
-# on content_tsv matches.
-TEXT_SEARCH_CONFIG = "english"
 
 
 class DocumentChunkModel(PostgresModel):
@@ -52,7 +49,7 @@ class DocumentChunkModel(PostgresModel):
     content: Mapped[str] = mapped_column(Text)
     content_tsv: Mapped[str] = mapped_column(
         TSVECTOR,
-        Computed(f"to_tsvector('{TEXT_SEARCH_CONFIG}'::regconfig, content)", persisted=True),
+        Computed("advisor_terms(content)", persisted=True),
     )
     embedding: Mapped[list[float]] = mapped_column(VECTOR(EMBEDDING_DIMENSIONS))
     embedding_model: Mapped[str] = mapped_column(String(200))

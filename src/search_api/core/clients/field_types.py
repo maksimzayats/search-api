@@ -151,7 +151,7 @@ type ChunkMatchScore = Annotated[
     float,
     Field(
         description=(
-            "Raw score of one retriever for a chunk: full-text rank (ts_rank_cd) or cosine "
+            "Raw score of one retriever for a chunk: full-text rank (BM25) or cosine "
             "similarity. Only the order within one retriever's list is meaningful."
         ),
         examples=[0.42],
