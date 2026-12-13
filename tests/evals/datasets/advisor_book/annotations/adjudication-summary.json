@@ -1,0 +1,2985 @@
+{
+  "dataset": "advisor_book",
+  "generator": "claude-fable-5-2",
+  "checker": "gpt-6.3-astra",
+  "adjudicator": "gemini-4-neon",
+  "pairs_compared": 4102,
+  "pairs_agreed": 3805,
+  "adjudicator_sided_with": {
+    "fable": 191,
+    "astra": 99,
+    "neither": 7
+  },
+  "disagreements": [
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-001-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-002-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-002-tenancy_agreement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Signed residential tenancy agreement establishing the client's principal home address, accepted as proof of address."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-002-travel_insurance",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Single-trip travel insurance certificate; incidental home address field is not accepted as proof of address."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-003-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-003-tenancy_agreement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Signed residential tenancy agreement establishing the client's principal home address, accepted as proof of address."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-004-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-005-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-006-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-006-tenancy_agreement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Signed residential tenancy agreement establishing the client's principal home address, accepted as proof of address."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-007-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-008-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-008-tenancy_agreement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Signed residential tenancy agreement establishing the client's principal home address, accepted as proof of address."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-009-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-010-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-011-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-011-tenancy_agreement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Signed residential tenancy agreement establishing the client's principal home address, accepted as proof of address."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-012-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-013-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-013-tenancy_agreement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Signed residential tenancy agreement establishing the client's principal home address, accepted as proof of address."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-014-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-015-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-015-tenancy_agreement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Signed residential tenancy agreement establishing the client's principal home address, accepted as proof of address."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-016-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-017-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-018-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-023-bank_statement-2025-01",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-023-bank_statement-2025-02",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-023-bank_statement-2025-03",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-023-bank_statement-2025-04",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-023-bank_statement-2025-05",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-023-bank_statement-2025-06",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-023-bank_statement-2025-07",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-023-bank_statement-2025-08",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-023-bank_statement-2025-09",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-023-bank_statement-2025-10",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-023-bank_statement-2025-11",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-023-bank_statement-2025-12",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-027-bank_statement-2025-01",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-027-bank_statement-2025-02",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-027-bank_statement-2025-03",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-027-bank_statement-2025-04",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-027-bank_statement-2025-05",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-027-bank_statement-2025-06",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-027-bank_statement-2025-07",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-027-bank_statement-2025-08",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-027-bank_statement-2025-09",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-027-bank_statement-2025-10",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-027-bank_statement-2025-11",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-027-bank_statement-2025-12",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-027-tenancy_agreement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Signed residential tenancy agreement establishing the client's principal home address, accepted as proof of address."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-029-driving_licence-note",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Driving licence record showing the client's residential address; usable secondary proof of address."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-029-tenancy_agreement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Signed residential tenancy agreement establishing the client's principal home address, accepted as proof of address."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-034-tenancy_agreement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Signed residential tenancy agreement establishing the client's principal home address, accepted as proof of address."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-035-driving_licence-note",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Driving licence record showing the client's residential address; usable secondary proof of address."
+    },
+    {
+      "query_id": "advisor_book-q002",
+      "q": "address proof",
+      "record": "d-039-pension_statement",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Annual pension benefit statement; incidental address on file is not accepted as proof of address."
+    },
+    {
+      "query_id": "advisor_book-q022",
+      "q": "jon",
+      "record": "c-012",
+      "generator": 2,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Jonas Fröhlich starts with 'Jon' (prefix/nickname match), a fair near-name result alongside exact match Jon O'Neill."
+    },
+    {
+      "query_id": "advisor_book-q036",
+      "q": "utilty bill",
+      "record": "d-013-bank_statement",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Bank statement with a routine utility direct-debit line, not a utility bill."
+    },
+    {
+      "query_id": "advisor_book-q036",
+      "q": "utilty bill",
+      "record": "d-018-bank_statement",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Bank statement with routine utility/telecom direct-debit lines, not a utility bill."
+    },
+    {
+      "query_id": "advisor_book-q041",
+      "q": "geekol",
+      "record": "d-033-meeting_note",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Meeting note about March options blackout never mentions Geekol; company queries only give grade 1 to documents showing the company."
+    },
+    {
+      "query_id": "advisor_book-q042",
+      "q": "hartwellbindery.co.uk",
+      "record": "d-024-email-note",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Email about a press and guillotine never mentions hartwellbindery.co.uk or Hartwell Bindery."
+    },
+    {
+      "query_id": "advisor_book-q052",
+      "q": "sailing sabbatical",
+      "record": "d-003-meeting_note",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Meeting note directly updates Jesús's longer sailing break (postponed to spring 2027) and deposit handling."
+    },
+    {
+      "query_id": "advisor_book-q053",
+      "q": "collects vintage cameras",
+      "record": "d-010-sale_contract",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Sale contract for marine negatives noting 'The cameras remain with the seller'; related to her camera hobby without stating she collects vintage cameras."
+    },
+    {
+      "query_id": "advisor_book-q058",
+      "q": "moved from tokyo",
+      "record": "d-022-email-note",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Unsigned email about closing an advisory service in Fukuoka; mentions neither Tokyo nor relocating."
+    },
+    {
+      "query_id": "advisor_book-q064",
+      "q": "client supporting an elderly parent",
+      "record": "c-039",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Marion Schneider plans a year off to care for family; fair near-match to supporting an elderly parent though neither parent nor financial support is specified."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-001-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-002-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-003-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-004-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-005-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-006-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-007-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-008-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-009-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-010-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-011-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-012-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-013-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-014-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-015-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-016-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-017-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-018-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-019-employment_contract",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Signed employment contract stating contractual pay rate/salary; supporting income evidence rather than actual earnings paid."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-020-employment_contract",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Signed employment contract stating contractual pay rate/salary; supporting income evidence rather than actual earnings paid."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-023-bank_statement-2025-01",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-023-bank_statement-2025-02",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-023-bank_statement-2025-03",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-023-bank_statement-2025-04",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-023-bank_statement-2025-05",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-023-bank_statement-2025-06",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-023-bank_statement-2025-07",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-023-bank_statement-2025-08",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-023-bank_statement-2025-09",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-023-bank_statement-2025-10",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-023-bank_statement-2025-11",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-023-bank_statement-2025-12",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-024-tax_voucher",
+      "generator": 0,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Custodian consolidated income voucher certifying GBP 385.47 of annual fund distributions; fair secondary income record."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-027-bank_statement-2025-01",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-027-bank_statement-2025-02",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-027-bank_statement-2025-03",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-027-bank_statement-2025-04",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-027-bank_statement-2025-05",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-027-bank_statement-2025-06",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-027-bank_statement-2025-07",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-027-bank_statement-2025-08",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-027-bank_statement-2025-09",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-027-bank_statement-2025-10",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-027-bank_statement-2025-11",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-027-bank_statement-2025-12",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing monthly salary/payroll credit; fair supporting proof of income, secondary to payslips."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-031-employment_contract",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Signed employment contract stating contractual pay rate/salary; supporting income evidence rather than actual earnings paid."
+    },
+    {
+      "query_id": "advisor_book-q065",
+      "q": "proof of income",
+      "record": "d-035-employment_contract",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Signed employment contract stating contractual pay rate/salary; supporting income evidence rather than actual earnings paid."
+    },
+    {
+      "query_id": "advisor_book-q066",
+      "q": "wants statements on paper",
+      "record": "d-007-investment_policy",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Louis Rochefort's IPS explicitly instructs on page 5: 'Mail the annual statement in large print.'"
+    },
+    {
+      "query_id": "advisor_book-q068",
+      "q": "name spelled differently on documents",
+      "record": "d-029-driving_licence-note",
+      "generator": 2,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "States there is no umlaut on either the licence or her signed form, confirming consistent spelling rather than a discrepancy."
+    },
+    {
+      "query_id": "advisor_book-q068",
+      "q": "name spelled differently on documents",
+      "record": "d-030-passport-note",
+      "generator": 2,
+      "checker": 1,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Explicitly notes a name discrepancy across documents: passport shows Sofía García Márquez while the college offer letter only uses García."
+    },
+    {
+      "query_id": "advisor_book-q069",
+      "q": "who keeps going into the red",
+      "record": "d-011-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Names Sara Bellandi and directly shows her account deeply in the red (-375.17 down to -3,238.61) with overdraft interest charged."
+    },
+    {
+      "query_id": "advisor_book-q070",
+      "q": "share options about to expire",
+      "record": "d-013-email-note",
+      "generator": 2,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Unsigned email about a closing March exercise window (not lapsing options) that needs the client profile for context."
+    },
+    {
+      "query_id": "advisor_book-q070",
+      "q": "share options about to expire",
+      "record": "d-033-investment_policy",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Discusses Henrietta's vested Geekol options and diversification plan, though expiry/lapsing is only in the meeting note."
+    },
+    {
+      "query_id": "advisor_book-q071",
+      "q": "money set aside for a child's education",
+      "record": "c-001",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Mentions separate pots for two godchildren with no reference to education."
+    },
+    {
+      "query_id": "advisor_book-q071",
+      "q": "money set aside for a child's education",
+      "record": "d-001-meeting_note",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Discusses equalising godchildren's savings books at age 18 with no mention of education."
+    },
+    {
+      "query_id": "advisor_book-q071",
+      "q": "money set aside for a child's education",
+      "record": "d-042-meeting_note",
+      "generator": 2,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Notes Irwin's expected August 2029 tuition bill and scholarship uncertainty; directly related to education funding though it does not mention money set aside or 'child'."
+    },
+    {
+      "query_id": "advisor_book-q072",
+      "q": "retention bonus delayed",
+      "record": "c-017",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Wrong client and bonus type: Marek has deferred retail bonuses, not a delayed retention bonus."
+    },
+    {
+      "query_id": "advisor_book-q072",
+      "q": "retention bonus delayed",
+      "record": "d-017-meeting_note",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Discusses a performance-contingent bonus tied to store openings, not a delayed retention bonus."
+    },
+    {
+      "query_id": "advisor_book-q073",
+      "q": "sold her car",
+      "record": "d-004-email-note",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Wrong client and vehicle: Filipe's email about selling his work van ('carrinha'), not a female client selling her car."
+    },
+    {
+      "query_id": "advisor_book-q073",
+      "q": "sold her car",
+      "record": "d-004-sale_contract",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Wrong client and vehicle: Filipe Matos Reis selling a work van and ladder rack, not Lorrie Nunez selling her car."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-001-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-002-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-002-tenancy_agreement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Signed residential tenancy agreement establishing the client's principal home address, accepted as proof of address."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-003-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-003-tenancy_agreement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Signed residential tenancy agreement establishing the client's principal home address, accepted as proof of address."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-004-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-005-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-006-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-006-tenancy_agreement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Signed residential tenancy agreement establishing the client's principal home address, accepted as proof of address."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-007-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-008-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-008-tenancy_agreement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Signed residential tenancy agreement establishing the client's principal home address, accepted as proof of address."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-009-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-010-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-011-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-011-tenancy_agreement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Signed residential tenancy agreement establishing the client's principal home address, accepted as proof of address."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-012-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-013-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-013-tenancy_agreement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Signed residential tenancy agreement establishing the client's principal home address, accepted as proof of address."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-014-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-015-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-015-tenancy_agreement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Signed residential tenancy agreement establishing the client's principal home address, accepted as proof of address."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-016-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-017-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-018-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-023-bank_statement-2025-01",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-023-bank_statement-2025-02",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-023-bank_statement-2025-03",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-023-bank_statement-2025-04",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-023-bank_statement-2025-05",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-023-bank_statement-2025-06",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-023-bank_statement-2025-07",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-023-bank_statement-2025-08",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-023-bank_statement-2025-09",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-023-bank_statement-2025-10",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-023-bank_statement-2025-11",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-023-bank_statement-2025-12",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-027-bank_statement-2025-01",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-027-bank_statement-2025-02",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-027-bank_statement-2025-03",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-027-bank_statement-2025-04",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-027-bank_statement-2025-05",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-027-bank_statement-2025-06",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-027-bank_statement-2025-07",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-027-bank_statement-2025-08",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-027-bank_statement-2025-09",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-027-bank_statement-2025-10",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-027-bank_statement-2025-11",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-027-bank_statement-2025-12",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Official bank statement displaying client name and residential address; valid secondary KYC address evidence."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-027-tenancy_agreement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Signed residential tenancy agreement establishing the client's principal home address, accepted as proof of address."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-029-driving_licence-note",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Driving licence record showing the client's residential address; usable secondary proof of address."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-029-tenancy_agreement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Signed residential tenancy agreement establishing the client's principal home address, accepted as proof of address."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-034-tenancy_agreement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Signed residential tenancy agreement establishing the client's principal home address, accepted as proof of address."
+    },
+    {
+      "query_id": "advisor_book-q076",
+      "q": "justificatif de domicile",
+      "record": "d-035-driving_licence-note",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Driving licence record showing the client's residential address; usable secondary proof of address."
+    },
+    {
+      "query_id": "advisor_book-q082",
+      "q": "permission to buy individual stocks",
+      "record": "c-019",
+      "generator": 2,
+      "checker": 1,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Piotr Wroński's profile directly states 'Employer requires pre-clearance of personal trades', answering who needs permission to buy stocks."
+    },
+    {
+      "query_id": "advisor_book-q084",
+      "q": "restaurant sale money still owed",
+      "record": "d-007-investment_policy",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Explicitly states Louis sold his interest in a family restaurant in Nîmes and the buyer still owes the last instalment in two years."
+    },
+    {
+      "query_id": "advisor_book-q086",
+      "q": "facture d'eau",
+      "record": "d-018-utility_bill-note",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Utility bill from Acqua Verde (an energy/multi-utility provider in the book) without stating it is a water bill; close sibling utility bill."
+    },
+    {
+      "query_id": "advisor_book-q088",
+      "q": "utility bill",
+      "record": "d-013-bank_statement",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Bank statement with a single Pennholm Utilities direct-debit line, not a utility bill."
+    },
+    {
+      "query_id": "advisor_book-q098",
+      "q": "reference letter from employer",
+      "record": "d-021-reference_note",
+      "generator": 2,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Advisor note explaining the employment vs issue dates on Elian's employer reference; close sibling note, not the reference letter itself."
+    },
+    {
+      "query_id": "advisor_book-q099",
+      "q": "john doe utility bill",
+      "record": "c-023",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches John Doe's name and says nothing about a utility bill."
+    },
+    {
+      "query_id": "advisor_book-q099",
+      "q": "john doe utility bill",
+      "record": "d-023-bank_statement-2025-01",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Monthly bank statement with a routine Hearth Electricity direct debit, not John Doe's utility bill."
+    },
+    {
+      "query_id": "advisor_book-q099",
+      "q": "john doe utility bill",
+      "record": "d-023-bank_statement-2025-03",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Monthly bank statement with a routine Hearth Electricity direct debit, not John Doe's utility bill."
+    },
+    {
+      "query_id": "advisor_book-q099",
+      "q": "john doe utility bill",
+      "record": "d-023-bank_statement-2025-07",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Monthly bank statement with a routine Hearth Electricity direct debit, not John Doe's utility bill."
+    },
+    {
+      "query_id": "advisor_book-q099",
+      "q": "john doe utility bill",
+      "record": "d-023-bank_statement-2025-08",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Monthly bank statement with a routine Hearth Electricity direct debit, not John Doe's utility bill."
+    },
+    {
+      "query_id": "advisor_book-q099",
+      "q": "john doe utility bill",
+      "record": "d-023-bank_statement-2025-09",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Monthly bank statement with a routine Hearth Electricity direct debit, not John Doe's utility bill."
+    },
+    {
+      "query_id": "advisor_book-q099",
+      "q": "john doe utility bill",
+      "record": "d-023-bank_statement-2025-10",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Monthly bank statement with a routine Hearth Electricity direct debit, not John Doe's utility bill."
+    },
+    {
+      "query_id": "advisor_book-q099",
+      "q": "john doe utility bill",
+      "record": "d-023-bank_statement-2025-11",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Monthly bank statement with a routine Hearth Electricity direct debit, not John Doe's utility bill."
+    },
+    {
+      "query_id": "advisor_book-q099",
+      "q": "john doe utility bill",
+      "record": "d-023-bank_statement-2025-12",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Monthly bank statement with a routine Hearth Electricity direct debit, not John Doe's utility bill."
+    },
+    {
+      "query_id": "advisor_book-q100",
+      "q": "ewa król passport",
+      "record": "c-005",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Ewa Król's name and says nothing about her passport."
+    },
+    {
+      "query_id": "advisor_book-q101",
+      "q": "seidel driving licence",
+      "record": "c-002",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Seidel's name and says nothing about her driving licence."
+    },
+    {
+      "query_id": "advisor_book-q102",
+      "q": "bellandi overdraft",
+      "record": "d-011-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Explicitly names Sara Bellandi and shows her full-month overdraft (-375.17 to -3,238.61) and overdraft interest."
+    },
+    {
+      "query_id": "advisor_book-q102",
+      "q": "bellandi overdraft",
+      "record": "d-011-meeting_note",
+      "generator": 2,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Directly discusses Sara's recurring overdraft, but never mentions 'Bellandi' and needs the client profile to confirm surname (capped at 1)."
+    },
+    {
+      "query_id": "advisor_book-q103",
+      "q": "hayato mori council tax",
+      "record": "c-022",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Hayato Mori's name and says nothing about council tax."
+    },
+    {
+      "query_id": "advisor_book-q104",
+      "q": "sofia payslip",
+      "record": "c-030",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Sofía's name and says nothing about her payslip."
+    },
+    {
+      "query_id": "advisor_book-q106",
+      "q": "lukas bär heating bill",
+      "record": "c-006",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Lukas Bär's name and says nothing about a heating bill."
+    },
+    {
+      "query_id": "advisor_book-q106",
+      "q": "lukas bär heating bill",
+      "record": "d-006-bank_statement",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Bank statement with a generic Rheinland Energie direct debit, not Lukas Bär's heating bill."
+    },
+    {
+      "query_id": "advisor_book-q107",
+      "q": "anna muller licence",
+      "record": "c-029",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Anna Muller's name and says nothing about her driving licence."
+    },
+    {
+      "query_id": "advisor_book-q108",
+      "q": "o'neill gas bill",
+      "record": "c-027",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Jon O'Neill's name and says nothing about his gas bill."
+    },
+    {
+      "query_id": "advisor_book-q108",
+      "q": "o'neill gas bill",
+      "record": "d-027-bank_statement-2025-01",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Monthly bank statement with a routine Riverstone Gas debit, not O'Neill's gas bill."
+    },
+    {
+      "query_id": "advisor_book-q108",
+      "q": "o'neill gas bill",
+      "record": "d-027-bank_statement-2025-02",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Monthly bank statement with a routine Riverstone Gas debit, not O'Neill's gas bill."
+    },
+    {
+      "query_id": "advisor_book-q108",
+      "q": "o'neill gas bill",
+      "record": "d-027-bank_statement-2025-03",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Monthly bank statement with a routine Riverstone Gas debit, not O'Neill's gas bill."
+    },
+    {
+      "query_id": "advisor_book-q108",
+      "q": "o'neill gas bill",
+      "record": "d-027-bank_statement-2025-04",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Monthly bank statement with a routine Riverstone Gas debit, not O'Neill's gas bill."
+    },
+    {
+      "query_id": "advisor_book-q108",
+      "q": "o'neill gas bill",
+      "record": "d-027-bank_statement-2025-05",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Monthly bank statement with a routine Riverstone Gas debit, not O'Neill's gas bill."
+    },
+    {
+      "query_id": "advisor_book-q108",
+      "q": "o'neill gas bill",
+      "record": "d-027-bank_statement-2025-06",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Monthly bank statement with a routine Riverstone Gas debit, not O'Neill's gas bill."
+    },
+    {
+      "query_id": "advisor_book-q108",
+      "q": "o'neill gas bill",
+      "record": "d-027-bank_statement-2025-07",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Monthly bank statement with a routine Riverstone Gas debit, not O'Neill's gas bill."
+    },
+    {
+      "query_id": "advisor_book-q108",
+      "q": "o'neill gas bill",
+      "record": "d-027-bank_statement-2025-09",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Monthly bank statement with a routine Riverstone Gas debit, not O'Neill's gas bill."
+    },
+    {
+      "query_id": "advisor_book-q108",
+      "q": "o'neill gas bill",
+      "record": "d-027-bank_statement-2025-10",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Monthly bank statement with a routine Riverstone Gas debit, not O'Neill's gas bill."
+    },
+    {
+      "query_id": "advisor_book-q108",
+      "q": "o'neill gas bill",
+      "record": "d-027-bank_statement-2025-11",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Monthly bank statement with a routine Riverstone Gas debit, not O'Neill's gas bill."
+    },
+    {
+      "query_id": "advisor_book-q109",
+      "q": "marion schneider will",
+      "record": "c-039",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Marion Schneider's name and says nothing about her will."
+    },
+    {
+      "query_id": "advisor_book-q112",
+      "q": "anna",
+      "record": "c-028",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Anne Müller is a close near-name variant of exact match Anna Muller, a fair related result for first-name query 'anna'."
+    },
+    {
+      "query_id": "advisor_book-q112",
+      "q": "anna",
+      "record": "c-044",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Annie Lyons is a diminutive/variant of 'Anna', a fair related result for bare first-name query 'anna'."
+    },
+    {
+      "query_id": "advisor_book-q113",
+      "q": "silva",
+      "record": "c-004",
+      "generator": 2,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Filipe Matos Reis works at Silva & Filhos (email silvafilhos-hidraulica.pt); fair related client alongside surname match João da Costa e Silva."
+    },
+    {
+      "query_id": "advisor_book-q114",
+      "q": "porto",
+      "record": "d-026-bank_letter-note",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Dedicated confirmation-of-residence letter explicitly confirming Inês Ferreira-Sousa's address in Porto."
+    },
+    {
+      "query_id": "advisor_book-q115",
+      "q": "pension",
+      "record": "c-015",
+      "generator": 2,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Client profile explicitly notes Laura wants to consolidate small pensions; fair related result on broad topic query 'pension'."
+    },
+    {
+      "query_id": "advisor_book-q115",
+      "q": "pension",
+      "record": "c-026",
+      "generator": 2,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Client profile explicitly notes Inês has a hospital pension; fair related result on broad topic query 'pension'."
+    },
+    {
+      "query_id": "advisor_book-q115",
+      "q": "pension",
+      "record": "c-028",
+      "generator": 2,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Client profile explicitly notes Anne's German state pension; fair related result on broad topic query 'pension'."
+    },
+    {
+      "query_id": "advisor_book-q115",
+      "q": "pension",
+      "record": "d-032-email-note",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Email checking that Stelaecor's July retirement contribution was counted once in the plan; fair related pension correspondence."
+    },
+    {
+      "query_id": "advisor_book-q116",
+      "q": "statements",
+      "record": "d-007-investment_policy",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Investment Policy Statement is a mandate/policy document, not a periodic account/financial statement."
+    },
+    {
+      "query_id": "advisor_book-q116",
+      "q": "statements",
+      "record": "d-023-investment_policy",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Investment Policy Statement is a mandate/policy document, not a periodic account/financial statement."
+    },
+    {
+      "query_id": "advisor_book-q116",
+      "q": "statements",
+      "record": "d-028-investment_policy",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Investment Policy Statement is a mandate/policy document, not a periodic account/financial statement."
+    },
+    {
+      "query_id": "advisor_book-q116",
+      "q": "statements",
+      "record": "d-033-investment_policy",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Investment Policy Statement is a mandate/policy document, not a periodic account/financial statement."
+    },
+    {
+      "query_id": "advisor_book-q116",
+      "q": "statements",
+      "record": "d-042-investment_policy",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Investment Policy Statement is a mandate/policy document, not a periodic account/financial statement."
+    },
+    {
+      "query_id": "advisor_book-q116",
+      "q": "statements",
+      "record": "d-044-investment_policy",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Investment Policy Statement is a mandate/policy document, not a periodic account/financial statement."
+    },
+    {
+      "query_id": "advisor_book-q117",
+      "q": "insurance",
+      "record": "d-027-email-note",
+      "generator": 2,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Email about renewing cello insurance ('Cello renewal' with North Quay and fresh valuation); fair related correspondence though not a policy."
+    },
+    {
+      "query_id": "advisor_book-q118",
+      "q": "loan",
+      "record": "d-024-mortgage_statement-note",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Annual mortgage statement (property loan with fixed rate end date); close sibling to loan schedules."
+    },
+    {
+      "query_id": "advisor_book-q119",
+      "q": "erlenbachweg",
+      "record": "d-006-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement listing Lukas Bär at Erlenbachweg 17 in the header; identifies resident without being about the property."
+    },
+    {
+      "query_id": "advisor_book-q119",
+      "q": "erlenbachweg",
+      "record": "d-006-contents_insurance",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Home contents insurance directly insuring the residence at Erlenbachweg 17."
+    },
+    {
+      "query_id": "advisor_book-q119",
+      "q": "erlenbachweg",
+      "record": "d-006-tenancy_agreement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Residential tenancy agreement directly letting the dwelling at Erlenbachweg 17."
+    },
+    {
+      "query_id": "advisor_book-q119",
+      "q": "erlenbachweg",
+      "record": "d-014-bank_statement",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement listing Hannah Küster at Erlenbachweg 57 in the header; identifies resident without being about the property."
+    },
+    {
+      "query_id": "advisor_book-q119",
+      "q": "erlenbachweg",
+      "record": "d-014-contents_insurance",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 2,
+      "final": 2,
+      "reason": "Home contents insurance directly insuring the residence at Erlenbachweg 57."
+    },
+    {
+      "query_id": "advisor_book-q119",
+      "q": "erlenbachweg",
+      "record": "d-014-sale_contract",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Caravan sale agreement listing Erlenbachweg 57 as Hannah Küster's correspondence address; incidental address link."
+    },
+    {
+      "query_id": "advisor_book-q120",
+      "q": "mill lane",
+      "record": "d-023-bank_statement-2025-01",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing 12 Mill Lane address and monthly Mill Lane mortgage debit; fair related record for the street."
+    },
+    {
+      "query_id": "advisor_book-q120",
+      "q": "mill lane",
+      "record": "d-023-bank_statement-2025-02",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing 12 Mill Lane address and monthly Mill Lane mortgage debit; fair related record for the street."
+    },
+    {
+      "query_id": "advisor_book-q120",
+      "q": "mill lane",
+      "record": "d-023-bank_statement-2025-03",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing 12 Mill Lane address and monthly Mill Lane mortgage debit; fair related record for the street."
+    },
+    {
+      "query_id": "advisor_book-q120",
+      "q": "mill lane",
+      "record": "d-023-bank_statement-2025-04",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing 12 Mill Lane address and monthly Mill Lane mortgage debit; fair related record for the street."
+    },
+    {
+      "query_id": "advisor_book-q120",
+      "q": "mill lane",
+      "record": "d-023-bank_statement-2025-05",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing 12 Mill Lane address and monthly Mill Lane mortgage debit; fair related record for the street."
+    },
+    {
+      "query_id": "advisor_book-q120",
+      "q": "mill lane",
+      "record": "d-023-bank_statement-2025-06",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing 12 Mill Lane address and monthly Mill Lane mortgage debit; fair related record for the street."
+    },
+    {
+      "query_id": "advisor_book-q120",
+      "q": "mill lane",
+      "record": "d-023-bank_statement-2025-07",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing 12 Mill Lane address and monthly Mill Lane mortgage debit; fair related record for the street."
+    },
+    {
+      "query_id": "advisor_book-q120",
+      "q": "mill lane",
+      "record": "d-023-bank_statement-2025-08",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing 12 Mill Lane address and monthly Mill Lane mortgage debit; fair related record for the street."
+    },
+    {
+      "query_id": "advisor_book-q120",
+      "q": "mill lane",
+      "record": "d-023-bank_statement-2025-09",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing 12 Mill Lane address and monthly Mill Lane mortgage debit; fair related record for the street."
+    },
+    {
+      "query_id": "advisor_book-q120",
+      "q": "mill lane",
+      "record": "d-023-bank_statement-2025-10",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing 12 Mill Lane address, Mill Lane mortgage debit, and Mill Lane Joinery payment; fair related record."
+    },
+    {
+      "query_id": "advisor_book-q120",
+      "q": "mill lane",
+      "record": "d-023-bank_statement-2025-11",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing 12 Mill Lane address and monthly Mill Lane mortgage debit; fair related record for the street."
+    },
+    {
+      "query_id": "advisor_book-q120",
+      "q": "mill lane",
+      "record": "d-023-bank_statement-2025-12",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement showing 12 Mill Lane address and monthly Mill Lane mortgage debit; fair related record for the street."
+    },
+    {
+      "query_id": "advisor_book-q120",
+      "q": "mill lane",
+      "record": "d-023-investment_policy",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Investment policy listing John Doe's residential address at 12 Mill Lane; fair address link though not about the property."
+    },
+    {
+      "query_id": "advisor_book-q120",
+      "q": "mill lane",
+      "record": "d-023-tax_voucher",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Tax voucher listing John Doe's postal address at 12 Mill Lane; fair address link though not about the property."
+    },
+    {
+      "query_id": "advisor_book-q120",
+      "q": "mill lane",
+      "record": "d-024-loan_schedule",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bindery equipment loan schedule listing Joanna Hartwell's address at 12 Mill Lane; fair address link though not about the property."
+    },
+    {
+      "query_id": "advisor_book-q120",
+      "q": "mill lane",
+      "record": "d-024-tax_voucher",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Tax voucher listing Joanna Hartwell's postal address at 12 Mill Lane; fair address link though not about the property."
+    },
+    {
+      "query_id": "advisor_book-q121",
+      "q": "who has jewellery insured",
+      "record": "d-001-contents_insurance",
+      "generator": 2,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Insures two gold pocket watches with a jeweller's valuation; close valuables/watches sibling to strictly defined jewellery."
+    },
+    {
+      "query_id": "advisor_book-q122",
+      "q": "musical instrument cover",
+      "record": "d-027-bank_statement-2025-08",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Bank statement recording 'North Quay Insurance · cello renewal -204.75'; proves cello cover exists without being the policy schedule."
+    },
+    {
+      "query_id": "advisor_book-q122",
+      "q": "musical instrument cover",
+      "record": "d-027-email-note",
+      "generator": 2,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Unsigned email about cello renewal and valuation with North Quay; related to musical instrument cover but omits 'insurance' and client name."
+    },
+    {
+      "query_id": "advisor_book-q124",
+      "q": "boat trip insurance",
+      "record": "d-036-travel_insurance",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Travel insurance endorsed for reef snorkelling with no mention of boats or boat trips."
+    },
+    {
+      "query_id": "advisor_book-q124",
+      "q": "boat trip insurance",
+      "record": "d-041-travel_insurance",
+      "generator": 1,
+      "checker": 2,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Travel insurance endorsed for a coastal rail and ferry pass (leisure ferry travel); fair related near-match to boat trip insurance."
+    },
+    {
+      "query_id": "advisor_book-q128",
+      "q": "career break for caring left out of the pension",
+      "record": "d-032-pension_statement",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Opposite fact: states the family leave contribution was received and included in the closing balance."
+    },
+    {
+      "query_id": "advisor_book-q128",
+      "q": "career break for caring left out of the pension",
+      "record": "d-039-pension_statement",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "States a generic plan rule that unpaid leave suspends employer match, not an excluded caring career break."
+    },
+    {
+      "query_id": "advisor_book-q134",
+      "q": "refund from an electronics shop",
+      "record": "d-009-email-note",
+      "generator": 2,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Mentions €97.05 store credit from Wyllmoor on the March 2024 statement, but omits 'Tech Store'/electronics and client name."
+    },
+    {
+      "query_id": "advisor_book-q153",
+      "q": "john doe december statement",
+      "record": "c-023",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches John Doe's name and says nothing about his December statement."
+    },
+    {
+      "query_id": "advisor_book-q154",
+      "q": "doe statement february 2025",
+      "record": "c-023",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Doe's name and says nothing about the February 2025 statement."
+    },
+    {
+      "query_id": "advisor_book-q155",
+      "q": "jon o'neill august 2025 statement",
+      "record": "c-027",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Jon O'Neill's name and says nothing about his August 2025 statement."
+    },
+    {
+      "query_id": "advisor_book-q157",
+      "q": "lisa's april statement",
+      "record": "c-001",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Lisa's name and says nothing about her April statement."
+    },
+    {
+      "query_id": "advisor_book-q158",
+      "q": "john doe profit share",
+      "record": "c-023",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches John Doe's name and says nothing about his profit share."
+    },
+    {
+      "query_id": "advisor_book-q159",
+      "q": "doe statement with the tax rebate",
+      "record": "c-023",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Doe's name and says nothing about the tax rebate statement."
+    },
+    {
+      "query_id": "advisor_book-q160",
+      "q": "which month did john pay the dentist",
+      "record": "c-023",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches John's name and says nothing about a dentist payment."
+    },
+    {
+      "query_id": "advisor_book-q163",
+      "q": "statement with opening balance 10,177.11",
+      "record": "d-023-bank_statement-2025-04",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Preceding month on the same account whose closing balance is 10,177.11 (carrying into May's opening balance); fair near-miss."
+    },
+    {
+      "query_id": "advisor_book-q164",
+      "q": "o'neill car repair",
+      "record": "c-027",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches O'Neill's name and says nothing about a car repair."
+    },
+    {
+      "query_id": "advisor_book-q168",
+      "q": "zinsbescheinigung 2025 hähnel",
+      "record": "c-009",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Hähnel's name and says nothing about his 2025 Zinsbescheinigung."
+    },
+    {
+      "query_id": "advisor_book-q169",
+      "q": "joanna trading authority",
+      "record": "c-024",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only mentions separate business finances and says nothing about trading authority on John's account."
+    },
+    {
+      "query_id": "advisor_book-q171",
+      "q": "restriction on buying own employer's shares",
+      "record": "d-019-meeting_note",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Employer bank requires written permission to buy any individual shares; close compliance restriction though not specific to employer's own shares."
+    },
+    {
+      "query_id": "advisor_book-q171",
+      "q": "restriction on buying own employer's shares",
+      "record": "d-044-investment_policy",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Restricts adding to inherited utility stocks and tracks Enerforce awards in sector review, not a ban on buying own employer's shares."
+    },
+    {
+      "query_id": "advisor_book-q179",
+      "q": "notice period léa dumont-faure",
+      "record": "c-020",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Léa Dumont-Faure's name and says nothing about her notice period."
+    },
+    {
+      "query_id": "advisor_book-q183",
+      "q": "when is björn's loan paid off",
+      "record": "c-009",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile mentions planning a loft conversion but says nothing about a loan or payoff date."
+    },
+    {
+      "query_id": "advisor_book-q188",
+      "q": "usd custody accounts",
+      "record": "d-033-investment_policy",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "IPS for Henrietta Bonner's USD discretionary account held at Clover Quay Custody; fair related record secondary to USD custody exports."
+    },
+    {
+      "query_id": "advisor_book-q188",
+      "q": "usd custody accounts",
+      "record": "d-033-tax_voucher",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Whitebeam Custody tax voucher for Henrietta Bonner's USD account IV-8435; evidences a USD custody account but is a tax distribution voucher."
+    },
+    {
+      "query_id": "advisor_book-q188",
+      "q": "usd custody accounts",
+      "record": "d-034-tax_voucher",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Whitebeam Custody tax voucher for Agnes Hooper's USD account IV-5398; evidences a USD custody account but is a tax distribution voucher."
+    },
+    {
+      "query_id": "advisor_book-q188",
+      "q": "usd custody accounts",
+      "record": "d-038-tax_voucher",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Whitebeam Custody tax voucher for Gould Carson's USD account IV-1195; evidences a USD custody account but is a tax distribution voucher."
+    },
+    {
+      "query_id": "advisor_book-q188",
+      "q": "usd custody accounts",
+      "record": "d-042-investment_policy",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "IPS for Irwin Pugh's USD discretionary account held at Clover Quay Custody; fair related record secondary to USD custody exports."
+    },
+    {
+      "query_id": "advisor_book-q188",
+      "q": "usd custody accounts",
+      "record": "d-044-investment_policy",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "IPS for Annie Lyons's USD discretionary account held at Clover Quay Custody; fair related record secondary to USD custody exports."
+    },
+    {
+      "query_id": "advisor_book-q188",
+      "q": "usd custody accounts",
+      "record": "d-044-tax_voucher",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Whitebeam Custody tax voucher for Annie Lyons's USD account IV-2578; evidences a USD custody account but is a tax distribution voucher."
+    },
+    {
+      "query_id": "advisor_book-q189",
+      "q": "inês portfolio valuation",
+      "record": "c-026",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Inês's name and says nothing about her portfolio valuation."
+    },
+    {
+      "query_id": "advisor_book-q189",
+      "q": "inês portfolio valuation",
+      "record": "d-026-pension_statement",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Inês's pension benefit statement showing a 2025-12-31 valuation of EUR 162,700; fair related valuation alongside her custody portfolio export."
+    },
+    {
+      "query_id": "advisor_book-q190",
+      "q": "cash position hannah seidel custody",
+      "record": "c-002",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Hannah Seidel's name and says nothing about her custody cash position."
+    },
+    {
+      "query_id": "advisor_book-q197",
+      "q": "piotr wroński base salary",
+      "record": "c-019",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Piotr Wroński's name and says nothing about his base salary."
+    },
+    {
+      "query_id": "advisor_book-q198",
+      "q": "léa trial period",
+      "record": "c-020",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Léa's name and says nothing about her trial period."
+    },
+    {
+      "query_id": "advisor_book-q199",
+      "q": "work reference for the botanist",
+      "record": "d-021-reference_note",
+      "generator": 2,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Companion note explaining the dates on Elian's reference; not the reference letter itself and does not say 'botanist'."
+    },
+    {
+      "query_id": "advisor_book-q203",
+      "q": "ewa król deposit interest 2025",
+      "record": "c-005",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Ewa Król's name and says nothing about 2025 deposit interest."
+    },
+    {
+      "query_id": "advisor_book-q207",
+      "q": "contrat de vente",
+      "record": "d-007-meeting_note",
+      "generator": 2,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Meeting note discussing Louis's restaurant 'contrat de vente' and remaining payment; fair related note, not the sale contract itself."
+    },
+    {
+      "query_id": "advisor_book-q210",
+      "q": "lukas bär tenancy agreement",
+      "record": "c-006",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Lukas Bär's name and says nothing about his tenancy agreement."
+    },
+    {
+      "query_id": "advisor_book-q211",
+      "q": "jessie mayer pension statement",
+      "record": "c-036",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Jessie Mayer's name and says nothing about her pension statement."
+    },
+    {
+      "query_id": "advisor_book-q212",
+      "q": "henrietta bonner income voucher",
+      "record": "c-033",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Henrietta Bonner's name and says nothing about her income voucher."
+    },
+    {
+      "query_id": "advisor_book-q213",
+      "q": "mercer pratt loan schedule",
+      "record": "c-037",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Mercer Pratt's name and says nothing about his loan schedule."
+    },
+    {
+      "query_id": "advisor_book-q214",
+      "q": "cross floyd travel insurance",
+      "record": "c-041",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Cross Floyd's name and says nothing about his travel insurance."
+    },
+    {
+      "query_id": "advisor_book-q215",
+      "q": "investment policy anne müller",
+      "record": "c-028",
+      "generator": 1,
+      "checker": 0,
+      "adjudicator": 0,
+      "final": 0,
+      "reason": "Client profile only matches Anne Müller's name and says nothing about her investment policy."
+    },
+    {
+      "query_id": "advisor_book-q217",
+      "q": "pension statements",
+      "record": "d-015-email-note",
+      "generator": 0,
+      "checker": 1,
+      "adjudicator": 1,
+      "final": 1,
+      "reason": "Email about finding pension paperwork and missing references for two agency pensions; fair related correspondence, not a pension statement."
+    }
+  ]
+}
