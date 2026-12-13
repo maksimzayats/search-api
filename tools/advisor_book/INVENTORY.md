@@ -6,7 +6,7 @@ Keep households together. The Doe household belongs in dev (TASK.md).
 
 ## c-001 · Lisa Küster · h-001
 
-lisa.kuester@post.example · Former Fenndale payroll manager. Keeps separate pots for her two godchildren.
+lisa.kuester.rhein72@gmx.de · Former Fenndale payroll manager. Keeps separate pots for her two godchildren.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -19,7 +19,7 @@ lisa.kuester@post.example · Former Fenndale payroll manager. Keeps separate pot
 
 ## c-002 · Hannah Seidel · h-002
 
-h.seidel@post.example · Electrician who went freelance after Elektro Weber. Seasonal income.
+hseidel-9047@web.de · Electrician who went freelance after Elektro Weber. Seasonal income.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -32,7 +32,7 @@ h.seidel@post.example · Electrician who went freelance after Elektro Weber. Sea
 
 ## c-003 · Jesús Riera Solé · h-003
 
-j.riera@correu.example · Yarrhaven surveyor saving for a sailing sabbatical.
+jesus.riera@yarrhaven-group.es · Yarrhaven surveyor saving for a sailing sabbatical.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -45,7 +45,7 @@ j.riera@correu.example · Yarrhaven surveyor saving for a sailing sabbatical.
 
 ## c-004 · Filipe Matos Reis · h-004
 
-f.matos@caixa.example · Plumber at Silva & Filhos. Considering buying a share of the business.
+fmatos.reis@silvafilhos-hidraulica.pt · Plumber at Silva & Filhos. Considering buying a share of the business.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -57,7 +57,7 @@ f.matos@caixa.example · Plumber at Silva & Filhos. Considering buying a share o
 
 ## c-005 · Ewa Król · h-005
 
-ewa.krol@poczta.example · Mechanical engineer. Left Bałtyk Rotor to teach.
+ewakrol_3186@wp.pl · Mechanical engineer. Left Bałtyk Rotor to teach.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -70,7 +70,7 @@ ewa.krol@poczta.example · Mechanical engineer. Left Bałtyk Rotor to teach.
 
 ## c-006 · Lukas Bär · h-006
 
-lukas.baer@post.example · Shift supervisor at Müller Energie & Wasser. Expecting a retention payment.
+l.baer@mueller-energie-wasser.de · Shift supervisor at Müller Energie & Wasser. Expecting a retention payment.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -83,7 +83,7 @@ lukas.baer@post.example · Shift supervisor at Müller Energie & Wasser. Expecti
 
 ## c-007 · Louis Rochefort · h-007
 
-louis.r@lilas.example · Retired restaurateur. Prefers paper statements and a call after lunch.
+louis.rochefort.garrigue@orange.fr · Retired restaurateur. Prefers paper statements and a call after lunch.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -97,7 +97,7 @@ louis.r@lilas.example · Retired restaurateur. Prefers paper statements and a ca
 
 ## c-008 · Diogo Vaz Pereira · h-008
 
-dvaz@caixa.example · Works in electricity distribution and supports a parent in Porto.
+diogo.pereira@lisboa-electricidade.pt · Works at Lisboa Electricidade & Energia and supports a parent in Porto.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -110,7 +110,7 @@ dvaz@caixa.example · Works in electricity distribution and supports a parent in
 
 ## c-009 · Björn Hähnel · h-009
 
-bjoern.h@post.example · Grid designer at Berliner Licht & Leitung. Planning a loft conversion.
+bjoern.haehnel@berliner-licht-leitung.de · Grid designer at Berliner Licht & Leitung. Planning a loft conversion.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -122,7 +122,7 @@ bjoern.h@post.example · Grid designer at Berliner Licht & Leitung. Planning a l
 
 ## c-010 · Sanne van Daalen · h-010
 
-sanne.vd@kade.example · Hotel accountant on a four-day week. Collects vintage cameras.
+sanne.vandaalen38@icloud.com · Hotel accountant on a four-day week. Collects vintage cameras.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -135,7 +135,7 @@ sanne.vd@kade.example · Hotel accountant on a four-day week. Collects vintage c
 
 ## c-011 · Sara Bellandi · h-011
 
-s.bellandi@posta.example · Transport planner. Wants a cash buffer before restarting monthly investments.
+s.bellandi_roma27@libero.it · Transport planner. Wants a cash buffer before restarting monthly investments.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -147,7 +147,7 @@ s.bellandi@posta.example · Transport planner. Wants a cash buffer before restar
 
 ## c-012 · Jonas Fröhlich · h-012
 
-jonas.f@post.example · Former Elektro Weber estimator. Building a rental deposit fund for his son.
+j-froehlich.stgt@t-online.de · Former Elektro Weber estimator. Building a rental deposit fund for his son.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -159,7 +159,7 @@ jonas.f@post.example · Former Elektro Weber estimator. Building a rental deposi
 
 ## c-013 · Mathieu Delaunay · h-013
 
-mathieu.d@lilas.example · Lumesol sales director. Holds options with a quarterly exercise window.
+m.delaunay@lumesol-connectique.fr · Lumesol sales director. Holds options with a quarterly exercise window.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -172,7 +172,7 @@ mathieu.d@lilas.example · Lumesol sales director. Holds options with a quarterl
 
 ## c-014 · Hannah Küster · h-014
 
-h.kuester@post.example · Power electronics engineer. Shares the cost of a holiday flat with friends.
+hannah.kuester@sonnenfeld-elektronik.de · Power electronics engineer at Sonnenfeld. Shares the cost of a holiday flat with friends.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -184,7 +184,7 @@ h.kuester@post.example · Power electronics engineer. Shares the cost of a holid
 
 ## c-015 · Laura Müller-Berg · h-015
 
-laura.muellerberg@post.example · Dispatch coordinator at Kuestenfracht. Wants to consolidate small pensions.
+l.mueller-berg@kuestenfracht-logistik.de · Dispatch coordinator at Kuestenfracht. Wants to consolidate small pensions.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -197,7 +197,7 @@ laura.muellerberg@post.example · Dispatch coordinator at Kuestenfracht. Wants t
 
 ## c-016 · Florian Süß · h-016
 
-florian.suess@post.example · Shopping centre manager. Runs a youth climbing club at weekends.
+flo.suess.4718@gmx.de · Shopping centre manager. Runs a youth climbing club at weekends.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -209,7 +209,7 @@ florian.suess@post.example · Shopping centre manager. Runs a youth climbing clu
 
 ## c-017 · Marek Pawłowski · h-017
 
-marek.p@poczta.example · Retail director with deferred bonuses. Often away in Kraków.
+mpawlowski_wro73@onet.pl · Retail director with deferred bonuses. Often away in Kraków.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -221,7 +221,7 @@ marek.p@poczta.example · Retail director with deferred bonuses. Often away in K
 
 ## c-018 · Alessia Cortesi · h-018
 
-a.cortesi@posta.example · Quality lead at Val Serena. Thinking of moving closer to her sister.
+alessia.cortesi@valserena-trasformatori.it · Quality lead at Val Serena. Thinking of moving closer to her sister.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -234,7 +234,7 @@ a.cortesi@posta.example · Quality lead at Val Serena. Thinking of moving closer
 
 ## c-019 · Piotr Wroński · h-019
 
-piotr.w@poczta.example · Private banking associate. Employer requires pre-clearance of personal trades.
+p.wronski_8251@wp.pl · Private banking associate. Employer requires pre-clearance of personal trades.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -245,7 +245,7 @@ piotr.w@poczta.example · Private banking associate. Employer requires pre-clear
 
 ## c-020 · Léa Dumont-Faure · h-020
 
-lea.df@lilas.example · Geothermal controls engineer with a research bonus. Works remotely from Nice.
+lea.dumont-faure@sinabis-geothermie.fr · Controls engineer at Sinabis Géothermie with a research bonus. Works remotely from Nice.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -257,7 +257,7 @@ lea.df@lilas.example · Geothermal controls engineer with a research bonus. Work
 
 ## c-021 · Elian Winterfeld · h-021
 
-e.winterfeld@post.example · Botanist who left Munich in 2024. Now manages a private estate.
+elian.winterfeld28@web.de · Botanist who left Munich in 2024. Now manages a private estate.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -269,7 +269,7 @@ e.winterfeld@post.example · Botanist who left Munich in 2024. Now manages a pri
 
 ## c-022 · Hayato Mori · h-022
 
-hayato.m@quays.example · Moved to Bristol from Tokyo in 2023. Still has investments in yen.
+hmori.bristol62@outlook.com · Moved to Bristol from Tokyo in 2023. Still has investments in yen.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -281,30 +281,30 @@ hayato.m@quays.example · Moved to Bristol from Tokyo in 2023. Still has investm
 
 ## c-023 · John Doe · h-023
 
-john.doe@neviswealth.com · Product manager in Bath. Planning to retire in Porto with Jane.
+john.doe@neviswealth.com · Product manager in Bath. Planning to retire in Porto with Joanna.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
 | d-023-utility_bill-note | utility_bill | en | 1 | txt | Utility bill, March 2025 | Hearth Electricity, 12 Mill Lane |
-| d-023-meeting_note | meeting_note | en | 1 | txt | Coffee with John and Jane | Porto trial year, keep Bath home |
+| d-023-meeting_note | meeting_note | en | 1 | txt | Coffee with John and Joanna | Porto trial year, keep Bath home |
 | d-023-bank_statement-2025-01 | bank_statement | en | 2 → 3/3 | pdf | Current account · January 2025 | Wicket Cycles · winter service, closing GBP 6,456.30 |
-| d-023-bank_statement-2025-02 | bank_statement | en | 2 → 3/3 | pdf | Current account · February 2025 | J Doe transfer · roof survey share, closing GBP 8,038.36 |
+| d-023-bank_statement-2025-02 | bank_statement | en | 2 → 3/3 | pdf | Current account · February 2025 | J Hartwell transfer · roof survey share, closing GBP 8,038.36 |
 | d-023-bank_statement-2025-03 | bank_statement | en | 2 → 3/3 | pdf | Current account · March 2025 | Severn Salvage · oak boards, closing GBP 9,072.50 |
 | d-023-bank_statement-2025-04 | bank_statement | en | 2 → 3/3 | pdf | Current account · April 2025 | Porto language school · booking, closing GBP 10,177.11 |
 | d-023-bank_statement-2025-05 | bank_statement | en | 2 → 3/3 | pdf | Current account · May 2025 | Tax rebate · reference T175Q, closing GBP 12,255.70 |
 | d-023-bank_statement-2025-06 | bank_statement | en | 2 → 3/3 | pdf | Current account · June 2025 | Bath Canal Trust · annual subscription, closing GBP 13,566.24 |
 | d-023-bank_statement-2025-07 | bank_statement | en | 2 → 3/3 | pdf | Current account · July 2025 | Rental car · Douro valley trip, closing GBP 14,608.01 |
 | d-023-bank_statement-2025-08 | bank_statement | en | 2 → 3/3 | pdf | Current account · August 2025 | West Yard Dental · crown, closing GBP 15,431.22 |
-| d-023-bank_statement-2025-09 | bank_statement | en | 2 → 3/3 | pdf | Current account · September 2025 | J Doe · book fair hotel refund, closing GBP 16,900.54 |
+| d-023-bank_statement-2025-09 | bank_statement | en | 2 → 3/3 | pdf | Current account · September 2025 | J Hartwell · book fair hotel refund, closing GBP 16,900.54 |
 | d-023-bank_statement-2025-10 | bank_statement | en | 2 → 3/3 | pdf | Current account · October 2025 | Mill Lane Joinery · shutters, closing GBP 17,362.42 |
 | d-023-bank_statement-2025-11 | bank_statement | en | 2 → 3/3 | pdf | Current account · November 2025 | Valley Auctions · map of Porto, closing GBP 18,610.39 |
 | d-023-bank_statement-2025-12 | bank_statement | en | 2 → 3/3 | pdf | Current account · December 2025 | NevisWealth · profit share, closing GBP 23,151.88 |
-| d-023-investment_policy | investment_policy | en | 2 → 3/3 | pdf | Investment policy statement · Porto retirement | Porto retirement, 55% equities. Do not convert the house proceeds until the Portuguese lease is signed. Jane may join review calls but has no trading authority. |
+| d-023-investment_policy | investment_policy | en | 2 → 3/3 | pdf | Investment policy statement · Porto retirement | Porto retirement, 55% equities. Do not convert the house proceeds until the Portuguese lease is signed. Joanna may join review calls but has no trading authority. |
 | d-023-tax_voucher | tax_voucher | en | 2 → 3/3 | pdf | Consolidated income voucher · 2025 | Orchard Short Bond Income, distributions 1158.49 |
 
-## c-024 · Jane Doe · h-023
+## c-024 · Joanna Hartwell · h-023
 
-jane.doe@wren.example · John's wife. Runs a bookbindery and keeps her business finances separate.
+joanna@hartwellbindery.co.uk · John's wife. Runs Hartwell Bindery and keeps her business finances separate.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -315,7 +315,7 @@ jane.doe@wren.example · John's wife. Runs a bookbindery and keeps her business 
 
 ## c-025 · João da Costa e Silva · h-025
 
-joao.silva@caixa.example · Architect in Porto. Shares a home with Inês and invoices clients in euros.
+joao.silva@atelier-amendoeira.pt · Architect at Atelier Amendoeira in Porto. Shares a home with Inês and invoices clients in euros.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -327,7 +327,7 @@ joao.silva@caixa.example · Architect in Porto. Shares a home with Inês and inv
 
 ## c-026 · Inês Ferreira-Sousa · h-025
 
-ines@caixa.example · João's spouse. Pharmacist with a hospital pension.
+ines.ferreirasousa37@sapo.pt · João's spouse. Pharmacist with a hospital pension.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -339,7 +339,7 @@ ines@caixa.example · João's spouse. Pharmacist with a hospital pension.
 
 ## c-027 · Jon O'Neill · h-027
 
-jon.oneill@quays.example · Civil engineer at Beck & Toll. Plays cello with a chamber group.
+jon.oneill@beckandtoll.co.uk · Civil engineer at Beck & Toll. Plays cello with a chamber group.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -363,7 +363,7 @@ jon.oneill@quays.example · Civil engineer at Beck & Toll. Plays cello with a ch
 
 ## c-028 · Anne Müller · h-028
 
-anne@wren.example · Recently retired translator. German state pension paid into a UK account.
+anne.mueller.oxon@icloud.com · Recently retired translator. German state pension paid into a UK account.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -374,7 +374,7 @@ anne@wren.example · Recently retired translator. German state pension paid into
 
 ## c-029 · Anna Muller · h-029
 
-anna.m@quays.example · Ceramicist with a studio lease. Income peaks at Christmas.
+anna@flintroadceramics.co.uk · Runs Flint Road Ceramics in a leased studio. Income peaks at Christmas.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|
@@ -385,7 +385,7 @@ anna.m@quays.example · Ceramicist with a studio lease. Income peaks at Christma
 
 ## c-030 · Sofía García Márquez · h-030
 
-sofia.gm@correu.example · Paediatric nurse on rotating shifts. Saving for a postgraduate course.
+sofiagmarquez2617@gmail.com · Paediatric nurse on rotating shifts. Saving for a postgraduate course.
 
 | Document | Kind | Language | Level | File | Title | Searchable facts |
 |---|---|---|---|---|---|---|

@@ -519,13 +519,13 @@
     {
       "_id": "d-023-bank_statement-2025-02",
       "file": "d-023-bank_statement-2025-02.pdf",
-      "sha256": "535f0bdd7781b3d4c0ca6f328b885edc9a441fa359ac1c62c1ee0768970a101d",
-      "bytes": 11650,
-      "clean_sha256": "827e74342aa904255de1e8043050daedb46a832d9b560858ad37e24f7e8b9765",
+      "sha256": "d48835e36bd8d64c3ad6e03bd2b8de0c44536afe7e00af6166b869cc2f7b68e8",
+      "bytes": 11656,
+      "clean_sha256": "ae45e49d54306d0edfe74c6e5485e343c128f5b86bd8708fd565029a2620cf39",
       "pages": 1,
       "vision_language": "en-US",
-      "ocr_mild_sha256": "675eaf9a776757d371d4bb782256cc445fac8329e0cdbbbe37aab14758b6cf1e",
-      "ocr_bad_sha256": "b2a75f66499b3b992fc979e4ae688982ce848373a1a33eb9c3a755f28569cb56"
+      "ocr_mild_sha256": "a1843ed3d8a14818dc65019ea0ccc27010e62cd45b633dbd98b33b71d3ac6dcc",
+      "ocr_bad_sha256": "2d5078464f06fc5293b86da70ff56bef67da4d7feb25109e4163853d47ce745f"
     },
     {
       "_id": "d-023-bank_statement-2025-03",
@@ -596,13 +596,13 @@
     {
       "_id": "d-023-bank_statement-2025-09",
       "file": "d-023-bank_statement-2025-09.pdf",
-      "sha256": "b52596d8ba83f0b5e0e6365daa50df418e394c509d66663be849fe68df9954d4",
-      "bytes": 11674,
-      "clean_sha256": "3dce52d338d911a16821cab43a4bf6d96a39137e307c960ca3371c9ebf45eaa3",
+      "sha256": "302a7e92e0cdb5c333bf79871fd87f2bc28a4e8743980d2b2427476beda24c52",
+      "bytes": 11679,
+      "clean_sha256": "5d015b22d785b7f49b60737fd98e4cb1ee5b463df2890af01016bf8f9c58406f",
       "pages": 1,
       "vision_language": "en-US",
-      "ocr_mild_sha256": "28e1339adae0548fee13c7c0624bdebe1c3b96865122226a2bbf700f0fb6e0ec",
-      "ocr_bad_sha256": "591c86fdd31bfc905bf68589d3c606b40c6a5007c6e8332b0b527469760d9548"
+      "ocr_mild_sha256": "19af4a69333f5a91806be473aba0f6ed132bb57184ffcfd435b12f4b9cdb0733",
+      "ocr_bad_sha256": "ead9f37b372abe3d82e9d732826e04b562e95a37e716ae04551a4c386da3b351"
     },
     {
       "_id": "d-023-bank_statement-2025-10",
@@ -772,13 +772,13 @@
     {
       "_id": "d-023-investment_policy",
       "file": "d-023-investment_policy.pdf",
-      "sha256": "de110db44247caa01b7162a184d6b1c1fc68ccef18172f6b96e3b14ef352b8ee",
-      "bytes": 17689,
-      "clean_sha256": "c9da3bd067668b2122db4f45df300558e29d3b28d5aaa0bc58ddf77d48f5d34f",
+      "sha256": "80eef33c8d57432a07767cbaf34c49c0d390c7c2ef271dac98a97954faeaab24",
+      "bytes": 17695,
+      "clean_sha256": "aba4a10a4f6bf1ef379a8bd1e56b44c349599f8eb22f5f7e33ea18543e0c8da9",
       "pages": 5,
       "vision_language": "en-US",
-      "ocr_mild_sha256": "ccf66a8b0f9f29caf84ae31a9886557bda9274efa273cf612b3b477a3cc70ac1",
-      "ocr_bad_sha256": "927be9e72eac3c7ce936f4cd0963199cb703fca5e441b7b310a332e669aac86b"
+      "ocr_mild_sha256": "4dc1f489a9d6dcf9dda81b820115fd6d9949fd3e76061039564c6feae982a565",
+      "ocr_bad_sha256": "3573720810a2f0f1955df0b57819b033d7e76b47f1c850599913f98f34ddf8bd"
     },
     {
       "_id": "d-028-investment_policy",
@@ -882,13 +882,13 @@
     {
       "_id": "d-024-loan_schedule",
       "file": "d-024-loan_schedule.pdf",
-      "sha256": "ddb0f7a9db883c551e9f4cb4cdf99283285497f39dceeb396bfc874f8d92b4d7",
-      "bytes": 20766,
-      "clean_sha256": "3af479f7de7ed2b6729d7e66d4e10f9064f98e4abc3468408b9e4d96c252b781",
+      "sha256": "d731873775db5788a1e1b25e08a2c6b1463c3da62fc80c217ff8c8fadc09ddc0",
+      "bytes": 20802,
+      "clean_sha256": "9519d3473cdb0b17cd8166a36e2482430009d2693b48a1d1d19e5c0e1ee0d89c",
       "pages": 5,
       "vision_language": "en-US",
-      "ocr_mild_sha256": "12a20b51051e27e21a7ab911aa0a1b8f8aa29552bf51af59ba9bbe2d7bc2b49f",
-      "ocr_bad_sha256": "803e7a195e78624fa5e22122f56f9830b5a5c0a65cb4381a6419186811fd24e6"
+      "ocr_mild_sha256": "5efd824d4e86cfd98455f30b751261a862c859c04eae547d723ccfd43b3124cd",
+      "ocr_bad_sha256": "b5a3583adb4fcedab0e517c8dac64c603d839d8649a8bf2179b6de5f5419769c"
     },
     {
       "_id": "d-025-loan_schedule",
@@ -1256,13 +1256,13 @@
     {
       "_id": "d-024-tax_voucher",
       "file": "d-024-tax_voucher.pdf",
-      "sha256": "6421b66212c319339452792156cc247a3a493c3f8a25b43df5002bd2b54aacac",
-      "bytes": 11744,
-      "clean_sha256": "e31e5d5398a6192056a4009ab7cca45988c771dea69d1ba21a07b05ef5673c10",
+      "sha256": "d434243d083965a02c28989b484badc39322a145c0dea67dbef3ea48d4a02cc4",
+      "bytes": 11752,
+      "clean_sha256": "909ac265e9700ea721d7c99dcf6dfb8d29ffb50b948ff9d4ba68357e31144fc8",
       "pages": 1,
       "vision_language": "en-US",
-      "ocr_mild_sha256": "4935b886ed961abfa4cd14a88ee112a65989078fa7062930274846061e38395d",
-      "ocr_bad_sha256": "097b9f6e6c8604dfd01b5e6d635421c2fd6e1f5f8a8f438fc4a9cef49c435f1d"
+      "ocr_mild_sha256": "193aba8502f92a2225b7b3d6b1b37759924d032627508b8b963e9393bd0eff16",
+      "ocr_bad_sha256": "98c7eaedab3b028ccc11d68253e51462b9d90f931cefa6c265ca13c63f07de58"
     },
     {
       "_id": "d-025-tax_voucher",
