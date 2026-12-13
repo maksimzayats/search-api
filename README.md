@@ -170,10 +170,8 @@ summary.
 - Full-text search covers the chunk text, not the title or the summary. Vector search and the
   reranker do read the title and the summary.
 - At most 10 documents per search, and the models are English-only.
-- The reranker's score does not tell a weak match from noise. About half of the queries by
-  meaning in the benchmark return nothing, although the right document was a candidate
-  ([EVALS.md](EVALS.md)).
-- The reranker runs on the CPU: a search takes about 2-6 seconds, depending on the machine.
+- The reranker can discard the right document when it scores a weak match like noise.
+  It also accounts for most of the CPU time per search.
 - No authentication, no update or delete endpoints, no pagination.
 
 ## Configuration
@@ -194,13 +192,9 @@ Tests need a running Docker: they start a Postgres container. The code structure
 injection, test style, and migrations are in [docs/development.md](docs/development.md). The
 rules that the architecture tests enforce are in [AGENTS.md](AGENTS.md).
 
-[EVALS.md](EVALS.md) explains the quality results. The [eval guide](tests/evals/README.md)
-covers the datasets, reports and diagnostic runs.
-
-- The benchmark: 276 labelled queries on 155 documents of 53 clients, written by three
-  different models and run on the real pipeline. Two of its five slices were frozen before
-  the last search fixes, as a held-out check. `uv run pytest -m eval -s -q` takes
-  about 15 minutes and lists each failed query. See the
-  [committed report](tests/evals/runs/synthetic_v1/REPORT.md).
-- The smoke eval: 15 labelled cases on the README examples.
-  `uv run pytest -m slow -s -q tests/evals/test_smoke.py`.
+The advisor book tests 235 queries across 45 clients and 230 documents. On clean text,
+search found a wanted record in the first three hits for **82 of 108** positive test
+queries and returned nothing for **7 of 7** negatives. Recall@10 was **0.683** on
+clean text, **0.668** with mild OCR and **0.685** with bad OCR. See
+[search quality](EVALS.md) for the failures and [the eval guide](tests/evals/README.md)
+for the benchmark and smoke commands.

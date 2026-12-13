@@ -27,8 +27,7 @@ There are 30 authored European profiles and 15 identities adapted from Elasticse
 John Doe and Joanna Hartwell share household `h-023`. João and Inês share `h-025`. The two Küsters
 belong to different households. Keep couples, their documents and all parses of a document
 together when splitting. Reserve household `h-023` for dev under the TASK.md rule.
-The [queries](queries.jsonl) and the writer's own labels are described [below](#queries).
-The blind second labels, the adjudication, the split and the qrels follow separately.
+The [queries](queries.jsonl) and [final labels](#labelling) apply to all three parses.
 
 The 30 authored profiles use 15 personal addresses at public mail providers and 15
 work addresses on fictional business domains, including the TASK.md address. All local
@@ -107,10 +106,26 @@ the long structured documents. The level describes the need, so a level 1 query 
 have long documents among its labels (`address proof` lists every bank statement at grade 1).
 `description`, `identifier` and `table` are finer names for groups the task brief asked for.
 `family` joins queries with the same information need, such as a name and its typo.
-`metadata.note` states the need without naming records. `split` is `unassigned` until a
-script assigns dev and test by household and family, so the writer did not choose it.
-The two TASK.md queries and the README negative have `dev_only: true`. The harness
-can read this unjudged manifest for pooling. Scoring requires splits and final qrels.
+`metadata.note` states the need without naming records. The split was
+assigned after adjudication. The two TASK.md queries and the README negative have
+`dev_only: true`.
+
+## Labelling
+
+Claude Fable 5.2 wrote the queries and graded the clean book. GPT-6.3 Astra
+[graded](annotations/labels-by-astra.jsonl) the [candidate pool](annotations/pool.jsonl)
+independently against the clean records, blind to the writer's grades, query notes, ranks
+and summaries. We counted a record omitted by Fable as 0. The models agreed on **3,805 of
+4,102 pairs (92.8%, unweighted Cohen’s κ = 0.83)**, including 2,927 shared zeros.
+
+Gemini 4 Neon judged the [297 disputes](annotations/disputed.jsonl). We kept the agreed
+grades and used [Neon’s grade and reason](annotations/adjudication-by-neon.jsonl) for
+each dispute. Neon sided with Fable on 191 pairs, Astra on 99 and neither on 7.
+The [audit](annotations/adjudication-summary.json) shows all three grades.
+The [final labels](annotations/final.jsonl) contain 644 wanted records (grade 2) and
+455 related records (grade 1), counted across queries. Unlisted pairs score 0, including
+pairs outside the pool. We froze [dev](qrels/dev.tsv) (112 positives, 8 negatives)
+and [test](qrels/test.tsv) (108 positives, 7 negatives) at `17c8bbb`.
 
 ### The writer's labels
 
@@ -119,24 +134,42 @@ writer's grades and the reason. Grade 2 is what the advisor came for, grade 1 is
 related result, and an unlisted record is noise. The labels were made against the clean
 text and follow the [synthetic v1 rules](../synthetic_v1/SPEC.md) with these additions.
 
-* A record gets grade 2 only if its own text answers the query. A record that needs the
-  owner's profile to make sense gets at most grade 1.
-* A person query wants the client record. That client's passport or driving licence gets
-  grade 1, and so does the spouse in the same household. Other documents are unlisted.
-* A company or email domain query wants the client. Documents that show the company, such
-  as a statement with its salary credit, get grade 1.
-* A query for a kind of document wants every document of that kind. A close sibling gets
-  grade 1 (a water bill for `gas bill`, the probate note for a will).
-* A query that singles out one document by client, month, destination or event leaves the
-  other documents of that kind unlisted. The exception is a monthly statement asked for by
-  client and month: the other months of the same account are near misses and get grade 1.
-* A negative is something an advisor could ask but nobody in the book has. A name close to
-  a real client is not a negative. The real client is labelled.
+1. A record gets grade 2 only if its own text answers the query. A record that needs the
+   owner's profile to make sense gets at most grade 1.
+2. A person query wants the client record. That client's passport or driving licence gets
+   grade 1, and so does the spouse in the same household. Other documents are unlisted.
+3. A company or email domain query wants the client. Documents that show the company, such
+   as a statement with its salary credit, get grade 1.
+4. A query for a kind of document wants every document of that kind. A close sibling gets
+   grade 1 (a water bill for `gas bill`, the probate note for a will).
+5. A query that singles out one document by client, month, destination or event leaves the
+   other documents of that kind unlisted. The exception is a monthly statement asked for by
+   client and month: the other months of the same account are near misses and get grade 1.
+6. A negative is something an advisor could ask but nobody in the book has. A name close to
+   a real client is not a negative. The real client is labelled.
 
-These are one model's judgments and not yet the qrels. The 220 positive queries carry
-1,139 judgments. A second model labels the same queries blind and a third settles the
-disagreements. Words of a query can occur in unlisted records on purpose (`trust deed`
-against fund names with "Trust", `muller` against bakeries in German statements).
+### Six clarifications for future labellers
+
+Apply these clarifications to the [blind instructions](annotations/blind-input.md).
+
+1. **Client plus document.** Give the owner's profile 0 for a name match alone.
+   Only credit the profile if it answers the request itself.
+2. **Address or income proof.** Give grade 2 to dedicated evidence such as a utility
+   bill for address or a payslip for income. A signed residential tenancy also gets 2 for
+   address. Give supporting evidence 1, such as a bank statement showing the address
+   or salary, a licence showing the address or a contract stating pay. An incidental
+   address on travel insurance gets 0.
+3. **Street or location.** A record about the property gets 2. A postal header alone
+   gets 1 when it places the client there.
+4. **One-word queries.** For a bare first name, give the exact client 2 and a near
+   name 1 (`jon` finds Jon and Jonas). For broad topics, give misleading word matches
+   0. An investment policy statement is outside the scope of `statements`.
+5. **Correspondence.** When the query asks for a document kind, give a note or email
+   discussing that document 1. Reserve 2 for the document itself.
+6. **Near misses.** Follow [the writer’s fifth rule](#the-writers-labels). Give other
+   look-alikes 0 for a specific request. For a client and month, give other months of
+   the same account 1. Also give 1 to the adjacent statement when its closing balance
+   equals the requested opening balance.
 
 ### Pool for blind review
 
@@ -159,12 +192,10 @@ uv run python -m tools.advisor_book.pool "$(git rev-parse HEAD)"
 
 ### Assigning splits after adjudication
 
-Supply a JSONL file with one `query_id` and `labels` map per query. For a trial only,
-substitute `generator.jsonl` and add `--output /tmp/advisor-trial`. Without that option
-the command updates this directory's manifest and writes both qrels files.
+To reproduce the split outside the frozen dataset, use a scratch directory.
 
 ```sh
-uv run python -m tools.advisor_book.split tests/evals/datasets/advisor_book/annotations/final.jsonl
+uv run python -m tools.advisor_book.split tests/evals/datasets/advisor_book/annotations/final.jsonl --output /tmp/advisor-trial
 ```
 
 When all grade 2 records belong to one household, that household determines the split.
