@@ -105,6 +105,26 @@ lease for `rent 1640` lost to a card ending in 1640 on mild. Extraction affects 
 records, chunk boundaries and recorded summaries. Fresh ingests can also break ties
 differently. These runs cannot isolate recognition errors.
 
+### What the summaries do for noisy text
+
+Each cell shows **nDCG@10 / Recall@10 / failed** for the same 108 positive test queries.
+The p-values compare clean and bad OCR on nDCG@10 with the harness’s paired t-test.
+
+| Pipeline | Clean | Bad OCR | p |
+|---|---:|---:|---:|
+| Without summaries | 0.620 / 0.614 / 34 | 0.624 / 0.618 / 33 | 0.729 |
+| With summaries | 0.671 / 0.683 / 26 | 0.685 / 0.685 / 25 | 0.279 |
+
+**Summaries helped both versions.** They added 0.051 nDCG on clean (p = 0.027) and
+0.061 on bad OCR (p = 0.013). The extra gain on noisy text was 0.010 (paired p = 0.574).
+Even without summaries, bad OCR held up. These runs give little support to the idea
+that summaries explain why.
+
+In [six recovered searches for noisy records](tests/evals/runs/advisor_book/REPORT.md#checking-the-recovered-queries),
+no summary restored a missing query word from the clean text. Several supplied English
+terms or context from another chunk. One reconnected a rent amount to its label.
+See the [paired comparisons by level and type](tests/evals/runs/advisor_book/REPORT.md#summary-comparison).
+
 ## Limits
 
 This is one synthetic book of fictional people, LLM-written and rendered documents,
