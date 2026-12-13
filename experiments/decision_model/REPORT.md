@@ -4,6 +4,8 @@
 
 **A is a useful recall benchmark.** It recovered all 26 baseline failures on clean, but pushed the client for `lisa kuster` below third and returned more noise. It sends the whole book on every query and depends on exceptional cache reuse. Reserve it for an explicit deep search on a small book.
 
+The original tables use frozen qrels. See the [blind review results](#blind-review-results) for paired rescoring and [OpenRouter models](#openrouter-models) for the provider comparison.
+
 ## Held-out test
 
 | Corpus · arm | R@1 | R@3 | R@10 | MRR@10 | nDCG@10 | Prec. | Failed | Empty | p50 ms | p95 ms | $/q | $/1k | In/q | Out/q | Calls/q | p |
@@ -109,7 +111,7 @@ a short exact evidence quote (at most 10 words), and confidence in [0,1].
 
 **Most ranking gains survived.** With no card rules, B retained 89% of its clean test nDCG gain and 98% on bad OCR. A retained 99% and 91%. All four neutral runs beat the corresponding baseline on nDCG (paired p < 0.00001). This weighs against rubric copying as the sole explanation. It does not establish agreement with human users. The judgments remain model-generated, and the shorter prompt also drops generic hints about language and typos.
 
-**The rules helped filter results.** On clean test, removing them reduced B's precision from 0.697 to 0.502 and A's from 0.570 to 0.435. Correct abstentions fell from six to four for B and five to two for A. These scores still treat every unjudged hit as zero. We cannot attribute the precision differences to relevance alone before blind review.
+**The rules helped filter results.** On clean test, removing them reduced B's precision from 0.697 to 0.502 and A's from 0.570 to 0.435. Correct abstentions fell from six to four for B and five to two for A. These scores still treat every unjudged hit as zero. The [blind review](#blind-review-results) below measures how much this affects the comparison.
 
 The prompt stayed byte-for-byte as committed in `ad32829`. On clean dev q195, Haiku kept returning two quotes for one numbered passage. The only handling change was to allow repeated passage numbers on the final neutral retry and consolidate by the existing grade and confidence order. The first attempt at clean B stopped on that query. We resumed from completed queries before test. Test ran once, with no tuning. The [additional metered spend](neutral_spend.json) was **$3.0818** including retries and dev diagnostics. The headline costs use completed query runs. Interrupted calls without usage receipts could affect billing. Different rate-limit and cache conditions make latency comparisons descriptive.
 
@@ -162,7 +164,7 @@ The first table uses **(neutral − default) / (rules − default)** on unrounde
 
 ## Blind review pool
 
-[extra_pool.jsonl](extra_pool.jsonl) contains 235 rows in the original query order, including five empty lists. Each cell below counts previously unpooled query-record pairs as **dev / test / total**. We subtract the original pool per query and deduplicate overlaps across corpora and arms. Counts are independent of the grades. The 3,396 new pairs are awaiting blind review.
+[extra_pool.jsonl](extra_pool.jsonl) contains 235 rows in the original query order, including five empty lists. Each cell below counts previously unpooled query-record pairs as **dev / test / total**. We subtract the original pool per query and deduplicate overlaps across corpora and arms. Counts are independent of the grades. See [blind review results](#blind-review-results) for the final adjudications.
 
 | Run | Clean | Bad OCR | Either corpus |
 |---|---:|---:|---:|
@@ -173,3 +175,81 @@ The first table uses **(neutral − default) / (rules − default)** on unrounde
 | A rules | 216 / 183 / 399 | 206 / 187 / 393 | 294 / 266 / 560 |
 | A neutral | 468 / 375 / 843 | 420 / 394 / 814 | 634 / 574 / 1208 |
 | Union | 1299 / 1288 / 2587 | 1236 / 1278 / 2514 | 1682 / 1714 / 3396 |
+
+## Blind review results
+
+**Missing judgments explained little of Haiku A’s precision gap.** On clean test, review coverage rose from 67.7% to 100%, yet precision moved only from 0.570 to 0.586. B rose from 0.697 to 0.721, close to the default’s 0.741. With full coverage, the neutral prompt still retained 90% of B’s nDCG gain over default and 99% of A’s on clean test, and 98% and 92% on bad OCR. The neutral runs still returned more irrelevant records. These are model judgments on one synthetic book.
+
+[Fable](labels-extra-by-fable.jsonl) and [Astra](labels-extra-by-astra.jsonl) independently agreed on 3,323 of 3,396 pairs (97.9%). [Neon](extra-adjudication-by-neon.jsonl) resolved all [73 disputes](extra_disputed.jsonl) blind. We verified the [final labels](extra-final.jsonl) against all three files. Of the added pairs, 3,302 were noise, 94 were useful but related (44 dev, 50 test), and none were grade 2. The [extended qrels](qrels_extended/) keep the original positives and add those 94. All zeros remain implicit.
+
+Each cell shows **original → extended**, rescoring identical rankings. Judged@10 is the fraction of actual top-ten hits, including hits on negatives, present in the corresponding pool. A dash means the split was never run. Recall, MRR, failures, correct empties and latency were unchanged in every comparison. A new grade 1 can increase ideal DCG even when absent from a ranking, lowering nDCG. [Full metrics and paired tests](paired_scores.json) include both scores for every split.
+
+| Corpus · run | Dev nDCG@10 | Dev precision | Dev judged@10 | Test nDCG@10 | Test precision | Test judged@10 |
+|---|---:|---:|---:|---:|---:|---:|
+| Clean · default | 0.695 → 0.687 | 0.681 → 0.686 | 97.1% → 100.0% | 0.671 → 0.667 | 0.741 → 0.741 | 99.3% → 100.0% |
+| Clean · no reranker | 0.648 → 0.644 | 0.213 → 0.225 | 34.9% → 100.0% | 0.719 → 0.717 | 0.205 → 0.210 | 27.9% → 100.0% |
+| Clean · no summaries | 0.627 → 0.621 | 0.685 → 0.687 | 92.8% → 99.1% | 0.620 → 0.617 | 0.738 → 0.738 | 95.1% → 99.2% |
+| Clean · Haiku A | 0.923 → 0.921 | 0.561 → 0.577 | 68.8% → 100.0% | 0.958 → 0.958 | 0.570 → 0.586 | 67.7% → 100.0% |
+| Clean · Haiku A neutral | 0.907 → 0.907 | 0.419 → 0.439 | 50.7% → 100.0% | 0.955 → 0.956 | 0.435 → 0.449 | 52.3% → 100.0% |
+| Clean · Haiku B | 0.870 → 0.866 | 0.741 → 0.751 | 78.6% → 100.0% | 0.834 → 0.839 | 0.697 → 0.721 | 72.4% → 100.0% |
+| Clean · Haiku B neutral | 0.844 → 0.841 | 0.511 → 0.518 | 66.4% → 100.0% | 0.816 → 0.821 | 0.502 → 0.532 | 60.0% → 100.0% |
+| Clean · Luna CLI C | — | — | — | 0.631 → 0.632 | 0.656 → 0.665 | 70.9% → 98.2% |
+| Clean · Haiku medium | 0.876 → 0.876 | 0.792 → 0.792 | 90.6% → 98.4% | — | — | — |
+| Clean · Haiku single | 0.802 → 0.802 | 0.683 → 0.683 | 84.0% → 92.0% | — | — | — |
+| Clean · Haiku wide | 0.876 → 0.876 | 0.829 → 0.829 | 95.5% → 100.0% | — | — | — |
+| Clean · Qwen A neutral | 0.919 → 0.916 | 0.502 → 0.516 | 59.2% → 89.3% | 0.951 → 0.953 | 0.513 → 0.532 | 61.7% → 92.2% |
+| Clean · Qwen A | 0.955 → 0.951 | 0.720 → 0.734 | 81.2% → 96.3% | 0.954 → 0.954 | 0.702 → 0.720 | 77.3% → 98.5% |
+| Clean · Gemini B | 0.793 → 0.788 | 0.504 → 0.506 | 61.3% → 89.0% | 0.766 → 0.767 | 0.503 → 0.519 | 57.1% → 86.2% |
+| Clean · Jev 1.13 B | 0.777 → 0.768 | 0.824 → 0.824 | 90.5% → 99.2% | 0.737 → 0.740 | 0.764 → 0.792 | 82.2% → 99.1% |
+| Clean · Jev 1.14 B | 0.751 → 0.744 | 0.820 → 0.820 | 89.5% → 99.0% | 0.722 → 0.726 | 0.786 → 0.815 | 83.4% → 100.0% |
+| Clean · Nemotron B | 0.438 → 0.437 | 0.277 → 0.283 | 36.5% → 65.4% | 0.471 → 0.474 | 0.234 → 0.248 | 28.7% → 61.0% |
+| Clean · Qwen B neutral | 0.853 → 0.847 | 0.605 → 0.614 | 74.2% → 99.6% | 0.823 → 0.828 | 0.615 → 0.650 | 70.3% → 98.4% |
+| Clean · Qwen B | 0.837 → 0.833 | 0.850 → 0.860 | 85.6% → 99.2% | 0.807 → 0.812 | 0.843 → 0.878 | 81.8% → 100.0% |
+| Bad OCR · default | 0.675 → 0.669 | 0.664 → 0.668 | 98.0% → 100.0% | 0.685 → 0.682 | 0.735 → 0.735 | 99.3% → 100.0% |
+| Bad OCR · no reranker | 0.641 → 0.639 | 0.209 → 0.225 | 35.0% → 100.0% | 0.706 → 0.705 | 0.206 → 0.212 | 27.7% → 100.0% |
+| Bad OCR · no summaries | 0.643 → 0.636 | 0.691 → 0.694 | 90.6% → 98.8% | 0.624 → 0.621 | 0.754 → 0.754 | 95.5% → 98.8% |
+| Bad OCR · Haiku A | 0.960 → 0.957 | 0.590 → 0.604 | 70.0% → 100.0% | 0.952 → 0.951 | 0.570 → 0.587 | 66.8% → 100.0% |
+| Bad OCR · Haiku A neutral | 0.924 → 0.923 | 0.426 → 0.441 | 53.9% → 100.0% | 0.928 → 0.929 | 0.426 → 0.445 | 50.6% → 100.0% |
+| Bad OCR · Haiku B | 0.878 → 0.873 | 0.739 → 0.748 | 77.5% → 100.0% | 0.839 → 0.844 | 0.733 → 0.765 | 72.8% → 100.0% |
+| Bad OCR · Haiku B neutral | 0.846 → 0.842 | 0.551 → 0.563 | 68.7% → 100.0% | 0.836 → 0.841 | 0.523 → 0.546 | 61.2% → 100.0% |
+| Bad OCR · Qwen A neutral | 0.934 → 0.931 | 0.520 → 0.530 | 61.0% → 92.4% | 0.936 → 0.937 | 0.519 → 0.536 | 61.2% → 92.2% |
+| Bad OCR · Qwen A | 0.954 → 0.949 | 0.702 → 0.712 | 78.0% → 96.7% | 0.960 → 0.958 | 0.683 → 0.700 | 75.0% → 95.0% |
+| Bad OCR · Gemini B | 0.766 → 0.761 | 0.513 → 0.518 | 60.5% → 86.7% | 0.785 → 0.789 | 0.492 → 0.512 | 56.4% → 86.2% |
+| Bad OCR · Qwen B neutral | 0.844 → 0.840 | 0.606 → 0.616 | 70.9% → 96.3% | 0.840 → 0.844 | 0.620 → 0.651 | 71.2% → 99.1% |
+| Bad OCR · Qwen B | 0.841 → 0.837 | 0.833 → 0.844 | 85.8% → 99.7% | 0.818 → 0.823 | 0.841 → 0.875 | 83.4% → 100.0% |
+
+## OpenRouter models
+
+**Held-out test with extended judgments.** Each model ran on all 235 queries for each corpus shown. The table uses the same 108 positive and seven negative test queries as above. B reranks frozen candidates. A scans the entire book. Rows use the rules prompt unless marked neutral. Costs average all test queries. The last two columns count hits outside both pools over returned hits on test and on dev plus test.
+
+| Corpus · model | nDCG@10 | R@3 | R@10 | Failed | Precision | Empty | p50 ms | p95 ms | $/1k | Judged@10 | Outside test | Outside all |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Clean · Haiku B | 0.839 | 0.780 | 0.846 | 11/108 | 0.721 | 6/7 | 3730 | 8835 | 2.38 | 100.0% | 0/348 | 0/801 |
+| Clean · Jev 1.13 B | 0.740 | 0.692 | 0.748 | 19/108 | 0.792 | 7/7 | 258 | 362 | 0.70 | 99.1% | 3/325 | 6/702 |
+| Clean · Jev 1.14 B | 0.726 | 0.669 | 0.754 | 21/108 | 0.815 | 7/7 | 279 | 401 | 0.70 | 100.0% | 0/325 | 4/715 |
+| Clean · Gemini B | 0.767 | 0.708 | 0.779 | 18/108 | 0.519 | 6/7 | 799 | 1957 | 1.34 | 86.2% | 69/499 | 139/1134 |
+| Clean · Nemotron B | 0.474 | 0.415 | 0.546 | 47/108 | 0.248 | 0/7 | 631 | 2058 | 0.28 | 61.0% | 278/712 | 564/1539 |
+| Clean · Qwen B | 0.812 | 0.749 | 0.810 | 13/108 | 0.878 | 5/7 | 3815 | 11476 | 1.08 | 100.0% | 0/296 | 3/684 |
+| Clean · Qwen B neutral | 0.828 | 0.774 | 0.832 | 12/108 | 0.650 | 4/7 | 2844 | 5989 | 0.92 | 98.4% | 7/427 | 9/990 |
+| Clean · Qwen A | 0.954 | 0.871 | 0.983 | 2/108 | 0.720 | 7/7 | 4925 | 14814 | 2.66 | 98.5% | 7/458 | 28/1027 |
+| Clean · Qwen A neutral | 0.953 | 0.871 | 0.971 | 1/108 | 0.532 | 5/7 | 4323 | 12460 | 2.68 | 92.2% | 51/653 | 137/1460 |
+| Bad OCR · Haiku B | 0.844 | 0.789 | 0.846 | 11/108 | 0.765 | 7/7 | 3470 | 8263 | 2.37 | 100.0% | 0/335 | 0/810 |
+| Bad OCR · Gemini B | 0.789 | 0.723 | 0.789 | 17/108 | 0.512 | 7/7 | 962 | 1920 | 1.37 | 86.2% | 73/528 | 156/1154 |
+| Bad OCR · Qwen B | 0.823 | 0.760 | 0.817 | 13/108 | 0.875 | 6/7 | 3516 | 9538 | 1.07 | 100.0% | 0/295 | 1/690 |
+| Bad OCR · Qwen B neutral | 0.844 | 0.784 | 0.843 | 11/108 | 0.651 | 6/7 | 2563 | 6532 | 0.90 | 99.1% | 4/431 | 26/1023 |
+| Bad OCR · Qwen A | 0.958 | 0.880 | 0.975 | 1/108 | 0.700 | 6/7 | 5309 | 15076 | 2.81 | 95.0% | 23/460 | 42/1032 |
+| Bad OCR · Qwen A neutral | 0.937 | 0.847 | 0.967 | 4/108 | 0.536 | 3/7 | 3811 | 11274 | 2.61 | 92.2% | 49/627 | 110/1426 |
+
+**TypeSafe is worth a fast reranking trial.** On clean test Jev 1.13 reduced top-three failures from 26 to 19 at 258 ms median and $0.70 per thousand. Both Jevs correctly returned nothing on all seven negatives. Jev 1.13 led 1.14 on nDCG, but their difference was inconclusive (paired p = 0.197). Against default the respective p-values were 0.015 and 0.072. Both trailed Haiku B on ranking and recall. Against the local no-reranker run, Jev improved precision substantially but lost recall at ten.
+
+The [Jev 1.14 model page](https://openrouter.ai/typesafe/jev-1.14) and [Decisions API](https://openrouter.ai/docs/guides/features/decisions) informed the adapter. Both IDs rejected strict chat with HTTP 400. We used `POST /api/alpha/decisions` for `typesafe/jev-1.13` and `typesafe/jev-1.14`. TypeSafe served `typesafe/jev-1.13-20260917` and `typesafe/jev-1.14-20261014`, respectively. State contained Haiku’s grading instructions, numbered passages and query. One choice question per passage replaced the sparse JSON instructions. We used its 0/1/2 grade and confidence, derived the answer flag and left quotes empty. Both completed 704 calls without retries or schema failures.
+
+**Selection and routing.** Clean dev nDCG on the frozen qrels selected Qwen (0.837) and Gemini (0.793) for bad OCR, and Qwen for neutral B and both A prompts. The other clean dev scores were 0.777 and 0.751 for Jev 1.13 and 1.14, and 0.438 for Nemotron. The [model list](https://openrouter.ai/api/v1/models) advertised structured outputs for `qwen/qwen4-35b-a3b` (low effort), `google/gemini-2.5-flash-lite` and `nvidia/nemotron-3.5-lightning` (reasoning off after dev truncation). Chat used the Haiku prompts and schema, strict JSON Schema and required parameter support. B ran ten queries concurrently with up to three parallel batches of ten, adding saved retrieval time. A ran five queries concurrently with 18 parallel batches of up to 30. Routing varied. Each [run](runs/openrouter/) records the served model, provider when returned, elapsed time and usage cost per attempt.
+
+**Qwen offered the best alternative for quality.** With the rules, B had higher precision than Haiku B but missed two more top-three answers on each corpus. Neutral B improved nDCG yet gave up roughly 22 precision points. Rules A nearly matched Haiku A on nDCG (paired p = 0.69 clean, 0.55 bad OCR) with higher measured precision. Its 15-second p95 makes it more suitable for an explicit deep search. Pricing varied even on the same book. Clean Qwen A cost $4.79 per thousand on dev and $2.66 on test. Treat these as observed costs under the measured routing and load.
+
+**Coverage matters.** Unreviewed hits still score zero. The earlier blind review found 97.2% noise, but this rate need not transfer to new models. Precision can be understated and nDCG can move either way. We did no new labeling. Even if every unreviewed clean test hit were useful, neutral Qwen A precision could reach only 0.594, below 0.720 with rules. Nemotron’s larger gap makes its 0.248 precision especially uncertain (ceiling 0.625).
+
+**Reliability and spend.** In 23,440 attempts across scored runs there were 195 output failures (non-stop endings, schema or passage-number errors), one HTTP 502 and 181 retries. Each batch had up to three attempts. After exhaustion we kept the query and returned no hits from that batch. Gemini lost nine clean and five bad-OCR batches, Qwen A rules lost one clean batch, and all others completed. Retries count toward latency and cost. [Usage and error counts](runs/openrouter/usage.json) include separate probes and discarded dev trials. The OpenRouter Luna trial hit a 20 RPM limit (989 HTTP 429 responses during the initial retry loop), so we stopped it and changed rate-limit handling to wait 35 seconds and abort on the third rejection. The earlier Codex CLI sample is separate. We also discarded the truncated Nemotron reasoning trial.
+
+OpenRouter reported **$5.5346** of key usage against the $15 cap. Per-call `usage.cost` sums to $5.5297, including $5.4707 for scored runs and $0.0590 for probes and discarded trials. The $0.0049 difference is unallocated. Interrupted dev calls may have been billed without a receipt. The table uses per-call charges.
