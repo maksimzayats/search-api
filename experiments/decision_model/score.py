@@ -9,7 +9,7 @@ from experiments.decision_model.judge import BOOK, ROOT
 from experiments.decision_model.measure import PILOT, inputs
 from tests.evals.harness.dataset import Dataset
 from tests.evals.harness.metrics import MetricsRow, QueryOutcome, paired_ndcg_p_value, score
-from tests.evals.harness.run import RUNS, Run
+from tests.evals.harness.run import RUNS, HitResult, QueryResult, Run
 
 REFERENCE = RUNS / "advisor_book"
 ARMS = ("default", "no_reranker", "no_summaries", "B", "A")
@@ -76,6 +76,28 @@ def breakdown(outcomes: dict[str, list[QueryOutcome]]) -> None:
         print(f"| {kind} | {row.queries} | " + " | ".join(values) + " |")
 
 
+def compare_candidate_order(book: Dataset, reranked: list[QueryOutcome]) -> None:
+    """Isolate B's decision step by scoring the exact same candidates in retrieval order."""
+    batches = inputs(book, "B")
+    queries = [o.query for o in reranked]
+    results = []
+    for query in queries:
+        ms, passages = batches[query.id]
+        hits = [
+            HitResult(
+                label=p.label,
+                type="client" if p.label in book.clients else "document",
+                score=1 / rank,
+                matched_by=["retrieval"],
+            )
+            for rank, p in enumerate(passages[:10], 1)
+        ]
+        results.append(QueryResult(id=query.id, status=200, latency_ms=ms, hits=hits))
+    raw = score(queries=queries, results=results)
+    print(MetricsRow.of_positive(group="Before B", outcomes=[o for o in raw if o.query.relevant]))
+    print("B vs retrieval order p", paired_ndcg_p_value(before=raw, after=reranked))
+
+
 def diagnostics(book: Dataset, outcomes: dict[str, list[QueryOutcome]]) -> None:
     for arm in ("B", "A"):
         batches = inputs(book, arm)
@@ -125,6 +147,7 @@ def main() -> None:
             ids = {q.id for q in book.queries if q.metadata.split == split}
             outcomes = compare(book, ids, ARMS)
             if split == "test":
+                compare_candidate_order(book, outcomes["B"])
                 diagnostics(book, outcomes)
                 if variant == "clean":
                     breakdown(outcomes)

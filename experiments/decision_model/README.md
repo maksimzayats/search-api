@@ -1,0 +1,65 @@
+# Replaying the decision model experiment
+
+Run from the repository root. [REPORT.md](REPORT.md) summarizes the measured results.
+The following command reads the frozen inputs and runs locally, without any model calls.
+
+```sh
+uv run --locked --group experiments python -m experiments.decision_model.score
+```
+
+Each file in [runs/](runs/) parses as a harness `Run`. The harness has a closed set of
+pipeline names. `no_reranker` means the local cross-encoder was off. Use the
+`decision_model` extension and filename for the experimental arm. Each query has
+`usage` (uncached input, 5-minute writes, reads, output including thinking, calls and
+USD where available). Zero counters can be absent. Hits add the chunk index, grade,
+answer flag, confidence and model-supplied evidence. Ranking uses the grade and
+confidence tuple, then input order. The numeric score is for display only.
+
+## Repeating measurements
+
+These commands make **paid requests**. Use a fresh checkout with the project
+`.env` symlink and an Anthropic key. Keep a single measurement process running at
+a time. Checkpoints and the call ledger in ignored `local/` support resuming completed
+queries. Each job names a corpus, arm, split and maximum simultaneous queries.
+All requests within a query start together. Pilot queries are reused for dev.
+
+```sh
+uv run --locked --group experiments python -um experiments.decision_model.measure \
+  clean:A:pilot:3 clean:B:pilot:5 clean:single:pilot:2 clean:medium:pilot:5 clean:wide:pilot:5
+uv run --locked --group experiments python -um experiments.decision_model.measure \
+  clean:A:dev:3 ocr_bad:A:dev:3 clean:B:dev:10 ocr_bad:B:dev:10
+uv run --locked --group experiments python -um experiments.decision_model.measure \
+  clean:B:test:10 ocr_bad:B:test:10 clean:A:test:3 ocr_bad:A:test:3
+uv run --locked --group experiments python -um experiments.decision_model.luna
+uv run --locked --group experiments python -m experiments.decision_model.export
+```
+
+The CLI arm requires a signed-in Codex CLI with Luna access. Export replaces the
+experimental runs and spend summary. The run revision identifies the export checkout.
+The pilot, candidate capture and dev measurements began before the code commit.
+The ledger includes all Anthropic responses, even discarded attempts. The initial
+access probe and aborted concurrency trial are historical overhead and need no replay.
+
+The two `*_candidates.json` files freeze retrieval to avoid HNSW or tie variation.
+They contain ingest times and, per query ID, the warm retrieval time in ms followed by
+ordered pairs of record ID and zero-based best chunk index. They never enter a prompt
+as IDs. The app's recorded summaries are replayed at ingest. To regenerate both files
+and the missing bad-OCR control from scratch, run the following **before** calling
+any models. It needs Docker and the app's local embedding model.
+
+```sh
+export DOCKER_HOST="$(docker context inspect --format '{{.Endpoints.docker.Host}}')"
+uv run --locked --group experiments python -m experiments.decision_model.retrieve
+```
+
+## How we measured
+
+**A** saw every profile and title + app chunk (1,200 characters, up to 200 overlap), with no retrieval or summaries. Clean had 529 passages and bad OCR 524. **B** kept the app's trigram, full-text, vector and RRF logic with recorded summaries. We widened each chunk list from 20 to 100 and the document cap from 10 to 30, then took the first 30 merged records. Only q118 had fewer (15 clean, 23 bad). B saw each client profile or title + recorded summary + winning chunk. The model also judged clients, unlike the local reranker.
+
+[Prompt and schema](judge.py) use the card's six rules and six clarifications, numbered passages, then the query. No IDs, query notes or judgments. Haiku 5.5 used adaptive thinking and structured JSON. Omission encoded grade 0. We retained grades 1 and 2, taking each record's max grade, then confidence, then input order, up to ten records. Grade controlled ranking even if the boolean disagreed.
+
+**Dev pilot.** One clean query per type. A averaged 198,606 input / 6,351 output tokens, $0.00739 and 7.71 s p50. B averaged 19,097 / 1,373, $0.00260 and 3.88 s. The $4.70 projection for 470 searches per arm fit the $40 cap. We reused pilot results. On five of those queries, one call per candidate vs ten candidates per call gave B nDCG 0.802 vs 0.806, identical 0.628 R@10, $0.00789 vs $0.00264. On all 15, one batch of 30 cost $0.00204 but p95 rose from 5.48 to 9.44 s. Medium effort at ten moved nDCG from 0.873 to 0.876 with unchanged R@10 (0.798) and 19% more output. We chose low effort, batches of ten for B and 30 for A to limit parallel requests. The single-passage comparison used B candidates only. We did not measure single-passage A.
+
+**Latency.** Concurrent real-time Messages API requests via the async SDK, 18 per A query (three queries at once), up to three per B (ten queries at once). B and C add the saved warm in-process API retrieval time to the wall time of all parallel calls and ranking. This excludes offline ingest and passage preparation. SDK retries and cooldowns count toward latency. Four B test searches exceeded six SDK retries and took 29–30 s. Calls count responses with usage, excluding rejected HTTP attempts. The 180-request dev trial hit the concurrency limit and we restarted those ten dev queries at lower concurrency. We logged 126 of the 180 responses before cancellation. At 20k input tokens charged as cache writes and the full 4,096 output token limit, the 54 missing receipts would add about $0.25 if all were billed. The ledger includes two retries after invalid passage numbering, one clean test and one bad-OCR dev. No received message stopped for refusal or truncation.
+
+**Limits.** One synthetic book, mostly English, with LLM-authored queries and judgments. The [frozen pool](../../tests/evals/datasets/advisor_book/README.md#pool-for-blind-review) includes default hits. Unjudged discoveries score zero. Precision can therefore understate usefulness, particularly for A. Query families are correlated. Paired p-values are descriptive, without multiple-comparison correction.

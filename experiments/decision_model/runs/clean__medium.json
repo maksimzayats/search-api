@@ -1,0 +1,1307 @@
+{
+  "pipeline_variant": "no_reranker",
+  "ran_on": "2026-12-13",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "reranker_model": "claude-haiku-5-5",
+  "summary_model": "claude-haiku-5-5",
+  "search_settings": {
+    "client_search_enabled": true,
+    "full_text_search_enabled": true,
+    "vector_search_enabled": true,
+    "reranker_enabled": false,
+    "min_client_score": 0.5,
+    "retriever_limit": 100,
+    "rrf_k": 60,
+    "document_candidate_limit": 30,
+    "min_rerank_score": 0.1,
+    "min_weak_rerank_score": 0.03,
+    "min_weak_rerank_ratio": 0.25
+  },
+  "limit": 10,
+  "git_sha": "934e03ede6f7b2ee467945d67b8172e0f123147d",
+  "dirty": true,
+  "dataset": "advisor_book",
+  "corpus_variant": "clean",
+  "documents_without_summary": [],
+  "ingest_ms": [
+    95.82000000000001,
+    21.854,
+    28.289,
+    21.644,
+    22.569,
+    23.05,
+    24.243000000000002,
+    22.188,
+    21.663999999999998,
+    20.717,
+    18.874,
+    18.573,
+    23.372,
+    19.096999999999998,
+    23.773,
+    20.807,
+    24.604,
+    22.734,
+    21.333000000000002,
+    19.629,
+    21.958,
+    20.818,
+    21.031000000000002,
+    21.601,
+    21.04,
+    21.014000000000003,
+    20.372999999999998,
+    19.849999999999998,
+    20.105,
+    17.975,
+    18.272,
+    21.553,
+    25.09,
+    22.878,
+    23.113000000000003,
+    26.584,
+    30.242,
+    21.645,
+    24.69,
+    22.051000000000002,
+    22.012,
+    19.608,
+    22.565,
+    22.663,
+    21.883,
+    22.206,
+    24.480999999999998,
+    25.451999999999998,
+    24.171000000000003,
+    20.227999999999998,
+    20.477999999999998,
+    20.118000000000002,
+    20.552999999999997,
+    19.521,
+    20.039,
+    21.213,
+    22.328,
+    19.307000000000002,
+    20.657,
+    20.538,
+    21.215,
+    19.647000000000002,
+    22.879,
+    20.060000000000002,
+    18.573,
+    19.77,
+    21.838,
+    19.137,
+    21.705,
+    18.138,
+    20.523,
+    25.786,
+    24.157999999999998,
+    21.677,
+    23.822,
+    23.447,
+    22.086000000000002,
+    19.823,
+    22.532,
+    25.675,
+    150.864,
+    165.789,
+    362.30899999999997,
+    1717.741,
+    648.122,
+    468.963,
+    178.76500000000001,
+    241.293,
+    161.208,
+    368.59999999999997,
+    438.911,
+    171.29500000000002,
+    196.162,
+    278.204,
+    165.929,
+    412.567,
+    333.78799999999995,
+    227.502,
+    85.718,
+    79.092,
+    77.027,
+    79.004,
+    63.565999999999995,
+    62.471,
+    64.22200000000001,
+    83.188,
+    82.941,
+    72.144,
+    76.654,
+    66.301,
+    89.55799999999999,
+    81.917,
+    75.32,
+    78.614,
+    72.146,
+    69.327,
+    68.622,
+    65.189,
+    76.078,
+    73.025,
+    67.95,
+    62.825,
+    219.87699999999998,
+    247.561,
+    242.191,
+    249.948,
+    230.483,
+    237.96200000000002,
+    745.4380000000001,
+    736.822,
+    732.472,
+    741.043,
+    733.0400000000001,
+    734.182,
+    734.7280000000001,
+    855.7099999999999,
+    734.7810000000001,
+    770.766,
+    87.274,
+    90.664,
+    79.773,
+    80.91199999999999,
+    89.657,
+    83.17099999999999,
+    78.502,
+    82.951,
+    85.34899999999999,
+    86.43599999999999,
+    83.163,
+    87.225,
+    94.156,
+    89.804,
+    89.367,
+    88.35,
+    81.22699999999999,
+    81.863,
+    84.304,
+    76.298,
+    82.34700000000001,
+    87.29,
+    79.291,
+    81.993,
+    79.029,
+    86.133,
+    90.74,
+    89.173,
+    89.485,
+    93.291,
+    87.938,
+    89.161,
+    98.88199999999999,
+    104.269,
+    92.988,
+    87.453,
+    90.224,
+    88.436,
+    89.281,
+    289.274,
+    154.894,
+    212.127,
+    253.21300000000002,
+    186.275,
+    264.582,
+    118.77,
+    68.93,
+    66.93599999999999,
+    62.262,
+    60.977999999999994,
+    63.857,
+    64.8,
+    78.351,
+    61.498,
+    84.07199999999999,
+    91.449,
+    88.866,
+    87.672,
+    87.93299999999999,
+    93.78999999999999,
+    85.82,
+    86.593,
+    92.544,
+    87.283,
+    89.91000000000001,
+    85.091,
+    87.31400000000001,
+    87.42800000000001,
+    89.157,
+    80.672,
+    95.633,
+    86.09899999999999,
+    88.368,
+    88.34400000000001,
+    95.106,
+    87.414,
+    95.845,
+    94.229,
+    87.472,
+    94.56,
+    101.965,
+    91.399,
+    51.283,
+    56.305,
+    54.769,
+    53.977,
+    57.339,
+    53.193,
+    64.376,
+    51.771,
+    47.248,
+    49.65
+  ],
+  "reranker_timeouts": 0,
+  "queries": [
+    {
+      "id": "advisor_book-q001",
+      "status": 200,
+      "latency_ms": 3955.355,
+      "hits": [
+        {
+          "label": "c-023",
+          "type": "client",
+          "score": 0.9666666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "\"email\":\"john.doe@neviswealth.com\"",
+          "confidence": 0.9
+        },
+        {
+          "label": "d-023-bank_statement-2025-12",
+          "type": "document",
+          "score": 0.6,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "NevisWealth payroll 4,260.18 and NevisWealth · profit share 3,150.00",
+          "confidence": 0.8
+        },
+        {
+          "label": "d-023-bank_statement-2025-01",
+          "type": "document",
+          "score": 0.6,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "28 Jan NevisWealth payroll 4,260.18 6,549.30",
+          "confidence": 0.8
+        },
+        {
+          "label": "d-023-bank_statement-2025-07",
+          "type": "document",
+          "score": 0.6,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "28 Jul NevisWealth payroll 4,260.18 14,898.90",
+          "confidence": 0.8
+        },
+        {
+          "label": "d-023-bank_statement-2025-10",
+          "type": "document",
+          "score": 0.6,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "28 Oct NevisWealth payroll 4,260.18 18,278.92",
+          "confidence": 0.8
+        },
+        {
+          "label": "d-023-bank_statement-2025-02",
+          "type": "document",
+          "score": 0.6,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "28 Feb NevisWealth payroll 4,260.18 7,829.86",
+          "confidence": 0.8
+        },
+        {
+          "label": "d-023-bank_statement-2025-09",
+          "type": "document",
+          "score": 0.6,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "regular income credit of £4,260.18 from NevisWealth payroll",
+          "confidence": 0.8
+        },
+        {
+          "label": "d-023-bank_statement-2025-06",
+          "type": "document",
+          "score": 0.6,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "£4,260.18 NevisWealth payroll credit on 27 June",
+          "confidence": 0.8
+        },
+        {
+          "label": "d-023-bank_statement-2025-11",
+          "type": "document",
+          "score": 0.6,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "£4,260.18 paid in from NevisWealth payroll",
+          "confidence": 0.8
+        },
+        {
+          "label": "d-023-bank_statement-2025-08",
+          "type": "document",
+          "score": 0.6,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "4,260.18 paid in from NevisWealth payroll",
+          "confidence": 0.8
+        }
+      ],
+      "usage": {
+        "calls": 3,
+        "usd": 0.0032226000000000004,
+        "input": 22441,
+        "output": 1957,
+        "thinking": 1172
+      }
+    },
+    {
+      "id": "advisor_book-q002",
+      "status": 200,
+      "latency_ms": 6690.742,
+      "hits": [
+        {
+          "label": "d-026-bank_letter-note",
+          "type": "document",
+          "score": 0.9666666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Branch letter confirms the address held for Inês Ferreira-Sousa",
+          "confidence": 0.9
+        },
+        {
+          "label": "d-015-tenancy_agreement",
+          "type": "document",
+          "score": 0.9666666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 1,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "signed residential tenancy agreement between Rotdorn Hausverwaltung",
+          "confidence": 0.9
+        },
+        {
+          "label": "d-027-tenancy_agreement",
+          "type": "document",
+          "score": 0.9666666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 1,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "signed residential tenancy agreement between Vale Lettings",
+          "confidence": 0.9
+        },
+        {
+          "label": "d-008-tenancy_agreement",
+          "type": "document",
+          "score": 0.9666666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 1,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "signed residential tenancy agreement ... for the dwelling at Avenida da Murta 60, Amadora",
+          "confidence": 0.9
+        },
+        {
+          "label": "d-011-tenancy_agreement",
+          "type": "document",
+          "score": 0.9666666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 1,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "signed residential tenancy agreement between Castagno Locazioni (landlord) and Sara Bellandi",
+          "confidence": 0.9
+        },
+        {
+          "label": "d-013-tenancy_agreement",
+          "type": "document",
+          "score": 0.9666666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 1,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "signed residential tenancy agreement between Cour des Saules (landlord) and Mathieu Delaunay",
+          "confidence": 0.9
+        },
+        {
+          "label": "d-002-tenancy_agreement",
+          "type": "document",
+          "score": 0.9666666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 1,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "signed residential tenancy agreement between Holzmarkt Wohnen (landlord) and Hannah Seidel",
+          "confidence": 0.9
+        },
+        {
+          "label": "d-003-tenancy_agreement",
+          "type": "document",
+          "score": 0.9500000000000001,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 1,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "signed residential tenancy agreement from Mar de Llevant",
+          "confidence": 0.85
+        },
+        {
+          "label": "d-006-tenancy_agreement",
+          "type": "document",
+          "score": 0.9500000000000001,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 1,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "signed residential tenancy agreement between landlord Kiesel Hof",
+          "confidence": 0.85
+        },
+        {
+          "label": "d-034-tenancy_agreement",
+          "type": "document",
+          "score": 0.9500000000000001,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 1,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "signed residential tenancy agreement between Blue Sage Homes",
+          "confidence": 0.85
+        }
+      ],
+      "usage": {
+        "calls": 3,
+        "usd": 0.0036909000000000004,
+        "input": 17889,
+        "output": 3804,
+        "thinking": 2287
+      }
+    },
+    {
+      "id": "advisor_book-q005",
+      "status": 200,
+      "latency_ms": 3168.719,
+      "hits": [
+        {
+          "label": "c-005",
+          "type": "client",
+          "score": 0.9899999999999999,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "\"first_name\":\"Ewa\",\"last_name\":\"Król\"",
+          "confidence": 0.97
+        },
+        {
+          "label": "d-005-passport-note",
+          "type": "document",
+          "score": 0.6,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "Polish passport for Ewa Król, expires 14 June 2030.",
+          "confidence": 0.8
+        }
+      ],
+      "usage": {
+        "calls": 3,
+        "usd": 0.0024694,
+        "input": 19549,
+        "output": 1029,
+        "thinking": 878
+      }
+    },
+    {
+      "id": "advisor_book-q014",
+      "status": 200,
+      "latency_ms": 6036.325,
+      "hits": [
+        {
+          "label": "c-014",
+          "type": "client",
+          "score": 0.9333333333333332,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "\"first_name\":\"Hannah\",\"last_name\":\"Küster\"",
+          "confidence": 0.8
+        },
+        {
+          "label": "c-002",
+          "type": "client",
+          "score": 0.9333333333333332,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "\"first_name\":\"Hannah\",\"last_name\":\"Seidel\"",
+          "confidence": 0.8
+        },
+        {
+          "label": "d-002-driving_licence-note",
+          "type": "document",
+          "score": 0.6,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "Hannah Seidel's German driving licence, valid until May 2031",
+          "confidence": 0.8
+        },
+        {
+          "label": "d-014-meeting_note",
+          "type": "document",
+          "score": 0.5,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "Jörg books the holiday flat and Hannah pays him back",
+          "confidence": 0.5
+        }
+      ],
+      "usage": {
+        "calls": 3,
+        "usd": 0.002643,
+        "input": 16305,
+        "output": 2025,
+        "thinking": 1754
+      }
+    },
+    {
+      "id": "advisor_book-q027",
+      "status": 200,
+      "latency_ms": 3922.706,
+      "hits": [
+        {
+          "label": "d-027-utility_bill-note",
+          "type": "document",
+          "score": 0.45,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "Gas bill for Jon O'Neill, 8 Mill Close, York.",
+          "confidence": 0.35
+        }
+      ],
+      "usage": {
+        "calls": 3,
+        "usd": 0.0029301,
+        "input": 20121,
+        "output": 1836,
+        "thinking": 1745
+      }
+    },
+    {
+      "id": "advisor_book-q052",
+      "status": 200,
+      "latency_ms": 4541.814,
+      "hits": [
+        {
+          "label": "c-003",
+          "type": "client",
+          "score": 0.9733333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Yarrhaven surveyor saving for a sailing sabbatical.",
+          "confidence": 0.92
+        },
+        {
+          "label": "d-003-meeting_note",
+          "type": "document",
+          "score": 0.5333333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "He's put the longer sailing break off until spring 2027",
+          "confidence": 0.6
+        },
+        {
+          "label": "d-003-travel_insurance",
+          "type": "document",
+          "score": 0.5166666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "Activity endorsement / Sailing in the Cyclades",
+          "confidence": 0.55
+        }
+      ],
+      "usage": {
+        "calls": 3,
+        "usd": 0.0023576,
+        "input": 17966,
+        "output": 1122,
+        "thinking": 927
+      }
+    },
+    {
+      "id": "advisor_book-q075",
+      "status": 200,
+      "latency_ms": 3127.071,
+      "hits": [
+        {
+          "label": "d-001-utility_bill-note",
+          "type": "document",
+          "score": 0.9833333333333334,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Document Stromabrechnung März - March electricity bill for the property",
+          "confidence": 0.95
+        },
+        {
+          "label": "d-002-email-note",
+          "type": "document",
+          "score": 0.48333333333333334,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "Die neue Gasrechnung gehört zur Werkstatt",
+          "confidence": 0.45
+        }
+      ],
+      "usage": {
+        "calls": 3,
+        "usd": 0.0021200000000000004,
+        "input": 16730,
+        "output": 894,
+        "thinking": 751
+      }
+    },
+    {
+      "id": "advisor_book-q088",
+      "status": 200,
+      "latency_ms": 4606.385,
+      "hits": [
+        {
+          "label": "d-031-utility_bill-note",
+          "type": "document",
+          "score": 0.9833333333333334,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Desert Mesa Power bill addressed to Lorrie Nunez at 221 Ralph Avenue",
+          "confidence": 0.95
+        },
+        {
+          "label": "d-023-utility_bill-note",
+          "type": "document",
+          "score": 0.9833333333333334,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Hearth Electricity billed John Doe for 12 Mill Lane",
+          "confidence": 0.95
+        },
+        {
+          "label": "d-016-utility_bill-note",
+          "type": "document",
+          "score": 0.9833333333333334,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Caldbrook electricity bill for Florian Süß at Speicheranger 16",
+          "confidence": 0.95
+        },
+        {
+          "label": "d-043-utility_bill-note",
+          "type": "document",
+          "score": 0.9833333333333334,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Electricity bill for Ellis Sullivan at 877 Coyle Street",
+          "confidence": 0.95
+        },
+        {
+          "label": "d-003-utility_bill-note",
+          "type": "document",
+          "score": 0.9833333333333334,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Iberia Clean Power bill for Jesús Riera Solé at Carrer de la Brisa 75",
+          "confidence": 0.95
+        },
+        {
+          "label": "d-014-utility_bill-note",
+          "type": "document",
+          "score": 0.9766666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Gas bill issued to Hannah Küster at Erlenbachweg 57",
+          "confidence": 0.93
+        },
+        {
+          "label": "d-018-utility_bill-note",
+          "type": "document",
+          "score": 0.9766666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "La bolletta di Acqua Verde è intestata ad Alessia Cortesi",
+          "confidence": 0.93
+        },
+        {
+          "label": "d-001-utility_bill-note",
+          "type": "document",
+          "score": 0.9733333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Die Rechnung für den Kastanienbogen 23 läuft noch auf Lisa Küster",
+          "confidence": 0.92
+        },
+        {
+          "label": "d-027-utility_bill-note",
+          "type": "document",
+          "score": 0.9666666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Gas bill for Jon O'Neill, 8 Mill Close, York",
+          "confidence": 0.9
+        },
+        {
+          "label": "d-008-utility_bill-note",
+          "type": "document",
+          "score": 0.9666666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "A fatura de setembro indica a morada do Diogo",
+          "confidence": 0.9
+        }
+      ],
+      "usage": {
+        "calls": 3,
+        "usd": 0.0029218000000000004,
+        "input": 16048,
+        "output": 2634,
+        "thinking": 1657
+      }
+    },
+    {
+      "id": "advisor_book-q099",
+      "status": 200,
+      "latency_ms": 6261.809,
+      "hits": [
+        {
+          "label": "d-023-utility_bill-note",
+          "type": "document",
+          "score": 0.9833333333333334,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Hearth Electricity billed John Doe for 12 Mill Lane, Bath",
+          "confidence": 0.95
+        },
+        {
+          "label": "d-023-bank_statement-2025-08",
+          "type": "document",
+          "score": 0.5,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "Hearth Electricity direct debit; can serve as proof of address at 12 Mill Lane",
+          "confidence": 0.5
+        },
+        {
+          "label": "d-023-bank_statement-2025-02",
+          "type": "document",
+          "score": 0.48333333333333334,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "Hearth Electricity direct debit; can serve as proof of address and as evidence",
+          "confidence": 0.45
+        },
+        {
+          "label": "d-023-bank_statement-2025-06",
+          "type": "document",
+          "score": 0.48333333333333334,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "Hearth Electricity direct debit; can serve as proof of address",
+          "confidence": 0.45
+        },
+        {
+          "label": "d-023-bank_statement-2025-03",
+          "type": "document",
+          "score": 0.48333333333333334,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "Hearth Electricity direct debit; can be used as evidence of income",
+          "confidence": 0.45
+        },
+        {
+          "label": "d-023-bank_statement-2025-04",
+          "type": "document",
+          "score": 0.48333333333333334,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "Hearth Electricity direct debit; can use it as proof of address",
+          "confidence": 0.45
+        }
+      ],
+      "usage": {
+        "calls": 3,
+        "usd": 0.0033935,
+        "input": 18515,
+        "output": 3084,
+        "thinking": 2696
+      }
+    },
+    {
+      "id": "advisor_book-q111",
+      "status": 200,
+      "latency_ms": 3744.89,
+      "hits": [
+        {
+          "label": "c-014",
+          "type": "client",
+          "score": 0.9666666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "\"last_name\":\"Küster\"",
+          "confidence": 0.9
+        },
+        {
+          "label": "c-001",
+          "type": "client",
+          "score": 0.9666666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "\"last_name\":\"Küster\"",
+          "confidence": 0.9
+        },
+        {
+          "label": "d-001-contents_insurance",
+          "type": "document",
+          "score": 0.5,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "Document Home contents schedule · HC-84109 for the client, Lisa Küster",
+          "confidence": 0.5
+        }
+      ],
+      "usage": {
+        "calls": 3,
+        "usd": 0.0023909,
+        "input": 17754,
+        "output": 1231,
+        "thinking": 1041
+      }
+    },
+    {
+      "id": "advisor_book-q138",
+      "status": 200,
+      "latency_ms": 2348.857,
+      "hits": [
+        {
+          "label": "d-003-travel_insurance",
+          "type": "document",
+          "score": 0.9866666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "single-journey travel insurance certificate (JM-37064) issued by Juniper Mile",
+          "confidence": 0.96
+        }
+      ],
+      "usage": {
+        "calls": 3,
+        "usd": 0.0024098,
+        "input": 21148,
+        "output": 590,
+        "thinking": 496
+      }
+    },
+    {
+      "id": "advisor_book-q153",
+      "status": 200,
+      "latency_ms": 4564.8,
+      "hits": [
+        {
+          "label": "d-023-bank_statement-2025-12",
+          "type": "document",
+          "score": 0.9899999999999999,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "the December 2025 statement for the client's current account",
+          "confidence": 0.97
+        },
+        {
+          "label": "d-023-bank_statement-2025-05",
+          "type": "document",
+          "score": 0.5666666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "Current account · May 2025 for John Doe, GBP account 0728",
+          "confidence": 0.7
+        },
+        {
+          "label": "d-023-bank_statement-2025-06",
+          "type": "document",
+          "score": 0.5666666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "Current account · June 2025 for the client, John Doe",
+          "confidence": 0.7
+        },
+        {
+          "label": "d-023-bank_statement-2025-04",
+          "type": "document",
+          "score": 0.5666666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "Current account · April 2025 covering account ending 0728 for John Doe",
+          "confidence": 0.7
+        },
+        {
+          "label": "d-023-bank_statement-2025-01",
+          "type": "document",
+          "score": 0.5333333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "This is a January 2025 current account statement",
+          "confidence": 0.6
+        },
+        {
+          "label": "d-023-bank_statement-2025-07",
+          "type": "document",
+          "score": 0.5333333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "current account statement for July 2025",
+          "confidence": 0.6
+        },
+        {
+          "label": "d-023-bank_statement-2025-11",
+          "type": "document",
+          "score": 0.5333333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "This is a November 2025 current account statement",
+          "confidence": 0.6
+        },
+        {
+          "label": "d-023-bank_statement-2025-09",
+          "type": "document",
+          "score": 0.5333333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "This is a September 2025 current account statement",
+          "confidence": 0.6
+        },
+        {
+          "label": "d-023-bank_statement-2025-10",
+          "type": "document",
+          "score": 0.5333333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "current account statement for October 2025",
+          "confidence": 0.6
+        },
+        {
+          "label": "d-023-bank_statement-2025-03",
+          "type": "document",
+          "score": 0.5333333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "Current account · March 2025 for John Doe at 12 Mill Lane",
+          "confidence": 0.6
+        }
+      ],
+      "usage": {
+        "calls": 3,
+        "usd": 0.0034018,
+        "input": 22703,
+        "output": 2263,
+        "thinking": 1622
+      }
+    },
+    {
+      "id": "advisor_book-q169",
+      "status": 200,
+      "latency_ms": 3546.908,
+      "hits": [
+        {
+          "label": "d-023-investment_policy",
+          "type": "document",
+          "score": 0.9666666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 5,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Joanna may join review calls but has no trading authority",
+          "confidence": 0.9
+        }
+      ],
+      "usage": {
+        "calls": 3,
+        "usd": 0.002439,
+        "input": 18400,
+        "output": 1198,
+        "thinking": 1117
+      }
+    },
+    {
+      "id": "advisor_book-q187",
+      "status": 200,
+      "latency_ms": 2440.669,
+      "hits": [
+        {
+          "label": "d-027-portfolio_export",
+          "type": "document",
+          "score": 0.96,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Ridgeline Rail Income | 130 | 99.95 | GBP",
+          "confidence": 0.88
+        }
+      ],
+      "usage": {
+        "calls": 3,
+        "usd": 0.0026511,
+        "input": 23186,
+        "output": 665,
+        "thinking": 575
+      }
+    },
+    {
+      "id": "advisor_book-q221",
+      "status": 200,
+      "latency_ms": 1336.36,
+      "hits": [],
+      "usage": {
+        "calls": 3,
+        "usd": 0.0018709,
+        "input": 17694,
+        "output": 203,
+        "thinking": 174
+      }
+    }
+  ],
+  "decision_model": {
+    "arm": "medium",
+    "effort": "medium",
+    "batch_size": 10
+  }
+}

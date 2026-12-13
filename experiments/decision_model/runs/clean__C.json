@@ -1,0 +1,1178 @@
+{
+  "pipeline_variant": "no_reranker",
+  "ran_on": "2026-12-13",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "reranker_model": "gpt-6-luna",
+  "summary_model": "claude-haiku-5-5",
+  "search_settings": {
+    "client_search_enabled": true,
+    "full_text_search_enabled": true,
+    "vector_search_enabled": true,
+    "reranker_enabled": false,
+    "min_client_score": 0.5,
+    "retriever_limit": 100,
+    "rrf_k": 60,
+    "document_candidate_limit": 30,
+    "min_rerank_score": 0.1,
+    "min_weak_rerank_score": 0.03,
+    "min_weak_rerank_ratio": 0.25
+  },
+  "limit": 10,
+  "git_sha": "934e03ede6f7b2ee467945d67b8172e0f123147d",
+  "dirty": true,
+  "dataset": "advisor_book",
+  "corpus_variant": "clean",
+  "documents_without_summary": [],
+  "ingest_ms": [
+    95.82000000000001,
+    21.854,
+    28.289,
+    21.644,
+    22.569,
+    23.05,
+    24.243000000000002,
+    22.188,
+    21.663999999999998,
+    20.717,
+    18.874,
+    18.573,
+    23.372,
+    19.096999999999998,
+    23.773,
+    20.807,
+    24.604,
+    22.734,
+    21.333000000000002,
+    19.629,
+    21.958,
+    20.818,
+    21.031000000000002,
+    21.601,
+    21.04,
+    21.014000000000003,
+    20.372999999999998,
+    19.849999999999998,
+    20.105,
+    17.975,
+    18.272,
+    21.553,
+    25.09,
+    22.878,
+    23.113000000000003,
+    26.584,
+    30.242,
+    21.645,
+    24.69,
+    22.051000000000002,
+    22.012,
+    19.608,
+    22.565,
+    22.663,
+    21.883,
+    22.206,
+    24.480999999999998,
+    25.451999999999998,
+    24.171000000000003,
+    20.227999999999998,
+    20.477999999999998,
+    20.118000000000002,
+    20.552999999999997,
+    19.521,
+    20.039,
+    21.213,
+    22.328,
+    19.307000000000002,
+    20.657,
+    20.538,
+    21.215,
+    19.647000000000002,
+    22.879,
+    20.060000000000002,
+    18.573,
+    19.77,
+    21.838,
+    19.137,
+    21.705,
+    18.138,
+    20.523,
+    25.786,
+    24.157999999999998,
+    21.677,
+    23.822,
+    23.447,
+    22.086000000000002,
+    19.823,
+    22.532,
+    25.675,
+    150.864,
+    165.789,
+    362.30899999999997,
+    1717.741,
+    648.122,
+    468.963,
+    178.76500000000001,
+    241.293,
+    161.208,
+    368.59999999999997,
+    438.911,
+    171.29500000000002,
+    196.162,
+    278.204,
+    165.929,
+    412.567,
+    333.78799999999995,
+    227.502,
+    85.718,
+    79.092,
+    77.027,
+    79.004,
+    63.565999999999995,
+    62.471,
+    64.22200000000001,
+    83.188,
+    82.941,
+    72.144,
+    76.654,
+    66.301,
+    89.55799999999999,
+    81.917,
+    75.32,
+    78.614,
+    72.146,
+    69.327,
+    68.622,
+    65.189,
+    76.078,
+    73.025,
+    67.95,
+    62.825,
+    219.87699999999998,
+    247.561,
+    242.191,
+    249.948,
+    230.483,
+    237.96200000000002,
+    745.4380000000001,
+    736.822,
+    732.472,
+    741.043,
+    733.0400000000001,
+    734.182,
+    734.7280000000001,
+    855.7099999999999,
+    734.7810000000001,
+    770.766,
+    87.274,
+    90.664,
+    79.773,
+    80.91199999999999,
+    89.657,
+    83.17099999999999,
+    78.502,
+    82.951,
+    85.34899999999999,
+    86.43599999999999,
+    83.163,
+    87.225,
+    94.156,
+    89.804,
+    89.367,
+    88.35,
+    81.22699999999999,
+    81.863,
+    84.304,
+    76.298,
+    82.34700000000001,
+    87.29,
+    79.291,
+    81.993,
+    79.029,
+    86.133,
+    90.74,
+    89.173,
+    89.485,
+    93.291,
+    87.938,
+    89.161,
+    98.88199999999999,
+    104.269,
+    92.988,
+    87.453,
+    90.224,
+    88.436,
+    89.281,
+    289.274,
+    154.894,
+    212.127,
+    253.21300000000002,
+    186.275,
+    264.582,
+    118.77,
+    68.93,
+    66.93599999999999,
+    62.262,
+    60.977999999999994,
+    63.857,
+    64.8,
+    78.351,
+    61.498,
+    84.07199999999999,
+    91.449,
+    88.866,
+    87.672,
+    87.93299999999999,
+    93.78999999999999,
+    85.82,
+    86.593,
+    92.544,
+    87.283,
+    89.91000000000001,
+    85.091,
+    87.31400000000001,
+    87.42800000000001,
+    89.157,
+    80.672,
+    95.633,
+    86.09899999999999,
+    88.368,
+    88.34400000000001,
+    95.106,
+    87.414,
+    95.845,
+    94.229,
+    87.472,
+    94.56,
+    101.965,
+    91.399,
+    51.283,
+    56.305,
+    54.769,
+    53.977,
+    57.339,
+    53.193,
+    64.376,
+    51.771,
+    47.248,
+    49.65
+  ],
+  "reranker_timeouts": 0,
+  "queries": [
+    {
+      "id": "advisor_book-q008",
+      "status": 200,
+      "latency_ms": 4386.678,
+      "hits": [
+        {
+          "label": "c-030",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Sofía García Márquez",
+          "confidence": 1.0
+        },
+        {
+          "label": "d-030-passport-note",
+          "type": "document",
+          "score": 0.6633333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "passport for Sofía García Márquez",
+          "confidence": 0.99
+        }
+      ],
+      "usage": {
+        "calls": 3
+      }
+    },
+    {
+      "id": "advisor_book-q017",
+      "status": 200,
+      "latency_ms": 3867.96,
+      "hits": [
+        {
+          "label": "d-021-reference_letter",
+          "type": "document",
+          "score": 0.9966666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 1,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "for Elian Winterfeld",
+          "confidence": 0.99
+        }
+      ],
+      "usage": {
+        "calls": 3
+      }
+    },
+    {
+      "id": "advisor_book-q037",
+      "status": 200,
+      "latency_ms": 4713.654,
+      "hits": [
+        {
+          "label": "c-011",
+          "type": "client",
+          "score": 0.9933333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Sara Bellandi",
+          "confidence": 0.98
+        },
+        {
+          "label": "d-005-travel_insurance",
+          "type": "document",
+          "score": 0.6333333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 1,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "Ewa Król's trip to Austria",
+          "confidence": 0.9
+        }
+      ],
+      "usage": {
+        "calls": 3
+      }
+    },
+    {
+      "id": "advisor_book-q049",
+      "status": 200,
+      "latency_ms": 3166.1,
+      "hits": [],
+      "usage": {
+        "calls": 3
+      }
+    },
+    {
+      "id": "advisor_book-q061",
+      "status": 200,
+      "latency_ms": 4862.511,
+      "hits": [
+        {
+          "label": "d-040-email-note",
+          "type": "document",
+          "score": 0.9966666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "the seller has agreed a deposit on the optical practice",
+          "confidence": 0.99
+        },
+        {
+          "label": "c-040",
+          "type": "client",
+          "score": 0.66,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "Interested in buying the practice.",
+          "confidence": 0.98
+        }
+      ],
+      "usage": {
+        "calls": 3
+      }
+    },
+    {
+      "id": "advisor_book-q066",
+      "status": 200,
+      "latency_ms": 4251.272,
+      "hits": [
+        {
+          "label": "d-007-email-note",
+          "type": "document",
+          "score": 0.9966666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "send the annual figures on paper again",
+          "confidence": 0.99
+        },
+        {
+          "label": "d-005-bank_statement",
+          "type": "document",
+          "score": 0.9966666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 1,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Account statement · May 2016",
+          "confidence": 0.99
+        },
+        {
+          "label": "d-032-pension_statement",
+          "type": "document",
+          "score": 0.9966666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Annual benefit statement",
+          "confidence": 0.99
+        },
+        {
+          "label": "d-026-pension_statement",
+          "type": "document",
+          "score": 0.9966666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Annual benefit statement",
+          "confidence": 0.99
+        },
+        {
+          "label": "d-012-pension_statement",
+          "type": "document",
+          "score": 0.9966666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Annual benefit statement",
+          "confidence": 0.99
+        },
+        {
+          "label": "d-007-investment_policy",
+          "type": "document",
+          "score": 0.6633333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 4,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "Mail the annual statement in large print",
+          "confidence": 0.99
+        },
+        {
+          "label": "c-007",
+          "type": "client",
+          "score": 0.6633333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "Prefers paper statements",
+          "confidence": 0.99
+        }
+      ],
+      "usage": {
+        "calls": 3
+      }
+    },
+    {
+      "id": "advisor_book-q080",
+      "status": 200,
+      "latency_ms": 4959.686,
+      "hits": [],
+      "usage": {
+        "calls": 3
+      }
+    },
+    {
+      "id": "advisor_book-q091",
+      "status": 200,
+      "latency_ms": 5456.715,
+      "hits": [
+        {
+          "label": "d-005-payslip-note",
+          "type": "document",
+          "score": 1.0,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "document is a Polish payslip for September",
+          "confidence": 1.0
+        },
+        {
+          "label": "d-019-payslip-note",
+          "type": "document",
+          "score": 0.9966666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Warsaw payroll slip for Piotr Wroński",
+          "confidence": 0.99
+        },
+        {
+          "label": "d-026-payslip-note",
+          "type": "document",
+          "score": 0.6633333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "note about a payslip",
+          "confidence": 0.99
+        },
+        {
+          "label": "d-030-payslip-note",
+          "type": "document",
+          "score": 0.6633333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "September payslip includes five nights",
+          "confidence": 0.99
+        },
+        {
+          "label": "d-034-email-note",
+          "type": "document",
+          "score": 0.6633333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "invoices to follow separately",
+          "confidence": 0.99
+        },
+        {
+          "label": "d-019-employment_contract",
+          "type": "document",
+          "score": 0.66,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 2,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "relevant pay advice if a payment is missing",
+          "confidence": 0.98
+        },
+        {
+          "label": "d-032-email-note",
+          "type": "document",
+          "score": 0.6566666666666666,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "It appears on two pay stubs.",
+          "confidence": 0.97
+        }
+      ],
+      "usage": {
+        "calls": 3
+      }
+    },
+    {
+      "id": "advisor_book-q102",
+      "status": 200,
+      "latency_ms": 10942.558,
+      "hits": [
+        {
+          "label": "d-011-meeting_note",
+          "type": "document",
+          "score": 0.9966666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "cleared an overdraft on payday",
+          "confidence": 0.99
+        }
+      ],
+      "usage": {
+        "calls": 3
+      }
+    },
+    {
+      "id": "advisor_book-q110",
+      "status": 200,
+      "latency_ms": 6738.782,
+      "hits": [
+        {
+          "label": "c-029",
+          "type": "client",
+          "score": 0.9966666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "\"first_name\":\"Anna\",\"last_name\":\"Muller\"",
+          "confidence": 0.99
+        },
+        {
+          "label": "d-015-portfolio_export",
+          "type": "document",
+          "score": 0.9966666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Laura Müller-Berg",
+          "confidence": 0.99
+        },
+        {
+          "label": "d-015-travel_insurance",
+          "type": "document",
+          "score": 0.9966666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Laura Müller-Berg",
+          "confidence": 0.99
+        },
+        {
+          "label": "d-015-tenancy_agreement",
+          "type": "document",
+          "score": 0.9966666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Laura Müller-Berg",
+          "confidence": 0.99
+        },
+        {
+          "label": "d-015-passport-note",
+          "type": "document",
+          "score": 0.9933333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Laura Müller-Berg's passport scan",
+          "confidence": 0.98
+        },
+        {
+          "label": "c-015",
+          "type": "client",
+          "score": 0.6633333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "\"first_name\":\"Laura\",\"last_name\":\"Müller-Berg\"",
+          "confidence": 0.99
+        },
+        {
+          "label": "c-028",
+          "type": "client",
+          "score": 0.6633333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "\"first_name\":\"Anne\",\"last_name\":\"Müller\"",
+          "confidence": 0.99
+        },
+        {
+          "label": "d-029-contents_insurance",
+          "type": "document",
+          "score": 0.6633333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "\"Policyholder Anna Muller\"",
+          "confidence": 0.99
+        },
+        {
+          "label": "d-029-driving_licence-note",
+          "type": "document",
+          "score": 0.6633333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "\"Anna Muller's driving licence\"",
+          "confidence": 0.99
+        },
+        {
+          "label": "d-029-tenancy_agreement",
+          "type": "document",
+          "score": 0.6633333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "\"Anna Muller (tenant)\"",
+          "confidence": 0.99
+        }
+      ],
+      "usage": {
+        "calls": 3
+      }
+    },
+    {
+      "id": "advisor_book-q133",
+      "status": 200,
+      "latency_ms": 3770.124,
+      "hits": [
+        {
+          "label": "d-031-sale_contract",
+          "type": "document",
+          "score": 1.0,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "The registration plate is retained by the seller.",
+          "confidence": 1.0
+        },
+        {
+          "label": "d-031-meeting_note",
+          "type": "document",
+          "score": 0.9966666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "left her the old plates",
+          "confidence": 0.99
+        }
+      ],
+      "usage": {
+        "calls": 3
+      }
+    },
+    {
+      "id": "advisor_book-q139",
+      "status": 200,
+      "latency_ms": 3628.041,
+      "hits": [
+        {
+          "label": "d-001-bank_statement",
+          "type": "document",
+          "score": 1.0,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Police H249715714",
+          "confidence": 1.0
+        }
+      ],
+      "usage": {
+        "calls": 3
+      }
+    },
+    {
+      "id": "advisor_book-q150",
+      "status": 200,
+      "latency_ms": 3456.788,
+      "hits": [
+        {
+          "label": "d-013-tenancy_agreement",
+          "type": "document",
+          "score": 1.0,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Monthly rent | EUR 1640",
+          "confidence": 1.0
+        }
+      ],
+      "usage": {
+        "calls": 3
+      }
+    },
+    {
+      "id": "advisor_book-q167",
+      "status": 200,
+      "latency_ms": 3461.996,
+      "hits": [
+        {
+          "label": "d-014-sale_contract",
+          "type": "document",
+          "score": 1.0,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "share in a touring caravan",
+          "confidence": 1.0
+        },
+        {
+          "label": "d-004-email-note",
+          "type": "document",
+          "score": 0.66,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "vente da carrinha",
+          "confidence": 0.98
+        }
+      ],
+      "usage": {
+        "calls": 3
+      }
+    },
+    {
+      "id": "advisor_book-q180",
+      "status": 200,
+      "latency_ms": 3483.915,
+      "hits": [],
+      "usage": {
+        "calls": 3
+      }
+    },
+    {
+      "id": "advisor_book-q183",
+      "status": 200,
+      "latency_ms": 4125.451,
+      "hits": [
+        {
+          "label": "d-009-loan_schedule",
+          "type": "document",
+          "score": 0.9966666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 3,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "runs monthly from January 2026 to December 2035",
+          "confidence": 0.99
+        },
+        {
+          "label": "d-037-loan_schedule",
+          "type": "document",
+          "score": 0.9933333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "from January 2026 to December 2035",
+          "confidence": 0.98
+        },
+        {
+          "label": "d-012-loan_schedule",
+          "type": "document",
+          "score": 0.66,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 10,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "15 December 2035",
+          "confidence": 0.98
+        }
+      ],
+      "usage": {
+        "calls": 3
+      }
+    },
+    {
+      "id": "advisor_book-q194",
+      "status": 200,
+      "latency_ms": 5503.988,
+      "hits": [
+        {
+          "label": "d-033-investment_policy",
+          "type": "document",
+          "score": 1.0,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 1,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "World equities 70%",
+          "confidence": 1.0
+        },
+        {
+          "label": "d-007-investment_policy",
+          "type": "document",
+          "score": 0.6666666666666666,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 1,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "World equities 30%",
+          "confidence": 1.0
+        },
+        {
+          "label": "d-023-investment_policy",
+          "type": "document",
+          "score": 0.6633333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 1,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "55/30/15 target allocation",
+          "confidence": 0.99
+        },
+        {
+          "label": "d-028-investment_policy",
+          "type": "document",
+          "score": 0.6633333333333333,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 2,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "35% world equities",
+          "confidence": 0.99
+        },
+        {
+          "label": "d-044-investment_policy",
+          "type": "document",
+          "score": 0.66,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 2,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "60% equities, 30% bonds",
+          "confidence": 0.98
+        },
+        {
+          "label": "d-042-investment_policy",
+          "type": "document",
+          "score": 0.66,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 1,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "40% equities, 35% bonds",
+          "confidence": 0.98
+        }
+      ],
+      "usage": {
+        "calls": 3
+      }
+    },
+    {
+      "id": "advisor_book-q196",
+      "status": 200,
+      "latency_ms": 4744.059,
+      "hits": [
+        {
+          "label": "d-009-tax_certificate",
+          "type": "document",
+          "score": 1.0,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Zinsbescheinigung 2025",
+          "confidence": 1.0
+        },
+        {
+          "label": "d-001-tax_certificate",
+          "type": "document",
+          "score": 1.0,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Zinsbescheinigung 2025",
+          "confidence": 1.0
+        },
+        {
+          "label": "d-007-tax_certificate",
+          "type": "document",
+          "score": 0.9966666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Attestation annuelle 2025",
+          "confidence": 0.99
+        },
+        {
+          "label": "d-020-tax_certificate",
+          "type": "document",
+          "score": 0.9966666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Attestation annuelle 2025",
+          "confidence": 0.99
+        },
+        {
+          "label": "d-005-tax_certificate",
+          "type": "document",
+          "score": 0.9966666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Zaświadczenie o odsetkach",
+          "confidence": 0.99
+        },
+        {
+          "label": "d-008-tax_certificate",
+          "type": "document",
+          "score": 0.9966666666666667,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Declaração anual de juros",
+          "confidence": 0.99
+        }
+      ],
+      "usage": {
+        "calls": 3
+      }
+    },
+    {
+      "id": "advisor_book-q210",
+      "status": 200,
+      "latency_ms": 3501.648,
+      "hits": [
+        {
+          "label": "d-006-tenancy_agreement",
+          "type": "document",
+          "score": 1.0,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 2,
+          "answers_query": true,
+          "evidence": "Lukas Bär | Tenant",
+          "confidence": 1.0
+        }
+      ],
+      "usage": {
+        "calls": 3
+      }
+    },
+    {
+      "id": "advisor_book-q224",
+      "status": 200,
+      "latency_ms": 4416.329,
+      "hits": [
+        {
+          "label": "d-044-probate-note",
+          "type": "document",
+          "score": 0.6566666666666666,
+          "matched_by": [
+            "decision"
+          ],
+          "chunk": 0,
+          "grade": 1,
+          "answers_query": false,
+          "evidence": "grant of probate",
+          "confidence": 0.97
+        }
+      ],
+      "usage": {
+        "calls": 3
+      }
+    }
+  ],
+  "decision_model": {
+    "arm": "C",
+    "effort": "low",
+    "batch_size": 10
+  }
+}
