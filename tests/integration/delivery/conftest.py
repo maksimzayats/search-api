@@ -11,12 +11,6 @@ from tests._support.search_corpus import CorpusSummaryGateway, SearchCorpus
 
 
 @pytest.fixture
-def api_client_factory(container: Container) -> ApiClientFactory:
-    """Return a factory that opens an HTTP client for the app built from `container`."""
-    return ApiClientFactory(container=container)
-
-
-@pytest.fixture
 def full_search_corpus() -> SearchCorpus:
     """Return the labelled eval corpus: three clients and seven documents (evals/corpus.json)."""
     path = Path(__file__).parent / "evals" / "corpus.json"
