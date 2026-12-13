@@ -182,3 +182,9 @@ The commands use the saved candidate extensions. To regenerate them in an isolat
 Docker database, run `uv run --group experiments python -m experiments.decision_model.wide dev clean`
 and, after model selection, `uv run --group experiments python -m experiments.decision_model.wide test clean ocr_bad`.
 This can change the approximate retrieval suffix. Original candidates are retained.
+
+After an HTTP 402 interruption, `bakeoff resume` runs only affected dev jobs
+and skips completed queries. `decisions_report checkpoint` exports current dev
+results without freezing selection or scoring test. The export retains all billed
+attempts. The offline replay uses the saved checkpoint until selection and test
+results are available.

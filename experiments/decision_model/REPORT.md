@@ -307,3 +307,20 @@ All choices used **clean dev** with the [extended judgments](#blind-review-resul
 | 34. wide | 0.1 | 0.5 | 0.8887 | 0.846 | 0.917 | 3 | 0.501 | 4 | 327 / 1002 | 2.33 | 88.0% |
 | 35. ordinal | 0.1 | 0.25 | 0.8549 | 0.804 | 0.843 | 7 | 0.518 | 5 | 258 / 373 | 0.69 | 94.3% |
 | 36. wide_cascade | 0.1 | 0.25 | 0.9168 | 0.839 | 0.910 | 4 | 0.528 | 4 | 3063 / 4770 | 2.73 | 87.2% |
+
+### Clean dev bake-off
+
+We verified all ten requested IDs in the [Decisions catalog](https://openrouter.ai/api/v1/models?output_modalities=decisions). Every challenger used the same 100 records, ten passages per request, short ordered criteria, query last, gate 0.10 and retrieval weight 0.25. Only the named Jev cascade adds Haiku. Judged@10 counts actual returned hits in either pool. An unreviewed hit scores zero, which may depress precision, especially on the wider pool. The $/1k column uses API charges across the 120 dev searches. All latencies are under concurrent load.
+
+| Model | nDCG@10 | R@3 | R@10 | Failed /112 | Precision | Empty /8 | p50 / p95 ms | $/1k | Judged@10 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `perplexity/pplx-decider-v1.3:free` | 0.9436 | 0.866 | 0.933 | 2 | 0.679 | 6 | 619 / 1259 | 0.00 | 88.3% |
+| `nace-ai/drex-max-finance` | 0.9306 | 0.865 | 0.923 | 2 | 0.485 | 6 | 13425 / 18230 | 3.11 | 73.8% |
+| jev-tuned with Haiku | 0.9168 | 0.839 | 0.910 | 4 | 0.528 | 4 | 3063 / 4770 | 2.73 | 87.2% |
+| `typesafe/jev-1.14` first stage | 0.9162 | 0.847 | 0.918 | 3 | 0.503 | 4 | 327 / 1002 | 2.33 | 87.2% |
+| `google/gemini-decision-1` | 0.9096 | 0.855 | 0.926 | 2 | 0.329 | 0 | 507 / 1232 | 5.45 | 77.9% |
+| `openai/gpt-6-luna-decisions` | 0.8686 | 0.820 | 0.899 | 6 | 0.479 | 4 | 666 / 1152 | 5.19 | 79.8% |
+
+**Rate limits.** `liquid/d1.3-ultra` and `morph/reflex` each completed one dev query (nDCG 1.0 on that query alone). We stopped after 17 and 65 HTTP 429s respectively in the first 100 requests. Morph reported **0 cached tokens out of 176,097 input** across 35 successful calls with the passages before the query. The short trial does not establish a long-run cache rate. Perplexity completed all 1,200 free dev calls without rate limiting.
+
+**Credit interruption.** The shared OpenRouter account exhausted its $10 funding partway through dev. `upstage/solar-decide` completed 74 searches (nDCG 0.8929 on those 74 only). HTTP 402 prevented complete queries for `baseten/bison-1`, `cloudflare/clef-flash` and `microsoft/microsoft-decision-1.1`. Incomplete runs are excluded from selection. Phase spend through this checkpoint was $4.9171, including the interrupted runs. The [receipts](runs/decisions/usage.json) reconcile with account usage. Finalists and held-out measurements are pending credit.

@@ -1,0 +1,395 @@
+{
+  "usd": 4.917120998,
+  "jobs": {
+    "choice": {
+      "complete_queries": 120,
+      "requests": 360,
+      "status": {
+        "200": 360
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "TypeSafe": 360
+      },
+      "model": {
+        "typesafe/jev-1.14-20261014": 360
+      },
+      "input": 2054653,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.086295426
+    },
+    "ordinal": {
+      "complete_queries": 120,
+      "requests": 360,
+      "status": {
+        "200": 360
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "TypeSafe": 360
+      },
+      "model": {
+        "typesafe/jev-1.14-20261014": 360
+      },
+      "input": 1975453,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.082969026
+    },
+    "binary": {
+      "complete_queries": 120,
+      "requests": 360,
+      "status": {
+        "200": 360
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "TypeSafe": 360
+      },
+      "model": {
+        "typesafe/jev-1.14-20261014": 360
+      },
+      "input": 1802293,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.075696306
+    },
+    "top": {
+      "complete_queries": 120,
+      "requests": 360,
+      "status": {
+        "200": 360
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "TypeSafe": 360
+      },
+      "model": {
+        "typesafe/jev-1.14-20261014": 360
+      },
+      "input": 2055009,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.086310378
+    },
+    "single": {
+      "complete_queries": 120,
+      "requests": 3600,
+      "status": {
+        "200": 3600
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "TypeSafe": 3600
+      },
+      "model": {
+        "typesafe/jev-1.14-20261014": 3600
+      },
+      "input": 5231202,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.219710484
+    },
+    "desc": {
+      "complete_queries": 120,
+      "requests": 360,
+      "status": {
+        "200": 360
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "TypeSafe": 360
+      },
+      "model": {
+        "typesafe/jev-1.14-20261014": 360
+      },
+      "input": 2191453,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.092041026
+    },
+    "rich": {
+      "complete_queries": 120,
+      "requests": 360,
+      "status": {
+        "200": 360
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "TypeSafe": 360
+      },
+      "model": {
+        "typesafe/jev-1.14-20261014": 360
+      },
+      "input": 2112253,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.088714626
+    },
+    "wide": {
+      "complete_queries": 120,
+      "requests": 1200,
+      "status": {
+        "200": 1200
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "TypeSafe": 1200
+      },
+      "model": {
+        "typesafe/jev-1.14-20261014": 1200
+      },
+      "input": 6655267,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.279521214
+    },
+    "richwide": {
+      "complete_queries": 120,
+      "requests": 1200,
+      "status": {
+        "200": 1200
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "TypeSafe": 1200
+      },
+      "model": {
+        "typesafe/jev-1.14-20261014": 1200
+      },
+      "input": 7111267,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.298673214
+    },
+    "wide_cascade": {
+      "complete_queries": 120,
+      "requests": 87,
+      "status": {
+        "200": 87
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "Google": 29,
+        "Anthropic": 20,
+        "Azure": 38
+      },
+      "model": {
+        "anthropic/claude-haiku-5.5": 87
+      },
+      "input": 289869,
+      "cached": 0,
+      "cache_reported": 87,
+      "usd": 0.0481139
+    },
+    "dev_drex": {
+      "complete_queries": 120,
+      "requests": 1200,
+      "status": {
+        "200": 1200
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "DeepInfra": 1200
+      },
+      "model": {
+        "nace-ai/drex-max-finance-20261110": 1200
+      },
+      "input": 6213164,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.37278984
+    },
+    "dev_gemini": {
+      "complete_queries": 120,
+      "requests": 1200,
+      "status": {
+        "200": 1200
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "Google AI Studio": 1200
+      },
+      "model": {
+        "google/gemini-decision-1-20261111": 1200
+      },
+      "input": 6540891,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.6540891
+    },
+    "dev_luna": {
+      "complete_queries": 120,
+      "requests": 1200,
+      "status": {
+        "200": 1200
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "OpenAI": 1200
+      },
+      "model": {
+        "openai/gpt-6-luna-decisions-20261006": 1200
+      },
+      "input": 6230682,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.6230682
+    },
+    "dev_liquid": {
+      "complete_queries": 1,
+      "requests": 100,
+      "status": {
+        "200": 83,
+        "429": 17
+      },
+      "retries": 0,
+      "errors": {
+        "api": 17
+      },
+      "provider": {
+        "Liquid": 83
+      },
+      "model": {
+        "liquid/d1.3-ultra-20261130": 83
+      },
+      "input": 377276,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.015845592
+    },
+    "dev_pplx": {
+      "complete_queries": 120,
+      "requests": 1200,
+      "status": {
+        "200": 1200
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "Perplexity": 1200
+      },
+      "model": {
+        "perplexity/pplx-decider-v1.3-20261112": 1200
+      },
+      "input": 6154364,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0
+    },
+    "dev_morph": {
+      "complete_queries": 1,
+      "requests": 100,
+      "status": {
+        "200": 35,
+        "429": 65
+      },
+      "retries": 0,
+      "errors": {
+        "api": 65
+      },
+      "provider": {
+        "Morph": 35
+      },
+      "model": {
+        "morph/reflex-20261103": 35
+      },
+      "input": 176097,
+      "cached": 0,
+      "cache_reported": 35,
+      "usd": 0.007396074
+    },
+    "dev_solar": {
+      "complete_queries": 74,
+      "requests": 810,
+      "status": {
+        "200": 784,
+        "402": 26
+      },
+      "retries": 0,
+      "errors": {
+        "api": 26
+      },
+      "provider": {
+        "Upstage": 784
+      },
+      "model": {
+        "upstage/solar-decide-20260928": 784
+      },
+      "input": 37712538,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 1.8856269
+    },
+    "dev_bison": {
+      "complete_queries": 0,
+      "requests": 10,
+      "status": {
+        "402": 10
+      },
+      "retries": 0,
+      "errors": {
+        "api": 10
+      },
+      "provider": {},
+      "model": {},
+      "input": 0,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0
+    },
+    "dev_clef": {
+      "complete_queries": 0,
+      "requests": 10,
+      "status": {
+        "402": 9,
+        "200": 1
+      },
+      "retries": 0,
+      "errors": {
+        "api": 9
+      },
+      "provider": {
+        "PrimeIntellect": 1
+      },
+      "model": {
+        "cloudflare/clef-flash": 1
+      },
+      "input": 6834,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.000259692
+    },
+    "dev_ms": {
+      "complete_queries": 0,
+      "requests": 10,
+      "status": {
+        "402": 10
+      },
+      "retries": 0,
+      "errors": {
+        "api": 10
+      },
+      "provider": {},
+      "model": {},
+      "input": 0,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0
+    }
+  }
+}

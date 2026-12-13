@@ -6,7 +6,8 @@ import sys
 from dataclasses import asdict
 
 from experiments.decision_model.cascade import MIX, run
-from experiments.decision_model.tune_api import ART, MODELS, Format, Job, execute
+from experiments.decision_model.router_run import records
+from experiments.decision_model.tune_api import ART, LEDGER, MODELS, Format, Job, execute
 
 TUNED = Format(kind="score", width=100)
 
@@ -28,8 +29,11 @@ def finalists() -> list[Job]:
 
 if __name__ == "__main__":
     split = sys.argv[1]
-    assert split in ("dev", "test")
-    if split == "dev":
+    assert split in ("dev", "resume", "test")
+    if split == "resume":
+        interrupted = {r["run"] for r in records(LEDGER) if r.get("status") == 402}
+        asyncio.run(execute([job for job in development() if job.name in interrupted]))
+    elif split == "dev":
         asyncio.run(execute(development()))
     else:
         jobs = finalists()

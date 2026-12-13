@@ -11,6 +11,7 @@ from pathlib import Path
 
 from experiments.decision_model.bakeoff import TUNED, development, finalists
 from experiments.decision_model.cascade import MIX
+from experiments.decision_model.decision_audit import audit, stats, validate_width
 from experiments.decision_model.judge import ROOT
 from experiments.decision_model.router_report import OUTPUT, write
 from experiments.decision_model.router_run import records
@@ -207,27 +208,42 @@ class Report:
                     self.test_job(job)
 
 
+def load_measurements(mode: str) -> Archive:
+    if mode in ("export", "checkpoint"):
+        pack()
+    db = Archive.load(live=mode == "dev")
+    if mode in ("export", "checkpoint"):
+        validate_width(Job("audit", TUNED))
+        if mode == "export":
+            for corpus in ("clean", "ocr_bad"):
+                validate_width(Job("audit", TUNED, "jev", corpus, "test"))
+        audit({name: stats(*db.get(name)) for name in db.calls})
+    return db
+
+
+def freeze() -> None:
+    selection = leaders(Archive.load(live=True))
+    with (ART / "selection.json").open("x") as target:
+        json.dump(selection, target, indent=2)
+        target.write("\n")
+    print(selection)
+
+
 def main() -> None:
     mode = sys.argv[1] if len(sys.argv) > 1 else "replay"
     ART.mkdir(exist_ok=True)
     if mode == "freeze":
-        selection = leaders(Archive.load(live=True))
-        with (ART / "selection.json").open("x") as target:
-            json.dump(selection, target, indent=2)
-            target.write("\n")
-        print(selection)
+        freeze()
         return
-    if mode == "export":
-        pack()
-    db = Archive.load(live=mode == "dev")
-    report = Report(db, mode == "export", {})
+    db = load_measurements(mode)
+    report = Report(db, mode in ("export", "checkpoint"), {})
     report.tune()
     report.bake()
-    if mode != "dev":
+    if mode not in ("dev", "checkpoint") and (ART / "selection.json").exists():
         assert leaders(db) == json.loads((ART / "selection.json").read_bytes())
         report.test()
-        if report.export:
-            (ART / "metrics.json").write_text(json.dumps(report.scores, indent=2) + "\n")
+    if report.export:
+        (ART / "metrics.json").write_text(json.dumps(report.scores, indent=2) + "\n")
 
 
 if __name__ == "__main__":
