@@ -1,6 +1,5 @@
 """Shared API traversal for any dataset, including the smaller smoke check."""
 
-from collections import deque
 from datetime import UTC, datetime
 
 import pytest
@@ -44,31 +43,32 @@ def search_limit() -> int:
 @pytest.fixture
 def summaries(
     container: Container, dataset: Dataset, eval_settings: EvalSettings
-) -> RecordedSummaries:
+) -> RecordedSummaries | None:
     if eval_settings.record_summaries:
         assert eval_settings.variant == "default"
-        return RecordedSummaries(
-            model=container.resolve(SummarySettings).model, recorded_on="", summaries={}
-        )
-    if eval_settings.variant == "no_summaries":
-        recorded = RecordedSummaries(model="disabled", recorded_on="", summaries={})
-    else:
+        return None
+    recorded = None
+    if eval_settings.variant != "no_summaries":
         recorded = RecordedSummaries.load(dataset=dataset)
-    gateway = ReplaySummaryGateway(
-        pending=deque(
-            (doc.title, doc.text, recorded.summaries[label].summary if recorded.summaries else None)
-            for label, doc in dataset.documents.items()
-        )
-    )
+    gateway = ReplaySummaryGateway.for_dataset(dataset=dataset, recorded=recorded)
     container.add_instance(gateway, provides=SummaryGateway)
     return recorded
+
+
+@pytest.fixture
+def summary_model(
+    container: Container, eval_settings: EvalSettings, summaries: RecordedSummaries | None
+) -> str | None:
+    if eval_settings.record_summaries:
+        return container.resolve(SummarySettings).model
+    return summaries.model if summaries else None
 
 
 @pytest.fixture
 async def pipeline(
     container: Container,
     eval_settings: EvalSettings,
-    summaries: RecordedSummaries,
+    summary_model: str | None,
     search_limit: int,
 ) -> PipelineConfig:
     reranker_settings = RerankerSettings.model_construct(fallback_model=None)
@@ -80,7 +80,7 @@ async def pipeline(
         ran_on=datetime.now(tz=UTC).date().isoformat(),
         embedding_model=models.embedding_model,
         reranker_model=reranker_settings.model if models.reranker_loaded else None,
-        summary_model=None if eval_settings.variant == "no_summaries" else summaries.model,
+        summary_model=summary_model,
         search_settings=SEARCH_SETTINGS[eval_settings.variant],
         limit=search_limit,
     )
@@ -90,7 +90,7 @@ async def pipeline(
 async def indexed_dataset(
     api_client_factory: ApiClientFactory,
     dataset: Dataset,
-    summaries: RecordedSummaries,
+    summaries: RecordedSummaries | None,
     pipeline: PipelineConfig,
     eval_settings: EvalSettings,
 ) -> IndexedDataset:
@@ -99,8 +99,9 @@ async def indexed_dataset(
         indexed = await index(api_client=api_client, dataset=dataset)
 
     if eval_settings.record_summaries:
-        indexed.record(dataset=dataset, model=summaries.model)
-    elif pipeline.pipeline_variant == "no_summaries":
+        assert pipeline.summary_model is not None
+        indexed.record(dataset=dataset, model=pipeline.summary_model)
+    elif summaries is None:
         assert all(entry.summary is None for entry in indexed.summaries.values())
     else:
         assert indexed.summaries == summaries.summaries
@@ -153,10 +154,8 @@ def run(
 
 
 @pytest.fixture
-def measured_run(run: Run, eval_settings: EvalSettings, dataset: Dataset) -> Run:
+def measured_run(run: Run, eval_settings: EvalSettings) -> Run:
     run.save(output=eval_settings.output)
-    for query, result in zip(dataset.queries, run.queries, strict=True):
-        assert result.status == query.metadata.status, query.id
-        assert len(result.hits) <= run.limit, query.id
-        assert len(set(result.labels())) == len(result.hits), query.id
+    for result in run.queries:
+        assert len(result.hits) <= run.limit, result.id
     return run

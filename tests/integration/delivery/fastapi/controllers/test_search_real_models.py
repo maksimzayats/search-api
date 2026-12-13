@@ -1,5 +1,3 @@
-from collections import deque
-
 import pytest
 from diwire import Container
 from fastapi import status
@@ -16,7 +14,7 @@ from tests.evals.harness.run import ReplaySummaryGateway, index
 async def indexed_corpus(container: Container, api_client_factory: ApiClientFactory) -> None:
     """Keep the original real-model regression on John and his three documents."""
     smoke = Dataset.load(root=DATASETS / "smoke")
-    summaries = RecordedSummaries.load(dataset=smoke).summaries
+    recorded = RecordedSummaries.load(dataset=smoke)
     documents = {key: smoke.documents[key] for key in ("d-london-bill", "d-portfolio", "d-meeting")}
     subset = smoke.model_copy(
         update={
@@ -25,18 +23,14 @@ async def indexed_corpus(container: Container, api_client_factory: ApiClientFact
             "queries": [],
         }
     )
-    gateway = ReplaySummaryGateway(
-        pending=deque(
-            (doc.title, doc.text, summaries[label].summary) for label, doc in documents.items()
-        )
-    )
+    gateway = ReplaySummaryGateway.for_dataset(dataset=subset, recorded=recorded)
     container.add_instance(gateway, provides=SummaryGateway)
     container.add_instance(RerankerSettings.model_construct(fallback_model=None))
     await container.resolve(WarmUpModelsUseCase).execute()
     async with api_client_factory.create() as api_client:
         indexed = await index(api_client=api_client, dataset=subset)
 
-    assert indexed.summaries == {label: summaries[label] for label in documents}
+    assert indexed.summaries == {label: recorded.summaries[label] for label in documents}
 
 
 @pytest.mark.parametrize(

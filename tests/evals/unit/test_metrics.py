@@ -111,3 +111,8 @@ def test_macro_precision_excludes_empty_results_but_recall_includes_them() -> No
 
     assert row.precision == pytest.approx((1 + 1 / 3) / 2)
     assert row.recall[10] == pytest.approx(2 / 3)
+
+
+def test_duplicate_hits_cannot_collapse_into_one_rank() -> None:
+    with pytest.raises(AssertionError, match="unit-q01"):
+        _outcome(relevant={"wanted": 2}, hits=["wanted", "wanted"])

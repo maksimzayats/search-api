@@ -102,6 +102,14 @@ class ReplaySummaryGateway(SummaryGateway):
 
     pending: deque[tuple[str, str, str | None]]
 
+    @classmethod
+    def for_dataset(cls, *, dataset: Dataset, recorded: RecordedSummaries | None) -> Self:
+        pending = deque(
+            (doc.title, doc.text, recorded.summaries[label].summary if recorded else None)
+            for label, doc in dataset.documents.items()
+        )
+        return cls(pending=pending)
+
     async def summarize(self, *, title: DocumentTitle, content: DocumentContent) -> DocumentSummary:
         expected_title, expected_content, summary = self.pending.popleft()
         assert (title, content) == (expected_title.strip(), expected_content)

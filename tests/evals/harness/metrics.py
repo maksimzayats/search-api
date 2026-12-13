@@ -23,7 +23,12 @@ def score(*, queries: list[Query], results: list[QueryResult]) -> list[QueryOutc
     """Score in API order. A client can precede a higher-scoring document."""
     by_id = {result.id: result for result in results}
     assert len(by_id) == len(results)
+    assert len(by_id) == len(queries)
     assert by_id.keys() == {query.id for query in queries}
+    for query in queries:
+        result = by_id[query.id]
+        assert result.status == query.metadata.status, query.id
+        assert len(set(result.labels())) == len(result.hits), query.id
     positives = [query for query in queries if query.relevant]
     scores: dict[str, dict[ir.Measure, float]] = {query.id: {} for query in queries}
     qrels: dict[str, dict[str, int]] = {query.id: dict(query.relevant) for query in positives}
