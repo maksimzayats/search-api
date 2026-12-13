@@ -1,0 +1,97 @@
+{
+  "openrouter": 0.69794708,
+  "anthropic": 2.3004989,
+  "jobs": {
+    "clean_fit_examples": {
+      "usd": 0.06091114,
+      "attempts": 560,
+      "application_retries": 0,
+      "schema_failures": 0,
+      "logged_sdk_cooldowns": 0
+    },
+    "clean_fit_short": {
+      "usd": 0.05255594,
+      "attempts": 560,
+      "application_retries": 0,
+      "schema_failures": 0,
+      "logged_sdk_cooldowns": 0
+    },
+    "clean_fit_hints": {
+      "usd": 0.05984714,
+      "attempts": 560,
+      "application_retries": 0,
+      "schema_failures": 0,
+      "logged_sdk_cooldowns": 0
+    },
+    "clean_fit_question": {
+      "usd": 0.05990314,
+      "attempts": 560,
+      "application_retries": 0,
+      "schema_failures": 0,
+      "logged_sdk_cooldowns": 0
+    },
+    "clean_fit_criteria": {
+      "usd": 0.06091114,
+      "attempts": 560,
+      "application_retries": 0,
+      "schema_failures": 0,
+      "logged_sdk_cooldowns": 0
+    },
+    "clean_fit_neutral": {
+      "usd": 0.05066314,
+      "attempts": 560,
+      "application_retries": 0,
+      "schema_failures": 0,
+      "logged_sdk_cooldowns": 0
+    },
+    "clean_holdout_criteria": {
+      "usd": 0.06142566,
+      "attempts": 580,
+      "application_retries": 0,
+      "schema_failures": 0,
+      "logged_sdk_cooldowns": 0
+    },
+    "clean_holdout_neutral": {
+      "usd": 0.05081166,
+      "attempts": 580,
+      "application_retries": 0,
+      "schema_failures": 0,
+      "logged_sdk_cooldowns": 0
+    },
+    "clean_test_criteria": {
+      "usd": 0.12093766,
+      "attempts": 1150,
+      "application_retries": 0,
+      "schema_failures": 0,
+      "logged_sdk_cooldowns": 0
+    },
+    "ocr_bad_test_criteria": {
+      "usd": 0.11998046,
+      "attempts": 1150,
+      "application_retries": 0,
+      "schema_failures": 0,
+      "logged_sdk_cooldowns": 0
+    },
+    "clean_dev_haiku": {
+      "usd": 0.7963607,
+      "attempts": 1200,
+      "application_retries": 0,
+      "schema_failures": 0,
+      "logged_sdk_cooldowns": 33
+    },
+    "clean_test_haiku": {
+      "usd": 0.7481983000000001,
+      "attempts": 1150,
+      "application_retries": 0,
+      "schema_failures": 0,
+      "logged_sdk_cooldowns": 40
+    },
+    "ocr_bad_test_haiku": {
+      "usd": 0.7559399,
+      "attempts": 1150,
+      "application_retries": 0,
+      "schema_failures": 0,
+      "logged_sdk_cooldowns": 39
+    }
+  }
+}

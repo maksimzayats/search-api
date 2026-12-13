@@ -193,3 +193,42 @@ dev jobs at two simultaneous queries. `decisions_report checkpoint` exports curr
 results without freezing selection or scoring test. The export retains all billed
 attempts. The offline replay uses the saved checkpoint until selection and test
 results are available.
+
+## Threshold, wider Haiku and prompt tuning
+
+From the repository root, **offline replay** uses the committed Decisions archive,
+the new compressed responses and the extended experiment judgments. It verifies
+the split, both dev curves, the frozen choices and the saved scores. No keys required.
+
+```sh
+uv run --locked --group experiments python -m experiments.decision_model.refine_report
+```
+
+In [runs/refine](runs/refine), `paid` means standard v1.2, `pplx` means standard
+v1.3 free, and `criteria` is the selected paid prompt change. Each filename records
+corpus, split, style, normalized gate and candidate count. The `fit` subset
+excludes the demonstration families. Queries and per-batch receipts are in
+`responses.json.gz`. The original prompt and controls reuse earlier archives.
+For the offline 30-candidate prefix, the harness requires numeric latency.
+Those runs carry `prefix_only: true` and a zero placeholder. Cost and latency
+are null in metrics.json. Use the original B run for measured narrow latency.
+
+The collection sequence below **spends money**. Use a fresh output directory,
+preserving selection.json, with empty local/refine and no winner.json.
+The scripts reuse the same key locations as the earlier runs. Keep the logs for
+the count of HTTP 429 cooldowns after the SDK exhausted its internal retries.
+The holdout and test steps read the winner written by the exclusive-create
+`choose` step. Run `export` only with complete local ledgers.
+
+```sh
+uv run --locked --group experiments python -m experiments.decision_model.refine
+# Verify and freeze runs/refine/selection.json before scoring any test answers.
+uv run --locked --group experiments python -um experiments.decision_model.haiku_wide clean:dev > experiments/decision_model/local/refine/haiku-dev.log
+uv run --locked --group experiments python -um experiments.decision_model.prompt_trial fit
+uv run --locked --group experiments python -m experiments.decision_model.refine_report choose
+uv run --locked --group experiments python -um experiments.decision_model.prompt_trial holdout
+uv run --locked --group experiments python -m experiments.decision_model.refine_report holdout
+uv run --locked --group experiments python -um experiments.decision_model.prompt_trial test
+uv run --locked --group experiments python -um experiments.decision_model.haiku_wide clean:test ocr_bad:test > experiments/decision_model/local/refine/haiku-test.log
+uv run --locked --group experiments python -m experiments.decision_model.refine_report export
+```

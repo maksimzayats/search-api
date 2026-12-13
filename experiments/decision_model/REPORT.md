@@ -1,6 +1,8 @@
 # Search decisions on the advisor book
 
-See the [latest finalist results](#finalist-test) for the wider candidate pool, paid Perplexity and tuned Jev.
+**Latest result** — [Paid Perplexity v1.2 at a 0.20 gate](#threshold-wider-haiku-and-prompt-tuning) reached 0.895 clean nDCG@10 and 0.726 precision at 771 ms median. The [earlier finalists](#finalist-test) used a more permissive gate.
+
+## Original hypothesis test
 
 **Pursue B for difficult searches.** It cut clean top-three failures from 26 to 11 at about $24/day for 10,000 searches. Keep fast local results for routine lookups. The extra two seconds at the median and occasional 30-second waits make B a poor default for every keystroke.
 
@@ -372,3 +374,121 @@ The four finalists each saw the same 115 searches per corpus once, with 108 posi
 1. Pilot paid Perplexity v1.2 on 100 candidates in batches of ten with ordered scores and 25% retrieval weight. It had six failures on each corpus, subsecond medians and about $1 per thousand.
 2. Review provider retention before using client records. Test a stricter inclusion threshold on fresh dev data to address the observed precision loss.
 3. For a tighter latency target, try Jev alone at 329–343 ms median. The Haiku cascade took about 2.9 seconds and failed to improve test nDCG on either corpus.
+
+## Threshold, wider Haiku and prompt tuning
+
+**Keep the original rules and raise the paid v1.2 gate from 0.10 to 0.20.** On clean test, precision rose from 0.537 to 0.726 and nDCG@10 fell from 0.905 to 0.895. Bad OCR showed a similar trade-off. On each corpus we lost one top-three success and correctly rejected one more negative. The stricter gate costs nothing extra.
+
+### Offline threshold sweep
+
+For each record, divide the ordered grade by two to get a score between 0 and 1. Drop scores below the gate, then rank by `0.75 × score + 0.25 / √retrieval_rank` and return at most ten. The retrieval weight stayed fixed to isolate the gate. We reused the stored standard v1.2 paid and v1.3 free responses for both splits. No new requests went to a free route.
+
+[Selection](runs/refine/selection.json) was frozen in `6c9f04c` before test replay. The primary setting maximizes clean dev nDCG at precision ≥ 0.72. The alternative takes the lowest gate reaching 0.80 precision and 8/8 correct empties. On the 62-query tuning subset alone, paid v1.2 also selected 0.20. The primary / alternative gates are **0.20 / 0.25** for paid and **0.125 / 0.225** for free.
+
+Clean dev has 112 positives and eight negatives. Here are representative points from the full 35-step curves for [paid v1.2](runs/refine/paid_curve.json) and [free v1.3](runs/refine/pplx_curve.json).
+
+| Gate | Paid nDCG@10 | Precision | Failed | Empty | Free nDCG@10 | Precision | Failed | Empty |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.100 | 0.9355 | 0.600 | 2 | 6 | 0.9436 | 0.679 | 2 | 6 |
+| 0.125 | 0.9339 | 0.650 | 2 | 8 | 0.9403 | 0.728 | 2 | 7 |
+| 0.150 | 0.9313 | 0.684 | 2 | 8 | 0.9369 | 0.775 | 2 | 7 |
+| 0.175 | 0.9305 | 0.713 | 2 | 8 | 0.9354 | 0.796 | 2 | 7 |
+| 0.200 | 0.9305 | 0.743 | 2 | 8 | 0.9332 | 0.812 | 2 | 7 |
+| 0.225 | 0.9254 | 0.776 | 2 | 8 | 0.9314 | 0.822 | 2 | 8 |
+| 0.250 | 0.9242 | 0.804 | 2 | 8 | 0.9287 | 0.831 | 2 | 8 |
+| 0.275 | 0.9242 | 0.818 | 2 | 8 | 0.9279 | 0.847 | 2 | 8 |
+| 0.300 | 0.9219 | 0.841 | 2 | 8 | 0.9247 | 0.857 | 2 | 8 |
+| 0.400 | 0.9048 | 0.899 | 3 | 8 | 0.9084 | 0.916 | 3 | 8 |
+| 0.500 | 0.8514 | 0.946 | 4 | 8 | 0.8544 | 0.947 | 4 | 8 |
+| 0.750 | 0.7853 | 0.995 | 6 | 8 | 0.8042 | 1.000 | 5 | 8 |
+| 0.950 | 0.5822 | 1.000 | 34 | 8 | 0.6247 | 1.000 | 29 | 8 |
+
+**Offline test replay** on 108 positives and seven negatives per corpus. Latency and cost are unchanged for each route across thresholds.
+
+| Corpus · model | Gate | nDCG@10 | R@3 | R@10 | Failed | Precision | Empty / 7 | Judged@10 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Clean · v1.2 paid | 0.100 | 0.9047 | 0.824 | 0.915 | 6 | 0.537 | 6 | 78.8% |
+| Clean · v1.2 paid | 0.200 | 0.8950 | 0.815 | 0.896 | 7 | 0.726 | 7 | 90.6% |
+| Clean · v1.2 paid | 0.250 | 0.8844 | 0.801 | 0.883 | 8 | 0.799 | 7 | 93.3% |
+| Clean · v1.3 free | 0.100 | 0.9017 | 0.823 | 0.901 | 7 | 0.686 | 3 | 89.4% |
+| Clean · v1.3 free | 0.125 | 0.8853 | 0.804 | 0.883 | 9 | 0.714 | 4 | 90.8% |
+| Clean · v1.3 free | 0.225 | 0.8725 | 0.791 | 0.869 | 10 | 0.814 | 6 | 96.4% |
+| Bad OCR · v1.2 paid | 0.100 | 0.9083 | 0.831 | 0.911 | 6 | 0.532 | 6 | 79.0% |
+| Bad OCR · v1.2 paid | 0.200 | 0.9004 | 0.821 | 0.901 | 7 | 0.754 | 7 | 90.7% |
+| Bad OCR · v1.2 paid | 0.250 | 0.8953 | 0.812 | 0.892 | 8 | 0.788 | 7 | 91.6% |
+| Bad OCR · v1.3 free | 0.100 | 0.9062 | 0.823 | 0.900 | 7 | 0.709 | 2 | 90.7% |
+| Bad OCR · v1.3 free | 0.125 | 0.9062 | 0.823 | 0.900 | 7 | 0.751 | 5 | 93.0% |
+| Bad OCR · v1.3 free | 0.225 | 0.8895 | 0.804 | 0.881 | 9 | 0.852 | 6 | 97.7% |
+
+**What changed.** On both corpora 0.20 lost “restriction on buying own employer's shares”. On clean, “callable bonds not allowed” also slipped from below third to missing. The last false positives disappeared for “power of attorney” on clean and “trust deed” on bad OCR. Raising the gate to 0.25 also lost “bellandi overdraft” on both. Precision excludes unanswered positives. At 0.20 there were two of these on clean and one on bad OCR, versus one each at 0.10.
+
+The paid gate cut unjudged hits from 127/599 to 39/413 on clean and from 124/591 to 38/409 on bad OCR. Even the old gate’s upper precision bounds of 0.699 and 0.688 were below the new measured precision. The increase therefore survives the most generous possible interpretation of the old gate’s missing labels.
+
+### Paid v1.2 prompt log
+
+We reran the dataset builder’s [assignment](../../tools/advisor_book/split.py) on clean dev. [The split](runs/refine/split.json) keeps query families and single-household groups together, including the builder’s pins. Of 62 tuning searches, four provided demonstrations (q006, q067, q076 and q097). We removed their entire families, six searches, from **every** tuning comparison. That left 52 positives and four negatives. Holdout has 54 positives and four negatives. It was unseen for prompt selection, though the separate gate sweep used all dev.
+
+All [variants](prompt_trial.py) used 100 candidates, ten passages per call, gate 0.20 and retrieval weight 0.25. Each row changes one component of the original. Examples append four labeled tune excerpts. Short replaces the card with a brief rewrite. Hints add guidance on names, document types, substance and language without supplying query metadata. Question changes the per-passage instruction. Criteria changes the three level descriptions. Neutral removes the card and uses generic relevance.
+
+| Split · change | nDCG@10 | R@3 | R@10 | Failed | Precision | Empty / 4 | p50 / p95 ms | $/1k | Judged@10 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Tune · original | 0.9583 | 0.897 | 0.956 | 0 | 0.736 | 4 | 801 / 1441 | 1.06 | 88.0% |
+| Tune · examples | 0.9555 | 0.897 | 0.955 | 0 | 0.736 | 4 | 719 / 1305 | 1.09 | 86.9% |
+| Tune · short | 0.9527 | 0.897 | 0.956 | 0 | 0.667 | 4 | 655 / 1342 | 0.94 | 87.0% |
+| Tune · hints | 0.9551 | 0.897 | 0.956 | 0 | 0.738 | 4 | 703 / 1201 | 1.07 | 88.4% |
+| Tune · question | 0.9530 | 0.897 | 0.955 | 0 | 0.757 | 4 | 702 / 1381 | 1.07 | 88.2% |
+| Tune · criteria | 0.9558 | 0.897 | 0.955 | 0 | 0.746 | 4 | 754 / 1382 | 1.09 | 85.3% |
+| Tune · neutral | 0.9457 | 0.878 | 0.955 | 0 | 0.734 | 4 | 683 / 1534 | 0.90 | 88.0% |
+| Holdout · original | 0.9145 | 0.872 | 0.946 | 1 | 0.739 | 4 | 702 / 1236 | 1.03 | 93.5% |
+| Holdout · criteria | 0.9086 | 0.872 | 0.927 | 1 | 0.772 | 4 | 722 / 1053 | 1.06 | 94.6% |
+| Holdout · neutral | 0.9106 | 0.872 | 0.942 | 1 | 0.683 | 4 | 639 / 1262 | 0.88 | 94.1% |
+
+The [selected revision](runs/refine/winner.json) at `b9b0b2e` was **criteria**. Among new prompts with all four correct empties and ≥0.72 precision, it had the highest tune nDCG. The original still led. On holdout, criteria raised precision from 0.739 to 0.772 but dropped nDCG from 0.9145 to 0.9086 (paired p = 0.389). Neutral stayed close on ranking at 0.9106, with lower precision at 0.683. Only criteria advanced to a new test run, as planned. There was no prompt revision after holdout.
+
+### What did the extra 70 candidates buy?
+
+[Haiku 5.5](haiku_wide.py) ran at low effort through the Anthropic SDK on clean dev first, then once on each test corpus. Both models saw the same summaries, passages, card rules, short grade descriptions and query last. Each search issued ten parallel requests of ten records. Haiku generated ten fractional expected grades from 0 to 2 under a JSON schema. Perplexity returned ordered Decisions scores. The scale and ranking formula match, but calibration can differ.
+
+We replayed each model’s first three batches alone and all ten batches. The original Haiku B used sparse grades, confidence and evidence with up to 30 records. Its frozen candidates are the prefix of the 100. One test query had only 15 original candidates on clean and 23 on bad OCR. We used the first 30 of the extended list uniformly for the matched comparison. All figures below are nDCG@10.
+
+| Split | Gate | Haiku 30 | Haiku 100 | Δ width | Paid 30 | Paid 100 | Δ width | Paid − Haiku at 100 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Clean dev | 0.10 | 0.8024 | 0.8524 | +0.0500 | 0.8706 | 0.9355 | +0.0649 | +0.0831 |
+| Clean dev | 0.20 | 0.8006 | 0.8513 | +0.0507 | 0.8660 | 0.9305 | +0.0645 | +0.0792 |
+| Clean test | 0.10 | 0.7937 | 0.8386 | +0.0448 | 0.8432 | 0.9047 | +0.0615 | +0.0661 |
+| Clean test | 0.20 | 0.7928 | 0.8386 | +0.0457 | 0.8337 | 0.8950 | +0.0612 | +0.0564 |
+| Bad OCR test | 0.10 | 0.7975 | 0.8464 | +0.0489 | 0.8488 | 0.9083 | +0.0595 | +0.0620 |
+| Bad OCR test | 0.20 | 0.7975 | 0.8464 | +0.0489 | 0.8403 | 0.9004 | +0.0601 | +0.0540 |
+
+**Both depth and reranker matter.** At 0.20, widening added 0.046 clean nDCG for ordered Haiku and 0.061 for paid Perplexity. On bad OCR the gains were 0.049 and 0.060. All four paired p-values were below 0.016. At the same depth of 100, Perplexity still led by 0.056 clean (p = 0.0011) and 0.054 on bad OCR (p < 0.0001).
+
+With the original Haiku B as the starting point, switching to ordered Haiku at 30 cost about 0.046 on clean. Widening recovered that loss. The net change from original B to wide Haiku was −0.0002 clean and +0.0019 on bad OCR. The model and its output format interact with depth, so there is no unique percentage of the original gain attributable to width. At the old 0.10 gate, paid Perplexity at 30 was already close to original B on both corpora.
+
+### Final test comparison
+
+Extended judgments, 108 positive queries and seven negatives in each corpus. Failed means no grade 2 in the top three. Precision averages nonempty positive searches. Judged@10 is the share of returned hits covered by either pool. Unjudged hits count as zero. The paid and wide Haiku rows use 0.20. Jev retains its frozen 0.10 cascade with Haiku. The baseline incurs no per-query model API charge. Costs average all 115 searches. Latencies use positive queries and include retrieval.
+
+| Corpus · setup | nDCG@10 | R@3 | R@10 | Failed | Precision | Empty / 7 | p50 / p95 ms | $/1k | Judged@10 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Clean · Baseline | 0.6672 | 0.638 | 0.683 | 26 | 0.741 | 7 | 1601 / 2117 | 0.00 | 100.0% |
+| Clean · Haiku B ≤30 | 0.8388 | 0.780 | 0.846 | 11 | 0.721 | 6 | 3730 / 8835 | 2.38 | 100.0% |
+| Clean · Haiku B 100 | 0.8386 | 0.783 | 0.864 | 10 | 0.559 | 5 | 4861 / 29682 | 6.51 | 90.5% |
+| Clean · Perplexity v1.2 paid | 0.8950 | 0.815 | 0.896 | 7 | 0.726 | 7 | 771 / 1218 | 1.02 | 90.6% |
+| Clean · Perplexity v1.2 revised criteria | 0.8881 | 0.808 | 0.886 | 9 | 0.755 | 7 | 788 / 1216 | 1.05 | 90.5% |
+| Clean · Jev tuned | 0.8834 | 0.825 | 0.903 | 6 | 0.559 | 3 | 2836 / 4881 | 2.64 | 85.8% |
+| Bad OCR · Baseline | 0.6822 | 0.652 | 0.685 | 25 | 0.735 | 7 | 1673 / 2118 | 0.00 | 100.0% |
+| Bad OCR · Haiku B ≤30 | 0.8445 | 0.789 | 0.846 | 11 | 0.765 | 7 | 3470 / 8263 | 2.37 | 100.0% |
+| Bad OCR · Haiku B 100 | 0.8464 | 0.786 | 0.866 | 10 | 0.552 | 4 | 5322 / 30299 | 6.57 | 87.1% |
+| Bad OCR · Perplexity v1.2 paid | 0.9004 | 0.821 | 0.901 | 7 | 0.754 | 7 | 736 / 1183 | 1.01 | 90.7% |
+| Bad OCR · Perplexity v1.2 revised criteria | 0.9013 | 0.823 | 0.900 | 7 | 0.762 | 7 | 707 / 1170 | 1.04 | 90.4% |
+| Bad OCR · Jev tuned | 0.8881 | 0.812 | 0.900 | 8 | 0.538 | 3 | 2875 / 4792 | 2.63 | 86.2% |
+
+Paid v1.2 at 0.20 improved nDCG over original Haiku B on both corpora (paired p = 0.0094 clean and 0.0087 bad OCR). Revised criteria lost 0.0069 on clean and gained 0.0009 on bad OCR (p = 0.158 and 0.666). The results favor keeping the original prompt. These two-sided paired tests are descriptive, without multiplicity correction. We reused the existing test set from prior phases and made no test-driven changes. The two corpora contain the same searches.
+
+**Spend and reliability.** [This phase](runs/refine/usage.json) used **$0.69794708 on OpenRouter** against $3.50 and **$2.30049890 on Anthropic** against $5, using returned OpenRouter charges and Anthropic token usage at the supplied prices. Perplexity served all 6,820 new OpenRouter calls as `perplexity/pplx-decider-v1.2-20261016`. All 3,500 Haiku batches completed. Neither route had schema failures. Haiku ran five concurrent searches and Perplexity prompt trials ran nine, with ten requests per search. After exhausting SDK retries, Haiku encountered 33 rate-limit cooldowns on dev, 40 on clean test and 39 on bad OCR. The elapsed times include these waits. The long tail describes this run under account limits. Stored gate comparisons retain the original timing. See [metrics](runs/refine/metrics.json) and [offline replay](README.md#threshold-wider-haiku-and-prompt-tuning).
+
+### Updated interview recommendation
+
+1. Pilot paid Perplexity v1.2 with the original rules, 100 candidates in batches of ten, 25% retrieval weight and a 0.20 gate. It cut failures from 26 and 25 to seven per corpus for about $1 per thousand searches.
+2. Keep 0.25 for a stricter precision target. It delivered 0.799 and 0.788 precision at the cost of one more failure per corpus. Neither prompt editing nor wide Haiku improved the overall trade-off.
+3. Verify provider retention and access terms before sending client data. Keep a local fallback for timeouts and use the free route only as a synthetic benchmark.
