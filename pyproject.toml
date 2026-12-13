@@ -30,6 +30,11 @@ python_version = "3.14"
 strict = true
 warn_unreachable = true
 
+# The optional dataset group supplies these packages and their type information.
+[[tool.mypy.overrides]]
+module = ["docx.*", "openpyxl.*", "reportlab.*"]
+ignore_missing_imports = true
+
 [tool.pytest.ini_options]
 # Slow tests are skipped by default. Run them with: uv run pytest -m slow
 addopts = "-vv --strict-config --strict-markers --import-mode=importlib -m 'not slow and not eval'"
