@@ -25,6 +25,7 @@ from tests.evals.harness.dataset import Dataset, Query
 
 LOCAL = ROOT / "local"
 LEDGER = LOCAL / "calls.jsonl"
+NEUTRAL_DIR = LOCAL / "neutral"
 PILOT = [1, 2, 5, 14, 27, 52, 75, 88, 99, 111, 138, 153, 169, 187, 221]
 SETTINGS = {"A": 30, "B": 10, "single": 1, "medium": 10, "wide": 30}
 
@@ -38,15 +39,16 @@ def cost(usage: dict) -> float:
     ) / 1e6
 
 
-def spent() -> float:
-    probe = LOCAL / "probe.json"
+def spent(directory: Path = LOCAL) -> float:
+    ledger = directory / "calls.jsonl"
+    probe = directory / "probe.json"
     total = cost(json.loads(probe.read_text())) if probe.exists() else 0
-    if LEDGER.exists():
-        total += sum(json.loads(line)["usd"] for line in LEDGER.read_text().splitlines())
+    if ledger.exists():
+        total += sum(json.loads(line)["usd"] for line in ledger.read_text().splitlines())
     return total
 
 
-def record(message: Message, tag: str) -> dict:
+def record(message: Message, tag: str, directory: Path) -> dict:
     usage = message.usage.model_dump()
     receipt = {
         "tag": tag,
@@ -58,7 +60,7 @@ def record(message: Message, tag: str) -> dict:
         "write": usage["cache_creation_input_tokens"] or 0,
         "thinking": usage["output_tokens_details"]["thinking_tokens"] or 0,
     }
-    with LEDGER.open("a") as ledger:
+    with (directory / "calls.jsonl").open("a") as ledger:
         ledger.write(json.dumps(receipt) + "\n")
     return receipt
 
@@ -95,15 +97,23 @@ async def send(client: AsyncAnthropic, tag: str, params: dict) -> Message:
 
 
 async def judge(
-    client: AsyncAnthropic, tag: str, batch: tuple[Passage, ...], query: str, arm: str
+    client: AsyncAnthropic,
+    path: Path,
+    batch: tuple[Passage, ...],
+    query: Query,
+    arm: str,
 ) -> tuple[list[dict], Counter]:
-    params = request(batch, query, "medium" if arm == "medium" else "low")
+    directory = path.parent
+    tag = f"{path.stem}/{query.id}"
+    params = request(
+        batch, query.text, "medium" if arm == "medium" else "low", neutral=directory == NEUTRAL_DIR
+    )
     if arm != "A":
         params["messages"][0]["content"][0].pop("cache_control")
     usage = Counter(calls=0)
     for attempt in range(3):
         message = await send(client, tag, params)
-        receipt = record(message, tag)
+        receipt = record(message, tag, directory)
         usage.update({key: num for key, num in receipt.items() if key not in {"stop", "tag"}})
         usage["calls"] += 1
         try:
@@ -160,7 +170,7 @@ async def measure(
     start = perf_counter()
     responses = await asyncio.gather(
         *(
-            judge(client, tag, group, query.text, arm)
+            judge(client, path, group, query, arm)
             for group in batched(batch, SETTINGS[arm], strict=False)
         )
     )
@@ -173,10 +183,12 @@ async def measure(
     print(tag, ms, len(hits), round(usage["usd"], 6), usage["read"])
 
 
-async def run(client: AsyncAnthropic, variant: str, arm: str, split: str, width: int) -> None:
+async def run(client: AsyncAnthropic, job: str, directory: Path) -> None:
+    variant, arm, split, parallel = job.split(":")
+    width = int(parallel)
     book = Dataset.load_unjudged(root=BOOK, variant=variant)
     prepared = inputs(book, arm)
-    path = LOCAL / f"{variant}_{arm}.jsonl"
+    path = directory / f"{variant}_{arm}.jsonl"
     done = (
         {json.loads(line)["id"] for line in path.read_text().splitlines()}
         if path.exists()
@@ -190,9 +202,11 @@ async def run(client: AsyncAnthropic, variant: str, arm: str, split: str, width:
         default=0,
     )
 
+    limit = 14 if directory == NEUTRAL_DIR else 38
+
     async def worker() -> None:
         for q in queue:
-            if spent() + width * calls * 3 * 0.017 > 38:
+            if spent(directory) + width * calls * 3 * 0.017 > limit:
                 reason = "Budget exhausted"
                 raise RuntimeError(reason)
             await measure(client, arm, q, prepared[q.id], path)
@@ -201,14 +215,18 @@ async def run(client: AsyncAnthropic, variant: str, arm: str, split: str, width:
 
 
 async def main() -> None:
-    LOCAL.mkdir(exist_ok=True)
+    jobs = sys.argv[1:]
+    directory = LOCAL
+    if jobs[:1] == ["--neutral"]:
+        directory = NEUTRAL_DIR
+        jobs = jobs[1:]
+    directory.mkdir(parents=True, exist_ok=True)
     async with AsyncAnthropic(
         api_key=dotenv_values(".env")["ANTHROPIC_API_KEY"], max_retries=6
     ) as client:
-        for job in sys.argv[1:]:
-            variant, arm, split, width = job.split(":")
-            await run(client, variant, arm, split, int(width))
-            print("Spent", spent())
+        for job in jobs:
+            await run(client, job, directory)
+            print("Spent", spent(directory))
 
 
 if __name__ == "__main__":
