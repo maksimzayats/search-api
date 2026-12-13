@@ -10,7 +10,7 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict
 
-from tests._support.benchmark_slice import BENCHMARK_ROOT, BenchmarkSlice
+from tests.evals.harness.dataset import SYNTHETIC, Dataset
 
 # 0: noise (the record is not listed in `relevant`). 1 and 2: as in `Grade`.
 type JudgedGrade = Literal[0, 1, 2]
@@ -52,12 +52,12 @@ class LabelReview(BaseModel):
 
     @classmethod
     def load(cls, *, name: str) -> Self:
-        path = BENCHMARK_ROOT / "labels" / f"{name}.json"
+        path = SYNTHETIC / name / "annotations" / f"{name}.json"
         return cls.model_validate_json(path.read_bytes())
 
-    def problems(self, *, benchmark_slice: BenchmarkSlice) -> list[str]:
+    def problems(self, *, dataset: Dataset) -> list[str]:
         """Return every disagreement whose final grade is not the median or not in the slice."""
-        relevant = {query.id: query.relevant for query in benchmark_slice.queries}
+        relevant = {query.id: query.relevant for query in dataset.queries}
         problems = [
             f"{pair.query_id} {pair.record}: final {pair.final} is not the median"
             for pair in self.disagreements

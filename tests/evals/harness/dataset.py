@@ -92,12 +92,15 @@ class Dataset(BaseModel):
         clients = _records(path=root / "clients.jsonl", schema=Client)
         documents = _records(path=root / "corpus" / f"{variant}.jsonl", schema=Document)
         queries = _records(path=root / "queries.jsonl", schema=Query)
+        if variant != "clean":
+            _check_variant(root=root, documents=documents)
         assert clients.keys().isdisjoint(documents)
+        labels = clients.keys() | documents.keys()
         assert all(doc.metadata.client_id in clients for doc in documents.values())
         for split in {query.metadata.split for query in queries.values()}:
             _read_qrels(root=root, split=split, queries=queries)
         for query in queries.values():
-            assert query.relevant.keys() <= clients.keys() | documents.keys(), query.id
+            assert query.relevant.keys() <= labels, query.id
             if query.metadata.expect_empty:
                 assert not query.relevant, query.id
                 assert not query.metadata.require_hit, query.id
@@ -120,6 +123,14 @@ class Dataset(BaseModel):
 
     def summaries_path(self) -> Path:
         return self.root / "summaries" / f"{self.variant}.json"
+
+
+def _check_variant(*, root: Path, documents: dict[str, Document]) -> None:
+    """Each OCR book must contain every document and preserve ownership."""
+    clean = _records(path=root / "corpus/clean.jsonl", schema=Document)
+    assert documents.keys() == clean.keys(), "Incomplete corpus variant"
+    for label, doc in documents.items():
+        assert doc.metadata.client_id == clean[label].metadata.client_id, label
 
 
 def _read_qrels(*, root: Path, split: str, queries: dict[str, Query]) -> None:
