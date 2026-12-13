@@ -3,7 +3,10 @@
 import calendar
 import json
 from dataclasses import dataclass
+from datetime import date
+from operator import itemgetter
 from pathlib import Path
+from random import Random
 
 from tools.advisor_book.pdf import render
 from tools.advisor_book.records import INPUTS, File, Page, Person, Row, rows
@@ -105,12 +108,46 @@ def _adapted(*, owner: Person, account: Row, original: str) -> File:
     return render(document=document, pages=ledger.pages(owner=owner, split=True))
 
 
-def _monthly(*, month: int, john: bool, opening: int) -> Ledger:
-    event = rows(filename="events.txt")[month - 1]
-    memo, amount = event[:2] if john else event[2:]
-    prefix = calendar.month_abbr[month]
-    payday = [28, 28, 28, 28, 28, 27, 28, 28, 26, 28, 28, 24][month - 1]
-    entries = [
+def _working_day(*, month: int, day: int) -> int:
+    # Only scheduled collections on the 1st, 2nd, 3rd, 8th, 12th and 15th.
+    weekend = 5
+    while date(2025, month, day).weekday() >= weekend or (month, day) in {(1, 1), (5, 5)}:
+        day += 1
+    return day
+
+
+def _spending(*, month: int, john: bool) -> list[tuple[int, str, int]]:
+    # Fixed private streams let corrections to one month leave the other draws untouched.
+    draw = Random((2300 if john else 2700) + month)  # noqa: S311
+    grocer = "Greenbank Foods" if john else "Haxby Market"
+    return [
+        (draw.randint(3, 6), f"Card purchase · {grocer}", -draw.randint(4271, 11980)),
+        (
+            draw.randint(6, 10),
+            "Cash machine · Bath Abbey" if john else "Cash machine · Coppergate",
+            -draw.choice([4000, 5000, 8000, 10000, 12000]),
+        ),
+        (
+            draw.randint(9, 13),
+            "Station Coffee" if john else "Fossgate Bakery",
+            -draw.randint(395, 1570),
+        ),
+        (
+            draw.randint(14, 18),
+            "Old Coach Inn" if john else "Stone Yard Grill",
+            -draw.randint(2150, 7850),
+        ),
+        (draw.randint(19, 23), f"Card purchase · {grocer}", -draw.randint(2750, 11520)),
+        (
+            draw.randint(20, 26),
+            "Forest Road Fuel" if john else "Card · York Music Shop",
+            -draw.randint(2995, 7300),
+        ),
+    ]
+
+
+def _regular(*, month: int, john: bool) -> list[tuple[int, str, int]]:
+    schedule = [
         (
             1,
             "Mill Lane mortgage · West Orchard" if john else "Mill Close · rent to Vale Lettings",
@@ -122,27 +159,42 @@ def _monthly(*, month: int, john: bool, opening: int) -> Ledger:
             "Orchard Mutual · life cover" if john else "Rail pass · York to Leeds",
             -4890 if john else -18260,
         ),
-        (4, "Card purchase · Greenbank Foods", -8623 - month * 11 % 71),
-        (6, "Cash machine · Bath Abbey" if john else "Cash machine · Coppergate", -10000),
         (
             8,
             "Direct debit · Hearth Electricity" if john else "Riverstone Gas",
             -8420 if john else -6210,
         ),
-        (10, "Card purchase · Station Coffee", -825 - month % 4 * 135),
-        (12, "Standing order · pension contribution", -35000),
-        (15, "Direct debit · Meadow Fibre", -3699),
-        (17, "Contactless · Old Coach Inn", -4230 - month * 743 % 2900),
-        (20, "Card purchase · Greenbank Foods", -6259 - month * 913 % 3817),
-        (22, "Debit card · Forest Road Fuel", -5512 - month * 937 % 1023),
+        (12, "Standing order · pension contribution", -35000 if john else -23500),
+        (
+            15,
+            "Direct debit · Meadow Fibre" if john else "Minster Broadband",
+            -3699 if john else -2995,
+        ),
+    ]
+    return [(_working_day(month=month, day=day), memo, amount) for day, memo, amount in schedule]
+
+
+def _monthly(*, month: int, john: bool, opening: int) -> Ledger:
+    event = rows(filename="events.txt")[month - 1]
+    memo, amount = event[:2] if john else event[2:]
+    prefix = calendar.month_abbr[month]
+    payday = [28, 28, 28, 28, 28, 27, 28, 28, 26, 28, 28, 24][month - 1]
+    entries = [
+        *_regular(month=month, john=john),
+        *_spending(month=month, john=john),
         (
             payday,
             "NevisWealth payroll" if john else "Beck & Toll salary",
             426018 if john else 358726,
         ),
         (28, memo, int(amount)),
-        (calendar.monthrange(2025, month)[1], "Account package · monthly fee", -650),
+        (
+            calendar.monthrange(2025, month)[1],
+            "Account package · monthly fee",
+            -650 if john else -400,
+        ),
     ]
+    entries.sort(key=itemgetter(0))
     return Ledger(
         issuer="West Orchard Bank" if john else "Ouse Valley Building Society",
         ending="0728" if john else "6317",
@@ -171,11 +223,14 @@ def _series(*, owner: Person, john: bool) -> list[File]:
 def statements(*, clients: dict[int, Person]) -> list[File]:
     """Build the 18 reviewed accounts and two complete calendar years."""
     originals = json.loads((INPUTS / "originals.json").read_text())
+    members = {row["client_id"]: Path(row["member"]).name for row in originals if "member" in row}
     adapted = [
         _adapted(
-            owner=clients[int(account[0])], account=account, original=Path(original["member"]).name
+            owner=clients[int(account[0])],
+            account=account,
+            original=members[clients[int(account[0])].key],
         )
-        for account, original in zip(rows(filename="statements.txt"), originals, strict=False)
+        for account in rows(filename="statements.txt")
     ]
     return [
         *adapted,

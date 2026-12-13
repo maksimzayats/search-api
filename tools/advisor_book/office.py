@@ -1,7 +1,7 @@
 """Write and reopen actual Word and Excel packages."""
 
 import re
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from io import BytesIO
 from pathlib import Path
@@ -202,13 +202,23 @@ def office_files(*, clients: dict[int, Person]) -> list[File]:
     ]
 
 
+def _serial(*, text: str) -> str:
+    for pattern in ("%Y-%m-%d", "%m/%d/%Y", "%d.%m.%Y", "%d.%m.%y", "%d %B %Y"):
+        try:
+            parsed = datetime.strptime(text, pattern).replace(tzinfo=UTC)
+        except ValueError:
+            continue
+        return str((parsed.date() - date(1899, 12, 30)).days)
+    return text
+
+
 def _cell(*, content: object, bad: bool) -> str:
     if isinstance(content, datetime):
         content = content.date()
     if isinstance(content, date):
         return str((content - date(1899, 12, 30)).days) if bad else content.isoformat()
-    if bad and isinstance(content, str) and re.fullmatch(r"\d{4}-\d\d-\d\d", content):
-        return str((date.fromisoformat(content) - date(1899, 12, 30)).days)
+    if bad and isinstance(content, str) and content[:1].isdigit():
+        return _serial(text=content)
     return str(content)
 
 

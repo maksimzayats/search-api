@@ -1,0 +1,1756 @@
+{
+  "rebuild": "uv run --locked --group dataset python -m tools.advisor_book",
+  "binary_directory": "tools/advisor_book/build",
+  "ocr": "Add --ocr on macOS to use Vision. Remove cached scans there for a fresh run.",
+  "damage": [
+    {
+      "variant": "ocr_mild",
+      "dpi": 150,
+      "angle": "0.45",
+      "quality": 85,
+      "blur": "",
+      "seed": 615
+    },
+    {
+      "variant": "ocr_bad",
+      "dpi": 100,
+      "angle": "2",
+      "quality": 35,
+      "blur": "0x0.4",
+      "seed": 615
+    }
+  ],
+  "originals": [
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
+      "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
+      "member": "pdf/bank_statement/0001/0001025_201804.pdf",
+      "sha256": "0a3be58608f75c75d0e973678f7873338914d13c880e6e0d3cef9fe42f447073",
+      "license": "CC-BY-4.0",
+      "source_locale": "de",
+      "client_id": "c-001",
+      "adaptation": "Recast holder, account and payment columns. Joined split balance headers."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
+      "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
+      "member": "pdf/bank_statement/0029/0029871_0650.pdf",
+      "sha256": "0013361a9b0c447593621d4bdbea2b4df871599e1e26c8d0f1e55d2cfd0833ac",
+      "license": "CC-BY-4.0",
+      "source_locale": "de",
+      "client_id": "c-002",
+      "adaptation": "Separate signed amounts. Removed bank footer from ledger."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
+      "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
+      "member": "pdf/bank_statement/0031/0031431_202405.pdf",
+      "sha256": "4764769029e9d5da1ae04da46cda4ca95dc0718e0a3f42b59cdd58924e2452de",
+      "license": "CC-BY-4.0",
+      "source_locale": "es",
+      "client_id": "c-003",
+      "adaptation": "English text. Made value dates explicit."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
+      "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
+      "member": "pdf/bank_statement/0033/0033896_4-2023.pdf",
+      "sha256": "d717b6f70e02ba312b4e06566266bbde927f6e11e015a561e95d58781425eb85",
+      "license": "CC-BY-4.0",
+      "source_locale": "pt",
+      "client_id": "c-004",
+      "adaptation": "English text. Completed Faro postcode and signed debit and credit amounts."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
+      "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
+      "member": "pdf/bank_statement/0035/0035198_5-2016.pdf",
+      "sha256": "6b825c869c272eafe256fde170a5f33084e0b437e15b2530d195a6c4d468ba54",
+      "license": "CC-BY-4.0",
+      "source_locale": "pl",
+      "client_id": "c-005",
+      "adaptation": "English text. Joined date header and localized Toruń address."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
+      "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
+      "member": "pdf/bank_statement/0041/0041313_202501.pdf",
+      "sha256": "e082da0adba25d7c83f6b88d81ee9de27958b0d498386d5bb3f2ed60ff0db526",
+      "license": "CC-BY-4.0",
+      "source_locale": "de",
+      "client_id": "c-006",
+      "adaptation": "Replaced DE00 with last four digits and joined date header."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
+      "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
+      "member": "pdf/bank_statement/0041/0041596_6-2018.pdf",
+      "sha256": "85dd50fde0ef25d2511e7de8ec7167174da125db69cd676a7ba0e295a8c93a59",
+      "license": "CC-BY-4.0",
+      "source_locale": "fr",
+      "client_id": "c-007",
+      "adaptation": "English text. Replaced square grouping characters and retained cents."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
+      "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
+      "member": "pdf/bank_statement/0043/0043926_2-2022.pdf",
+      "sha256": "51e14a78d14b59ffab3826771f7ed1ebfbfba1969535143f943db010fbcc4398",
+      "license": "CC-BY-4.0",
+      "source_locale": "pt",
+      "client_id": "c-008",
+      "adaptation": "English text. Completed Amadora postcode, joined employer name and signed payments."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
+      "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
+      "member": "pdf/bank_statement/0053/0053903_0868.pdf",
+      "sha256": "9a0f0e6dec7409e82634b4dea2d08613298ee7186e31656537df8a6bc0347e5e",
+      "license": "CC-BY-4.0",
+      "source_locale": "de",
+      "client_id": "c-009",
+      "adaptation": "Used full account block for last four digits. Signed refund and pay."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
+      "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
+      "member": "pdf/bank_statement/0054/0054441_12-2016.pdf",
+      "sha256": "1004c2545d7ad3f17328f117ec20e9c9c7a7eec983d97a2694b80b5525797606",
+      "license": "CC-BY-4.0",
+      "source_locale": "nl",
+      "client_id": "c-010",
+      "adaptation": "English text. Completed postcode, suppressed conflicting codes and moved holiday postings."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
+      "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
+      "member": "pdf/bank_statement/0055/0055150_2025-009.pdf",
+      "sha256": "444fa356503c5d8e49ca7ee14af6e26b7e45460109ec50379e265660a96c3787",
+      "license": "CC-BY-4.0",
+      "source_locale": "it",
+      "client_id": "c-011",
+      "adaptation": "English text with Italian dates. Kept overdraft signs and split out fees."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
+      "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
+      "member": "pdf/bank_statement/0059/0059757_201910.pdf",
+      "sha256": "737b593be31f1ea0177ce4445c5215a9f8be2f4c24dfe993c330226c852fec63",
+      "license": "CC-BY-4.0",
+      "source_locale": "de",
+      "client_id": "c-012",
+      "adaptation": "Retained birthday transfer. Reduced DE00 account to final four digits."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
+      "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
+      "member": "pdf/bank_statement/0060/0060259_202007-1.pdf",
+      "sha256": "60ceb4215a592348b1c59020ff16a782e2187205c5883fe53c4a5d4f66a917a4",
+      "license": "CC-BY-4.0",
+      "source_locale": "fr",
+      "client_id": "c-013",
+      "adaptation": "English text. Used Poppler amounts instead of NUL-padded source text."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
+      "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
+      "member": "pdf/bank_statement/0064/0064237_10-2020.pdf",
+      "sha256": "a7114d6b442fa764968bdac3476f99e0d5f44d2b345aa300e41af4810d97e70d",
+      "license": "CC-BY-4.0",
+      "source_locale": "de",
+      "client_id": "c-014",
+      "adaptation": "Preserved transfer memos and omitted counterparty account numbers."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
+      "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
+      "member": "pdf/bank_statement/0086/0086655_202311.pdf",
+      "sha256": "12d2903d47bce6ea93cf97899f71c58a27c24d2321a32c972fd670efc6513ba5",
+      "license": "CC-BY-4.0",
+      "source_locale": "de",
+      "client_id": "c-015",
+      "adaptation": "Reduced DE00 to last four digits. Reconciled salary across page break."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
+      "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
+      "member": "pdf/bank_statement/0096/0096707_8-2021.pdf",
+      "sha256": "7a0f1b13861a3f3513e6333037dfb02754bfef30debe41e99d512853ba1cf7c1",
+      "license": "CC-BY-4.0",
+      "source_locale": "de",
+      "client_id": "c-016",
+      "adaptation": "Recalculated carries and retained policy references."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
+      "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
+      "member": "pdf/bank_statement/0098/0098576_0535.pdf",
+      "sha256": "386acff5c56baf657d035f205c1eed51d16b26b49ad41a22e608d32c45474124",
+      "license": "CC-BY-4.0",
+      "source_locale": "pl",
+      "client_id": "c-017",
+      "adaptation": "English text. Joined posting header, localized address and retained Pawłowski spelling."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
+      "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
+      "member": "pdf/bank_statement/0098/0098866_2025-001.pdf",
+      "sha256": "ac7ba7e5d768e882927f5e628e98b91815674cd01b73a981d8f497164e81d8d6",
+      "license": "CC-BY-4.0",
+      "source_locale": "it",
+      "client_id": "c-018",
+      "adaptation": "English text with Italian dates. Removed IT00 and joined amount header."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-docx/resolve/0bc53161c3ff0b89e36d858918fa008c1c8ea604/Sinabis_1M_docx_part_01.zip",
+      "revision": "0bc53161c3ff0b89e36d858918fa008c1c8ea604",
+      "member": "word/employment_contract/0149/0149291_HR-22-0821.docx",
+      "sha256": "f62529c3041ca16df734393057689eaecf600ea7f60ba339c5c9c2fda200cc40",
+      "license": "CC-BY-4.0",
+      "client_id": "c-020",
+      "adaptation": "Geothermal issuer, Nice residence and remote work, EUR pay and penalty."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-docx/resolve/0bc53161c3ff0b89e36d858918fa008c1c8ea604/Sinabis_1M_docx_part_01.zip",
+      "revision": "0bc53161c3ff0b89e36d858918fa008c1c8ea604",
+      "member": "word/termination_letter/0218/0218082_KDG-2210-078.docx",
+      "sha256": "31b64ca76f57703c797fa07b9aba1a6ed4690aad3067464e463ac2fb65fdb2d6",
+      "license": "CC-BY-4.0",
+      "client_id": "c-022",
+      "adaptation": "Individual recipient, private wealth issuer, JPY and 30-day notice ending 6 November 2022."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-docx/resolve/0bc53161c3ff0b89e36d858918fa008c1c8ea604/Sinabis_1M_docx_part_01.zip",
+      "revision": "0bc53161c3ff0b89e36d858918fa008c1c8ea604",
+      "member": "word/employment_contract/0218/0218394_HR-202300656.docx",
+      "sha256": "61751385be7c867131994fcafbd5f00dd7e93f9e3b1652a3aad823a6e94e5c9e",
+      "license": "CC-BY-4.0",
+      "client_id": "c-019",
+      "adaptation": "Warsaw names and address, annual PLN with monthly payments, single bank name."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-docx/resolve/0bc53161c3ff0b89e36d858918fa008c1c8ea604/Sinabis_1M_docx_part_01.zip",
+      "revision": "0bc53161c3ff0b89e36d858918fa008c1c8ea604",
+      "member": "word/employment_contract/0255/0255652_HR-2026-00372.docx",
+      "sha256": "3641a2090a2162ec68eb638700c0a52f93f702c7b1928c0183afb740b8f89a00",
+      "license": "CC-BY-4.0",
+      "client_id": "c-035",
+      "adaptation": "Fire inspection issuer, explicit summer term and corrected signature roles."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-docx/resolve/0bc53161c3ff0b89e36d858918fa008c1c8ea604/Sinabis_1M_docx_part_01.zip",
+      "revision": "0bc53161c3ff0b89e36d858918fa008c1c8ea604",
+      "member": "word/employment_contract/0255/0255970_HR-000557.docx",
+      "sha256": "382b88a50abce0b3ca0804f0fb10cd4d3a2b13fec779440894cdc26a238ea013",
+      "license": "CC-BY-4.0",
+      "client_id": "c-031",
+      "adaptation": "Annual USD for 20 hours, Phoenix home and hybrid site."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-docx/resolve/0bc53161c3ff0b89e36d858918fa008c1c8ea604/Sinabis_1M_docx_part_01.zip",
+      "revision": "0bc53161c3ff0b89e36d858918fa008c1c8ea604",
+      "member": "word/reference_letter/0255/0255982_ZEU-26-0305.docx",
+      "sha256": "614b5f46d3fa22037ab163138e4b1d09cd6a68ea76b14830876fdedae513209a",
+      "license": "CC-BY-4.0",
+      "client_id": "c-021",
+      "adaptation": "Addressed to botanist, unified employer, past-tense departure, service dates and closing."
+    },
+    {
+      "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-docx/resolve/0bc53161c3ff0b89e36d858918fa008c1c8ea604/Sinabis_1M_docx_part_01.zip",
+      "revision": "0bc53161c3ff0b89e36d858918fa008c1c8ea604",
+      "member": "word/reference_letter/0318/0318803_ZEU-2017-0814.docx",
+      "sha256": "b11152e1512d94cc08f68eace58ee860e737aff8b3073c72b9978a2829b22ee5",
+      "license": "CC-BY-4.0",
+      "client_id": "c-038",
+      "adaptation": "Named former technician, employer reference origin and single signature."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v7.5.0/docs/src/test/resources/accounts.json",
+      "revision": "v7.5.0",
+      "sha256": "023a4f79d8540a9e2a1bf93bbf60ec9c83622fdd7535ca1ad1f20f03df96b728",
+      "license": "Apache-2.0",
+      "accounts": [
+        394,
+        846,
+        679,
+        636,
+        659,
+        616,
+        875,
+        347,
+        265,
+        455,
+        334,
+        922,
+        790,
+        911,
+        579
+      ]
+    }
+  ],
+  "rendered": [
+    {
+      "_id": "d-001-bank_statement",
+      "file": "d-001-bank_statement.pdf",
+      "sha256": "2f92f87312eb142bbfc1eae5a26ddcb92fb61457fdab6ddf1b1f20786f54734a",
+      "bytes": 13110,
+      "clean_sha256": "c5e6833387f161c91b2ba3236f6b419d7e32f770a3fb8dfff0677cb8d151f746",
+      "original": "0001025_201804.pdf",
+      "pages": 2,
+      "vision_language": "de-DE",
+      "ocr_mild_sha256": "65bad69b4524866dd07ceb550b9987f069dd26acfe97913163416a73d1291864",
+      "ocr_bad_sha256": "9da92060f7dda02ae7cb67b4d5987087694d12e90b3b8cf4b7e07f00d7c533fb"
+    },
+    {
+      "_id": "d-002-bank_statement",
+      "file": "d-002-bank_statement.pdf",
+      "sha256": "5f37446ce8701fad08ccd2fc89e52330daf36178af3a91869b2f9072c4b87ec2",
+      "bytes": 12996,
+      "clean_sha256": "3619681b21b2cf0b5402e34d7e32396bf9d228d17e46d256731eb11f3cf302ad",
+      "original": "0029871_0650.pdf",
+      "pages": 2,
+      "vision_language": "de-DE",
+      "ocr_mild_sha256": "57c2c505edc707403e37a603a55f44a5c64ca70a9cecc464e4bc3f00d44acbbd",
+      "ocr_bad_sha256": "13a18ba6672b8beaf13d2aa2fceaded9cf18c7b87c0cab7d9369709a6909a7f2"
+    },
+    {
+      "_id": "d-003-bank_statement",
+      "file": "d-003-bank_statement.pdf",
+      "sha256": "d0700c9455c07d89b7aae731c4558d39762f73b80bb7c7e743b15596a8e53951",
+      "bytes": 13263,
+      "clean_sha256": "287bf47b115df3c78959ba6b02332507ce716df9c3602fc491f119ce80bca040",
+      "original": "0031431_202405.pdf",
+      "pages": 2,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "dcb0a20a46d7bbf8734f9101d42eec8d96c5d5ae2c5a6a6bf756de4699112b97",
+      "ocr_bad_sha256": "80ecb556f53baf6a26605aa5efae1dd31666530b88dfbb233f74fee09478765e"
+    },
+    {
+      "_id": "d-004-bank_statement",
+      "file": "d-004-bank_statement.pdf",
+      "sha256": "51847ed2876e6053762a3dbb3cb54e9e8396cc97734439a5b52b60d898c05ea3",
+      "bytes": 14167,
+      "clean_sha256": "961cd8b6979d75e87191b78cd93f1ac7d8defc4e97bd861968d0a13c481a1418",
+      "original": "0033896_4-2023.pdf",
+      "pages": 2,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "20685dc5f743042254500ea5b3e217a183c31dfd900671c758d2c44fbb6a214f",
+      "ocr_bad_sha256": "dc5650fd9f68b7ce3f0364b654a0e8f59e06b1230dce3bbc0588439a94d0bbef"
+    },
+    {
+      "_id": "d-005-bank_statement",
+      "file": "d-005-bank_statement.pdf",
+      "sha256": "d3b3c3012832fafb36383015f69a1394cf09eed50a62a621bb2822fa6313fe30",
+      "bytes": 13635,
+      "clean_sha256": "980dbd1eaa8c98b3e4734d0c8d0d5e0eebd380dc8cd0794067c286d7ce130ca3",
+      "original": "0035198_5-2016.pdf",
+      "pages": 2,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "52043838df80ab469e40503b7dc5d4cc895fe8a3274ffe8b62e2f00c2beba2ee",
+      "ocr_bad_sha256": "e1fe30125864881334060ca48dd4c27bd4bd97fc6228dfbf1022e51786a93fb1"
+    },
+    {
+      "_id": "d-006-bank_statement",
+      "file": "d-006-bank_statement.pdf",
+      "sha256": "b2b86ad436b6cfae44c3517c67ee1782bf7e8a0a9356e54963c424e7d68ed200",
+      "bytes": 13268,
+      "clean_sha256": "4405caf5c90ff897d82b28a217cea07aa04f037de55bc10b44778b50e5c283fd",
+      "original": "0041313_202501.pdf",
+      "pages": 2,
+      "vision_language": "de-DE",
+      "ocr_mild_sha256": "d25efb62a91bcbaf02511414d7827c8f73ae0b84359b2cac9ff5a6d6a43edda5",
+      "ocr_bad_sha256": "4f675eeb1fd6658aef9ce3bfb7cc811b2ae211e1481af77ace613b89f55371be"
+    },
+    {
+      "_id": "d-007-bank_statement",
+      "file": "d-007-bank_statement.pdf",
+      "sha256": "a79ee5ad5a97ce315d27d85b2c9efea43b2732c27883d9cd4a706b470b28c140",
+      "bytes": 13229,
+      "clean_sha256": "afc6418cf947e3d8934c307a6e1edd62bd1c84aab162e1c142f487f3d09e6af4",
+      "original": "0041596_6-2018.pdf",
+      "pages": 2,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "4570fdc4f8626b83c7f4bc398fc0b1adb9bfc9109e5f8fdca05a92d1819865a9",
+      "ocr_bad_sha256": "17b8e0ac28798b4513729a6d23aebedfd501b167e2b25fd350876f0f4a1de958"
+    },
+    {
+      "_id": "d-008-bank_statement",
+      "file": "d-008-bank_statement.pdf",
+      "sha256": "063a01a8bcc80438f6ab47b24e897daa73603e05300464211d3d5077ec48bd79",
+      "bytes": 13525,
+      "clean_sha256": "7d9d58846ad9a709131ceec39257223a247aa64fd7b3fd11dabefe110cce9cda",
+      "original": "0043926_2-2022.pdf",
+      "pages": 2,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "540b4cdb6eb6c1236dc2c52bd9311f4b08bd065fca6a2a4a8962fdaa7cdd6e55",
+      "ocr_bad_sha256": "79dd55ff60beb9168a310b5263dac4c15cd77bd55a6a8ec9189ecdebaa57a836"
+    },
+    {
+      "_id": "d-009-bank_statement",
+      "file": "d-009-bank_statement.pdf",
+      "sha256": "8f6f29c83e15fd1c91e6f646a2a78dcc3c6345246e81e5f86db9cb876ddee293",
+      "bytes": 13178,
+      "clean_sha256": "dfba07e33f58b4c8a2e28c8bf508e59152b1938d3485f1867f6fabe62197cce2",
+      "original": "0053903_0868.pdf",
+      "pages": 2,
+      "vision_language": "de-DE",
+      "ocr_mild_sha256": "fc6fee832c53be4171ee74159edc86963792b69e6da6779c7e31a63c8de2d4cd",
+      "ocr_bad_sha256": "379cf43cad5067d541e312b6bae893f1a03b058fbd40f1e4f2416783fdfbbbb7"
+    },
+    {
+      "_id": "d-010-bank_statement",
+      "file": "d-010-bank_statement.pdf",
+      "sha256": "6cd4e2033c7a55743477fd82c18d634c1a5995d51b1154987979be11e7faf611",
+      "bytes": 13577,
+      "clean_sha256": "35949a9e92da7a8e822aced623d0ffcaabc0518ffdfd36caf9ffdb1a62f1475a",
+      "original": "0054441_12-2016.pdf",
+      "pages": 2,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "e124220cf00ff24c5efec5a066a8ea021ee5fa64361f9c98c179f164b20fc1e4",
+      "ocr_bad_sha256": "7e7024e0ad1e52867b1a67870242e881da031c39160f2d229589a26ed0d91529"
+    },
+    {
+      "_id": "d-011-bank_statement",
+      "file": "d-011-bank_statement.pdf",
+      "sha256": "1e3d8fe967d58f1871b5dc739af3793b3b7bbbe98d23e7af36785ce8e496c67d",
+      "bytes": 13999,
+      "clean_sha256": "066a4ddb4d989e329b5680ed57f70a2b41498fa278e0d1fb1ec4723ce25b6615",
+      "original": "0055150_2025-009.pdf",
+      "pages": 2,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "a9a1383ca4ca2ddbbbe34488b8140afdb2b0943890a441a64e7b35a957e8b737",
+      "ocr_bad_sha256": "8f36e8ca65db88ffabfcd0eee6b7716d0b8bba7edd1e459f23513e601abae735"
+    },
+    {
+      "_id": "d-012-bank_statement",
+      "file": "d-012-bank_statement.pdf",
+      "sha256": "4ec181037b429cb86e266ccd7c9ee0e745ba4af78260d5bdbe9ab6702fbe08ec",
+      "bytes": 12776,
+      "clean_sha256": "52e0e224b6a7ceb35764aa31f4ea1cc350d1f9f72dd10158802da26b26994097",
+      "original": "0059757_201910.pdf",
+      "pages": 2,
+      "vision_language": "de-DE",
+      "ocr_mild_sha256": "525a369ed064866c72e2fecf1326cd2f7a0c8931fcb94e15959f1d99ce11427c",
+      "ocr_bad_sha256": "ef315c91f739db29644c8e930d0ea4f04877ecafeea6d0eb0c570a7e6d73aa09"
+    },
+    {
+      "_id": "d-013-bank_statement",
+      "file": "d-013-bank_statement.pdf",
+      "sha256": "5e8efb491a0b808075cda3a1b6f59b0311bb647e490a17e5dc43deb037c8e08f",
+      "bytes": 12952,
+      "clean_sha256": "1c209650ffc2d297a33d9b8d484d610a4b6875518955456bb2771a3569cdf242",
+      "original": "0060259_202007-1.pdf",
+      "pages": 2,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "b14b32ead6075c4779b45c82d05c47f58c847a0ecf5095cbc4831e31641aa9a2",
+      "ocr_bad_sha256": "bd277e17c9c422e10daf46653944ea777974415dbb47bdcfc69533f04179cb72"
+    },
+    {
+      "_id": "d-014-bank_statement",
+      "file": "d-014-bank_statement.pdf",
+      "sha256": "86898a5870d6c57b2991e844eb0e9ba44a9a5b39392dab100b4dcb8bc3cee366",
+      "bytes": 13509,
+      "clean_sha256": "d18f289c539e7c0503911acdb7240dd07a400c5c70832e627522365aae3db795",
+      "original": "0064237_10-2020.pdf",
+      "pages": 2,
+      "vision_language": "de-DE",
+      "ocr_mild_sha256": "08820b17ff5f046eca0feff887ad0a818a3aa77960c650888895cc7abdb43395",
+      "ocr_bad_sha256": "d21dbf50857cb8a7ec7405e81b9c19b1157a0652e7e98cd6d19add0441b335f0"
+    },
+    {
+      "_id": "d-015-bank_statement",
+      "file": "d-015-bank_statement.pdf",
+      "sha256": "722845a7333635f5e9054897812f51e10f1222fffc5533e9953d4f4dd90860e6",
+      "bytes": 12700,
+      "clean_sha256": "e1a7f82574725b5ef782394f901507f19c4e7c1112ed1149f3ef1a43144b5cda",
+      "original": "0086655_202311.pdf",
+      "pages": 2,
+      "vision_language": "de-DE",
+      "ocr_mild_sha256": "fdebbc93fa685929e6b089c91ed927fda24acfec998b671031176b9ee9c192be",
+      "ocr_bad_sha256": "1007d3b51e3f07d80e1e9b898a43cc0e8a9a202c3460489f7f5a83431a3c105b"
+    },
+    {
+      "_id": "d-016-bank_statement",
+      "file": "d-016-bank_statement.pdf",
+      "sha256": "3c79d20aa530ee8e1b0d9af00f45cdc9fe43589bd0aade8f724f4d27b73689fd",
+      "bytes": 14213,
+      "clean_sha256": "347654506bb3aec2263fd827a73f0469ec87c0b3046500cece311f1982b96065",
+      "original": "0096707_8-2021.pdf",
+      "pages": 2,
+      "vision_language": "de-DE",
+      "ocr_mild_sha256": "4fd7fc21cd0205b7d5a79771d67f849785c11cb74ea7c6cd9e88265de8c6be2e",
+      "ocr_bad_sha256": "8041ecc3a46b2e519dbd5d865326269a8e7384e534b7cdf51c8308864881a967"
+    },
+    {
+      "_id": "d-017-bank_statement",
+      "file": "d-017-bank_statement.pdf",
+      "sha256": "201e08d1396488bd68600dacd614ac15f6977ba59e4ba819091dad930eb40c9e",
+      "bytes": 13259,
+      "clean_sha256": "2914a7973aee80a60966ff64265a1bcecb92070a78eb64cad345b9a1da7543f8",
+      "original": "0098576_0535.pdf",
+      "pages": 2,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "f7882d0f443d00b962d2eef5d8dee5bbd6232fa15199038e1aa15cd14a45a34a",
+      "ocr_bad_sha256": "d0132fc4a5dc31b5e615994417ecd8da129e6306fc406c717c6f82abf14c389b"
+    },
+    {
+      "_id": "d-018-bank_statement",
+      "file": "d-018-bank_statement.pdf",
+      "sha256": "5a384dfba7b6ff484158442a7799cdd516e1f16715d90f6e958e9ac27b4ac10f",
+      "bytes": 13413,
+      "clean_sha256": "29b4bea7bc896335c7e7820086df577de55dc8fb128cc0ce18a5b54b82735765",
+      "original": "0098866_2025-001.pdf",
+      "pages": 2,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "76a0f80729e810f3531b72277a9bca5c7ff23df1517278d07db12c18a679c085",
+      "ocr_bad_sha256": "d814d66c0178afa24589c5d9d311232b116783c1d8ce89295db52cd20c786737"
+    },
+    {
+      "_id": "d-023-bank_statement-2025-01",
+      "file": "d-023-bank_statement-2025-01.pdf",
+      "sha256": "a2a568099659160e8b1f515989957ce220b0fd23662ef6bbd96c23fa74d26817",
+      "bytes": 11662,
+      "clean_sha256": "dc05d1764255d0e7268bd7e23a49155fce0692c85e32b7782f26bc6b73560ed2",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "0b5f7b3431c8eebf0d31fa5cf0d2202070bace8e5e3050f9444d802fdc344839",
+      "ocr_bad_sha256": "943d82c24db0b19cad8f574679150797b56740999fbafc6480388ac95f2693b0"
+    },
+    {
+      "_id": "d-023-bank_statement-2025-02",
+      "file": "d-023-bank_statement-2025-02.pdf",
+      "sha256": "535f0bdd7781b3d4c0ca6f328b885edc9a441fa359ac1c62c1ee0768970a101d",
+      "bytes": 11650,
+      "clean_sha256": "827e74342aa904255de1e8043050daedb46a832d9b560858ad37e24f7e8b9765",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "675eaf9a776757d371d4bb782256cc445fac8329e0cdbbbe37aab14758b6cf1e",
+      "ocr_bad_sha256": "b2a75f66499b3b992fc979e4ae688982ce848373a1a33eb9c3a755f28569cb56"
+    },
+    {
+      "_id": "d-023-bank_statement-2025-03",
+      "file": "d-023-bank_statement-2025-03.pdf",
+      "sha256": "bf6313e2ec9059b20a02c65151ebce1154a81d9c82a4448e53205c100ee909f5",
+      "bytes": 11645,
+      "clean_sha256": "2923df79e00c64633084b0e679319ff515d41017f2ca76c5962c26b8ce6d0eb4",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "faf4d8303a37535df14403aa8215687b8f75876bff5aeb8a650b91f260f9815a",
+      "ocr_bad_sha256": "b47e2fcced8a22bef3b5ca2a524bed8b9813ec4aabcdfbceeeed87843e6e7b36"
+    },
+    {
+      "_id": "d-023-bank_statement-2025-04",
+      "file": "d-023-bank_statement-2025-04.pdf",
+      "sha256": "da3fdf47121673797521d93cafa3ed25e1a8c9e09a4100939def62a8260dbbeb",
+      "bytes": 11662,
+      "clean_sha256": "75bb5edf980bc88fad7e95aa468d7d3f6ee1d6030a9913e66f47655c8bd3541f",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "7b31ee5701dcb6d3b68cc064a4b75de7599ff20726fd3fb8471002a46a38e048",
+      "ocr_bad_sha256": "20d2f77b447a9244d94bc4ef8552a8143234f2aab744272ec7e9682a9098f3c4"
+    },
+    {
+      "_id": "d-023-bank_statement-2025-05",
+      "file": "d-023-bank_statement-2025-05.pdf",
+      "sha256": "0b84c129ed66b0dd49c82cd29307629f16bd8195915cd3acc04bd744c972c132",
+      "bytes": 11653,
+      "clean_sha256": "f943d0df5b4ef58c4767571987f65806ce299365759c56c85db15cc58baf02d5",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "f11c74e6aa76e4eca1cdfd6954cd279bd38466db271f87d68a9b83ab9f4e7232",
+      "ocr_bad_sha256": "28e68145f9c3ff7b27ccb243a65a87a0712caf27fdc4441bae9ea8923f3dbf66"
+    },
+    {
+      "_id": "d-023-bank_statement-2025-06",
+      "file": "d-023-bank_statement-2025-06.pdf",
+      "sha256": "4b24bf9e0853cc469f8c164b205fc5cec9eb67f9f09cdfae8889e06f51f05b14",
+      "bytes": 11664,
+      "clean_sha256": "291ccf5b2f0e6eddcf03a63ad4fa4cb39fa6b072d5b810039ffb1634ed354e9b",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "df6717ad451c3a4c8d301b2f3efce619a86c0c303e188a905cc3c709ae872d04",
+      "ocr_bad_sha256": "c8f6a6700a04a7e6454ef4b51d6b9714da66e296bf3f9e42dd5d9825aee67a7f"
+    },
+    {
+      "_id": "d-023-bank_statement-2025-07",
+      "file": "d-023-bank_statement-2025-07.pdf",
+      "sha256": "6224d32d1992e0f96c95faceafd751492da32d950b8e550a9ffa075b52edbbc0",
+      "bytes": 11665,
+      "clean_sha256": "423e1edaea40ae8ca5a02d2ec811287ab8490b1c4b49c9a0cc4a1b0f838d9567",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "6f7aba0429adec3683ade30b05073d493383ba8ff3ce7337b73ea5e2cc5088cc",
+      "ocr_bad_sha256": "33ba1b15cbac8c103975ed43b923dffb056c704472db82869413919e5ccfada9"
+    },
+    {
+      "_id": "d-023-bank_statement-2025-08",
+      "file": "d-023-bank_statement-2025-08.pdf",
+      "sha256": "7ed89ad791f08bb09d6396d19408f2d4dad8d6bb6318ffc215e019a007bf969f",
+      "bytes": 11644,
+      "clean_sha256": "4a0e82e77eb5b7f9910c5fcfb0924d1737d03e30b4b55382ed94e397ce6ca83b",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "40b118793a519abc9485f4f35df7d74b8829b28a4af8b010bf9a4a192758e90f",
+      "ocr_bad_sha256": "18ceedfc666a67744b86b18ccebeed07bb64076635800582259302a8e7046518"
+    },
+    {
+      "_id": "d-023-bank_statement-2025-09",
+      "file": "d-023-bank_statement-2025-09.pdf",
+      "sha256": "b52596d8ba83f0b5e0e6365daa50df418e394c509d66663be849fe68df9954d4",
+      "bytes": 11674,
+      "clean_sha256": "3dce52d338d911a16821cab43a4bf6d96a39137e307c960ca3371c9ebf45eaa3",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "28e1339adae0548fee13c7c0624bdebe1c3b96865122226a2bbf700f0fb6e0ec",
+      "ocr_bad_sha256": "591c86fdd31bfc905bf68589d3c606b40c6a5007c6e8332b0b527469760d9548"
+    },
+    {
+      "_id": "d-023-bank_statement-2025-10",
+      "file": "d-023-bank_statement-2025-10.pdf",
+      "sha256": "d4286f13662ee72aac16d7c6076d2b11f73c303c62aad7d814720670f1fd207c",
+      "bytes": 11658,
+      "clean_sha256": "c94cbd7e328634355ef64fc7282b44ecbb07f9f38e3f3f287b3f6818bfb98cc3",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "2a66ab469003f30beea5e41b213aa4a80c27c43f32b6b95f6e25435f9fa0e74c",
+      "ocr_bad_sha256": "72a1a28484351df31473731124c6e40bc033ae8332e5671e5cbe23759d1cc648"
+    },
+    {
+      "_id": "d-023-bank_statement-2025-11",
+      "file": "d-023-bank_statement-2025-11.pdf",
+      "sha256": "4a4c07fec5a5f4f4a5b3c88019a3a48be71e213343df0a6fdaa7f1fa5b295dd0",
+      "bytes": 11665,
+      "clean_sha256": "7548011b0f82477cc44a65a7be43e50ae12500169dd62a6f03d930ea2ffaa365",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "a91efc50451b7274852a0f0b2748bf8ab741adf201261fa0646ac8fb3da9cf6a",
+      "ocr_bad_sha256": "06579c99912474cb4175e7449387f0564c986a088daed73a2bd088d59a3f07f2"
+    },
+    {
+      "_id": "d-023-bank_statement-2025-12",
+      "file": "d-023-bank_statement-2025-12.pdf",
+      "sha256": "4b6babc93de6690f25526483f2b016fb07f74a08507c0745574a81d5d949f160",
+      "bytes": 11660,
+      "clean_sha256": "cb880e71d5028af4d61f32710838d4274afb0d83921e8e6da0ecaf524e81eec2",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "d8c42c8e8406152c23d91f116eec41b4c730160019ad99defd2295b4bb5a9734",
+      "ocr_bad_sha256": "5c9838ad59f5c61df88fdd4130ddf8510f965049caedd98d5f9e10b27eed6815"
+    },
+    {
+      "_id": "d-027-bank_statement-2025-01",
+      "file": "d-027-bank_statement-2025-01.pdf",
+      "sha256": "f37436e332ef47b5d245f45f67a3eb2be11a23a26b2de44f1d5fcbcfeb6fece7",
+      "bytes": 11660,
+      "clean_sha256": "c7baabd94e3a0f23c054617509c5319c6b80ae0011d894b9960f676473d9ebbd",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "c7ebb5eba9ea6468e00c147df74372a5c94662b74f9c1082cfb994b2e0310ee7",
+      "ocr_bad_sha256": "f545cf615b55632451191f157245364b8ba22adf0ae8d201edd7bd49051db164"
+    },
+    {
+      "_id": "d-027-bank_statement-2025-02",
+      "file": "d-027-bank_statement-2025-02.pdf",
+      "sha256": "45620ba0681bae6788d62187e14f2b365c7c38a2c455d4626398006c77ecee6f",
+      "bytes": 11653,
+      "clean_sha256": "fcfff0a727c669542aad996560daffe07ccf222d24fd8e980e57df8ff31bf82b",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "c9303f21e803336975fef3ac6144171b8559da4ddeac2c9a0d4933eecd37ba73",
+      "ocr_bad_sha256": "7da4639965919b255d25917a1136148731a5d8378c0a691852daeb7fff602817"
+    },
+    {
+      "_id": "d-027-bank_statement-2025-03",
+      "file": "d-027-bank_statement-2025-03.pdf",
+      "sha256": "332b13884652d234bf7b898102131227f7c40a79cb252be261bc107efe0af5d7",
+      "bytes": 11666,
+      "clean_sha256": "e97c90cd8b7eef5cdd765ed3e51216152aec86a503fa9f403d5538fcc0f41324",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "ff45db54e7fc331cee6730a9f0ee21df72cd30683a83cfa1f5e101086913668f",
+      "ocr_bad_sha256": "2563b7c21e834dd5917b3d057e198ad4c27ddbc41a4c2b53b4029b7c2baedfe9"
+    },
+    {
+      "_id": "d-027-bank_statement-2025-04",
+      "file": "d-027-bank_statement-2025-04.pdf",
+      "sha256": "f77c0ddb2ac24f6e75053f160099ac11e640eabb987324101a48153d131216a8",
+      "bytes": 11675,
+      "clean_sha256": "bb59151020bdf109e923f34aec5b6e513d4cbc4a5c7b8c337f33962baa35084e",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "dbf77d57d480aec347c7af52b2f7f786f370bb3f0d0cc7927c563441311655e5",
+      "ocr_bad_sha256": "8f12d3f2e8a6f5021baa3799768b0daf2de9c508a7c6eaf0658a4e08745ea95a"
+    },
+    {
+      "_id": "d-027-bank_statement-2025-05",
+      "file": "d-027-bank_statement-2025-05.pdf",
+      "sha256": "323bc67a9287d1ad9fdf20823b0ab8b331cf301f47186702d3f4e93ffb153b13",
+      "bytes": 11670,
+      "clean_sha256": "37acd991bf70ed32da105c96222a5c02ba83802a8addd06335fd5666c817c4f5",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "5a84e9cfbeeb265a02f9502ca3651e4887775aa36b3ac2fb316eb71e4ee1e56e",
+      "ocr_bad_sha256": "5f45fcbebbc099c121779f4cc3343b88d28e20d6c4d6dec57b1c820a8b08354d"
+    },
+    {
+      "_id": "d-027-bank_statement-2025-06",
+      "file": "d-027-bank_statement-2025-06.pdf",
+      "sha256": "2c96c9ab9ccd11f45e1cd2541128db7d3630d5ba8031374a31065515a2e00b94",
+      "bytes": 11670,
+      "clean_sha256": "787486b76b2750dd6f0b8aed6d9633c6c0a4155370e4e57508010df3ec412734",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "b7dfdd9eb6acabaf958e81eb21cbf0cc3e16aa30d9b349bacb7335d52d4a098d",
+      "ocr_bad_sha256": "6914428d39935dbaf7cda59201e4c12f8bb20d49b8916dd588b68deb1f98d233"
+    },
+    {
+      "_id": "d-027-bank_statement-2025-07",
+      "file": "d-027-bank_statement-2025-07.pdf",
+      "sha256": "ce7ddee49d95b42679faa1c28e8a9e79303e60bd224bedbd39fba304c18cd143",
+      "bytes": 11667,
+      "clean_sha256": "8de982eb9df64ede625e6334cbbb2a12462cf6940af6f8008210e8f64d3e0401",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "5ebc2452b4554cc02dd00b7a8ce861007a5aca6289a62697c65199c8fb38bcab",
+      "ocr_bad_sha256": "760e6112b884efa33c81e7ae76cbea125fb4446c8bb664254be796de0dd67f33"
+    },
+    {
+      "_id": "d-027-bank_statement-2025-08",
+      "file": "d-027-bank_statement-2025-08.pdf",
+      "sha256": "43970b0358f24c29f378c1a3de15e1871cf486f81decdf92167293e49a54bf0e",
+      "bytes": 11683,
+      "clean_sha256": "7578d81461cd03cda1461b2b3065180cdfc719bf2f3bd003cb3d58f94a1a7dbf",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "42e3d344bd08017db0d57d4135011dfb999a9261f4bbf60eeaabe7c3b2d436cd",
+      "ocr_bad_sha256": "d7a4a9f915eec682ecda4f8d8b228c2faa15282457b16ee2f392268771c7c224"
+    },
+    {
+      "_id": "d-027-bank_statement-2025-09",
+      "file": "d-027-bank_statement-2025-09.pdf",
+      "sha256": "bf0e2aa1ab261625c25851e7cebd506512c0a6d946936cdd7df623d7eac4ad72",
+      "bytes": 11696,
+      "clean_sha256": "24f8cedc4dab567cf9bd7b4e5ccc46ad39bb0f6799b20d147bc073c5d785e98f",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "17b13ff449219145da6808b041b77608e6d68edaa0de0e27241e67c414394fbf",
+      "ocr_bad_sha256": "dc27ce4850aea171ffd36f4ca629c7fb72ba31455f2c8ceb2fbcca5bef9cfcbd"
+    },
+    {
+      "_id": "d-027-bank_statement-2025-10",
+      "file": "d-027-bank_statement-2025-10.pdf",
+      "sha256": "02f6bccb63075e514e3145272ba240350e7acc0c4d324ecbbc4b20156e4ac51d",
+      "bytes": 11688,
+      "clean_sha256": "87554571d97fe9969308237e601127e1b29738da28d3e555b753582b424af1e6",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "e351ca84c2a0ed190a226dc83b3f9da457d4d01741fb28c19268f5956668f213",
+      "ocr_bad_sha256": "66ad983cf6109d65117e7458eaece156348155aa1ca4a48136c395f279b8ec17"
+    },
+    {
+      "_id": "d-027-bank_statement-2025-11",
+      "file": "d-027-bank_statement-2025-11.pdf",
+      "sha256": "2853648c4447879819db5781184a23b30d1872939b37b6edfe065fb9fd17bf54",
+      "bytes": 11679,
+      "clean_sha256": "2c1b44ecefb82701d36ba625239ceb74459cc7ff0cf2063328dd3171c10bad87",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "b11d76f4f17658c365a8eb3a767ad90a8843ff409f4b897d661c273cf49e697d",
+      "ocr_bad_sha256": "516b26c26e7f4f897bd411215c273aad15b6ba6c6832b5d331a24304924ad3af"
+    },
+    {
+      "_id": "d-027-bank_statement-2025-12",
+      "file": "d-027-bank_statement-2025-12.pdf",
+      "sha256": "5ceaee2be4caab53b94725b3e832f986862ebb2ab21e42d5323edd9d88346caf",
+      "bytes": 11675,
+      "clean_sha256": "65c6f846c03aed388a5089de9566bc871d1b27a6471f87dc75e8c7239c1297a0",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "52cfbbeb43bac37fd982c8a755290d414713db3f8f178e03bd80f77634c31b91",
+      "ocr_bad_sha256": "b03f1bd5bfb100fbdf1480de2139308f0444a02283891619aabb7fa3b86996c0"
+    },
+    {
+      "_id": "d-023-investment_policy",
+      "file": "d-023-investment_policy.pdf",
+      "sha256": "de110db44247caa01b7162a184d6b1c1fc68ccef18172f6b96e3b14ef352b8ee",
+      "bytes": 17689,
+      "clean_sha256": "c9da3bd067668b2122db4f45df300558e29d3b28d5aaa0bc58ddf77d48f5d34f",
+      "pages": 5,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "ccf66a8b0f9f29caf84ae31a9886557bda9274efa273cf612b3b477a3cc70ac1",
+      "ocr_bad_sha256": "927be9e72eac3c7ce936f4cd0963199cb703fca5e441b7b310a332e669aac86b"
+    },
+    {
+      "_id": "d-028-investment_policy",
+      "file": "d-028-investment_policy.pdf",
+      "sha256": "0b3f1816dfbe9f7e7d3f16dbdcfaaa8c77015c34a15c9c94ae80f236ec44c697",
+      "bytes": 17794,
+      "clean_sha256": "376d4ba9c5456e688179a58b2345926a9a29fc6b796a70b348090e62910acb37",
+      "pages": 5,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "9dbced1e55b9afcbc2c802eec63f98d2c68bf80263e73650ae596709cb235f50",
+      "ocr_bad_sha256": "3f1f7322488fd8f3a4f181dc339958be072a8488db6eb6f664d9a08551a2f0d8"
+    },
+    {
+      "_id": "d-033-investment_policy",
+      "file": "d-033-investment_policy.pdf",
+      "sha256": "d976b415d89279586837fcb742b3f5535496119437b703ca279b647bf22fb72e",
+      "bytes": 17793,
+      "clean_sha256": "f57b0dac8b9332fe09c6c3bad3feba5cb345093a61f07f8bf1b5ed8d16bae72a",
+      "pages": 5,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "f1d66a932730fbbb7cf00d5b919e80a7ad4b1792ffcb38792d488d263b4fa062",
+      "ocr_bad_sha256": "0967173b0bc8c57fc5a297a38a9a8a791b28297668801566487dac0580206927"
+    },
+    {
+      "_id": "d-042-investment_policy",
+      "file": "d-042-investment_policy.pdf",
+      "sha256": "802531f6a7780fd1f2debbc91ee3787af5d660934afeab55a5545a08ee6b59ed",
+      "bytes": 17714,
+      "clean_sha256": "2ac2b27181e6d8915b78908be88270b464b689d9da6f1241e68792cab14b123e",
+      "pages": 5,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "989f0f5dcc53c1241bed5d49acefbb112733fdbd346f3c7c163eeeef4419aafd",
+      "ocr_bad_sha256": "3ce65b90ddd2268e5a5069e488e5e09e4b6dd98ff1ad8788ed7ae89f178d00dd"
+    },
+    {
+      "_id": "d-044-investment_policy",
+      "file": "d-044-investment_policy.pdf",
+      "sha256": "d1e87bc4842e18393d3e762afb7240eb42d9beaf7c2d7566a89279c5e09c4f4f",
+      "bytes": 17731,
+      "clean_sha256": "267426c49452efb420533b91ef989888cc34bf1e3ca86320690b314d794a3d0f",
+      "pages": 5,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "833e7d952840c01d1900b4b9cc2bed22dae1e3c9cfe63ad3778c53cde0a29621",
+      "ocr_bad_sha256": "01dc67d4da75c976b5d66ddafa989ba0b16229abb3af3a03502d96c58d709fbc"
+    },
+    {
+      "_id": "d-007-investment_policy",
+      "file": "d-007-investment_policy.pdf",
+      "sha256": "36723ebd5bb0a3a855adb57bc08adb1604014ade96bbe2b3447885a529307857",
+      "bytes": 17841,
+      "clean_sha256": "8f3bebc38e0c3f7a2e8de238aa006f62469380dc55bdb918b53b2422cd3873e4",
+      "pages": 5,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "84bf9b530f2a0be537d108ca70ebeabc349e08cca6fa74535d2c7ea8574c17bf",
+      "ocr_bad_sha256": "602375ebf5d66d0233aeda4ee3c3a61be888679bc90535e9538327acf965c6bd"
+    },
+    {
+      "_id": "d-009-loan_schedule",
+      "file": "d-009-loan_schedule.pdf",
+      "sha256": "cb0e8046d9befb12384a86b59dfb7bbc17f2a2d433b7888ab340cc7f41e6e421",
+      "bytes": 21064,
+      "clean_sha256": "9fe61add8b3b54524b76463fc7ef2165f5adf66825477f0b147b69d68dc34c06",
+      "pages": 5,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "6280752ec28a7533ee8de4e964a418e2aca63f24c8f32ea351e989307434e56b",
+      "ocr_bad_sha256": "fb366aa62f9c5a045a23cf630462dfb915968da8391f9ef329262f7ad5e85e70"
+    },
+    {
+      "_id": "d-012-loan_schedule",
+      "file": "d-012-loan_schedule.pdf",
+      "sha256": "775ccc0e5063e812ed26818ee8b5ec3d635f0d0bfc3782c3c1eee0fd61bc6451",
+      "bytes": 21010,
+      "clean_sha256": "b0d99b1d66a79243a31088e0dafd03fb9e0d3a684a0214a2978249c4049fe14b",
+      "pages": 5,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "7b591ea931dbe2b0a08eb65a64896a5b28b4983c5178be0b62b3d89d46c5a94f",
+      "ocr_bad_sha256": "a7c6199ad5ef7cb21e55c457cf8ba69083698cd6176d341802dd8e60ab93c942"
+    },
+    {
+      "_id": "d-016-loan_schedule",
+      "file": "d-016-loan_schedule.pdf",
+      "sha256": "53c6323fd26a425b2ab7385319394c774d1ac803442045ad5374c4e3be50c6f6",
+      "bytes": 21083,
+      "clean_sha256": "4f414abb1c8be977340282bc6ee8b6aec1f387eaa579afaae86cdf48ca477df9",
+      "pages": 5,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "ad63c86ea0946b136b22d96e6d16437e9ec99973c565d77b9a41882fd5ffbfe8",
+      "ocr_bad_sha256": "0b5ad9a4210d14fc6f0888e2b06b9d3e37fc716ec5ebc4d12c969c0b5543fcce"
+    },
+    {
+      "_id": "d-020-loan_schedule",
+      "file": "d-020-loan_schedule.pdf",
+      "sha256": "b0420a33f4ad88f52ef2e3aa4128ffa8f76a956e46bac4c4e9c33d002c0abfbc",
+      "bytes": 20945,
+      "clean_sha256": "7321f473e9c8a44409a1a881a59dfb8cd2e2482bc2a543d80e86db3bf35b0833",
+      "pages": 5,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "5174e23549b63fbfbfbebc6027a06c5e0cf9a0193fb8602d188519a089d214bb",
+      "ocr_bad_sha256": "f08d37e6413031f97a59c0192adfc82cb561aa3d0ba28f4cdc28d5ea0fecef55"
+    },
+    {
+      "_id": "d-024-loan_schedule",
+      "file": "d-024-loan_schedule.pdf",
+      "sha256": "ddb0f7a9db883c551e9f4cb4cdf99283285497f39dceeb396bfc874f8d92b4d7",
+      "bytes": 20766,
+      "clean_sha256": "3af479f7de7ed2b6729d7e66d4e10f9064f98e4abc3468408b9e4d96c252b781",
+      "pages": 5,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "12a20b51051e27e21a7ab911aa0a1b8f8aa29552bf51af59ba9bbe2d7bc2b49f",
+      "ocr_bad_sha256": "803e7a195e78624fa5e22122f56f9830b5a5c0a65cb4381a6419186811fd24e6"
+    },
+    {
+      "_id": "d-025-loan_schedule",
+      "file": "d-025-loan_schedule.pdf",
+      "sha256": "3b19596d3bea84050760e7659c60f80fa67ec0ec7e76970f8555426e003d9f70",
+      "bytes": 21144,
+      "clean_sha256": "a0b9f281a00f24e060bd4c5afad7cdb1d8f9037e892e0b6ab62e8a31dde61fac",
+      "pages": 5,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "56b2d978d56ef27eec75ae2e53d58c7a17e58003173039a24265a1c4ddee1f2d",
+      "ocr_bad_sha256": "82c4c35ef7e9a136b86cd21e81b043049aefbb733eaa989ae6c320f7a942d762"
+    },
+    {
+      "_id": "d-030-loan_schedule",
+      "file": "d-030-loan_schedule.pdf",
+      "sha256": "4b20b6d10377e5a1f607398a1edbcfc81c6203fbac5b324ad2b19404de778da6",
+      "bytes": 20938,
+      "clean_sha256": "3420ebd723b67f15c4172fd2666209c78026dade86d656fc9ffe8d67584becc5",
+      "pages": 5,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "53602dde3114ea92ee494c8b44e98ee7463019201b59a6b3aa32fb6cd8f86ec2",
+      "ocr_bad_sha256": "9510c9514a1cf653ded9d7d71a3c8e812e170287870ca208a0f1bbc39df8a143"
+    },
+    {
+      "_id": "d-037-loan_schedule",
+      "file": "d-037-loan_schedule.pdf",
+      "sha256": "153ebccb197488e07c2e7711e34db023b7c213f4b3f8b7d75d76c45e9d15da78",
+      "bytes": 20941,
+      "clean_sha256": "a39381a059be23498f03d6f917787aacab47089a97b7def69266f4e8fd12eb0a",
+      "pages": 5,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "f29ec76f58fe706fe42faac06656136a173f9bcf3fceb7890b173cab5c26dd11",
+      "ocr_bad_sha256": "fbd35d524540425c6da32146e55b6bc5b12e79b6a298eeca1a39e1df5b40547c"
+    },
+    {
+      "_id": "d-040-loan_schedule",
+      "file": "d-040-loan_schedule.pdf",
+      "sha256": "2a6244328a1bf0bc8c0673bddfb33d58db92793d73868a122546e5026c3a9c62",
+      "bytes": 21069,
+      "clean_sha256": "706ad08ec3d1eabf3d21022e6490eea6b5968bfb87693f744a9a7909238bb7e7",
+      "pages": 5,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "c7dcd3cf6ad14adb09828efbafcd88d55c534aabccb7c53ab74f28aaf1b33ee5",
+      "ocr_bad_sha256": "fea1fd662d823bbf367fb9ca451458fdebbe0a41007b8678e16652bdcd7d95aa"
+    },
+    {
+      "_id": "d-043-loan_schedule",
+      "file": "d-043-loan_schedule.pdf",
+      "sha256": "1aa10e7d8eb5bc5d26a6b84f23e74173037e4932506c74015fe58f65d15d140c",
+      "bytes": 20925,
+      "clean_sha256": "28d166fd048c0af4da3ff80ebe27dbeecbe9ec32b0a9af4a21fbd64e71c5fe32",
+      "pages": 5,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "cbe6d2ece182bac01ff7b7957e5d060eb8cfb71c144b96e5430ad7f72d134752",
+      "ocr_bad_sha256": "2ffe95d668e514e63a8bb4e4c18eaf61fc1dcd489348bbba90336ee1ab2f8577"
+    },
+    {
+      "_id": "d-001-contents_insurance",
+      "file": "d-001-contents_insurance.pdf",
+      "sha256": "bb47b4d1176e91fff9b48300d1c527cb78b5afcd994ce750fa0e974d3fb0347d",
+      "bytes": 11853,
+      "clean_sha256": "696a28f26ca5a33999d91e929b9161bf42dbe15a19bb7f36aef7d9c347f1039a",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "58aa5a53bbebf0f70faa0910916978246dba7bfab957bfc8430ab3ae5e75df8d",
+      "ocr_bad_sha256": "b28bb4789ba428ce965d8646c474615adc3a66bb67e4968290456fbde9de08a3"
+    },
+    {
+      "_id": "d-004-contents_insurance",
+      "file": "d-004-contents_insurance.pdf",
+      "sha256": "ee5b5be318309eafa9274ed69ba7443c5285fb83e20047499f6a1cb994f3f15b",
+      "bytes": 11761,
+      "clean_sha256": "dd71686445ac5777ab2da533846e5c559cf40b172873b48a0536d6483e3c0b53",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "f004c80505fa4050d2b2f7ac65c0058a1af3e772d52abedfc160201424e456b6",
+      "ocr_bad_sha256": "f004c80505fa4050d2b2f7ac65c0058a1af3e772d52abedfc160201424e456b6"
+    },
+    {
+      "_id": "d-006-contents_insurance",
+      "file": "d-006-contents_insurance.pdf",
+      "sha256": "6def7704ff51666782e27d4ffee00b147f651d082c39d0b2ab066762cb084cc0",
+      "bytes": 11847,
+      "clean_sha256": "d7063b788827de34d10c7be350d904d9fd4196d4fa0c7c3a8b18a94d9721bbdd",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "0c86bd51279a25b3a613b31c00d221c726d02dc58b36e90a328527bd466de192",
+      "ocr_bad_sha256": "0c86bd51279a25b3a613b31c00d221c726d02dc58b36e90a328527bd466de192"
+    },
+    {
+      "_id": "d-008-contents_insurance",
+      "file": "d-008-contents_insurance.pdf",
+      "sha256": "1b7cdf6efc6bf6689c7facc20e908590cc52e3d1bcaff4ebcf9e43df31e34358",
+      "bytes": 11755,
+      "clean_sha256": "b26e41af799015ae5494cfebc0ef528c6887d107cf92a6541b72ef3e467ee259",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "60bfdb26ca05f9c63ca76682bd5d2b2a4d0ce7e1df71ec0e66db1c014ec33ca8",
+      "ocr_bad_sha256": "60bfdb26ca05f9c63ca76682bd5d2b2a4d0ce7e1df71ec0e66db1c014ec33ca8"
+    },
+    {
+      "_id": "d-010-contents_insurance",
+      "file": "d-010-contents_insurance.pdf",
+      "sha256": "3fa50e663fba984c05e15da7ce693651e3bf90e8b20d0a10761d237b37a75b71",
+      "bytes": 11783,
+      "clean_sha256": "7126de70f6f9034ef199519da90cc56ed22fe55499b7d2e0a67f05d1068c96a1",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "ccd174d441d41edd1620541238daa88c584364ac0e5883e37e4a243fe56a24fe",
+      "ocr_bad_sha256": "0c21605e98977ea1f903537d9e24487cddfe9513d2f89a45090e79cc9c186ec6"
+    },
+    {
+      "_id": "d-014-contents_insurance",
+      "file": "d-014-contents_insurance.pdf",
+      "sha256": "44e1174f6c692f8b617c4913e0f447ab8809ab6bc9e675af87ea7093eb0fcd85",
+      "bytes": 11837,
+      "clean_sha256": "28c08b50ffbe2c2522bf8555a5c6676a405bb6b0df43e65d2038138ee8191fd9",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "a560bced77e9a1101c9542c7744e8fe059fc24432843ea175c0de8b96478d03a",
+      "ocr_bad_sha256": "38262cc9dd462b174e1bbe5cda6df3254b41c5b66cc6d923ad4aea5816240569"
+    },
+    {
+      "_id": "d-017-contents_insurance",
+      "file": "d-017-contents_insurance.pdf",
+      "sha256": "350414219b2cb526d215b6222a9cb693c7ae4210248dab38efa7ef00d77952a9",
+      "bytes": 11809,
+      "clean_sha256": "fc7d8f6cb9dba7a3aac9620a16a24ef090a143b87f4e96069d20dedaa915e7fd",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "2fe815afc917ec8a486243f95a3ef2bae397aae183f9e0efa4fe6041b2a39c9f",
+      "ocr_bad_sha256": "9b46286e76a64b762e23dbea7b7de32a4c101f8129e6d5b3908c0d62f996b9b1"
+    },
+    {
+      "_id": "d-018-contents_insurance",
+      "file": "d-018-contents_insurance.pdf",
+      "sha256": "876bff13ca12c1eb1dc09bef2e9bf1de41215da69ceb8cd0dec7ed311de859f5",
+      "bytes": 11758,
+      "clean_sha256": "ec90c7095630579a8b41a5bc05e405a31dd74c14b4611f49fd7230034a770f12",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "0628edee80827e310c62830197ce4d9dd9648bb20e97cc0a6046c5f4ee900784",
+      "ocr_bad_sha256": "0628edee80827e310c62830197ce4d9dd9648bb20e97cc0a6046c5f4ee900784"
+    },
+    {
+      "_id": "d-021-contents_insurance",
+      "file": "d-021-contents_insurance.pdf",
+      "sha256": "d621f185acd1ce88387deb96e4b4e82849b2e68f88d56539c3459cebaa0be740",
+      "bytes": 11746,
+      "clean_sha256": "0d77ab1c7ff9b1fff221d6112914fd256af8a2f9ea8090314eb54192d5c4a8b4",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "39c91ca544babb7345a9809badd88aa2d308306804e6ea3418571e56a2146815",
+      "ocr_bad_sha256": "d5396122223b6aafec88eaaeaff360af3f24d03cbd21e60f1250fcb4fc3b2729"
+    },
+    {
+      "_id": "d-022-contents_insurance",
+      "file": "d-022-contents_insurance.pdf",
+      "sha256": "52a2d9bd85111e81ad187cbb95530b21c8c4109b121b95d99dcc6810918c704a",
+      "bytes": 11750,
+      "clean_sha256": "c6b26f692be27885ab0dbc0e735cdfc4138011f3dd6aac033196022d8efca0fc",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "ba32e688be4464ff490dff3248bbbdccaf47194775a3ef8902aeb21df730ff08",
+      "ocr_bad_sha256": "ba32e688be4464ff490dff3248bbbdccaf47194775a3ef8902aeb21df730ff08"
+    },
+    {
+      "_id": "d-028-contents_insurance",
+      "file": "d-028-contents_insurance.pdf",
+      "sha256": "c6641fa9724ce6e6bbbaf7cb522fc80e6ddf259a817c214554b2927e1b33f868",
+      "bytes": 11823,
+      "clean_sha256": "c068d6e552d287510208af64c60517caa537f8143623c28e42492be0adcf14e7",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "f05d97bc5c8d3e2724817b757ecf8b48f6a184c72bec766c4df49338f634f508",
+      "ocr_bad_sha256": "456c4b5d0cb592e076eadd22a069993a3a5724300d1108eedad6db01fccd719a"
+    },
+    {
+      "_id": "d-029-contents_insurance",
+      "file": "d-029-contents_insurance.pdf",
+      "sha256": "0f48c26c0cb15b29a382b6222a0f9e47d34c73864f188b146ded6397a968c6d4",
+      "bytes": 11748,
+      "clean_sha256": "cf4ba57e779eede20f6eb6747d700827e95017b06dad504a8594a16605a517eb",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "a8941c72553aabe46e13ec90a102d3cd0412de155b2912d37e161cadd0ac3718",
+      "ocr_bad_sha256": "33c22ee98c8c3340cc2afb3486c08dd48814ef9dc3b5b9a3f752c8ebb12ab594"
+    },
+    {
+      "_id": "d-032-contents_insurance",
+      "file": "d-032-contents_insurance.pdf",
+      "sha256": "ad6028549168f532070dbf274adc07fe1f07f4f7a03f3163ac207efe51a6debf",
+      "bytes": 11763,
+      "clean_sha256": "ce827ae8cdfac22ec7a3f6e5a16ae79839bbc4684891694485d6e92902c0cd46",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "b3908b168267b7065b0d3f4345859d4632c8bddcccff24911cd79938711a70d6",
+      "ocr_bad_sha256": "b3908b168267b7065b0d3f4345859d4632c8bddcccff24911cd79938711a70d6"
+    },
+    {
+      "_id": "d-039-contents_insurance",
+      "file": "d-039-contents_insurance.pdf",
+      "sha256": "30658bdd05bf78262b0b06961ce4afdd2834b99be97eec7ca9691ca80602e73c",
+      "bytes": 11740,
+      "clean_sha256": "e9405d903443bb1e60b47c4e30dacbe288b6275674379e3b42004b7f513dcfd3",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "d895e0331d0221867bea31a2e85131e5616f2e4f279187eaaac1de160a8a9d88",
+      "ocr_bad_sha256": "d895e0331d0221867bea31a2e85131e5616f2e4f279187eaaac1de160a8a9d88"
+    },
+    {
+      "_id": "d-045-contents_insurance",
+      "file": "d-045-contents_insurance.pdf",
+      "sha256": "c0296dda203f960ed49dcb155338ac62fdca65981e3f01d3797c9e0ab70f66d9",
+      "bytes": 11759,
+      "clean_sha256": "74430de333ff8eda10b1182214a0428b7864f4116c1d8da864ac8a1d9f08caf5",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "2a515b686240736574b0a073472f12572d07b2ebb325df1f44303891c301337f",
+      "ocr_bad_sha256": "2a515b686240736574b0a073472f12572d07b2ebb325df1f44303891c301337f"
+    },
+    {
+      "_id": "d-002-travel_insurance",
+      "file": "d-002-travel_insurance.pdf",
+      "sha256": "038fc15afbbbd61972d7e2c73c180796e9264e5236b7769afe9d15872b59880d",
+      "bytes": 11836,
+      "clean_sha256": "28116e004aa212c2dee7a771b13b90f795fdd0824c7264bb32195af53fc593e1",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "e73d6a6416dcac65dee12cf1f36d193281d7097b3f8f327cd92421334e267d8a",
+      "ocr_bad_sha256": "853887965fdb035821852dc5ae95c18a78b99610f5f621e17706dc63858d1924"
+    },
+    {
+      "_id": "d-003-travel_insurance",
+      "file": "d-003-travel_insurance.pdf",
+      "sha256": "8771d017e4306832d0c8775b41e1b85b9296b9d954d6ef447219749ee4f7c6e1",
+      "bytes": 11858,
+      "clean_sha256": "559085a1a4e38e4a20c7edbcefc677741743ef773d25a8a0a9d2f522d40ec3d8",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "c21a227f314416230fb6b9ff8d71865078855e11d6ae589a2aacaf62e64f7e5d",
+      "ocr_bad_sha256": "c21a227f314416230fb6b9ff8d71865078855e11d6ae589a2aacaf62e64f7e5d"
+    },
+    {
+      "_id": "d-005-travel_insurance",
+      "file": "d-005-travel_insurance.pdf",
+      "sha256": "95125575bcd434d89bba1d3f1ed6eacbee010319c8aec7a9f02870c4f790aaf0",
+      "bytes": 11836,
+      "clean_sha256": "405c95e514418e24d87bfca8b6167cb2641e6e4c53805659d4e213fc23d41e8f",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "6ab0624e05251a152cdd3437bbb9bd3f173de9bc7bcd76ea96fcaaf5b3204e0a",
+      "ocr_bad_sha256": "16ac5d49469359eea13700a801b68c9dddd82c878be28d7ef1d7e3750c264d3a"
+    },
+    {
+      "_id": "d-007-travel_insurance",
+      "file": "d-007-travel_insurance.pdf",
+      "sha256": "72c357bdc9d33a7016a39562bba8c510a3bb07b3eaab88cfbf1c4dbef2a68f93",
+      "bytes": 11859,
+      "clean_sha256": "b8b90d09765a29323458718738006fe0a31d5a1d054599ed46da714c758e7777",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "2875353b4073cd95f9a069e5542991d164504124f388a6396ae3a29260297ee7",
+      "ocr_bad_sha256": "2875353b4073cd95f9a069e5542991d164504124f388a6396ae3a29260297ee7"
+    },
+    {
+      "_id": "d-011-travel_insurance",
+      "file": "d-011-travel_insurance.pdf",
+      "sha256": "c43428366459e621e8a4ea2506557d6e0d32ac3b7815f21ff9a3288f0e5ba13d",
+      "bytes": 11749,
+      "clean_sha256": "d4a49b44e3151eee3d32144893d8dddb99dce24e2532a91c21c56bafbb412a27",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "78066aa56ed6254ea05495195a5cdf3d172cbbdb86dba064551a0a6346270ebd",
+      "ocr_bad_sha256": "78066aa56ed6254ea05495195a5cdf3d172cbbdb86dba064551a0a6346270ebd"
+    },
+    {
+      "_id": "d-013-travel_insurance",
+      "file": "d-013-travel_insurance.pdf",
+      "sha256": "d53da4eebd294da03fdaa91098d662bf922ff41f3c2f5d2cef522f70c2982f0e",
+      "bytes": 11737,
+      "clean_sha256": "a685ebd02783b1d5073ebe31679a8a498109788ac28300f8148c34ebb2003dc2",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "d3e997fc4632d2c5dcc772d68ec79f7e0bf94afb9d0a15226eb301cb59f4fb38",
+      "ocr_bad_sha256": "d3e997fc4632d2c5dcc772d68ec79f7e0bf94afb9d0a15226eb301cb59f4fb38"
+    },
+    {
+      "_id": "d-015-travel_insurance",
+      "file": "d-015-travel_insurance.pdf",
+      "sha256": "cb788e15665d9b3ac56f885cecd94463efa97c54025d4a787805927cb934ecf3",
+      "bytes": 11846,
+      "clean_sha256": "3af7cc87f6adeffb1051b26484005b1a642d8ffc24506b3c45a5b325c703ce83",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "fe138046c300f42e10e731c78ca9869fca8bb9f8c63b4d896099e3aebc9f6a88",
+      "ocr_bad_sha256": "bf1f0e4052cc2794c96f3705e4ccbea532ce419b6b7e1d7d3d0445eea59d9c2a"
+    },
+    {
+      "_id": "d-019-travel_insurance",
+      "file": "d-019-travel_insurance.pdf",
+      "sha256": "0aabee7e8975fd53edd1bcc8af43deb187000d004cbab3e57cbf78db2434cdf2",
+      "bytes": 11796,
+      "clean_sha256": "81f66801de4de93a76e2b747c59b9c0e61f9b709658821e7d5c17b038962897f",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "99e94b90a86f60dff1f440a50b916ffcab56f68a41ca64ee2d04e8d3a78ea346",
+      "ocr_bad_sha256": "88352688800777b052eef8a617714b6cbf83f7408672b909a309d1a2eb328c20"
+    },
+    {
+      "_id": "d-026-travel_insurance",
+      "file": "d-026-travel_insurance.pdf",
+      "sha256": "43e903fcf70938949a590ffe98144e024051db20db06bc15e76f2042c81fc306",
+      "bytes": 11824,
+      "clean_sha256": "cdcf9ba1869d31ebdde25941456105c3751a9e76778684232d2c0827a4734417",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "3562fa5e3c5291aaef8e45af6cbc17d487e08be6bc39aa5dc11f7140367cc5b5",
+      "ocr_bad_sha256": "d9eaafc09f95d62a8da8507e40c729a74d2cd18abe3a32c6c7c1fee1e1b23582"
+    },
+    {
+      "_id": "d-031-travel_insurance",
+      "file": "d-031-travel_insurance.pdf",
+      "sha256": "76f3646f327506dd3235f4320bbe034debf520f302eb14fa45d7c50a2d48671c",
+      "bytes": 11759,
+      "clean_sha256": "e5e13a1e7d0ed787d6fc81e86ef2603744afa3447c9a18f4b9e9ab7cd1f4559b",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "cee5acddfaccd48fc132e452734c571341a2d06a386046f3f3881f0a880312c3",
+      "ocr_bad_sha256": "cee5acddfaccd48fc132e452734c571341a2d06a386046f3f3881f0a880312c3"
+    },
+    {
+      "_id": "d-036-travel_insurance",
+      "file": "d-036-travel_insurance.pdf",
+      "sha256": "9d3eb6f6aba63d45fb502d67ce1055246a168363a8207054c50e366d1148e550",
+      "bytes": 11757,
+      "clean_sha256": "da18ac95c5b7c5d2518c841f0cb42177923bfc48790cce0fbe8ed20aa110d8d1",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "fe040a7315cafac364e7867862f86517b57812271f8734830c709458f5fb9db9",
+      "ocr_bad_sha256": "fe040a7315cafac364e7867862f86517b57812271f8734830c709458f5fb9db9"
+    },
+    {
+      "_id": "d-041-travel_insurance",
+      "file": "d-041-travel_insurance.pdf",
+      "sha256": "0624e1a875d23b6dcf8f06991bb4c3f050163a04c45a0cf66afbd958f5a95874",
+      "bytes": 11767,
+      "clean_sha256": "ad5c8c4a03e923541d8607c275ec8be5bdc0ee6dce2a04fce141e1a45469333a",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "81aba03099cb764f405029e7612c606ec2f71a97701cc3f44ce2fe715defd485",
+      "ocr_bad_sha256": "bad516181a041581a15d4de30faade464d99cc0f996f07657401422236274023"
+    },
+    {
+      "_id": "d-023-tax_voucher",
+      "file": "d-023-tax_voucher.pdf",
+      "sha256": "f6d284156316b460f81b26b5556166cd74549c45286650a5994ebbc86a14db9d",
+      "bytes": 11745,
+      "clean_sha256": "0c6788357981aea1006512b2d473c746b34b82ecb06ec840020073aa823957ff",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "c3087d2467eaef41e49595aa6eda7ed619ea125467bc526076f637a6e2f35827",
+      "ocr_bad_sha256": "115d3a9c65a8244436c657982d312f3cc2dc857eafa522026fcd15f3819245a9"
+    },
+    {
+      "_id": "d-024-tax_voucher",
+      "file": "d-024-tax_voucher.pdf",
+      "sha256": "6421b66212c319339452792156cc247a3a493c3f8a25b43df5002bd2b54aacac",
+      "bytes": 11744,
+      "clean_sha256": "e31e5d5398a6192056a4009ab7cca45988c771dea69d1ba21a07b05ef5673c10",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "4935b886ed961abfa4cd14a88ee112a65989078fa7062930274846061e38395d",
+      "ocr_bad_sha256": "097b9f6e6c8604dfd01b5e6d635421c2fd6e1f5f8a8f438fc4a9cef49c435f1d"
+    },
+    {
+      "_id": "d-025-tax_voucher",
+      "file": "d-025-tax_voucher.pdf",
+      "sha256": "13fc04419ca99b7997463b1104076025c3aff0f31169afd4c695c1287c0e16ee",
+      "bytes": 11873,
+      "clean_sha256": "de0b99b18dce42ae4c91789f302d5e70bdb5e2ee310e11c669f0f5d5140bf326",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "38e34d031a50bc7114e76d794e3999b9dd507aa5cd2aa182c53e803329ed10aa",
+      "ocr_bad_sha256": "677159723f498d27d6b6e0a166a579253de36eef54f62106303cc46ffea6f021"
+    },
+    {
+      "_id": "d-027-tax_voucher",
+      "file": "d-027-tax_voucher.pdf",
+      "sha256": "7dff362bd988bff057c5eda46bbd4120c2a07c38dc54a124edd3b13a30bf47e7",
+      "bytes": 11750,
+      "clean_sha256": "e48a2a6a919c4a1663885937a111548cc20db91291d640d1a60cc490b11a015c",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "75c92f65163655a82a6ee010808ce9fee4c670d0873a40797ef88cdbc45a7d45",
+      "ocr_bad_sha256": "fa1efb166cbb1df1385c8b0ba0b9ae206aef75e43d7c1c047ac2d8f7a67af5c6"
+    },
+    {
+      "_id": "d-030-tax_voucher",
+      "file": "d-030-tax_voucher.pdf",
+      "sha256": "2988d29aa705940162957a21aa50c6bf149f3a536748fa6790d01c09d79d3eea",
+      "bytes": 11869,
+      "clean_sha256": "13c2ae3abf654d4e3d5f9f4ba47cf91df705228537429131a6675702c39a3058",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "690f18307728c68d3cc5b3dca24d3495a47999d5afa7249ca1162a11aea0867a",
+      "ocr_bad_sha256": "4033ad8a0dc1cf73e2e29b121dedabc9f33f8deee0e3ff68a67e1bfb26541cc1"
+    },
+    {
+      "_id": "d-033-tax_voucher",
+      "file": "d-033-tax_voucher.pdf",
+      "sha256": "a4d146d06412d9df869364a08743fd98c9f68ae4b634aa209b643f98dcf4daa8",
+      "bytes": 11761,
+      "clean_sha256": "4b3e45ee5c85a180c08fa8c3609640dd471b36a001587a97ea408722f789d960",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "cafa2b3febcbfbd5cdec8075ae7f1fee8af8a51b97fed610be78670ecdfa2069",
+      "ocr_bad_sha256": "d00ef8789610a2e2fa4e9aebb8aa3f0a221d225a0e8da7cb7bddd565b80b0fe2"
+    },
+    {
+      "_id": "d-034-tax_voucher",
+      "file": "d-034-tax_voucher.pdf",
+      "sha256": "86cff7ecc755d1c324d23049689db46241ad49217a6ddd51b596715e6c1e8c2c",
+      "bytes": 11750,
+      "clean_sha256": "b80e25183810ccf29d7b469ee671f558f69f2a9f4667cf29b3d388f7bed512de",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "03c2ce82ab54450b02815dceec11324e416e70392d6975032318f9fc4593a1b5",
+      "ocr_bad_sha256": "024a22b134c48778b65f7974aa9a30cf14d3b4e091a8d69df0e78f5cd548e950"
+    },
+    {
+      "_id": "d-035-tax_voucher",
+      "file": "d-035-tax_voucher.pdf",
+      "sha256": "95b733d99b6bd77c5e77e48cf1a4956e1e440976b99273656e3bb2ab489eb45c",
+      "bytes": 11750,
+      "clean_sha256": "50066106ea181d962dde3d59cfb4e4a27ac09334fdb30ca6db22188a57bed3ec",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "4849c440732517e38847e6dd34070e921cf3af705930eff8d067fdf8ccacc00e",
+      "ocr_bad_sha256": "06235a11ab81419b0e196753670f55d16810a7d1b8be8b5466bd7d1ecfd43282"
+    },
+    {
+      "_id": "d-038-tax_voucher",
+      "file": "d-038-tax_voucher.pdf",
+      "sha256": "2cb11e12576ce0aef598c4951c9314d5481de41f82119390c1973d3325ef87c4",
+      "bytes": 11759,
+      "clean_sha256": "9ccc3c1b156344ddcba66984ed297d1ff6eaf39cea7d42a34e02522e1e168e91",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "a970db75b8d2944147169fd4debcbb10333dbb8b531635416ba1384f24926f32",
+      "ocr_bad_sha256": "73543f3d36e4892c794aac874c9a1b6488a499d425c4e4d3cd9cae0677472c74"
+    },
+    {
+      "_id": "d-040-tax_voucher",
+      "file": "d-040-tax_voucher.pdf",
+      "sha256": "f47e813a0a0bbc1422a130d374c2d070179a357b8dcede643b5ad5236c13d6ef",
+      "bytes": 11749,
+      "clean_sha256": "84c82ef7615ed38fb99fa44ad55211444c50a1eb44a564282e123db6491d4611",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "04e600ff8f39b5eacd26dffc21b6dc9587672a5d3c881c0944c9c5ab1c4d5408",
+      "ocr_bad_sha256": "7a2921ee6923c7f2bff5ed5884a2de78069c9ec77d4e85ea3786da715fdc98ea"
+    },
+    {
+      "_id": "d-043-tax_voucher",
+      "file": "d-043-tax_voucher.pdf",
+      "sha256": "8994d7d25b8c39be11e9d70eadd7e033b8e913cf0a3dc2d790fc2db44971a869",
+      "bytes": 11754,
+      "clean_sha256": "b3e861b562a41c02bbd236ebcb4491fe740211d67f5cd261dcf93f03485f84f1",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "ee1c2c92df565d82186cc9f5141c3b52cd4bd37348c6d20f0c0e8e172d07ad4c",
+      "ocr_bad_sha256": "3effba01540560f910e0171054c367264f55c373554ba6a80b7076b8f71b2d0b"
+    },
+    {
+      "_id": "d-044-tax_voucher",
+      "file": "d-044-tax_voucher.pdf",
+      "sha256": "a751cff35db1ee698a1ddb2b1cc18e441da9dad21582ef04bcf0c78b35df3c5d",
+      "bytes": 11741,
+      "clean_sha256": "871ffe155c72688c5d2996fe9155a531a5627fa59cd2ea3c1f04603d5c659954",
+      "pages": 1,
+      "vision_language": "en-US",
+      "ocr_mild_sha256": "136b2f38fe25c50b1f0d2c11c26ce5330e609ab717654a4961de582265c96069",
+      "ocr_bad_sha256": "7f7d05b3546132d52cc228ef7fdcd7ec5adf138d25c05c78d5d88268b759ce6d"
+    },
+    {
+      "_id": "d-020-employment_contract",
+      "file": "d-020-employment_contract.docx",
+      "sha256": "66b66965188bf45825e058dcbf8770319fb1657dc33c9c247026bdea059f5aba",
+      "bytes": 39279,
+      "clean_sha256": "6a8aca001c40486773aed2ef89dd2f6dbe75c936a90ff9b38844d8ec50b8deb0",
+      "original": "0149291_HR-22-0821.docx"
+    },
+    {
+      "_id": "d-022-termination_letter",
+      "file": "d-022-termination_letter.docx",
+      "sha256": "a3b8d9a6a04f77ec6b246b4fa25cb00e2dd4e6cc13a45919c6e0804a2f552bc6",
+      "bytes": 38478,
+      "clean_sha256": "286b3520afada2e6b086ee6bba91d568fbbcd748bc3049d8062be74da7a61be6",
+      "original": "0218082_KDG-2210-078.docx"
+    },
+    {
+      "_id": "d-019-employment_contract",
+      "file": "d-019-employment_contract.docx",
+      "sha256": "f45ea3e14f370b30398c04f1f211d6905e92411080b2a407a06b554b39167129",
+      "bytes": 38625,
+      "clean_sha256": "c2e71e3ad8df63a17f10e80ffeca17787512c58adc83b44361ce425f801ac1e5",
+      "original": "0218394_HR-202300656.docx"
+    },
+    {
+      "_id": "d-035-employment_contract",
+      "file": "d-035-employment_contract.docx",
+      "sha256": "9f223d02458234731e5cfcd4d1c35db5fdad2eda9d0e8092fd2e3789d0810b61",
+      "bytes": 39688,
+      "clean_sha256": "cf049d16121fbc0710ba53d3b8a729cc339a5919c96a69e82218226af186d6f3",
+      "original": "0255652_HR-2026-00372.docx"
+    },
+    {
+      "_id": "d-031-employment_contract",
+      "file": "d-031-employment_contract.docx",
+      "sha256": "9cefab16b40cc6bf87f23a7ace5c9120510233cf484698dd61c32251eedf799f",
+      "bytes": 38809,
+      "clean_sha256": "3cbb9c1e4c4266fa6a93b6510594a79af363b98405d0f3b1463a18b582958eb6",
+      "original": "0255970_HR-000557.docx"
+    },
+    {
+      "_id": "d-021-reference_letter",
+      "file": "d-021-reference_letter.docx",
+      "sha256": "fe5648a696566fe459ea90c032912d8ccd93c31fcd3d35c987156c921442ae8a",
+      "bytes": 39091,
+      "clean_sha256": "b48d1c251d49ad6de7e057acba4b1d1c2710b529c5479d73e5b4d7ac21c4f4a2",
+      "original": "0255982_ZEU-26-0305.docx"
+    },
+    {
+      "_id": "d-038-reference_letter",
+      "file": "d-038-reference_letter.docx",
+      "sha256": "03978b9aa89617fefdf04b1d82fb791c919861fd5ada6e11404635c8a60b0ac1",
+      "bytes": 38437,
+      "clean_sha256": "3f8d7cf0fca164bae8370ec0c0d5934443b33b6eea7971aded06e85e6e0f2f85",
+      "original": "0318803_ZEU-2017-0814.docx"
+    },
+    {
+      "_id": "d-001-tax_certificate",
+      "file": "d-001-tax_certificate.docx",
+      "sha256": "7f7a4d1aa6dfbc30e9ee7ca38c2c270bd63732126707d0ec00c9a54a90efca7f",
+      "bytes": 37445,
+      "clean_sha256": "942e8c4c74068f7e835fd15ea581487ccf2080139dba1ff0875ad23af3c44990"
+    },
+    {
+      "_id": "d-009-tax_certificate",
+      "file": "d-009-tax_certificate.docx",
+      "sha256": "54bb670c8d123e46754b49d4f90373597d4c8b1c680fb8d167c63a2e0606d627",
+      "bytes": 37449,
+      "clean_sha256": "15321db6a889a37e3f91a2ebefc3368ee2fe668df16d3ea33b0c2154252631b6"
+    },
+    {
+      "_id": "d-007-tax_certificate",
+      "file": "d-007-tax_certificate.docx",
+      "sha256": "d46537c7e0043aa46d0f92106d57b6d4c9a9ab20e988d6626373ebe26e45c312",
+      "bytes": 37393,
+      "clean_sha256": "2a7e4dcc2fba04fb59a31ab1cea6d89d2cb763f02c9ca182507b2ecbbfb48796"
+    },
+    {
+      "_id": "d-020-tax_certificate",
+      "file": "d-020-tax_certificate.docx",
+      "sha256": "1bba763e60fc538506f17a6fa945a3b52bff8c7cfe069c3442a0be806ea39b20",
+      "bytes": 37393,
+      "clean_sha256": "aad3f375c48ff04908cf0694ecd4697ddd594c652d437c5250d578a5d586213d"
+    },
+    {
+      "_id": "d-025-tax_certificate",
+      "file": "d-025-tax_certificate.docx",
+      "sha256": "af47d473ef430102bb4c3a1bc46bd4602a1647591fcee7228e3987be18f2d381",
+      "bytes": 37386,
+      "clean_sha256": "c22cb6a180c9cb9e5f731e3a676c3b727546755589a6e8d42d3d60621d703d04"
+    },
+    {
+      "_id": "d-008-tax_certificate",
+      "file": "d-008-tax_certificate.docx",
+      "sha256": "d2bdc73a789330351e43f3bfaff7522a389b98e56c63a808663e07fc4ab65581",
+      "bytes": 37379,
+      "clean_sha256": "4cfcef27ca77adc1559632fd30e5d2d8ec7c05d6079209d3f006d099429c4390"
+    },
+    {
+      "_id": "d-005-tax_certificate",
+      "file": "d-005-tax_certificate.docx",
+      "sha256": "3f89a1ac24dc2c942b93362c9d403a7652c95712bb13f25ebfc65077af627f01",
+      "bytes": 37366,
+      "clean_sha256": "0da939612c61da9801fe6985f660f2c6d5929749bbe8edabd79eb4fbf8dd95ea"
+    },
+    {
+      "_id": "d-018-tax_certificate",
+      "file": "d-018-tax_certificate.docx",
+      "sha256": "256bad7c07ff798e878ea405405d5f5758708a5521948fe00aef8f5fa6b84c70",
+      "bytes": 37335,
+      "clean_sha256": "37795e768ba6ea905afa14bb297cc84cb7ede600633058cf2a88b6fb24e32f79"
+    },
+    {
+      "_id": "d-004-sale_contract",
+      "file": "d-004-sale_contract.docx",
+      "sha256": "5bd1042dffa44424fd064df7e1e1f8f55ebbb54c9862fee0975f6039d634f254",
+      "bytes": 37647,
+      "clean_sha256": "075915ca94cc40ec0cfa147cb1bce4532fc946f71686d697e8a91df4a359960b"
+    },
+    {
+      "_id": "d-007-sale_contract",
+      "file": "d-007-sale_contract.docx",
+      "sha256": "746d65f9b020b0b4ce515d6c7a64bf9b64c86d2271e3cb6e9411799b6e6c7ee2",
+      "bytes": 37682,
+      "clean_sha256": "b60301de7d64af20fba29e4014ed10faa97629e39eb0300e09d3815882b20a38"
+    },
+    {
+      "_id": "d-010-sale_contract",
+      "file": "d-010-sale_contract.docx",
+      "sha256": "8d5b405196f11683484cd44781e1b3e8147fbb4fb3426a7d1efa0a548273bac6",
+      "bytes": 37650,
+      "clean_sha256": "dba0c1bc469271230cbccd715aca3a388c360e5f85a1f352bc611565b33aaf3f"
+    },
+    {
+      "_id": "d-014-sale_contract",
+      "file": "d-014-sale_contract.docx",
+      "sha256": "c5d62d07efe2cd8ffa9885be51d0f942c88e67af2775e618c770022f1ab765b5",
+      "bytes": 37669,
+      "clean_sha256": "1d1f879ecb66742a03e023a7cc71e0819db0fc8423222c91223d930c1a23a630"
+    },
+    {
+      "_id": "d-017-sale_contract",
+      "file": "d-017-sale_contract.docx",
+      "sha256": "1d72b13d4acf4b748462e9e837ba198120ed2b704ef671a066086e71d8b82c6c",
+      "bytes": 37666,
+      "clean_sha256": "ae0168224d8f0bdc2793696c184b74b96af76f7eb0892630ff4fa3a6d2c6bb59"
+    },
+    {
+      "_id": "d-022-sale_contract",
+      "file": "d-022-sale_contract.docx",
+      "sha256": "3af5d8d40726bb0abd1d5de9c4515baa26e4da993a84cdc588d607aface61a23",
+      "bytes": 37660,
+      "clean_sha256": "d2da827a2a5c68a9e3bb592929c8d324540920d31c447602fbb6aa41a85cc588"
+    },
+    {
+      "_id": "d-031-sale_contract",
+      "file": "d-031-sale_contract.docx",
+      "sha256": "82f02c10ded512918a64753b4a65b576cc3c76029728bf34c32124b87aa79dc3",
+      "bytes": 37658,
+      "clean_sha256": "7ac699dc1f605d75e622ca4cbb5aca6cfbda25669d889f0f54ff42a079efe855"
+    },
+    {
+      "_id": "d-045-sale_contract",
+      "file": "d-045-sale_contract.docx",
+      "sha256": "2361adc4a5e0e29e553359f78b02e09a4feb13d3363be2e9a0247d9493752db0",
+      "bytes": 37658,
+      "clean_sha256": "d8605a90533d1a9c6704f94a9c1d3eba3e0560e7a38725410df63cc6a8d4bfaf"
+    },
+    {
+      "_id": "d-002-tenancy_agreement",
+      "file": "d-002-tenancy_agreement.docx",
+      "sha256": "d355855579cbe110a6637c24a47f4089d57fa2fe1d9cdf499a4523413cf0cf6f",
+      "bytes": 37688,
+      "clean_sha256": "ccc6992a8f71c1b98bdf6e28f7356b9cda0c71fd5589ecc3f876cf535a1b52f9"
+    },
+    {
+      "_id": "d-003-tenancy_agreement",
+      "file": "d-003-tenancy_agreement.docx",
+      "sha256": "fefd1ef41bbfc6a17a5f354bfdc2a2a12f74871d2def3f7fa6af2d66349dd62e",
+      "bytes": 37683,
+      "clean_sha256": "e6694cbf9f173ce7f827fe5d895bd11e5b8791726aa0ae63f4daa0ef5afde7a7"
+    },
+    {
+      "_id": "d-006-tenancy_agreement",
+      "file": "d-006-tenancy_agreement.docx",
+      "sha256": "101063d8a653c9aea70cc7ead2292a92595e61f0b718b40b4d322aab10b7c789",
+      "bytes": 37687,
+      "clean_sha256": "5b9ad3137f104e728a780f72d2a2a26c60fb757d54820064940234e3f20df965"
+    },
+    {
+      "_id": "d-008-tenancy_agreement",
+      "file": "d-008-tenancy_agreement.docx",
+      "sha256": "9ecdfb8f866813d2c44d3f96eacacaee9574face1114abac53ca3f246b3a86f3",
+      "bytes": 37698,
+      "clean_sha256": "94075a88da5f3b9568d346c94aeb87da7df12b168093c7e596f7a285bf417d53"
+    },
+    {
+      "_id": "d-011-tenancy_agreement",
+      "file": "d-011-tenancy_agreement.docx",
+      "sha256": "00be55fbbaf9c4e6d5d715591afd9cb89b04996f5564d95ceb78546b6804fef5",
+      "bytes": 37682,
+      "clean_sha256": "c6c545063bcc109970c4acbe942bdc7c9d076df53c083dc3129147ddc13b564a"
+    },
+    {
+      "_id": "d-013-tenancy_agreement",
+      "file": "d-013-tenancy_agreement.docx",
+      "sha256": "e320a0b963a80ee6702e00baca41f63c3a027b44b894aec29eca1cac047b696c",
+      "bytes": 37683,
+      "clean_sha256": "ec5876266882b46d17f10ec76460517b8dbbbd999a52d8231f8d19fcb7118624"
+    },
+    {
+      "_id": "d-015-tenancy_agreement",
+      "file": "d-015-tenancy_agreement.docx",
+      "sha256": "a654ba9806ae87a960e7bec37abe357c44eaea1a5ef08a11e61cf2451b2bc6b8",
+      "bytes": 37709,
+      "clean_sha256": "740f3ccf4ce797fd350ebd78645286cea93a5ad9c4d07f58292d0b9011e453be"
+    },
+    {
+      "_id": "d-027-tenancy_agreement",
+      "file": "d-027-tenancy_agreement.docx",
+      "sha256": "79e52c3992edea01c0dae85674765850e900b0d9ed3e59b3230a7da910b67d3e",
+      "bytes": 37687,
+      "clean_sha256": "5369accbba356a42128b91d07d4fb3ee6bdc675dced856fd72146fbccac5643c"
+    },
+    {
+      "_id": "d-029-tenancy_agreement",
+      "file": "d-029-tenancy_agreement.docx",
+      "sha256": "bf07e3e5033ef1fc44f213ae33acab0e781244462b4d7455c238aa05f83c07db",
+      "bytes": 37682,
+      "clean_sha256": "9f1d78fe4bc787e953908bf30e5a22a396d0556ca5a8e4575c2022c677fdb810"
+    },
+    {
+      "_id": "d-034-tenancy_agreement",
+      "file": "d-034-tenancy_agreement.docx",
+      "sha256": "efc4bf7679af6244314a2155d7e8c256d5e4b4696f9df188d1f626e48b3e1b3f",
+      "bytes": 37680,
+      "clean_sha256": "029558ced872c053572739fb8603045b092e5c702a3950a35af7cecba558f5b6"
+    },
+    {
+      "_id": "d-001-pension_statement",
+      "file": "d-001-pension_statement.docx",
+      "sha256": "51ea7e763edb85c9f8aa977e2cd23962981c799c17c723fd222687cca854d17a",
+      "bytes": 37668,
+      "clean_sha256": "6b0ed968970e6f5a7a3712818bd9051870feb61ded637dff34b3136d2b416fd4"
+    },
+    {
+      "_id": "d-005-pension_statement",
+      "file": "d-005-pension_statement.docx",
+      "sha256": "804b3104c85c7802eb37c72cdf89519fd9c2787232f005677544f7b9d9113d24",
+      "bytes": 37656,
+      "clean_sha256": "a578b7cca26f6ac292ded7d5450d21d19956036cc30f976e20e26939f8a5fdf7"
+    },
+    {
+      "_id": "d-012-pension_statement",
+      "file": "d-012-pension_statement.docx",
+      "sha256": "41f88251a9db65f8e2230a96193aedbaaba4983bf2cd9c86c96679faed579fb3",
+      "bytes": 37661,
+      "clean_sha256": "de45ec54ed17ce3bbaf5a006398fcb931bcc2fae0179de5ce67d950a13cedd92"
+    },
+    {
+      "_id": "d-016-pension_statement",
+      "file": "d-016-pension_statement.docx",
+      "sha256": "99c168f17df3045de98c58eaf57f389dde8871119f9616c89f6fe75e1a154c69",
+      "bytes": 37664,
+      "clean_sha256": "0fc53a5d7b41d6f1d4c80ea5c064b91757aa61b0ba4a83788cf8078dc313f8ee"
+    },
+    {
+      "_id": "d-018-pension_statement",
+      "file": "d-018-pension_statement.docx",
+      "sha256": "084208c49cf7f835ab7bd1a0cb6b8bea111a9433848155bb1b16a6d425c0471b",
+      "bytes": 37647,
+      "clean_sha256": "98c73507c1e2030062c205495832ca4eefa832a8f0884335777be7b17bab0691"
+    },
+    {
+      "_id": "d-021-pension_statement",
+      "file": "d-021-pension_statement.docx",
+      "sha256": "0ae5528323e32646a95aabb2b354a2b823b6e865086d3103295863cb1f786ce9",
+      "bytes": 37653,
+      "clean_sha256": "20044c2c80e5bd91c744564777cf3ff9f2f545f7a3956e9eb2c294dba9490657"
+    },
+    {
+      "_id": "d-026-pension_statement",
+      "file": "d-026-pension_statement.docx",
+      "sha256": "f79cc69b1bb0fc3b4f3414d976cc0684337b6e2a712bf64251b0a784f8bc44e2",
+      "bytes": 37657,
+      "clean_sha256": "cf884278e046ca1cccf702de4136b5bcdc90f0b6341210c04c136fbada785485"
+    },
+    {
+      "_id": "d-032-pension_statement",
+      "file": "d-032-pension_statement.docx",
+      "sha256": "6bfa8c87f7743fa1e52b91c1779c2fdca6c4a287ba7085a414bb376eca935026",
+      "bytes": 37650,
+      "clean_sha256": "66667d95b52d45648607e5e30cc661e54aaf3719872b7d812c385e1193391d8f"
+    },
+    {
+      "_id": "d-036-pension_statement",
+      "file": "d-036-pension_statement.docx",
+      "sha256": "aec525b6b79d1f4dba73dd25c40fe8fabc4b95ef7fd2b4b495893b59a9eb9a6f",
+      "bytes": 37644,
+      "clean_sha256": "d5ef7579a38a4c1efec91cdbacab456ee1f024bfbbf44d2e94e4dccd32f853d6"
+    },
+    {
+      "_id": "d-039-pension_statement",
+      "file": "d-039-pension_statement.docx",
+      "sha256": "fcc33e75e7b68b2f6f8ecbb7722358d20a337736d4255ddd50b5d2b34f504d9b",
+      "bytes": 37663,
+      "clean_sha256": "16e142a346f7ee97419db3b6c9e5e03282f9dea1bae75107b81d17d57d0e6ff6"
+    },
+    {
+      "_id": "d-002-portfolio_export",
+      "file": "d-002-portfolio_export.xlsx",
+      "sha256": "78baf81fc79837599408c47e31560f7684bf06343b430d91fcf05bba2c49b461",
+      "bytes": 6245,
+      "clean_sha256": "2d504c9a9beefe373025ddd81906fe997d79514afe94537736b5b45ad911e8ff"
+    },
+    {
+      "_id": "d-003-portfolio_export",
+      "file": "d-003-portfolio_export.xlsx",
+      "sha256": "00120b0c1ece6583d23ec7bb52b248936e4552fcdc4eb491bf90a45e4e1ffdcb",
+      "bytes": 6334,
+      "clean_sha256": "b675c905e2d375cb61059af253888487e8053437d5659652dcd1713030f20bfa"
+    },
+    {
+      "_id": "d-006-portfolio_export",
+      "file": "d-006-portfolio_export.xlsx",
+      "sha256": "7e37a2b7868b8eb7366f21b9ffc5976fa417bdd6026774dc22ae72be763f1954",
+      "bytes": 6259,
+      "clean_sha256": "0770e5b8082ddc36a2cfebf6a05bdb8b9d0b0f2f70db581a068881579995b33f"
+    },
+    {
+      "_id": "d-010-portfolio_export",
+      "file": "d-010-portfolio_export.xlsx",
+      "sha256": "dcc612ec7efff674ab7a51448960cf9fc69487f35a26bc3362d00fc4b64ee98f",
+      "bytes": 6251,
+      "clean_sha256": "a298df5dc97a7025d8b071c9061a17033557422166c6742cefbf1c5c5cba679e"
+    },
+    {
+      "_id": "d-013-portfolio_export",
+      "file": "d-013-portfolio_export.xlsx",
+      "sha256": "8cf48ae1aad0f60d9d10a54693dcecbe1331e98e9c53a9ee77722e3d15987aa2",
+      "bytes": 6305,
+      "clean_sha256": "d0a8c2b5b7858039c7247bce41e2ddf123d554c521446fba18c25bfbb598569c"
+    },
+    {
+      "_id": "d-015-portfolio_export",
+      "file": "d-015-portfolio_export.xlsx",
+      "sha256": "1303f6f0b54268145d6f4de9e5811a8dddde074a739ffa11f9abf62cda318af0",
+      "bytes": 6256,
+      "clean_sha256": "7326bdb1400123e6df4f61c7c890521179a3cb3a9406d57c303d7edd110ac710"
+    },
+    {
+      "_id": "d-026-portfolio_export",
+      "file": "d-026-portfolio_export.xlsx",
+      "sha256": "a35ea774507d16ca9184dd977f6dc8315c8d5a5df535eec97e5e1ccf4b3c6992",
+      "bytes": 6327,
+      "clean_sha256": "ba3bfb3499bfb76d9ba8c896a887834970b361ed5b85d8963b7f06957ce04111"
+    },
+    {
+      "_id": "d-027-portfolio_export",
+      "file": "d-027-portfolio_export.xlsx",
+      "sha256": "3102304c497371f151717d7d5b7e9e4a27c1b039c76b5700f32666b6969b3cb4",
+      "bytes": 6262,
+      "clean_sha256": "cb47c04bb8fc2b07a3167d4c7352bc433a4217631f0e214e8c1776e859b5109c"
+    },
+    {
+      "_id": "d-034-portfolio_export",
+      "file": "d-034-portfolio_export.xlsx",
+      "sha256": "8bb3b3e315b33a62a2d933580f0c55e600ddfab6d5d2182840f5f8743c85ef0d",
+      "bytes": 6243,
+      "clean_sha256": "ca07d990787bc8f355806ff1c0aab4c9677cfb150cdf8ebf9606663063317880"
+    },
+    {
+      "_id": "d-041-portfolio_export",
+      "file": "d-041-portfolio_export.xlsx",
+      "sha256": "2f640e7df9d11377103d9e22e5032bd1daa2a575fb693a044b8a92c603a23358",
+      "bytes": 6251,
+      "clean_sha256": "4d8ad04ef07c45a3e84ca460b214ade4def0058a334e6ddc819cb079d56863f6"
+    }
+  ]
+}

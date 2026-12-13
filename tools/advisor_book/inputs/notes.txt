@@ -1,0 +1,80 @@
+1|de|utility_bill|Stromabrechnung März|März, Abschlag 74 Euro|Die Rechnung für den Kastanienbogen 23 läuft noch auf Lisa Küster. Ab April sinkt der monatliche Abschlag auf 74 Euro.
+1|en|meeting_note|After the school holidays|Two godchildren, equal gifts|Lisa brought both savings books in. Wants the girls to get the same amount at 18 even though the older one has had a better return.
+2|de|email|Rechnung für die Werkstatt|Workshop separate from flat|Bitte nehmt für meine Wohnung den Mietvertrag. Die neue Gasrechnung gehört zur Werkstatt und läuft auf den Betrieb.
+2|en|driving_licence|Licence, both sides|Expiry 2031, reverse rescanned|Hannah Seidel brought in the original German driving licence, valid to May 2031. Rescanned the back as the first copy cut off the categories.
+3|en|meeting_note|August call from Palma|Sailing leave postponed to 2027|Jesús is back from Greece. He's put the longer sailing break off until spring 2027 so we can leave the deposit alone for now.
+3|en|utility_bill|May electricity|Palma service address, direct debit|Iberia Clean Power bill for Jesús Riera Solé at Carrer de la Brisa 75, Palma. The €130 came out by direct debit on 8 May 2024.
+4|pt|email|Venda da carrinha|Last payment in March|Já recebi os 16 mil euros que faltavam da venda da carrinha. Vão encontrar a transferência no extrato de março de 2025.
+4|en|meeting_note|Partnership discussion|Silva buy-in, no guarantee|Filipe can buy in over three years if the senior partner retires. He won't give a personal guarantee. Ask Silva for the draft terms before Friday's call.
+5|pl|payslip|Pasek za wrzesień|School allowance, September|Na pasku z września szkoła doliczyła dodatek za wychowawstwo. Ewa potwierdziła, że w wakacje go nie dostaje.
+5|en|passport|Passport scan from Toruń|Król spelling, expires in 2030|Polish passport for Ewa Król, expires 14 June 2030. The airline booking says Krol but the accent is clear on the photo page.
+6|en|email|Re retention award|Deferred until February|Payroll says the second half won't come through until February. Please don't count it towards the December deposit. Lukas
+6|en|utility_bill|Heating account|Erlenbachweg, meter 3618|Rheinland's annual heating bill shows Lukas Bär at Erlenbachweg 17. Meter ending 3618 belongs to the flat, the other one is for the stairs.
+7|fr|meeting_note|Appel après déjeuner|Restaurant payment due January 2028|Louis a gardé le contrat de vente du restaurant. Les 120 000 euros restants sont attendus en janvier 2028. Ne pas les inclure dans les retraits de cette année.
+7|en|email|Large print please|Postal statements only|Could you send the annual figures on paper again? I can't enlarge the version on my phone. Louis
+8|pt|utility_bill|Fatura da água|Amadora, leitura estimada|A fatura de setembro indica a morada do Diogo na Avenida da Murta 60, Amadora. O consumo foi estimado porque não conseguiram ler o contador.
+8|en|meeting_note|Standing order to Porto|Monthly help for mother|Diogo sends his mother €240 every month. Keep six payments aside while she waits for the survivor pension decision.
+9|de|meeting_note|Dachausbau|Dormer estimate excludes scaffolding|Beim Angebot für die Gaube fehlt das Gerüst. Björn fragt den Dachdecker nach dem Endpreis, bevor er die nächste Rate abruft.
+9|en|email|Found the store credit|Wyllmoor refund, 25 March|Found it on the March 2024 statement after all. Wyllmoor put the €97.05 back on the 25th, the day my salary came in.
+10|en|sale_receipt|Negatives collected|Noordkade final transfer|Noordkade collected the harbour negatives on 17 September. Sanne showed me the €13,000 credit on her phone. Still need the bank PDF for the file.
+10|en|passport|Dutch passport|van Daalen renewal, new signature|Saw Sanne van Daalen's new passport this morning. The signature is shorter than the one on the old mandate so I've kept both copies together.
+11|it|email|Bonifico a Ilaria|Birthday gift of 280 euros|I 280 euro mandati a Ilaria De Luca a settembre erano per il suo compleanno. Non è un pagamento mensile.
+11|en|meeting_note|Overdraft review|Pause purchases until two positive months|Sara cleared the overdraft on payday but went back into it after rent. Leave the fund order paused until she's had two full months in credit.
+12|en|utility_bill|Landline statement|Stuttgart address, paper copy|October landline bill for Jonas Fröhlich at Weidenbogen 57, Stuttgart. He's circled the installation address as the invoice goes to his accountant.
+12|en|meeting_note|Deposit for Felix|Son moving in March|Felix has found a room near the technical college. Jonas wants to cover the deposit in March and let him handle the rent himself.
+13|fr|email|Options de mars|Exercise window closes 19 March|La fenêtre de mars ferme le 19 au soir. Peux-tu me rappeler le montant à garder pour les impôts avant de transmettre l'ordre ?
+13|en|payslip|July commission|Lumesol net July pay|Lumesol pay advice for Mathieu Delaunay, July 2020. Net pay of €6,122.14 includes a commission catch-up for two cancelled exhibitions.
+14|en|meeting_note|Trip costs|Jörg collecting shared costs|Jörg books the holiday flat and Hannah pays him back for her share. The transfer in October was for the cleaning fee, nothing to do with her own rent.
+14|en|utility_bill|Erlenbachweg gas|Nürnberg, credit after meter reading|Gas bill issued to Hannah Küster at Erlenbachweg 57, Nürnberg. The supplier owes her €63 after the meter reading.
+15|en|email|Old small pots|Two missing pension references|I've found the paperwork from my first dispatch job. Still missing the references for the two agency pensions. Can we start with this one?
+15|en|passport|Photo page|Laura Müller-Berg, glare on seal|Laura Müller-Berg's passport scan is readable except for glare over the seal. Asked her to bring the original on Thursday.
+16|en|meeting_note|Climbing club|Club funds kept separate|Florian brought the club accounts by mistake. His share of the studio work is personal and he's paying it straight to the builder.
+16|en|utility_bill|August power|Caldbrook energy account|Caldbrook electricity bill for Florian Süß at Speicheranger 16, München. The debit reference is 45118029 and the instalment is €140.
+17|pl|email|Miejsce postojowe|Barrier pass returned in May|Oddałem kartę do szlabanu w maju przy sprzedaży miejsca W17. Proszę już nie wliczać opłaty za parking do moich wydatków.
+17|en|meeting_note|Kraków visit|Bonus split across two payments|Marek Pawłowski expects half the bonus in cash. The rest depends on next year's store openings, so we've left it off the house budget.
+18|it|utility_bill|Bolletta di gennaio|Verona, Acqua Verde|La bolletta di Acqua Verde è intestata ad Alessia Cortesi, Via del Salice 19, Verona. Il numero di utenza è 954653408.
+18|it|meeting_note|Trasloco rimandato|Move postponed until transfer|Alessia resta a Verona fino al trasferimento in fabbrica della sorella. Per ora vuole tenere liquidi i soldi per il trasloco.
+19|pl|meeting_note|Zgoda na transakcje|Written clearance for individual stocks|Piotr musi mieć pisemną zgodę banku na zakup akcji pojedynczych spółek. Prześle regulamin przed spotkaniem w piątek.
+19|en|payslip|Quarterly award|Warsaw, bonus separate from base|Warsaw payroll slip for Piotr Wroński shows PLN 10,000 gross basic pay. The portfolio bonus is a separate line this quarter.
+20|fr|utility_bill|Facture de gaz|Nice, nouvelle adresse de facturation|La facture de gaz de novembre est au nom de Léa Dumont-Faure, 86 passage des Ormes à Nice. Le fournisseur a enfin supprimé l’ancienne adresse de Lyon.
+20|en|email|Lab visits|Employer reimburses Lyon rail fare|I pay for the train to Lyon and claim it back at the end of the month. Please leave those refunds out of my regular income.
+21|en|reference_note|Employment dates|2026 letter covers 2021–24|Elian asked the garden company for a fresh reference in February. He finished in November 2024 despite the February 2026 date at the top.
+21|en|passport|Certified copy|Dortmund certification|Elian Winterfeld brought a certified passport copy from Dortmund. The certification stamp is on a separate sheet behind the photo page.
+22|en|email|Old yen account|Fukuoka liquidation statement outstanding|I found the letter about closing the advisory service in Fukuoka. I haven't got the final settlement statement for the private debt. Would a portal screenshot help?
+22|en|council_tax|Bristol annual demand|41 Alder Slip, 2026–27|Council tax notice for Hayato Mori at 41 Alder Slip, Bristol, for 2026–27. The instalments run from April through January.
+23|en|utility_bill|Utility bill, March 2025|Hearth Electricity, 12 Mill Lane|Hearth Electricity billed John Doe for 12 Mill Lane, Bath, from 1 to 31 March. The £84.20 direct debit went out on Monday the 10th.
+23|en|meeting_note|Coffee with John and Jane|Porto trial year, keep Bath home|John would like to try a year in Porto before selling the house in Bath. Jane needs time to finish the binding orders. Run the figures with rent in euros.
+24|en|mortgage_statement|Annual mortgage letter|Joint loan, West Orchard|West Orchard's mortgage statement names Jane and John Doe at 12 Mill Lane. Jane has marked the date the fixed rate ends, 30 September 2027.
+24|en|email|New press|Bindery loan, hand press invoice|The hand press arrived yesterday but the guillotine is still on order. I'll send the two invoices together when it turns up. Jane
+25|pt|meeting_note|Obras no atelier|Second quote for acoustic panels|O João já tem o orçamento das claraboias. Falta uma segunda proposta para o isolamento acústico do atelier.
+25|en|utility_bill|Porto water bill|João only, no Inês|Water account at Rua da Amendoeira 54, Porto, is in João da Costa e Silva's name alone. Inês is sending a separate letter from the bank.
+26|en|bank_letter|Confirmation of residence|Inês, joint home in Porto|Branch letter confirms the address held for Inês Ferreira-Sousa at Rua da Amendoeira 54, Porto. It's stamped 14 October and signed by the branch manager.
+26|en|payslip|Hospital payroll|Weekend supplement pensionable|Inês highlighted the pharmacy weekend allowance on her payslip. Payroll confirmed it counts for the pension match now.
+27|en|utility_bill|Riverstone Gas|York, £62.10 debit|Gas bill for Jon O'Neill, 8 Mill Close, York. Riverstone collected £62.10 in August and left the monthly amount unchanged.
+27|en|email|Cello renewal|North Quay renewal in August|The August debit to North Quay is for the cello, not the car. Can we add a reminder for July to get a fresh valuation?
+28|en|council_tax|Oxford council tax|Single person discount|Anne Müller sent the revised demand for 17 Chalk Mews, Oxford. The single person discount now applies from April.
+28|en|meeting_note|Bursary|July royalty cheque promised|Anne has promised the July royalties to the language summer school. She'd like the bursary in her old tutor's name.
+29|en|email|Which lease?|Flint Road pottery studio|The lease I sent on Friday is for the studio on Flint Road. My home is on Cinder Walk. I'll bring the other agreement when we meet.
+29|en|driving_licence|Photocard copy|Muller without umlaut|Anna Muller's driving licence shows 22 Cinder Walk, Leeds. There is no umlaut on the card or on her signed form.
+30|en|payslip|Night rota|Shift supplement varies|Sofía's September payslip includes five nights on the children's ward. She'll lose the night supplement during study leave.
+30|en|passport|Spanish passport|Both surnames on passport|Scan of the passport for Sofía García Márquez, valid until July 2032. The college offer letter only uses García so we've kept a copy of the enrolment form too.
+31|en|meeting_note|Coupe sold|Foothill transfer cleared|Lorrie confirmed the last $34,000 cleared on 15 August. Foothill collected the car the next day and left her the old plates.
+31|en|utility_bill|Cooling costs|Phoenix electricity bill|Desert Mesa Power bill addressed to Lorrie Nunez at 221 Ralph Avenue, Phoenix. The new cooling unit went in halfway through the billing period.
+32|en|email|Back from leave|July pension catch-up|Stelaecor paid the missing retirement contribution in July. Could you check that the plan counted it once? It appears on two pay stubs.
+32|en|passport|Replacement passport|New passport after lost bag|Maureen Glass showed me her new passport on the video call. The one in the lost bag was cancelled in June.
+33|en|meeting_note|March grant|Geekol blackout|Henrietta can't sell until compliance lifts the blackout. The March options lapse first so check those before the July batch.
+33|en|payslip|Geekol vest|Restricted shares withheld|Henrietta Bonner's pay stub lists 18 shares withheld on vesting. She wants the broker confirmation attached before we close the tax folder.
+34|en|email|Translation invoices|Quarterly side income|Digial is still my day job. The deposits from Paper Kite are for translating catalogues every quarter. I'll send the invoices separately.
+34|en|utility_bill|Austin water|Hanson Place service|City water bill for Agnes Hooper at 865 Hanson Place, Austin. The unusually high June reading was traced to a leaking garden tap.
+35|en|meeting_note|Summer earnings|Overtime ended in September|Dorsey finished the inspection work at the end of September. Don't use the summer overtime to size the new standing order.
+35|en|driving_licence|Florida licence|Jacksonville address|Florida licence scan for Dorsey Sosa, 270 Aberdeen Street, Jacksonville. Checked both sides against the original on 7 October.
+36|en|payslip|Night shift|Emtrak overtime split out|Jessie's Emtrak pay stub separates night differential and overtime. Use the regular hours for the household budget.
+37|en|email|Cabin split|Siblings splitting cladding cost|My sisters are paying the roofer directly. My loan only covers the cedar boards and the septic tank. Mercer
+38|en|meeting_note|Research job|Old Iowa reference|Gould found the letter from the repair shop in Des Moines. He wants it kept with the research job offer because the dates explain the gap before Mobildata.
+39|en|will|Will received|Executor is sibling|Signed will for Marion Schneider dated 2 May 2024. Her brother is the executor and the original stays with the Boise attorney.
+40|en|email|Practice purchase · November 2025|Equipment valuation outstanding|The seller has agreed the deposit on the optical practice. I'm waiting for an independent valuation on the testing equipment before I sign. Lynn
+41|en|passport|Ship's office copy|Renewal before Norway|Cross Floyd's new passport arrived before the Norway trip. The ship's office certified the copy while the vessel was in Seattle.
+42|en|meeting_note|College offer|August 2029 tuition|Irwin expects the first tuition bill in August 2029. Don't count the science scholarship until the award letter arrives.
+43|en|utility_bill|Winter usage|Coyle Street, pre-installation|Electricity bill for Ellis Sullivan at 877 Coyle Street, Austin. Keep the December reading so we can compare it with the first winter after the heat pump goes in.
+44|en|probate|Estate file|Aunt's shares, two transfers open|Grant of probate for Annie Lyons's aunt arrived with the broker letter. Two certificates still need the registrar's stamp.
+45|en|email|Trailer proceeds|Ridgeway final instalment|Ridgeway paid the remaining $20,000 for the trailer in April. The amps are still here, so please keep them on the home policy. Banks

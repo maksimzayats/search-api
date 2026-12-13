@@ -4,175 +4,243 @@
     "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
     "member": "pdf/bank_statement/0001/0001025_201804.pdf",
     "sha256": "0a3be58608f75c75d0e973678f7873338914d13c880e6e0d3cef9fe42f447073",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "source_locale": "de",
+    "client_id": "c-001",
+    "adaptation": "Recast holder, account and payment columns. Joined split balance headers."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
     "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
     "member": "pdf/bank_statement/0029/0029871_0650.pdf",
     "sha256": "0013361a9b0c447593621d4bdbea2b4df871599e1e26c8d0f1e55d2cfd0833ac",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "source_locale": "de",
+    "client_id": "c-002",
+    "adaptation": "Separate signed amounts. Removed bank footer from ledger."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
     "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
     "member": "pdf/bank_statement/0031/0031431_202405.pdf",
     "sha256": "4764769029e9d5da1ae04da46cda4ca95dc0718e0a3f42b59cdd58924e2452de",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "source_locale": "es",
+    "client_id": "c-003",
+    "adaptation": "English text. Made value dates explicit."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
     "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
     "member": "pdf/bank_statement/0033/0033896_4-2023.pdf",
     "sha256": "d717b6f70e02ba312b4e06566266bbde927f6e11e015a561e95d58781425eb85",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "source_locale": "pt",
+    "client_id": "c-004",
+    "adaptation": "English text. Completed Faro postcode and signed debit and credit amounts."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
     "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
     "member": "pdf/bank_statement/0035/0035198_5-2016.pdf",
     "sha256": "6b825c869c272eafe256fde170a5f33084e0b437e15b2530d195a6c4d468ba54",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "source_locale": "pl",
+    "client_id": "c-005",
+    "adaptation": "English text. Joined date header and localized Toruń address."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
     "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
     "member": "pdf/bank_statement/0041/0041313_202501.pdf",
     "sha256": "e082da0adba25d7c83f6b88d81ee9de27958b0d498386d5bb3f2ed60ff0db526",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "source_locale": "de",
+    "client_id": "c-006",
+    "adaptation": "Replaced DE00 with last four digits and joined date header."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
     "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
     "member": "pdf/bank_statement/0041/0041596_6-2018.pdf",
     "sha256": "85dd50fde0ef25d2511e7de8ec7167174da125db69cd676a7ba0e295a8c93a59",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "source_locale": "fr",
+    "client_id": "c-007",
+    "adaptation": "English text. Replaced square grouping characters and retained cents."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
     "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
     "member": "pdf/bank_statement/0043/0043926_2-2022.pdf",
     "sha256": "51e14a78d14b59ffab3826771f7ed1ebfbfba1969535143f943db010fbcc4398",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "source_locale": "pt",
+    "client_id": "c-008",
+    "adaptation": "English text. Completed Amadora postcode, joined employer name and signed payments."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
     "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
     "member": "pdf/bank_statement/0053/0053903_0868.pdf",
     "sha256": "9a0f0e6dec7409e82634b4dea2d08613298ee7186e31656537df8a6bc0347e5e",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "source_locale": "de",
+    "client_id": "c-009",
+    "adaptation": "Used full account block for last four digits. Signed refund and pay."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
     "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
     "member": "pdf/bank_statement/0054/0054441_12-2016.pdf",
     "sha256": "1004c2545d7ad3f17328f117ec20e9c9c7a7eec983d97a2694b80b5525797606",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "source_locale": "nl",
+    "client_id": "c-010",
+    "adaptation": "English text. Completed postcode, suppressed conflicting codes and moved holiday postings."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
     "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
     "member": "pdf/bank_statement/0055/0055150_2025-009.pdf",
     "sha256": "444fa356503c5d8e49ca7ee14af6e26b7e45460109ec50379e265660a96c3787",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "source_locale": "it",
+    "client_id": "c-011",
+    "adaptation": "English text with Italian dates. Kept overdraft signs and split out fees."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
     "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
     "member": "pdf/bank_statement/0059/0059757_201910.pdf",
     "sha256": "737b593be31f1ea0177ce4445c5215a9f8be2f4c24dfe993c330226c852fec63",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "source_locale": "de",
+    "client_id": "c-012",
+    "adaptation": "Retained birthday transfer. Reduced DE00 account to final four digits."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
     "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
     "member": "pdf/bank_statement/0060/0060259_202007-1.pdf",
     "sha256": "60ceb4215a592348b1c59020ff16a782e2187205c5883fe53c4a5d4f66a917a4",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "source_locale": "fr",
+    "client_id": "c-013",
+    "adaptation": "English text. Used Poppler amounts instead of NUL-padded source text."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
     "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
     "member": "pdf/bank_statement/0064/0064237_10-2020.pdf",
     "sha256": "a7114d6b442fa764968bdac3476f99e0d5f44d2b345aa300e41af4810d97e70d",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "source_locale": "de",
+    "client_id": "c-014",
+    "adaptation": "Preserved transfer memos and omitted counterparty account numbers."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
     "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
     "member": "pdf/bank_statement/0086/0086655_202311.pdf",
     "sha256": "12d2903d47bce6ea93cf97899f71c58a27c24d2321a32c972fd670efc6513ba5",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "source_locale": "de",
+    "client_id": "c-015",
+    "adaptation": "Reduced DE00 to last four digits. Reconciled salary across page break."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
     "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
     "member": "pdf/bank_statement/0096/0096707_8-2021.pdf",
     "sha256": "7a0f1b13861a3f3513e6333037dfb02754bfef30debe41e99d512853ba1cf7c1",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "source_locale": "de",
+    "client_id": "c-016",
+    "adaptation": "Recalculated carries and retained policy references."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
     "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
     "member": "pdf/bank_statement/0098/0098576_0535.pdf",
     "sha256": "386acff5c56baf657d035f205c1eed51d16b26b49ad41a22e608d32c45474124",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "source_locale": "pl",
+    "client_id": "c-017",
+    "adaptation": "English text. Joined posting header, localized address and retained Pawłowski spelling."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/resolve/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8/Sinabis_1M_pdfs_part_01.zip",
     "revision": "92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8",
     "member": "pdf/bank_statement/0098/0098866_2025-001.pdf",
     "sha256": "ac7ba7e5d768e882927f5e628e98b91815674cd01b73a981d8f497164e81d8d6",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "source_locale": "it",
+    "client_id": "c-018",
+    "adaptation": "English text with Italian dates. Removed IT00 and joined amount header."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-docx/resolve/0bc53161c3ff0b89e36d858918fa008c1c8ea604/Sinabis_1M_docx_part_01.zip",
     "revision": "0bc53161c3ff0b89e36d858918fa008c1c8ea604",
     "member": "word/employment_contract/0149/0149291_HR-22-0821.docx",
     "sha256": "f62529c3041ca16df734393057689eaecf600ea7f60ba339c5c9c2fda200cc40",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "client_id": "c-020",
+    "adaptation": "Geothermal issuer, Nice residence and remote work, EUR pay and penalty."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-docx/resolve/0bc53161c3ff0b89e36d858918fa008c1c8ea604/Sinabis_1M_docx_part_01.zip",
     "revision": "0bc53161c3ff0b89e36d858918fa008c1c8ea604",
     "member": "word/termination_letter/0218/0218082_KDG-2210-078.docx",
     "sha256": "31b64ca76f57703c797fa07b9aba1a6ed4690aad3067464e463ac2fb65fdb2d6",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "client_id": "c-022",
+    "adaptation": "Individual recipient, private wealth issuer, JPY and 30-day notice ending 6 November 2022."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-docx/resolve/0bc53161c3ff0b89e36d858918fa008c1c8ea604/Sinabis_1M_docx_part_01.zip",
     "revision": "0bc53161c3ff0b89e36d858918fa008c1c8ea604",
     "member": "word/employment_contract/0218/0218394_HR-202300656.docx",
     "sha256": "61751385be7c867131994fcafbd5f00dd7e93f9e3b1652a3aad823a6e94e5c9e",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "client_id": "c-019",
+    "adaptation": "Warsaw names and address, annual PLN with monthly payments, single bank name."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-docx/resolve/0bc53161c3ff0b89e36d858918fa008c1c8ea604/Sinabis_1M_docx_part_01.zip",
     "revision": "0bc53161c3ff0b89e36d858918fa008c1c8ea604",
     "member": "word/employment_contract/0255/0255652_HR-2026-00372.docx",
     "sha256": "3641a2090a2162ec68eb638700c0a52f93f702c7b1928c0183afb740b8f89a00",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "client_id": "c-035",
+    "adaptation": "Fire inspection issuer, explicit summer term and corrected signature roles."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-docx/resolve/0bc53161c3ff0b89e36d858918fa008c1c8ea604/Sinabis_1M_docx_part_01.zip",
     "revision": "0bc53161c3ff0b89e36d858918fa008c1c8ea604",
     "member": "word/employment_contract/0255/0255970_HR-000557.docx",
     "sha256": "382b88a50abce0b3ca0804f0fb10cd4d3a2b13fec779440894cdc26a238ea013",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "client_id": "c-031",
+    "adaptation": "Annual USD for 20 hours, Phoenix home and hybrid site."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-docx/resolve/0bc53161c3ff0b89e36d858918fa008c1c8ea604/Sinabis_1M_docx_part_01.zip",
     "revision": "0bc53161c3ff0b89e36d858918fa008c1c8ea604",
     "member": "word/reference_letter/0255/0255982_ZEU-26-0305.docx",
     "sha256": "614b5f46d3fa22037ab163138e4b1d09cd6a68ea76b14830876fdedae513209a",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "client_id": "c-021",
+    "adaptation": "Addressed to botanist, unified employer, past-tense departure, service dates and closing."
   },
   {
     "url": "https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-docx/resolve/0bc53161c3ff0b89e36d858918fa008c1c8ea604/Sinabis_1M_docx_part_01.zip",
     "revision": "0bc53161c3ff0b89e36d858918fa008c1c8ea604",
     "member": "word/reference_letter/0318/0318803_ZEU-2017-0814.docx",
     "sha256": "b11152e1512d94cc08f68eace58ee860e737aff8b3073c72b9978a2829b22ee5",
-    "license": "CC-BY-4.0"
+    "license": "CC-BY-4.0",
+    "client_id": "c-038",
+    "adaptation": "Named former technician, employer reference origin and single signature."
   },
   {
     "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v7.5.0/docs/src/test/resources/accounts.json",

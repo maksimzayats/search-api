@@ -15,7 +15,6 @@ WIDTHS = {
     3: (140, 220, 158),
     4: (94, 278, 73, 73),
     5: (110, 102, 102, 102, 102),
-    6: (90, 100, 78, 88, 78, 84),
 }
 BOTTOM = 49
 
@@ -24,7 +23,8 @@ def _draw_row(*, canvas: Canvas, row: Row, top: float) -> float:
     heading = row[0].startswith("#")
     size = 12 if heading else 10
     canvas.setFont("Body", size)
-    canvas.setFillColorRGB(0.05, 0.22, 0.31) if heading else canvas.setFillColorRGB(0, 0, 0)
+    ink = (0.05, 0.22, 0.31) if heading else (0, 0, 0)
+    canvas.setFillColorRGB(*ink)
     left = 38
     height = 0
     for width, cell in zip(WIDTHS[len(row)], row, strict=True):

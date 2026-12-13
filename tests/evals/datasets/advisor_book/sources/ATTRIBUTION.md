@@ -7,9 +7,9 @@ and [Sinabis 1M Synthetic DOCX](https://huggingface.co/datasets/sinabis-group/si
 by Sinabis GmbH under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 See [manifest.json](manifest.json) for ZIP URLs, original members and SHA-256 digests of the uncompressed files.
 
-* The first 18 client profiles take their fictional holders and street details from the personal statements. We supplied email addresses and histories, localized addresses and completed postal codes.
+* We assigned 18 personal statements to fictional clients in the original cities. We rewrote the holder blocks, localized addresses and completed postal codes. We preserved the spelling of the surname Pawłowski.
 * We transcribed the ledgers from Poppler layout extracts, removed footers, issuer addresses and routing details, joined broken headers and payees, normalized dates and amounts, made signs explicit, and derived running balances. Account references use only the last four digits. This also replaces the IT00 placeholder and conflicting Dutch bank codes. Amsterdam holiday postings moved to 27 December. We used the language of the text. English labels recur across several countries.
-* Seven Office extracts were edited and typeset again. Changes include personal recipients, employment and signature details, locations, dates, currencies and the advisory transition. Some names and addresses also inform profiles 19–22.
+* Seven Office extracts were edited and typeset again. Changes include personal recipients, employment and signature details, locations, dates, currencies and the advisory transition. We aligned the jobs and histories in the client notes with these documents.
 * The adapted files were rendered, extracted, then also read with Vision or a column-wise Office parser. All Sinabis-derived text remains available under CC BY 4.0. No endorsement is implied.
 
 ## Elasticsearch

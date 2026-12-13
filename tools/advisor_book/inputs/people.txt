@@ -1,25 +1,25 @@
-1|Lisa|Meyer|lisa.meyer@post.example|Goldgartensteig 223, 50667 Köln|EUR|Former Fenndale payroll manager. Keeps separate pots for her two godchildren.
-2|Hannah|Vogel|hvogel@post.example|Goldgartensteig 218, 90402 Nürnberg|EUR|Electrician who went freelance after Elektro Weber. Seasonal income.
-3|Jesús|Ramos|jramos@correu.example|Camino de Briarval 175, 07001 Palma|EUR|Yarrhaven surveyor saving for a sailing sabbatical.
-4|Filipe|Pinto|fpinto@caixa.example|Avenida de Salomonte 81, 8000-321 Faro|EUR|Plumber at Silva & Filhos. Considering buying a share of the business.
-5|Natalia|Król|n.krol@poczta.example|ul. Wrzosowa 13, 87-001 Toruń|PLN|Mechanical engineer. Left Bałtyk Rotor to teach.
-6|Lukas|Lehmann|lukas.l@post.example|Erlenbrookzeile 87, 90402 Nürnberg|EUR|Shift supervisor at Müller Energie & Wasser. Expecting a retention payment.
-7|Louis|Laurent|louis@lilas.example|9 passage d'Ambrecour, 30000 Nîmes|EUR|Retired restaurateur. Prefers paper statements and a call after lunch.
-8|Diogo|Santos|dsantos@caixa.example|Avenida de Marralva 60, 2700-401 Amadora|EUR|Works in electricity distribution and supports a parent in Porto.
-9|Björn|Zimmermann|bjoern.z@post.example|Eisenbergpfad 158, 01067 Dresden|EUR|Grid designer at Berliner Licht & Leitung. Planning a loft conversion.
-10|Sanne|Visser|sanne@kade.example|Fennvalstraat 175, 1011 AB Amsterdam|EUR|Hotel accountant on a four-day week. Collects vintage cameras.
-11|Sara|Caruso|s.caruso@posta.example|Corso di Gravmonte 150, 00185 Rome|EUR|Transport planner. Wants a cash buffer before restarting monthly investments.
-12|Jonas|Hoffmann|jonas.h@post.example|Kestelwerderbogen 157, 70173 Stuttgart|EUR|Former Elektro Weber estimator. Building a rental deposit fund for his son.
-13|Mathieu|Girard|mathieu@lilas.example|28 chemin de Gravmont, 59000 Lille|EUR|Lumesol sales director. Holds options with a quarterly exercise window.
-14|Hannah|Fischer|h.fischer@post.example|Erlstiegallee 57, 90402 Nürnberg|EUR|Power electronics engineer. Shares the cost of a holiday flat with friends.
-15|Laura|Müller|laura.mueller@post.example|Larkforstallee 126, 90402 Nürnberg|EUR|Dispatch coordinator at Kuestenfracht. Wants to consolidate small pensions.
-16|Florian|Wolf|florian.w@post.example|Speicherfeldeanger 126, 80331 München|EUR|Shopping centre manager. Runs a youth climbing club at weekends.
-17|Natalia|Pawłowski|natalia.p@poczta.example|ul. Szafirowa 102, 50-001 Wrocław|PLN|Retail director with deferred bonuses. Often away in Kraków.
-18|Alessia|Santoro|alessia@posta.example|Via di Raventore 159, 37121 Verona|EUR|Quality lead at Val Serena. Thinking of moving closer to her sister.
-19|Piotr|Zieliński|piotr.z@poczta.example|ul. Szafirowa 21, 00-001 Warszawa|PLN|Private banking associate. Employer requires pre-clearance of personal trades.
-20|Léa|Lefebvre|lea@lilas.example|86 passage d'Ambrecour, 06000 Nice|EUR|Geothermal controls engineer with a research bonus. Works remotely from Nice.
-21|Elian|Vantaris|e.vantaris@post.example|Grauwischallee 113, 44135 Dortmund|EUR|Botanist who left Munich in 2024. Now manages a private estate.
-22|Hayato|Chiba|hayato@quays.example|41 Alder Slip, Bristol BS1 4QZ|GBP|Moved to Bristol from Tokyo in 2023. Still has investments in yen.
+1|Lisa|Küster|lisa.kuester@post.example|Kastanienbogen 23, 50667 Köln|EUR|Former Fenndale payroll manager. Keeps separate pots for her two godchildren.
+2|Hannah|Seidel|h.seidel@post.example|Moosbirkenweg 18, 90402 Nürnberg|EUR|Electrician who went freelance after Elektro Weber. Seasonal income.
+3|Jesús|Riera Solé|j.riera@correu.example|Carrer de la Brisa 75, 07001 Palma|EUR|Yarrhaven surveyor saving for a sailing sabbatical.
+4|Filipe|Matos Reis|f.matos@caixa.example|Rua do Mirante 81, 8000-321 Faro|EUR|Plumber at Silva & Filhos. Considering buying a share of the business.
+5|Ewa|Król|ewa.krol@poczta.example|ul. Wrzosowa 13, 87-001 Toruń|PLN|Mechanical engineer. Left Bałtyk Rotor to teach.
+6|Lukas|Bär|lukas.baer@post.example|Erlenbachweg 17, 90402 Nürnberg|EUR|Shift supervisor at Müller Energie & Wasser. Expecting a retention payment.
+7|Louis|Rochefort|louis.r@lilas.example|9 passage des Cistes, 30000 Nîmes|EUR|Retired restaurateur. Prefers paper statements and a call after lunch.
+8|Diogo|Vaz Pereira|dvaz@caixa.example|Avenida da Murta 60, 2700-401 Amadora|EUR|Works in electricity distribution and supports a parent in Porto.
+9|Björn|Hähnel|bjoern.h@post.example|Eisenfarnweg 58, 01067 Dresden|EUR|Grid designer at Berliner Licht & Leitung. Planning a loft conversion.
+10|Sanne|van Daalen|sanne.vd@kade.example|Vlierkade 75, 1011 AB Amsterdam|EUR|Hotel accountant on a four-day week. Collects vintage cameras.
+11|Sara|Bellandi|s.bellandi@posta.example|Via delle Vele 50, 00185 Rome|EUR|Transport planner. Wants a cash buffer before restarting monthly investments.
+12|Jonas|Fröhlich|jonas.f@post.example|Weidenbogen 57, 70173 Stuttgart|EUR|Former Elektro Weber estimator. Building a rental deposit fund for his son.
+13|Mathieu|Delaunay|mathieu.d@lilas.example|28 chemin des Saules Bleus, 59000 Lille|EUR|Lumesol sales director. Holds options with a quarterly exercise window.
+14|Hannah|Küster|h.kuester@post.example|Erlenbachweg 57, 90402 Nürnberg|EUR|Power electronics engineer. Shares the cost of a holiday flat with friends.
+15|Laura|Müller-Berg|laura.muellerberg@post.example|Lärchensteg 26, 90402 Nürnberg|EUR|Dispatch coordinator at Kuestenfracht. Wants to consolidate small pensions.
+16|Florian|Süß|florian.suess@post.example|Speicheranger 16, 80331 München|EUR|Shopping centre manager. Runs a youth climbing club at weekends.
+17|Marek|Pawłowski|marek.p@poczta.example|ul. Szafirowa 102, 50-001 Wrocław|PLN|Retail director with deferred bonuses. Often away in Kraków.
+18|Alessia|Cortesi|a.cortesi@posta.example|Via del Salice 19, 37121 Verona|EUR|Quality lead at Val Serena. Thinking of moving closer to her sister.
+19|Piotr|Wroński|piotr.w@poczta.example|ul. Szafirowa 21, 00-001 Warszawa|PLN|Private banking associate. Employer requires pre-clearance of personal trades.
+20|Léa|Dumont-Faure|lea.df@lilas.example|86 passage des Ormes, 06000 Nice|EUR|Geothermal controls engineer with a research bonus. Works remotely from Nice.
+21|Elian|Winterfeld|e.winterfeld@post.example|Farnwinkel 13, 44135 Dortmund|EUR|Botanist who left Munich in 2024. Now manages a private estate.
+22|Hayato|Mori|hayato.m@quays.example|41 Alder Slip, Bristol BS1 4QZ|GBP|Moved to Bristol from Tokyo in 2023. Still has investments in yen.
 23|John|Doe|john.doe@neviswealth.com|12 Mill Lane, Bath BA1 2XR|GBP|Product manager in Bath. Planning to retire in Porto with Jane.
 24|Jane|Doe|jane.doe@wren.example|12 Mill Lane, Bath BA1 2XR|GBP|John's wife. Runs a bookbindery and keeps her business finances separate.
 25|João|da Costa e Silva|joao.silva@caixa.example|Rua da Amendoeira 54, 4000-125 Porto|EUR|Architect in Porto. Shares a home with Inês and invoices clients in euros.
