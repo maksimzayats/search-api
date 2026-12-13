@@ -274,6 +274,61 @@ What limits the value of the held-out check:
   old code's run, the texts of the 6 no-answer queries of holdout_astra, and the texts of the
   16 contested queries of holdout_fable. No rule and no number changed after that.
 
+## Harness migration check, 13 December 2026
+
+The [new harness](tests/evals/README.md) captured all five books at `9ff089d` using
+the same application code and recorded summaries. All 276 requests succeeded and no
+reranker timed out. The [new report](tests/evals/runs/synthetic_v1/REPORT.md) scores
+the [captured hits](tests/evals/runs/synthetic_v1/). Here “published” means the **after**
+column above. Both rows in each split agree at the published precision.
+
+| Split | Run | Recall@1 | Recall@3 | Recall@10 | MRR@10 | nDCG@10 | Precision | Failed | Correct empty | p50 ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| dev | Published | 0.69 | 0.77 | 0.78 | 0.78 | 0.75 | 0.67 | 29/149 | 18/18 | 2331 |
+| dev | New | 0.69 | 0.77 | 0.78 | 0.78 | 0.75 | 0.67 | 29/149 | 18/18 | 1841 |
+| test | Published | 0.66 | 0.73 | 0.75 | 0.78 | 0.73 | 0.72 | 21/97 | 12/12 | 2457 |
+| test | New | 0.66 | 0.73 | 0.75 | 0.78 | 0.73 | 0.72 | 21/97 | 12/12 | 1627 |
+
+Rescoring the [published responses](tests/evals/runs/synthetic_v1/archive/default/)
+with 1/rank reproduced the original per-query ranking measures to floating-point
+precision. Fresh ingestion reproduced every verdict. Two queries in `holdout_fable`
+changed quality because the API returned an additional document.
+
+- `holdout_fable-q20`, **statement**, gained a wanted custody statement at rank 4.
+  Recall@10 rose from 2/3 to 3/3, nDCG from 0.65949 to 0.84884 and precision from
+  2/4 to 3/5. For held-out ambiguous queries, Recall@5 and Recall@10 went from 0.78
+  to 0.81, nDCG from 0.80 to 0.82 and precision from 0.72 to 0.73.
+- `holdout_fable-q56`, **us withholding tax form**, gained an unrelated CRS form at
+  rank 3. Precision fell from 1/2 to 1/3. Held-out semantic precision went from
+  0.88 to 0.87.
+
+The changes bring `holdout_fable` nDCG from 0.74 to 0.75. Unrounded pooled test
+Recall@10 went from 0.74521 to 0.74865, nDCG from 0.73103 to 0.73299 and precision
+from 0.71720 to 0.71637. Dev quality matched on every query. The p50 timings above
+are for positive queries. CPU load varied between measurements.
+
+### Why the API returned different hits
+
+Four additional fresh ingests with the cut disabled reproduced both possible scores
+for each document. Full-text search breaks equal ranks by randomly generated chunk
+ID. That changes the positions used by rank fusion to choose the one passage the
+reranker reads. Vector positions stayed fixed. Scoring each passage separately
+confirmed the scores below. The original default responses omit rejected scores,
+so the below-cut values come from the diagnostic runs.
+
+| Query | Chunk 0 | Chunk 1 | Effective cut | Additional hit |
+|---|---:|---:|---:|---|
+| statement | 0.02111 | 0.05604 | 0.03532 | `d-lindqvist-casper-custody-statement` |
+| us withholding tax form | 0.05042 | 0.12171 | 0.10000 | `d-lindqvist-aino-crs` |
+
+For example, the CRS chunks ranked 12th and 9th in vector search. With full-text
+positions 2 and 5, the first chunk won. At positions 2 and 4 the second won. Both
+rank pairs occurred with identical input. Four other queries exchanged equal-grade
+hits without changing quality. `astra-q07` and `neon-q46` exchanged clients tied on
+name and email scores, with generated client IDs breaking the ties.
+`holdout_fable-q08` and `holdout_fable-q14` exchanged two grade-0 documents each.
+The run files retain the raw scores and order. No application logic or labels changed.
+
 ## Run it
 
 Docker must run. The first run downloads about 1.2 GB of model weights.
