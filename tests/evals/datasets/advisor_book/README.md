@@ -7,6 +7,7 @@ size:
   documents: 230
   variants: 3
   pdf_pages: 179
+  queries: 235
 sources:
   - Original fictional profiles, notes and rendered records
   - Elasticsearch v7.5.0 accounts.json
@@ -26,8 +27,8 @@ There are 30 authored European profiles and 15 identities adapted from Elasticse
 John Doe and Joanna Hartwell share household `h-023`. João and Inês share `h-025`. The two Küsters
 belong to different households. Keep couples, their documents and all parses of a document
 together when splitting. Reserve household `h-023` for dev under the TASK.md rule.
-This release contains the corpus only. Query writing and independent relevance judgments
-follow separately.
+The [queries](queries.jsonl) and the writer's own labels are described [below](#queries).
+The blind second labels, the adjudication, the split and the qrels follow separately.
 
 The 30 authored profiles use 15 personal addresses at public mail providers and 15
 work addresses on fictional business domains, including the TASK.md address. All local
@@ -71,6 +72,70 @@ three files. The 53 Office files are byte-identical in clean and mild.
 John Doe and Jon O'Neill each have twelve statements for 2025. Each month carries the
 previous closing balance and includes a distinguishing event. The ten loan tables cover
 120 payments each. Those tables and the six investment policies run to five pages each.
+
+## Queries
+
+[queries.jsonl](queries.jsonl) holds 235 queries. Claude Fable 5.2 (`claude-fable-5-2`) wrote
+them on 13 December 2026 after reading the register and the whole clean corpus, without
+reading the search code and without running a search. The first two are the TASK.md
+examples and one negative is the README example. Each query is what a busy advisor types:
+short, mostly lower case, with typos and missing accents where they are natural. No query
+copies a run of four words from a document, except two fund names. `description` queries
+repeat two or three words of the client note on purpose.
+
+| Type | Level 1 | Level 2 | What it asks for |
+|---|---:|---:|---|
+| `exact_name` | 11 | | Full name, full email, swapped word order |
+| `partial` | 12 | | First name only, start of a surname |
+| `typo` | 13 | | Misspelled or accent-free name, misspelled word |
+| `email_domain` | 12 | | Company domain or company name, one shared mail provider |
+| `description` | 12 | | A fact from the advisor's note on the client ("electrician") |
+| `semantic` | 14 | 16 | The need in other words than the record uses |
+| `multilingual` | 13 | 14 | Query in another language than the record |
+| `document_type` | 11 | 5 | A kind of document |
+| `scoped` | 11 | 6 | A client and a kind of document |
+| `ambiguous` | 11 | | One or two words with several fair answers |
+| `identifier` | | 16 | A policy number, account ending, reference or amount |
+| `near_duplicate` | | 16 | The right one among look-alikes: a month of twelve, one of eight sale agreements |
+| `long` | | 15 | A fact on a late page of a long document |
+| `table` | | 12 | A row or cell: a holding, a zero payment, a count |
+| `negative` | 15 | | Nothing in the book answers it (`expect_empty`) |
+| Total | 135 | 100 | |
+
+Level 1 is what a reviewer tries first in Swagger: clients and short notes. Level 2 needs
+the long structured documents. The level describes the need, so a level 1 query can still
+have long documents among its labels (`address proof` lists every bank statement at grade 1).
+`description`, `identifier` and `table` are finer names for groups the task brief asked for.
+`family` joins queries with the same information need, such as a name and its typo.
+`metadata.note` states the need without naming records. `split` is `unassigned` until a
+script assigns dev and test by household and family, so the writer did not choose it.
+Until then the harness loader rejects the file on that field alone.
+
+### The writer's labels
+
+[annotations/generator.jsonl](annotations/generator.jsonl) has one line per query with the
+writer's grades and the reason. Grade 2 is what the advisor came for, grade 1 is a fair
+related result, and an unlisted record is noise. The labels were made against the clean
+text and follow the [synthetic v1 rules](../synthetic_v1/SPEC.md) with these additions.
+
+* A record gets grade 2 only if its own text answers the query. A record that needs the
+  owner's profile to make sense gets at most grade 1.
+* A person query wants the client record. That client's passport or driving licence gets
+  grade 1, and so does the spouse in the same household. Other documents are unlisted.
+* A company or email domain query wants the client. Documents that show the company, such
+  as a statement with its salary credit, get grade 1.
+* A query for a kind of document wants every document of that kind. A close sibling gets
+  grade 1 (a water bill for `gas bill`, the probate note for a will).
+* A query that singles out one document by client, month, destination or event leaves the
+  other documents of that kind unlisted. The exception is a monthly statement asked for by
+  client and month: the other months of the same account are near misses and get grade 1.
+* A negative is something an advisor could ask but nobody in the book has. A name close to
+  a real client is not a negative. The real client is labelled.
+
+These are one model's judgments and not yet the qrels. The 220 positive queries carry
+1,139 judgments. A second model labels the same queries blind and a third settles the
+disagreements. Words of a query can occur in unlisted records on purpose (`trust deed`
+against fund names with "Trust", `muller` against bakeries in German statements).
 
 ## Rebuild from the checkout
 
