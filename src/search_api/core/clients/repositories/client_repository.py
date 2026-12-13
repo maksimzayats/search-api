@@ -62,6 +62,7 @@ class ClientRepository(Repository):
         """Return clients whose name, email, or description matches the text, best first.
 
         The score is the trigram word similarity of the best field, so typos still match.
+        A first-name transposition with an exact surname scores at least 0.8.
         Accents are ignored. Clients below `min_score` are left out. On equal scores a name
         match comes before an email match, an email match before a description match, and
         then the lower ID first. `is_name_query` is true on a match when every word of the

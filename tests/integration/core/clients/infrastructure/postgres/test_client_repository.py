@@ -271,6 +271,7 @@ async def test_search_orders_equal_name_matches_by_id(
     ("text", "is_name_query"),
     [
         pytest.param("john doe", True, id="full-name"),
+        pytest.param("Jhon Doe", True, id="transposed-given-name"),
         pytest.param("Jon Doe", True, id="name-with-a-typo"),
         pytest.param("doe", True, id="last-name"),
         pytest.param("  john   d ", True, id="first-name-and-initial-with-spaces"),

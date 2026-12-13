@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from sqlalchemy import ColumnElement, Float, Row, Select, func, select, type_coerce
+from sqlalchemy import ColumnElement, Float, Row, Select, case, false, func, select, type_coerce
 from sqlalchemy.exc import IntegrityError
 
 from search_api.core.clients.dtos.client_match_dto import ClientMatchDTO
@@ -21,6 +21,10 @@ from search_api.core.shared.field_types import SearchText
 from search_api.core.shared.infrastructure.postgres.integrity_errors import violated_constraint_name
 from search_api.core.shared.infrastructure.postgres.transaction import postgres_session
 from search_api.foundation.transaction import Transaction
+
+NAME_PARTS = 2
+MIN_TRANSPOSED_LENGTH = 4
+TRANSPOSED_NAME_SCORE = 0.8
 
 
 @dataclass(kw_only=True, slots=True)
@@ -101,6 +105,7 @@ class PostgresClientRepository(ClientRepository):
         Uses pg_trgm `word_similarity(query, field)`: similarity between the query and the
         most similar contiguous word/substring of the field, from 0 to 1, case-insensitive.
         Both sides go through `unaccent` first, so `"jurgen bottcher"` finds Jürgen Böttcher.
+        A full name with adjacent given-name letters swapped scores at least 0.8.
         No index is used (every client is scored), which is fast for an advisor's client book.
 
         Order: best score first. On equal scores the better name match comes first, then the
@@ -130,7 +135,14 @@ class PostgresClientRepository(ClientRepository):
         # Concatenate first and last name so queries like "Jon Doe" match across the boundary.
         name = func.unaccent(ClientModel.first_name + " " + ClientModel.last_name)
         email = func.unaccent(ClientModel.email)
-        name_score = type_coerce(func.word_similarity(query, name), Float).label("name_score")
+        transposed = self._transposed_name(text=text, name=name)
+        name_score = type_coerce(
+            func.greatest(
+                func.word_similarity(query, name),
+                case((transposed, TRANSPOSED_NAME_SCORE), else_=0.0),
+            ),
+            Float,
+        ).label("name_score")
         email_score = type_coerce(func.word_similarity(query, email), Float).label("email_score")
         # A NULL description would give a NULL score. "" gives 0.0, so every row has three
         # floats for `_client_match_from_row` to compare.
@@ -138,8 +150,9 @@ class PostgresClientRepository(ClientRepository):
             func.word_similarity(query, func.unaccent(func.coalesce(ClientModel.description, ""))),
             Float,
         ).label("description_score")
-        is_name_query = self._every_word_matches(
-            query=query, field=name + " " + email, min_score=min_score
+        is_name_query = (
+            transposed
+            | self._every_word_matches(query=query, field=name + " " + email, min_score=min_score)
         ).label("is_name_query")
         best_score = func.greatest(name_score, email_score, description_score)
         return (
@@ -149,6 +162,24 @@ class PostgresClientRepository(ClientRepository):
             .order_by(best_score.desc(), name_score.desc(), email_score.desc(), ClientModel.id)
             .limit(limit)
         )
+
+    def _transposed_name(
+        self, *, text: SearchText, name: ColumnElement[str]
+    ) -> ColumnElement[bool]:
+        """Allow one adjacent swap in a given name only with an exact surname.
+
+        One swap destroys most trigrams of a short word like "Jhon". Compare only
+        complete names so partial names and document queries get no extra credit.
+        """
+        words = text.lower().split(maxsplit=NAME_PARTS)
+        if len(words) != NAME_PARTS or len(words[0]) < MIN_TRANSPOSED_LENGTH:
+            return false()
+        first, last = words
+        variants = [
+            first[:index] + first[index : index + 2][::-1] + first[index + 2 :] + " " + last
+            for index in range(len(first) - 1)
+        ]
+        return func.lower(name).in_([func.unaccent(variant) for variant in variants])
 
     def _every_word_matches(
         self,
