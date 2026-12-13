@@ -1,12 +1,12 @@
 # Search evals
 
-From the repository root with Docker running, run all five synthetic books and print the report.
+From the repository root with Docker running, run all available books and print their reports.
 
 ```sh
 uv run pytest -m eval -s -q
 ```
 
-Allow about 15 minutes on a laptop CPU. The first run downloads about 1.2 GB of model
+Allow about 15 minutes on a laptop CPU for the five synthetic books. The first run downloads about 1.2 GB of model
 weights. The embedding model and reranker run locally. Recorded summaries need no API key.
 If Docker uses a per-user socket, first run
 `export DOCKER_HOST="$(docker context inspect --format '{{.Endpoints.docker.Host}}')"`.
@@ -16,7 +16,8 @@ If Docker uses a per-user socket, first run
 | `uv run pytest tests/evals/unit` | Fast checks of files, label reviews and scoring |
 | `uv run pytest -m slow -s -q tests/evals/test_smoke.py` | The 15 [smoke](datasets/smoke/) cases, including validation |
 | `uv run pytest -m eval -s -q -k neon` | One book, with per-slice metrics |
-| `uv run pytest -m eval -s -q` | [Synthetic v1](datasets/synthetic_v1/), one fresh database per book, then a pooled report |
+| `uv run pytest -m eval -s -q tests/evals/test_advisor_book.py` | [Advisor book](datasets/advisor_book/) on clean, mild and bad OCR, skipped until both qrels files exist |
+| `uv run pytest -m eval -s -q tests/evals/test_synthetic_v1.py` | [Synthetic v1](datasets/synthetic_v1/), one fresh database per book, then a pooled report |
 
 The normal test suite excludes `slow` and `eval`. The benchmark checks transport and file
 integrity and reports every failure without imposing a quality threshold. Smoke also
@@ -28,6 +29,7 @@ Scratch runs go to `runs/local/<dataset>/<corpus>__<pipeline>@<short_sha>.json`.
 A synthetic slice is a dataset, for example `synthetic_v1/neon`. A repeat at the same
 revision replaces its file. Git SHA and dirty state are sampled once before indexing.
 Set `SEARCH_API_BENCHMARK_OUTPUT=tests/evals/runs` to capture a run for review.
+Advisor book writes directly to `runs/advisor_book/` and reports dev and test separately.
 Only a complete five-slice invocation writes `synthetic_v1/REPORT.md`.
 
 Rebuild the [checked-in report](runs/synthetic_v1/REPORT.md) without Docker or the models.
@@ -51,8 +53,11 @@ SEARCH_API_BENCHMARK_VARIANT=no_summaries uv run pytest -m eval -s -q
 ```
 
 Only explicit recording uses the live gateway. It needs `ANTHROPIC_API_KEY`, makes
-155 paid requests across the five books and replaces each successful book’s recording.
-Use `SEARCH_API_BENCHMARK_RECORD_SUMMARIES=1 uv run pytest -m eval -s -q` for that operation.
+155 paid requests across the five synthetic books and replaces each successful book’s
+recording. Use
+`SEARCH_API_BENCHMARK_RECORD_SUMMARIES=1 uv run pytest -m eval -s -q tests/evals/test_synthetic_v1.py`
+for that operation. Once the advisor qrels exist, running the same command without the
+file path also records all three advisor variants (690 additional requests).
 
 ## Scoring
 

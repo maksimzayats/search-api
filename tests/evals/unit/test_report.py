@@ -2,10 +2,16 @@
 
 import pytest
 
-from tests.evals.harness.dataset import SYNTHETIC, Dataset
+from tests.evals.harness.dataset import SYNTHETIC, Dataset, QueryType
 from tests.evals.harness.metrics import MetricsRow, score
-from tests.evals.harness.report import ARCHIVE, SLICE_SETS, ArchivedRun, BenchmarkReport
-from tests.evals.harness.run import RUNS
+from tests.evals.harness.report import (
+    ARCHIVE,
+    SLICE_SETS,
+    ArchivedRun,
+    BenchmarkReport,
+    positive_table,
+)
+from tests.evals.harness.run import RUNS, QueryResult
 
 
 @pytest.mark.parametrize(
@@ -48,3 +54,24 @@ def test_migration_report_keeps_the_two_books_of_held_out_queries_separate_from_
     assert "| **holdout** | 97 | 0.66 | 0.73 | 0.75 | 0.75 | 0.78 | 0.73 | 0.72 | 21 |" in markdown
     assert "Regressions (0)" in markdown
     assert "holdout_fable-q51" in markdown
+
+
+@pytest.mark.parametrize(
+    "query_type",
+    [
+        pytest.param("description", id="description"),
+        pytest.param("identifier", id="identifier"),
+        pytest.param("table", id="table"),
+    ],
+)
+def test_positive_table_includes_new_query_types(query_type: QueryType) -> None:
+    sample = Dataset.load(root=SYNTHETIC / "neon").queries[0]
+    metadata = sample.metadata.model_copy(update={"type": query_type})
+    query = sample.model_copy(update={"metadata": metadata})
+    result = QueryResult(id=query.id, status=query.metadata.status, latency_ms=1, hits=[])
+
+    table = positive_table(outcomes=score(queries=[query], results=[result]))
+
+    assert f"| {query_type} | 1 |" in table
+    assert "| **all** | 1 |" in table
+    assert "| noisy |" not in table

@@ -50,6 +50,33 @@ CHANGE_HEADER = (
 FAILURE_HITS_SHOWN = 5
 
 
+def positive_table(*, outcomes: list[QueryOutcome]) -> str:
+    """Report positive queries by type and overall for one split or set of slices."""
+    groups = {
+        query_type: [obs for obs in outcomes if obs.query.metadata.type == query_type]
+        for query_type in QUERY_TYPES
+    }
+    return _metrics_table(groups={**groups, "**all**": outcomes})
+
+
+def _metrics_table(*, groups: dict[str, list[QueryOutcome]]) -> str:
+    rows = [
+        MetricsRow.of_positive(group=group, outcomes=outcomes)
+        for group, outcomes in groups.items()
+        if outcomes
+    ]
+    return "\n".join([METRICS_HEADER, *(_metrics_line(row=row) for row in rows)])
+
+
+def _metrics_line(*, row: MetricsRow) -> str:
+    recall = " | ".join(f"{row.recall[cut]:.2f}" for cut in RECALL_CUTS)
+    precision = "n/a" if row.precision is None else f"{row.precision:.2f}"
+    return (
+        f"| {row.group} | {row.queries} | {recall} | {row.mrr:.2f} | {row.ndcg:.2f} | "
+        f"{precision} | {row.failures} | {row.p50_ms:.0f} | {row.p95_ms:.0f} |"
+    )
+
+
 class ArchivedRun(BaseModel):
     """Only the API observations are needed from the original December 11 files."""
 
@@ -154,7 +181,7 @@ class BenchmarkReport:
             "## Corpus",
             self._corpus_table(),
             "## Queries with an answer, per slice",
-            self._metrics_table(groups=self._groups_per_slice(positive_only=True)),
+            _metrics_table(groups=self._groups_per_slice(positive_only=True)),
             *self._per_type_sections(),
             "## Negative queries (nothing in the slice answers them)",
             self._negative_table(),
@@ -215,31 +242,11 @@ class BenchmarkReport:
         sections: list[str] = []
         for set_name, names in SLICE_SETS.items():
             pooled = self._positive(outcomes=self._pooled(names=names))
-            groups = {
-                query_type: self._of_type(outcomes=pooled, query_type=query_type)
-                for query_type in QUERY_TYPES
-            }
             sections += [
                 f"## Queries with an answer, per query type: {set_name}",
-                self._metrics_table(groups={**groups, "**all**": pooled}),
+                positive_table(outcomes=pooled),
             ]
         return sections
-
-    def _metrics_table(self, *, groups: dict[str, list[QueryOutcome]]) -> str:
-        rows = [
-            MetricsRow.of_positive(group=group, outcomes=outcomes)
-            for group, outcomes in groups.items()
-            if outcomes
-        ]
-        return "\n".join([METRICS_HEADER, *(self._metrics_line(row=row) for row in rows)])
-
-    def _metrics_line(self, *, row: MetricsRow) -> str:
-        recall = " | ".join(f"{row.recall[cut]:.2f}" for cut in RECALL_CUTS)
-        precision = "n/a" if row.precision is None else f"{row.precision:.2f}"
-        return (
-            f"| {row.group} | {row.queries} | {recall} | {row.mrr:.2f} | {row.ndcg:.2f} | "
-            f"{precision} | {row.failures} | {row.p50_ms:.0f} | {row.p95_ms:.0f} |"
-        )
 
     def _negative_table(self) -> str:
         lines = [
@@ -398,7 +405,7 @@ class BenchmarkReport:
             row = MetricsRow.of_positive(group=variant, outcomes=self._positive(outcomes=outcomes))
             negative = [outcome for outcome in outcomes if not outcome.query.relevant]
             clean = sum(not outcome.hits for outcome in negative)
-            quality = self._metrics_line(row=row).rsplit(" | ", 2)[0]
+            quality = _metrics_line(row=row).rsplit(" | ", 2)[0]
             lines.append(f"{quality} | {len(negative)} | {clean} |")
         return "\n".join(lines)
 
