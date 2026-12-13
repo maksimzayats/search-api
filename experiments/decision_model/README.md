@@ -63,3 +63,34 @@ uv run --locked --group experiments python -m experiments.decision_model.retriev
 **Latency.** Concurrent real-time Messages API requests via the async SDK, 18 per A query (three queries at once), up to three per B (ten queries at once). B and C add the saved warm in-process API retrieval time to the wall time of all parallel calls and ranking. This excludes offline ingest and passage preparation. SDK retries and cooldowns count toward latency. Four B test searches exceeded six SDK retries and took 29–30 s. Calls count responses with usage, excluding rejected HTTP attempts. The 180-request dev trial hit the concurrency limit and we restarted those ten dev queries at lower concurrency. We logged 126 of the 180 responses before cancellation. At 20k input tokens charged as cache writes and the full 4,096 output token limit, the 54 missing receipts would add about $0.25 if all were billed. The ledger includes two retries after invalid passage numbering, one clean test and one bad-OCR dev. No received message stopped for refusal or truncation.
 
 **Limits.** One synthetic book, mostly English, with LLM-authored queries and judgments. The [frozen pool](../../tests/evals/datasets/advisor_book/README.md#pool-for-blind-review) includes default hits. Unjudged discoveries score zero. Precision can therefore understate usefulness, particularly for A. Query families are correlated. Paired p-values are descriptive, without multiple-comparison correction.
+
+## Neutral prompt and extra pool
+
+The original `A` and `B` run files use the rules. Their `A_neutral` and `B_neutral`
+counterparts use the system message recorded in [REPORT.md](REPORT.md) at
+`ad32829`. The batch sizes and concurrency stay fixed. Job order differs, which
+can change the impact of rate limits and cache reuse on latency and spend.
+
+To repeat the paid neutral calls and export **only** their results, use the same
+checkout setup as above. These jobs read the committed candidate lists and write
+separate checkpoints in `local/neutral/`.
+
+```sh
+uv run --locked --group experiments python -um experiments.decision_model.measure --neutral \
+  clean:B:dev:10 clean:A:dev:3 ocr_bad:B:dev:10 ocr_bad:A:dev:3 \
+  clean:B:test:10 clean:A:test:3 ocr_bad:B:test:10 ocr_bad:A:test:3
+uv run --locked --group experiments python -m experiments.decision_model.export --neutral
+```
+
+Run the scorer above for both prompts. Regenerate [extra_pool.jsonl](extra_pool.jsonl)
+offline from the twelve full runs with the following command.
+
+```sh
+uv run --locked --group experiments python -m experiments.decision_model.extra_pool
+```
+
+A pair is the query ID and stable record ID. For each query the script unions the
+top ten IDs across A and B with each prompt, default and no_reranker on both corpora,
+then subtracts that query's original review candidates. It keeps empty rows, sorts
+IDs and omits scores, ranks, arm names and judgments. The rule applies to negatives
+too. The partial Luna and pilot runs and the no_summaries diagnostic are outside this pool.

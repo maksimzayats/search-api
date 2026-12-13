@@ -12,6 +12,7 @@ from tests.evals.harness.metrics import MetricsRow, QueryOutcome, paired_ndcg_p_
 from tests.evals.harness.run import RUNS, HitResult, QueryResult, Run
 
 REFERENCE = RUNS / "advisor_book"
+PROMPT_ARMS = ("default", "no_reranker", "B", "B_neutral", "A", "A_neutral")
 ARMS = ("default", "no_reranker", "no_summaries", "B", "A")
 
 
@@ -139,6 +140,41 @@ def diagnostics(book: Dataset, outcomes: dict[str, list[QueryOutcome]]) -> None:
     print("A vs B p", paired_ndcg_p_value(before=outcomes["B"], after=outcomes["A"]))
 
 
+def prompt_deltas(outcomes: dict[str, list[QueryOutcome]]) -> None:
+    """Use unrounded positive-query means to measure gains over the same baseline."""
+    rows = {
+        name: MetricsRow.of_positive(group=name, outcomes=[o for o in group if o.query.relevant])
+        for name, group in outcomes.items()
+    }
+    baseline = rows["default"]
+    for arm in ("B", "A"):
+        rules = rows[arm]
+        neutral = rows[arm + "_neutral"]
+        rules_gain = rules.ndcg - baseline.ndcg
+        neutral_gain = neutral.ndcg - baseline.ndcg
+        recall_share = (neutral.recall[10] - baseline.recall[10]) / (
+            rules.recall[10] - baseline.recall[10]
+        )
+        p = paired_ndcg_p_value(before=outcomes[arm], after=outcomes[arm + "_neutral"])
+        print(
+            f"| {arm} | {rules_gain:+.3f} | {neutral_gain:+.3f} | "
+            f"{neutral_gain / rules_gain:.1%} | {recall_share:.1%} | "
+            f"{baseline.failures - neutral.failures}/{baseline.failures - rules.failures} | "
+            f"{p:.4g} |"
+        )
+
+
+def prompt_check() -> None:
+    """Report full prompt comparisons separately from the original diagnostics."""
+    for split in ("test", "dev"):
+        for variant in ("clean", "ocr_bad"):
+            book = Dataset.load(root=BOOK, variant=variant)
+            ids = {q.id for q in book.queries if q.metadata.split == split}
+            print(split, variant)
+            outcomes = compare(book, ids, PROMPT_ARMS)
+            prompt_deltas(outcomes)
+
+
 def main() -> None:
     for variant in ("clean", "ocr_bad"):
         book = Dataset.load(root=BOOK, variant=variant)
@@ -164,3 +200,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    prompt_check()

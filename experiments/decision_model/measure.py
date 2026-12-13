@@ -65,19 +65,23 @@ def record(message: Message, tag: str, directory: Path) -> dict:
     return receipt
 
 
-def parse(message: Message, batch: tuple[Passage, ...]) -> list[dict]:
+def parse(
+    message: Message, batch: tuple[Passage, ...], *, allow_repeats: bool = False
+) -> list[dict]:
     if message.stop_reason != "end_turn":
         raise ValueError(message.stop_reason)
     body = "".join(block.text for block in message.content if block.type == "text")
     matches = Decisions.model_validate_json(body).matches
-    return map_matches(matches, batch)
+    return map_matches(matches, batch, allow_repeats=allow_repeats)
 
 
-def map_matches(matches: list[Match], batch: tuple[Passage, ...]) -> list[dict]:
+def map_matches(
+    matches: list[Match], batch: tuple[Passage, ...], *, allow_repeats: bool = False
+) -> list[dict]:
     seen = set()
     hits = []
     for match in matches:
-        if not 1 <= match.number <= len(batch) or match.number in seen:
+        if not 1 <= match.number <= len(batch) or (match.number in seen and not allow_repeats):
             raise ValueError(match.number)
         seen.add(match.number)
         passage = batch[match.number - 1]
@@ -117,7 +121,10 @@ async def judge(
         usage.update({key: num for key, num in receipt.items() if key not in {"stop", "tag"}})
         usage["calls"] += 1
         try:
-            return parse(message, batch), usage
+            # A dev response repeated a passage with different quotes on every attempt.
+            # On the last neutral attempt, rank() can consolidate these as for any other record.
+            allow_repeats = directory == NEUTRAL_DIR and attempt == 2
+            return parse(message, batch, allow_repeats=allow_repeats), usage
         except ValueError as exc:
             print(tag, message.stop_reason, type(exc).__name__, attempt)
             if message.stop_reason == "refusal":
