@@ -3,6 +3,7 @@
 import json
 from dataclasses import asdict
 from pathlib import Path
+from statistics import mean
 
 from experiments.decision_model.extended import extended_queries, verify
 from experiments.decision_model.extra_pool import existing_pool
@@ -10,7 +11,7 @@ from experiments.decision_model.judge import BOOK, ROOT
 from experiments.decision_model.router_report import OUTPUT, covered_pairs
 from experiments.decision_model.score import source
 from tests.evals.harness.dataset import Dataset, Query
-from tests.evals.harness.metrics import MetricsRow, paired_ndcg_p_value, score
+from tests.evals.harness.metrics import MetricsRow, QueryOutcome, paired_ndcg_p_value, score
 from tests.evals.harness.run import Run
 
 
@@ -18,6 +19,15 @@ def paths(variant: str) -> list[Path]:
     controls = [source(variant, name) for name in ("default", "no_reranker", "no_summaries")]
     runs = sorted((ROOT / "runs").glob(f"{variant}__*.json"))
     return list(dict.fromkeys([*controls, *runs, *sorted(OUTPUT.glob(f"{variant}__*.json"))]))
+
+
+def precision_ceiling(positives: list[QueryOutcome], pool: set[tuple[str, str]]) -> float:
+    """Bound precision by counting only reviewed noise, without imputing any grades."""
+    return mean(
+        1 - sum((outcome.query.id, hit) in pool for hit in outcome.noise()) / len(outcome.hits)
+        for outcome in positives
+        if outcome.hits
+    )
 
 
 def evaluate(queries: list[Query], run: Run, baseline: Run, pool: set[tuple[str, str]]) -> dict:
@@ -35,6 +45,7 @@ def evaluate(queries: list[Query], run: Run, baseline: Run, pool: set[tuple[str,
         hits=len(pairs),
         outside_pool=len(pairs - pool),
         judged=len(pairs & pool) / len(pairs),
+        precision_ceiling=precision_ceiling(positive, pool),
         paired_p_vs_default=paired_ndcg_p_value(before=control, after=outcomes),
     )
     return metrics
@@ -54,6 +65,7 @@ def compare(book: Dataset, path: Path, baseline: Run) -> dict:
         for key in ("recall", "mrr", "failures", "correct_empty", "hits", "p50_ms", "p95_ms"):
             assert old[key] == new[key], (path, split, key)
         assert new["precision"] >= old["precision"]
+        assert new["precision"] <= new["precision_ceiling"] <= old["precision_ceiling"]
         scores[split] = {"original": old, "extended": new}
     return scores
 

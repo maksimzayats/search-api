@@ -94,3 +94,50 @@ top ten IDs across A and B with each prompt, default and no_reranker on both cor
 then subtracts that query's original review candidates. It keeps empty rows, sorts
 IDs and omits scores, ranks, arm names and judgments. The rule applies to negatives
 too. The partial Luna and pilot runs and the no_summaries diagnostic are outside this pool.
+
+## Blind review and rescoring
+
+These steps are offline. The first verifies the two full label files, the disputes,
+the adjudications and the sparse final file, then creates the experiment-only
+[qrels](qrels_extended/). The second scores the same rankings against both versions
+of the qrels, including partial runs on their own query sets. The third prints
+the OpenRouter comparison on the extended qrels.
+
+```sh
+uv run --locked --group experiments python -m experiments.decision_model.extended
+uv run --locked --group experiments python -m experiments.decision_model.rescore
+uv run --locked --group experiments python -m experiments.decision_model.router_report
+```
+
+[paired_scores.json](paired_scores.json) stores each split's paired comparison to
+default, raw counts of returned and unjudged hits, and harness metrics. A pair with
+no positive label scores zero. Use pool membership to distinguish an explicit zero
+from an unreviewed pair. The precision ceiling is the mean share of hits
+that are either relevant or unreviewed on nonempty positive queries. The scorer checks that recall, MRR, failures, abstention
+and latency are invariant under the grade-1 additions.
+
+## OpenRouter measurements
+
+The following commands make **paid requests**. The client loads
+`OPENROUTER_API_KEY` from the external file specified in [router_api.py](router_api.py).
+Use one process and a fresh ignored `local/router/` for a new measurement.
+The $15 guard uses the local ledger, pending request allowances and probe receipts.
+It cannot account for spending in other processes. Repeating the commands skips
+completed queries. An interrupted query can leave billed calls in the ledger.
+
+```sh
+uv run --locked --group experiments python -um experiments.decision_model.router_run \
+  {jev14,jev13,gemini,qwen,nemotron}:clean:B:rules:{dev,test}
+uv run --locked --group experiments python -um experiments.decision_model.router_run \
+  {gemini,qwen}:ocr_bad:B:rules:{dev,test} qwen:{clean,ocr_bad}:B:neutral:{dev,test} \
+  qwen:{clean,ocr_bad}:A:rules:{dev,test} qwen:{clean,ocr_bad}:A:neutral:{dev,test}
+uv run --locked --group experiments python -m experiments.decision_model.router_report --export
+```
+
+Export from a complete ledger. It checks the candidate and chunk IDs, expected
+batches, retry order, provider and cost fields and harness format. Each query in
+[runs/openrouter/](runs/openrouter/) has a `requests` array with one receipt per
+attempt, including retries. Times are in milliseconds. [usage.json](runs/openrouter/usage.json)
+aggregates these and includes the original probes and abandoned dev configurations.
+The commands above only repeat scored jobs. Routing can change the provider mix,
+latency and cost. Run the offline rescoring commands after a new export.

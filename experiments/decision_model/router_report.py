@@ -4,11 +4,13 @@ import argparse
 import json
 from collections import Counter, defaultdict
 from datetime import UTC, datetime
+from math import ceil
 from pathlib import Path
 
 from experiments.decision_model.export import result
 from experiments.decision_model.extended import extended_queries
 from experiments.decision_model.judge import BOOK, ROOT
+from experiments.decision_model.measure import inputs
 from experiments.decision_model.router_run import LEDGER, MODELS, WORK, Job, records
 from tests.evals.harness.dataset import Dataset
 from tests.evals.harness.metrics import MetricsRow, score
@@ -19,6 +21,24 @@ OUTPUT = ROOT / "runs/openrouter"
 
 def write(path: Path, payload: dict) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n")
+
+
+def verify_requests(book: Dataset, job: Job, rows: list[dict]) -> None:
+    prepared = inputs(book, job.arm)
+    for row in rows:
+        _, passages = prepared[row["id"]]
+        offered = {(p.label, p.chunk) for p in passages}
+        assert all((hit["label"], hit["chunk"]) in offered for hit in row["hits"])
+        assert len({hit["label"] for hit in row["hits"]}) == len(row["hits"]) <= 10
+        attempts = defaultdict(list)
+        for call in row["requests"]:
+            attempts[call["batch"]].append(call["attempt"])
+            if "error" not in call:
+                assert call["provider"]
+                assert call["served"]
+                assert call["cost"] is not None
+        assert set(attempts) == set(range(ceil(len(passages) / job.batch_size)))
+        assert all(seq == list(range(1, len(seq) + 1)) for seq in attempts.values())
 
 
 def export(job: Job, calls: list[dict], revision: Revision) -> None:
@@ -56,6 +76,7 @@ def export(job: Job, calls: list[dict], revision: Revision) -> None:
         for hit, decision in zip(query["hits"], row["hits"], strict=True):
             hit.update(decision)
     path = OUTPUT / f"{job.name}.json"
+    verify_requests(book, job, artifact["queries"])
     write(path, artifact)
     assert Run.model_validate_json(path.read_bytes()) == run
 
@@ -81,13 +102,15 @@ def metrics(path: Path, split: str) -> None:
     m = MetricsRow.of_positive(group=path.stem, outcomes=positives)
     covered = covered_pairs()
     pairs = {(r.id, label) for r in results for label in r.labels()[:10]}
+    all_pairs = {(r.id, label) for r in run.queries for label in r.labels()[:10]}
     usage = [r["usage"]["usd"] for r in json.loads(path.read_bytes())["queries"] if r["id"] in ids]
     print(
         f"| {path.stem} | {m.ndcg:.3f} | {m.recall[3]:.3f} | {m.recall[10]:.3f} | "
         f"{m.failures}/{m.queries} | {m.precision:.3f} | "
         f"{sum(not o.hits for o in neg)}/{len(neg)} | "
         f"{m.p50_ms:.0f} | {m.p95_ms:.0f} | {1000 * sum(usage) / len(usage):.2f} | "
-        f"{len(pairs & covered) / len(pairs):.1%} | {len(pairs - covered)}/{len(pairs)} |"
+        f"{len(pairs & covered) / len(pairs):.1%} | {len(pairs - covered)}/{len(pairs)} | "
+        f"{len(all_pairs - covered)}/{len(all_pairs)} |"
     )
 
 
@@ -96,6 +119,7 @@ def stats(calls: list[dict]) -> dict:
         "attempts": len(calls),
         "retries": sum(r["attempt"] > 1 for r in calls),
         "errors": dict(Counter(r["error"] for r in calls if "error" in r)),
+        "status": dict(Counter(str(r.get("status")) for r in calls)),
         "exhausted": sum("error" in r and r["attempt"] == 3 for r in calls),
         "providers": dict(Counter(r["provider"] for r in calls if r.get("provider"))),
         "served": dict(Counter(r["served"] for r in calls if r.get("served"))),
