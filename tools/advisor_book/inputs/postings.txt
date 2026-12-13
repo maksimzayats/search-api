@@ -1,0 +1,366 @@
+1|2. April 2018|Dauerauftrag · Osswick Property Management Miete 26B – 05/2018|-109000
+1|4. April 2018|Lastschrifteinzug · Penndale Mutual Insurance Beitrag 04/2018 Police H249715714|-8300
+1|6. April 2018|Lastschrifteinzug · Ellcrest Insurance Co. Beitrag 04/2018 Police P467615530|-14123
+1|6. April 2018|Kartenzahlung · Nordlicht Supermärkte KG, Hamburg 03 Apr 12:47 Debitkarte ****4556|-778
+1|10. April 2018|Kartenzahlung · Yarrmere Fuel, Köln Debitkarte ****4556 07 Apr 18:20|-4023
+1|12. April 2018|Lastschrifteinzug · Berliner Licht & Leitung e.K. Abschlag 04/2018 Kd-Nr. 80925704|-17000
+1|13. April 2018|Kartenzahlung · Bavarian Pretzel & Beer GmbH, München 10 Apr 09:59 Debitkarte ****4556|-2727
+1|16. April 2018|Überweisungsgutschrift · Johanna Hoffmann Rückzahlung|26000
+1|16. April 2018|Kartenzahlung · Schmidt Tankstellen & Markt GmbH, Hannover Debitkarte ****4556 13 Apr 11:44|-4462
+1|17. April 2018|Kartenzahlung · Nordlicht Supermärkte KG, Hamburg Debitkarte ****4556 17 Apr 19:12|-9541
+1|20. April 2018|Lastschrifteinzug · Fennvale Telecom RE 18/229 Kd 54769862|-2559
+1|23. April 2018|Kartenzahlung · Tammbrook DIY Centre, Mannheim 22 Apr Debitkarte ****4556|-2382
+1|25. April 2018|Barauszahlung · Ambrenwick GA Köln 25 Apr|-5000
+1|25. April 2018|Kartenzahlung · Nordlicht Supermärkte KG, Hamburg 24 Apr Debitkarte ****4556|-1212
+1|30. April 2018|Lohn/Gehalt · Fenndale Services Ltd. Lohn/Gehalt 04/2018|338696
+1|30. April 2018|Kontoführung · Ambrenwick Bank AG Kontoführungsentgelt 04/2018|-359
+2|06-03|Dauerauftrag · Larkhurst Real Estate Ltd. 19154722281 Miete 07/2019 34|-131000
+2|06-03|Lastschrifteinzug · Müller Energie & Wasser GmbH 19154712159 Energie 06/2019 136509337|-15000
+2|06-03|Lastschrifteinzug · Bramstow Mutual Insurance 19154662933 Beitrag 06/2019 Police K327469614|-1625
+2|06-04|Barauszahlung · Thalridge 19155505082 Auszahlung 06-04 Debitkarte ****9526|-30000
+2|06-04|Kartenzahlung · Bäckerei & Markt Müller GmbH, München 19155157116 Debitkarte ****9526 06-04 18:14|-804
+2|06-04|Kartenzahlung · Marktfrische Müller e.K., München 19155162206 06-03 21:35 Debitkarte ****9526|-909
+2|06-05|Barauszahlung · Thalridge 19156567513 Auszahlung 06-05 Debitkarte ****9526|-5000
+2|06-05|Kartenzahlung · Bäckerei & Markt Müller GmbH, München 19156526458 06-04 Debitkarte ****9526|-1482
+2|06-07|Auftrag · Finn Krüger 19158749803 Danke!|-13000
+2|06-10|Lastschrifteinzug · Havthorne Connect 19161652212 Kundennr. 85666942 Rechnung 06/2019|-2326
+2|06-11|Kartenzahlung · Nordlicht Supermärkte KG, Hamburg 19162471528 06-09 21:38 Debitkarte ****9526|-4015
+2|06-18|Kartenzahlung · Nordlicht Supermärkte KG, Hamburg 19169753064 06-16 Debitkarte ****9526|-3053
+2|06-25|Kartenzahlung · Schmidt Tankstellen & Markt GmbH, Hannover 19176942467 Debitkarte ****9526 06-24 13:17|-3785
+2|06-28|Lohn/Gehalt · Elektro Weber GmbH 19179260268 Gehalt 06/2019|485816
+2|06-28|Kontoführung · Thalridge Kreditbank 19179267740|-1794
+3|2024-05-01|Value 2024-05-01  Recurring payment Kelldale Real Estate Ltd. Rent junio 2024 24A Txn ID 24122147987|-126000
+3|2024-05-07|Value 2024-05-05  Card purchase Estación de Servicio Sol Naciente S.L., Valencia Debit card ****8133 05-05 Txn ID 24128952368|-9433
+3|2024-05-08|Value 2024-05-08  Direct debit Iberia Clean Power S.A. Account 786671311 instalment mayo 2024 Txn ID 24129828780|-13000
+3|2024-05-08|Value 2024-05-06  Card purchase Market Linddale, Palma 05-06 Debit card ****8133 Txn ID 24129701426|-1788
+3|2024-05-08|Value 2024-05-08  Card purchase Selbrook Electronics, Palma 05-08 Debit card ****8133 Txn ID 24129259949|-9503
+3|2024-05-09|Value 2024-05-06  Card purchase Selfield Market, Madrid 05-06 Debit card ****8133 Txn ID 24130225669|-10565
+3|2024-05-09|Value 2024-05-08  Card purchase Estación de Servicio Sol Naciente S.L., Valencia 05-08 Debit card ****8133 Txn ID 24130938671|-3605
+3|2024-05-14|Value 2024-05-14  Cash withdrawal Banco ATM Palma 05-14 Txn ID 24135509395|-30000
+3|2024-05-14|Value 2024-05-13  Card purchase Bramfield Hardware, Madrid Debit card ****8133 05-13 Txn ID 24135917151|-18131
+3|2024-05-15|Value 2024-05-14  Card purchase Trattoria Larkcrest, Palma 05-14 Debit card ****8133 Txn ID 24136862051|-6081
+3|2024-05-15|Value 2024-05-14  Card purchase Thalgate Electronics, Palma Debit card ****8133 05-14 Txn ID 24136147555|-12047
+3|2024-05-16|Value 2024-05-16  Direct debit Brinwick Connect Contract 32828628 bill mayo 2024 Txn ID 24137190550|-5756
+3|2024-05-16|Value 2024-05-15  Card purchase Gilhurst Electronics, Palma 05-15 Debit card ****8133 Txn ID 24137822728|-10483
+3|2024-05-21|Value 2024-05-20  Card purchase Ashgate Fresh Market, Palma 05-20 Debit card ****8133 Txn ID 24142638917|-4144
+3|2024-05-27|Value 2024-05-27  Payroll credit Yarrhaven Group Payroll mayo 2024 Txn ID 24148298999|354482
+3|2024-05-29|Value 2024-05-26  Card purchase Market Fennvale, Palma 05-26 Debit card ****8133 Txn ID 24150750182|-10276
+3|2024-05-31|Value 2024-05-31  Account fees Banco Brammcombe Account package mayo 2024 Txn ID 24152229006|-819
+4|03.04.2023|Value 03.04.2023  Standing order Filipa Gomes – Rent 22C – 05/2023|-117000
+4|03.04.2023|Value 03.04.2023  Direct debit Holstow Connect – Invoice #53524 cust. 59654414|-3391
+4|03.04.2023|Value 03.04.2023  Direct debit Morrdale Assurance – Policy P867207887 premium 04/2023|-2487
+4|03.04.2023|Value 31.03.2023  Card purchase Rossridge Fuel, Faro – 31.03. Card no. ****2986|-4411
+4|03.04.2023|Value 02.04.2023  Card purchase Tammbrook Foodhall, Faro – 02.04. Card no. ****2986|-4517
+4|04.04.2023|Value 01.04.2023  Card purchase Bistro Rossthorne, Faro – 01.04. 17:25 Card no. ****2986|-4575
+4|04.04.2023|Value 01.04.2023  Card purchase Holmere Fresh Market, Faro – Card no. ****2986 01.04. 19:31|-10898
+4|06.04.2023|Value 06.04.2023  Cash machine Banco – 06.04. 16:16 Card no. ****2986|-9000
+4|10.04.2023|Value 10.04.2023  Direct debit Ellgate Utilities – Customer no. 642065239 04/2023|-10000
+4|10.04.2023|Value 10.04.2023  Cash machine Banco – ATM Faro 10.04.|-5000
+4|10.04.2023|Value 10.04.2023  Refund Quencrest Tech Store – Refund order 26008931|2148
+4|10.04.2023|Value 10.04.2023  Card purchase Bramhurst Foodhall, Lisbon – Card no. ****2986 10.04. 16:28|-2315
+4|11.04.2023|Value 08.04.2023  Card purchase Gilhaven Grill, Lisbon – Card no. ****2986 08.04. 12:08|-3297
+4|13.04.2023|Value 12.04.2023  Card purchase Bistro Larkridge, Lisbon – Card no. ****2986 12.04. 16:36|-7738
+4|17.04.2023|Value 15.04.2023  Card purchase Market Penncrest, Lisbon – 15.04. 12:25 Card no. ****2986|-4620
+4|18.04.2023|Value 18.04.2023  Card purchase Kellmere Lodge, Faro – 18.04. Card no. ****2986|-10121
+4|19.04.2023|Value 18.04.2023  Card purchase Tammbrook Service Station, Faro – 18.04. 09:09 Card no. ****2986|-7843
+4|20.04.2023|Value 20.04.2023  Card purchase Fennhaven Kitchen, Porto – 20.04. Card no. ****2986|-2843
+4|21.04.2023|Value 20.04.2023  Card purchase Ellfield Market, Faro – 20.04. 19:02 Card no. ****2986|-4686
+4|21.04.2023|Value 19.04.2023  Card purchase Bramdale Noodle Bar, Faro – 19.04. 09:19 Card no. ****2986|-1583
+4|24.04.2023|Value 24.04.2023  Card purchase Gildale Service Station, Faro – Card no. ****2986 24.04. 15:44|-5783
+4|25.04.2023|Value 25.04.2023  Payroll credit Silva & Filhos Instalações Hidráulicas Lda. – Salary 04/2023 – thank you|455410
+4|25.04.2023|Value 25.04.2023  Cash machine Banco – 25.04. 13:48 Card no. ****2986|-9000
+4|25.04.2023|Value 22.04.2023  Card purchase Trattoria Wyllmoor, Faro – 22.04. Card no. ****2986|-6751
+4|25.04.2023|Value 24.04.2023  Card purchase Holcombe Grocers, Faro – 24.04. 10:22 Card no. ****2986|-2640
+4|26.04.2023|Value 25.04.2023  Card purchase Quillholm Kitchen, Faro – 25.04. Card no. ****2986|-5795
+4|27.04.2023|Value 26.04.2023  Card purchase Brinbrook Fresh Market, Faro – Card no. ****2986 26.04. 21:55|-872
+4|27.04.2023|Value 24.04.2023  Card purchase Dunncombe Fuel, Porto – 24.04. 13:24 Card no. ****2986|-4343
+4|28.04.2023|Value 25.04.2023  Card purchase Morrvale Kitchen, Faro – 25.04. 11:20 Card no. ****2986|-7212
+4|28.04.2023|Value 30.04.2023  Account fees Banco Orrholt – Account package 04/2023|-598
+5|05-03|Bistro Yarrthorne, Toruń Card payment · Card no. ****0179 05-02 21:31|-24587
+5|05-03|Brammoor Kitchen, Toruń Card payment · Card no. ****0179 05-02 11:48|-6110
+5|05-04|Zielony Skarbiec Sp. z o.o., Kraków Card payment · 05-01 Card no. ****0179|-11463
+5|05-04|Zielony Skarbiec Sp. z o.o., Kraków Card payment · 05-04 Card no. ****0179|-13854
+5|05-05|Thalcombe Utilities Pre-authorised debit · Account 721550447 instalment maja 2016|-61000
+5|05-06|Lindcombe Petrol, Toruń Card payment · 05-05 Card no. ****0179|-37751
+5|05-09|Corrholm Assurance Pre-authorised debit · Policy K762478601 premium maja 2016|-59884
+5|05-09|Café Quenvale, Toruń Card payment · 05-09 Card no. ****0179|-13322
+5|05-10|Zielony Skarbiec Sp. z o.o., Kraków Card payment · Card no. ****0179 05-09 15:27|-36889
+5|05-10|Wyllley Tech Store, Wrocław Card payment · 05-08 20:27 Card no. ****0179|-18856
+5|05-11|Zielony Skarbiec Sp. z o.o., Kraków Card payment · 05-08 Card no. ****0179|-15489
+5|05-13|Ossstead Grocers, Toruń Card payment · 05-11 Card no. ****0179|-14428
+5|05-13|Gilcrest Noodle Bar, Warsaw Card payment · 05-12 Card no. ****0179|-29012
+5|05-16|Norrmoor Connect Pre-authorised debit · Contract 97271124 bill maja 2016|-11948
+5|05-17|Bistro Bramholm, Toruń Card payment · Card no. ****0179 05-17 11:55|-11667
+5|05-19|Zielony Skarbiec Sp. z o.o., Kraków Card payment · 05-17 16:38 Card no. ****0179|-34391
+5|05-20|Café Brammoor, Poznań Card payment · Card no. ****0179 05-20 15:45|-37685
+5|05-23|Selhurst Kitchen, Toruń Card payment · 05-20 16:32 Card no. ****0179|-27542
+5|05-23|Zielony Skarbiec Sp. z o.o., Kraków Card payment · Card no. ****0179 05-22 09:13|-10270
+5|05-24|Zielony Skarbiec Sp. z o.o., Kraków Card payment · 05-23 10:29 Card no. ****0179|-20433
+5|05-24|Yarrgate Noodle Bar, Toruń Card payment · 05-22 Card no. ****0179|-6251
+5|05-25|Tammmere Petrol, Wrocław Card payment · 05-22 11:13 Card no. ****0179|-17014
+5|05-27|Trattoria Brambrook, Poznań Card payment · 05-27 19:13 Card no. ****0179|-12097
+5|05-30|Ellbrook DIY Centre, Toruń Card payment · 05-29 16:24 Card no. ****0179|-19165
+5|05-31|Bałtyk Rotor Sp. z o.o. Wages / salary · Net pay maja 2016 emp. 6869|1521051
+5|05-31|Hotel Verrholm, Gdańsk Card payment · Card no. ****0179 05-29 08:39|-65569
+6|01.01.2025|Kartenzahlung · Bavarian Pretzel & Beer GmbH, München 31.12. Debitkarte ****8431|-4152
+6|01.01.2025|Kartenzahlung · Marktfrische Müller e.K., München 31.12. Debitkarte ****8431|-1283
+6|03.01.2025|Kartenzahlung · Nordlicht Supermärkte KG, Hamburg 02.01. Debitkarte ****8431|-1669
+6|06.01.2025|Lastschrifteinzug · Brinhaven Connect Mobilfunk/Internet 01/2025 42736409|-3929
+6|06.01.2025|Barauszahlung · Ambrenwick GA Freiburg 06.01.|-10000
+6|07.01.2025|Kartenzahlung · Tammley Tech Store, Nürnberg 04.01. 14:29 Debitkarte ****8431|-35991
+6|08.01.2025|Kartenzahlung · Schmidt Tankstellen & Markt GmbH, Hannover 05.01. 21:42 Debitkarte ****8431|-5229
+6|09.01.2025|Barauszahlung · Ambrenwick 09.01. 09:24 Debitkarte ****8431|-9000
+6|09.01.2025|Kartenzahlung · Verrmoor Petrol, Nürnberg 09.01. Debitkarte ****8431|-4983
+6|14.01.2025|Lastschrifteinzug · Rheinland Versorgungs KG Energie 01/2025 210249941|-14000
+6|14.01.2025|Kartenzahlung · Bäckerei & Markt Müller GmbH, München Debitkarte ****8431 13.01. 20:35|-6481
+6|21.01.2025|Kartenzahlung · Thalgate DIY Centre, Nürnberg 20.01. 13:53 Debitkarte ****8431|-11786
+6|22.01.2025|Kartenzahlung · Brinmoor Service Station, Nürnberg 21.01. Debitkarte ****8431|-3665
+6|23.01.2025|Kartenzahlung · Müller's Bäckerei GmbH, München Debitkarte ****8431 23.01. 15:47|-1549
+6|27.01.2025|Kartenzahlung · Müller's Bäckerei GmbH, München Debitkarte ****8431 26.01. 15:00|-1682
+6|28.01.2025|Kartenzahlung · Tammvale Tech Store, Hamburg Debitkarte ****8431 25.01. 12:37|-14698
+6|28.01.2025|Kartenzahlung · Nordlicht Supermärkte KG, Hamburg Debitkarte ****8431 26.01. 10:50|-5692
+6|30.01.2025|Kartenzahlung · Nordlicht Supermärkte KG, Hamburg 30.01. 15:07 Debitkarte ****8431|-5781
+6|31.01.2025|Lohn/Gehalt · Müller Energie & Wasser GmbH Gehalt 01/2025|501160
+6|31.01.2025|Barauszahlung · Ambrenwick Auszahlung 31.01. Debitkarte ****8431|-10000
+6|31.01.2025|Kontoführung · Ambrenwick Bank AG Kontopaket 01/2025|-359
+7|06-01|Recurring payment Océane Martin Rent juillet 2018 2B Txn ID 18152639172|-129000
+7|06-01|POS purchase Café Lindmoor, Nîmes 05-29 Debit card ****9567 Txn ID 18152363755|-2730
+7|06-05|Transfer Mathieu Leroy Repayment – thanks Txn ID 18156619202|-7800
+7|06-06|POS purchase Café des Lumières SAS, Lyon 06-06 Debit card ****9567 Txn ID 18157200258|-8142
+7|06-07|Direct debit Kellcrest Energy Energy bill juin 2018 acct 923186012 Txn ID 18158139294|-17000
+7|06-07|Direct debit Brinmere Insurance Co. Premium juin 2018 policy no. 973589795 Txn ID 18158969430|-9425
+7|06-08|Direct debit Fennstead Connect Contract 78881909 bill juin 2018 Txn ID 18159969772|-6349
+7|06-08|Cash withdrawal Crédit 06-08 Debit card ****9567 Txn ID 18159377801|-9000
+7|06-14|POS purchase Pennvale Foodhall, Nîmes 06-12 Debit card ****9567 Txn ID 18165126252|-991
+7|06-15|Transfer Olivier Laurent Dinner last weekend Txn ID 18166569383|-36000
+7|06-19|Credit – refund Corrfield Tech Store Credit note 5736510 Txn ID 18170830367|11859
+7|06-27|Cash withdrawal Crédit ATM Nîmes 06-27 Txn ID 18178350538|-9000
+7|06-27|POS purchase Café des Lumières SAS, Lyon 06-24 Debit card ****9567 Txn ID 18178795214|-2312
+7|06-29|Salary Café de la Paix SAS Payroll juin 2018 Txn ID 18180200233|547174
+7|06-29|POS purchase Dunnhaven Energy Stop, Nîmes 06-26 Debit card ****9567 Txn ID 18180499251|-4981
+7|06-29|Service charge Crédit Velreach|-1076
+8|01.02.2022|Value 01.02.2022  Scheduled payment Gilhurst Estates Monthly rent 03/2022 Reference 22032618976|-51400
+8|02.02.2022|Value 02.02.2022  Direct debit Quendale Insurance Co. Premium 02/2022 policy no. P415261474 Reference 22033526945|-4419
+8|03.02.2022|Value 03.02.2022  Direct debit Quillridge Telecom Invoice #63895 cust. 9341649 Reference 22034728190|-2380
+8|04.02.2022|Value 04.02.2022  Direct debit Larkcrest Utilities Customer no. 182573653 02/2022 Reference 22035950219|-11000
+8|07.02.2022|Value 05.02.2022  POS purchase Brinhurst Market, Amadora 05.02. 18:15 card ****7846 Reference 22038797388|-2489
+8|07.02.2022|Value 05.02.2022  POS purchase Corrvale Electronics, Amadora 05.02. 14:08 card ****7846 Reference 22038133346|-20406
+8|08.02.2022|Value 08.02.2022  POS purchase Bramhurst Fresh Market, Amadora card ****7846 08.02. 20:41 Reference 22039799840|-2474
+8|08.02.2022|Value 08.02.2022  POS purchase Tammcombe Foodhall, Amadora card ****7846 08.02. 16:56 Reference 22039181418|-9064
+8|09.02.2022|Value 08.02.2022  POS purchase Café Falhurst, Lisbon card ****7846 08.02. 21:01 Reference 22040886717|-8458
+8|09.02.2022|Value 06.02.2022  POS purchase Bistro Ellmoor, Lisbon card ****7846 06.02. 19:36 Reference 22040156560|-2754
+8|10.02.2022|Value 09.02.2022  POS purchase Dunnbrook Petrol, Lisbon 09.02. card ****7846 Reference 22041575561|-6171
+8|14.02.2022|Value 14.02.2022  POS purchase Bistro Brindale, Amadora card ****7846 14.02. 13:16 Reference 22045838326|-4080
+8|14.02.2022|Value 13.02.2022  POS purchase Larkstow Energy Stop, Lisbon 13.02. 15:43 card ****7846 Reference 22045348983|-5841
+8|14.02.2022|Value 13.02.2022  POS purchase Corrbrook Grill, Amadora 13.02. card ****7846 Reference 22045812160|-1533
+8|15.02.2022|Value 13.02.2022  POS purchase Bistro Wyllcrest, Amadora 13.02. card ****7846 Reference 22046868763|-4362
+8|17.02.2022|Value 17.02.2022  ATM withdrawal Banco Cash 17.02. card ****7846 Reference 22048622646|-10000
+8|18.02.2022|Value 17.02.2022  POS purchase Quenley Market, Porto card ****7846 17.02. 17:43 Reference 22049892821|-14537
+8|18.02.2022|Value 17.02.2022  POS purchase Havmere Grill, Lisbon 17.02. card ****7846 Reference 22049307307|-3664
+8|23.02.2022|Value 22.02.2022  POS purchase Norrholm Grocers, Lisbon 22.02. 08:06 card ****7846 Reference 22054581633|-5405
+8|25.02.2022|Value 25.02.2022  Salary Lisboa Electricidade & Energia Lda. Payroll 02/2022 Reference 22056156440|233075
+8|28.02.2022|Value 28.02.2022  Service charge Banco Wendthorne Monthly account fee 02/2022 Reference 22059877180|-451
+9|01 Mär|Dauerauftrag · Björn Meier 24061164209 Miete 04/2024 35|-93200
+9|04 Mär|Barauszahlung · Thalridge 24064428248 04 Mär 16:26 Debitkarte ****4242|-9000
+9|05 Mär|Kartenzahlung · Müller's Bäckerei GmbH, München 24065506899 04 Mär 13:40 Debitkarte ****4242|-8625
+9|06 Mär|Kartenzahlung · Nordlicht Supermärkte KG, Hamburg 24066414387 Debitkarte ****4242 05 Mär 09:01|-1999
+9|07 Mär|Lastschrifteinzug · Dunnhurst Mobile 24067298608 Mobilfunk/Internet 03/2024 19032978|-6598
+9|13 Mär|Lastschrifteinzug · Berliner Licht & Leitung e.K. 24073857858 Energie 03/2024 573529736|-8600
+9|15 Mär|Barauszahlung · Thalridge 24075292553 Auszahlung 15 Mär Debitkarte ****4242|-10000
+9|18 Mär|Barauszahlung · Thalridge 24078447409 GA Dresden 18 Mär|-10000
+9|18 Mär|Kartenzahlung · Schmidt Tankstellen & Markt GmbH, Hannover 24078877388 17 Mär Debitkarte ****4242|-4984
+9|20 Mär|Kartenzahlung · Nordlicht Supermärkte KG, Hamburg 24080914557 Debitkarte ****4242 20 Mär 10:10|-9037
+9|25 Mär|Lohn/Gehalt · Berliner Licht & Leitung e.K. 24085728155 Bezüge 03/2024 PersNr. 21299|333478
+9|25 Mär|Rückerstattung · Wyllmoor Tech Store 24085660824 Erstattung Bestellung 27122041|9705
+9|26 Mär|Kartenzahlung · Nordlicht Supermärkte KG, Hamburg 24086142370 23 Mär 15:53 Debitkarte ****4242|-4662
+9|27 Mär|Kartenzahlung · Rossstead Market, Dresden 24087959466 26 Mär Debitkarte ****4242|-2142
+9|28 Mär|Kartenzahlung · Nordlicht Supermärkte KG, Hamburg 24088293632 Debitkarte ****4242 28 Mär 07:48|-10024
+9|29 Mär|Kontoführung · Thalridge Kreditbank 24089129153 Abschluss Entgelte 01 Jan – 31 Mär|-2456
+10|01-12|Recurring payment · Havmere Real Estate Ltd. Monthly rent 01/2017|-205000
+10|01-12|Card purchase · Bistro Caldthorne, Amsterdam 28-11 Debit card ****4240|-4661
+10|01-12|Card purchase · Norrgate Grill, Utrecht Debit card ****4240 30-11|-1359
+10|02-12|Direct debit · Fenncrest Utilities Account 182792180 instalment 12/2016|-8000
+10|02-12|Direct debit · Pennhurst Insurance Co. Policy H535527244 premium 12/2016|-9995
+10|02-12|Card purchase · Bistro Linddale, Amsterdam 01-12 Debit card ****4240|-2781
+10|05-12|Card purchase · Rotterdam Vlemmix BV Debit card ****4240 03-12|-3489
+10|07-12|Direct debit · Caldvale Mobile Contract 29059333 bill 12/2016|-5542
+10|07-12|Direct debit · Brammere Mutual Insurance Policy K431059284 premium 12/2016|-3094
+10|09-12|Card purchase · Market Thalfield, Amsterdam 07-12 Debit card ****4240|-835
+10|13-12|Card purchase · Selholm Grocers, Amsterdam Debit card ****4240 13-12|-10266
+10|14-12|Card purchase · Trattoria Ossmere, Utrecht 14-12 Debit card ****4240|-5595
+10|14-12|Card purchase · Wyllvale Hardware, Amsterdam 13-12 Debit card ****4240|-952
+10|14-12|Card purchase · Caldmere Grill, Rotterdam 13-12 Debit card ****4240|-1505
+10|16-12|Card purchase · Pennmoor Grill, Amsterdam 16-12 Debit card ****4240|-3782
+10|16-12|Card purchase · Ashhurst Grocers, Amsterdam Debit card ****4240 15-12|-1816
+10|19-12|Card purchase · Brinhurst Fuel, Utrecht 18-12 Debit card ****4240|-4586
+10|20-12|Card purchase · Brinmere Market, Utrecht 18-12 Debit card ****4240|-9699
+10|21-12|Card purchase · Market Larkridge, Amsterdam 19-12 Debit card ****4240|-1055
+10|23-12|Card purchase · Caldcrest Foodhall, Amsterdam 23-12 Debit card ****4240|-3588
+10|27-12|Payroll credit · Delft Blue Hotels B.V. Salary 12/2016|566785
+10|27-12|Card purchase · Market Thalfield, Amsterdam 23-12 Debit card ****4240|-3168
+10|27-12|Card purchase · Café Wyllcombe, Utrecht Debit card ****4240 25-12|-3225
+10|27-12|Card purchase · Market Pennmoor, Amsterdam 26-12 Debit card ****4240|-7749
+10|28-12|Cash withdrawal · Ossthorne Cash 28-12 Debit card ****4240|-20000
+10|28-12|Card purchase · Lindstow Grill, Amsterdam 27-12 Debit card ****4240|-1279
+10|28-12|Card purchase · Café Kellmoor, Amsterdam Debit card ****4240 26-12|-3841
+10|30-12|Account fees · Ossthorne Bank Monthly account fee 12/2016|-1104
+11|01 Set|Value 01 Set  Milano Retail Partners S.r.l. Standing order · Rent 10/2025 38A Ref. 25244787528|-139000
+11|01 Set|Value 01 Set  Mediterranean Insured S.r.l. Direct debit · Premium 09/2025 policy no. P201456394 Ref. 25244433294|-4417
+11|02 Set|Value 02 Set  Banca Cash machine · 02 Set Card no. ****0008 Ref. 25245242048|-5000
+11|04 Set|Value 04 Set  Market Corrholm, Rome POS purchase · 04 Set Card no. ****0008 Ref. 25247447697|-1612
+11|05 Set|Value 05 Set  Acqua Verde Società a Responsabilità Limitata Direct debit · Energy bill 09/2025 acct 659655382 Ref. 25248285667|-13000
+11|08 Set|Value 06 Set  Ashhaven Grocers, Rome POS purchase · 06 Set Card no. ****0008 Ref. 25251702131|-10205
+11|08 Set|Value 08 Set  Bistro Ellcrest, Rome POS purchase · 08 Set Card no. ****0008 Ref. 25251738640|-3968
+11|09 Set|Value 09 Set  Toscana Assicurazioni S.r.l. Direct debit · Premium 09/2025 policy no. 910701911 Ref. 25252321247|-12215
+11|09 Set|Value 06 Set  Benzina & Caffè S.r.l., Milan POS purchase · 06 Set Card no. ****0008 Ref. 25252357684|-6495
+11|10 Set|Value 10 Set  Tammgate Connect Direct debit · Invoice #5271 cust. 29242500 Ref. 25253597896|-4489
+11|10 Set|Value 10 Set  Ilaria De Luca Transfer · Birthday present Ref. 25253330971|-28000
+11|10 Set|Value 09 Set  Verrdale Fresh Market, Rome POS purchase · 09 Set Card no. ****0008 Ref. 25253493364|-2530
+11|10 Set|Value 08 Set  Autostrada Express S.r.l., Naples POS purchase · 08 Set Card no. ****0008 Ref. 25253135669|-6340
+11|15 Set|Value 12 Set  Benzina & Caffè S.r.l., Milan POS purchase · Card no. ****0008 12 Set Ref. 25258537600|-4936
+11|15 Set|Value 14 Set  Market Quenvale, Rome POS purchase · Card no. ****0008 14 Set Ref. 25258238939|-2419
+11|17 Set|Value 15 Set  Bistro Havwick, Rome POS purchase · 15 Set Card no. ****0008 Ref. 25260393465|-6035
+11|17 Set|Value 14 Set  Yarrmoor Foodhall, Rome POS purchase · 14 Set Card no. ****0008 Ref. 25260414514|-11108
+11|18 Set|Value 17 Set  Morrfield Energy Stop, Ancona POS purchase · 17 Set Card no. ****0008 Ref. 25261586886|-9891
+11|22 Set|Value 20 Set  Corrholm Market, Rome POS purchase · Card no. ****0008 20 Set Ref. 25265922664|-2138
+11|24 Set|Value 23 Set  Autostrada Express S.r.l., Naples POS purchase · 23 Set Card no. ****0008 Ref. 25267493276|-6190
+11|25 Set|Value 24 Set  Ristorante del Carburante S.r.l., Milan POS purchase · Card no. ****0008 24 Set Ref. 25268673971|-3873
+11|29 Set|Value 26 Set  Trattoria Kellley, Rome POS purchase · 26 Set Card no. ****0008 Ref. 25272287218|-2483
+11|30 Set|Value 30 Set  Trasporti Colline Liguri S.r.l. Salary · Salary 09/2025 Ref. 25273765417|412317
+11|30 Set|Value 29 Set  Market Brinhurst, Milan POS purchase · 29 Set Card no. ****0008 Ref. 25273741894|-14657
+11|30 Set|Value 30 Set  Banca Marrbrook Service charge · Account package 09/2025 Ref. 25273416529|-598
+11|30 Set|Value 30 Set  Banca Marrbrook Interest charged · Interest 01 Set – 30 Set Ref. 25273854314|-2044
+12|01.10.19|Dauerauftrag · Norrbrook Real Estate Ltd. Miete 11/2019 21C|-118000
+12|01.10.19|Kartenumsatz · Bäckerei & Markt Müller GmbH, München 30.09. 19:52 Karte ****5771|-2863
+12|02.10.19|Kartenumsatz · Bavarian Pretzel & Beer GmbH, München 01.10. 14:58 Karte ****5771|-1819
+12|04.10.19|Lastschrift · Müller Energie & Wasser GmbH Energie 10/2019 424333310|-16000
+12|07.10.19|Lastschrift · Rossdale Telecom Mobilfunk/Internet 10/2019 81439779|-3719
+12|09.10.19|Lastschrift · Penngate Insurance Co. Versicherung 338606133 10/2019|-1536
+12|09.10.19|Kartenumsatz · Müller's Bäckerei GmbH, München Karte ****5771 08.10. 18:24|-1635
+12|14.10.19|Geldautomat · Ambrenwick GA Freiburg 14.10.|-20000
+12|25.10.19|Bezüge · Elektro Weber GmbH Gehalt 10/2019|501594
+12|25.10.19|Kartenumsatz · Thalhurst Tool Depot, Hamburg 22.10. Karte ****5771|-19716
+12|29.10.19|Online-Überweisung · Leon Klein Geburtstagsgeschenk|-14000
+12|29.10.19|Kartenumsatz · Müller's Bäckerei GmbH, München Karte ****5771 26.10. 07:29|-1553
+12|31.10.19|Abschluss Entgelte · Ambrenwick Bank AG Kontoführungsentgelt 10/2019|-819
+13|2020-07-01|Value 2020-07-01  Pennridge Real Estate Ltd. Standing order · Rent 21C – 08/2020|-151000
+13|2020-07-01|Value 2020-07-01  Brammoor Assurance Direct debit · Premium 07/2020 policy no. K853325202|-13789
+13|2020-07-01|Value 2020-07-01  Margaux Renard Payment sent · Dinner last weekend|-10000
+13|2020-07-07|Value 2020-07-07  Banque Cash machine · Cash 07-07 Card no. ****9003|-10000
+13|2020-07-09|Value 2020-07-09  Banque Cash machine · Cash 07-09 Card no. ****9003|-9000
+13|2020-07-13|Value 2020-07-13  Ellcrest Fuel, Lille Card purchase · 07-13 Card no. ****9003|-4963
+13|2020-07-13|Value 2020-07-13  Yarrhurst Fuel, Lille Card purchase · Card no. ****9003 07-13 15:20|-7689
+13|2020-07-15|Value 2020-07-15  Pennholm Utilities Direct debit · Energy bill 07/2020 acct 968684472|-9500
+13|2020-07-15|Value 2020-07-15  Banque Cash machine · ATM Lille 07-15|-9000
+13|2020-07-17|Value 2020-07-17  Gabriel Renard Payment sent · Rent share 07/2020|-22000
+13|2020-07-20|Value 2020-07-19  Bistro Morrvale, Lille Card purchase · 07-19 08:30 Card no. ****9003|-1656
+13|2020-07-29|Value 2020-07-28  Café des Lumières SAS, Lyon Card purchase · Card no. ****9003 07-28 19:54|-1481
+13|2020-07-29|Value 2020-07-28  Café des Lumières SAS, Lyon Card purchase · 07-28 20:40 Card no. ****9003|-1876
+13|2020-07-31|Value 2020-07-31  Lumesol Connectique SAS Payroll credit · Salary 07/2020 – thank you|612214
+13|2020-07-31|Value 2020-07-31  Banque Sallowenwick Account fees · Monthly account fee 07/2020|-598
+14|1. Oktober 2020|Barauszahlung · Quillridge GA Freiburg 01 Okt|-20000
+14|2. Oktober 2020|Überweisungsgutschrift · Lisa Hofmann Anteil Einkauf|19000
+14|2. Oktober 2020|Kartenzahlung · Schmidt Tankstellen & Markt GmbH, Hannover Debitkarte ****1640 29 Sep 08:06|-3289
+14|6. Oktober 2020|Kartenzahlung · Rossvale Tech Store, Nürnberg Debitkarte ****1640 04 Okt 15:08|-14541
+14|8. Oktober 2020|Kartenzahlung · Nordlicht Supermärkte KG, Hamburg 07 Okt Debitkarte ****1640|-6478
+14|8. Oktober 2020|Kartenzahlung · Schwarzwald Gasthaus GmbH, Freiburg 08 Okt 08:38 Debitkarte ****1640|-18527
+14|8. Oktober 2020|Kartenzahlung · Bäckerei & Markt Müller GmbH, München 05 Okt 21:23 Debitkarte ****1640|-7513
+14|9. Oktober 2020|Kartenzahlung · Marktfrische Müller e.K., München Debitkarte ****1640 07 Okt 20:19|-10051
+14|12. Oktober 2020|Kartenzahlung · Müller's Bäckerei GmbH, München Debitkarte ****1640 11 Okt 10:11|-1289
+14|13. Oktober 2020|Lastschrifteinzug · Rheinland Versorgungs KG Abschlag 10/2020 Kd-Nr. 942864249|-12000
+14|14. Oktober 2020|Barauszahlung · Quillridge 14 Okt 19:58 Debitkarte ****1640|-30000
+14|16. Oktober 2020|Lastschrifteinzug · Fenncombe Mobile Mobilfunk/Internet 10/2020 34860972|-5788
+14|19. Oktober 2020|Kartenzahlung · Café Morrbrook, Frankfurt 17 Okt Debitkarte ****1640|-5673
+14|23. Oktober 2020|Auftrag · Jörg Krause Anteil Ferienwohnung|-5400
+14|23. Oktober 2020|Kartenzahlung · Müller's Bäckerei GmbH, München Debitkarte ****1640 22 Okt 10:49|-4201
+14|26. Oktober 2020|Kartenzahlung · Müller's Bäckerei GmbH, München 23 Okt Debitkarte ****1640|-3494
+14|28. Oktober 2020|Kartenzahlung · Quillmere Service Station, Nürnberg Debitkarte ****1640 28 Okt 19:44|-4737
+14|28. Oktober 2020|Kartenzahlung · Bayerische Kraftstoff & Handel GmbH, München 25 Okt 10:54 Debitkarte ****1640|-7154
+14|29. Oktober 2020|Kartenzahlung · Nordlicht Supermärkte KG, Hamburg Debitkarte ****1640 27 Okt 20:28|-1807
+14|30. Oktober 2020|Lohn/Gehalt · Sonnenfeld Leistungselektronik GmbH Bezüge 10/2020 PersNr. 58987|496255
+14|30. Oktober 2020|Kartenzahlung · Marktfrische Müller e.K., München 30 Okt 20:39 Debitkarte ****1640|-8286
+15|01.11.23|Basislastschrift · Berliner Licht & Leitung e.K. Energie 11/2023 240070087|-14000
+15|01.11.23|Basislastschrift · Quillcombe Assurance Vers.-Nr. K820027398 Beitrag 11/2023|-3978
+15|03.11.23|Debitkarte · Marktfrische Müller e.K., München 02.11. Kartennr. ****7544|-1679
+15|03.11.23|Debitkarte · Marktfrische Müller e.K., München 31.10. 12:56 Kartennr. ****7544|-5766
+15|09.11.23|Basislastschrift · Kellstow Assurance Versicherung P166380614 11/2023|-2354
+15|10.11.23|Debitkarte · Selcombe Tool Depot, Nürnberg 09.11. 15:03 Kartennr. ****7544|-20650
+15|14.11.23|Debitkarte · Schmidt Tankstellen & Markt GmbH, Hannover 14.11. 12:23 Kartennr. ****7544|-3267
+15|17.11.23|Debitkarte · Bavarian Pretzel & Beer GmbH, München Kartennr. ****7544 16.11. 10:17|-5953
+15|20.11.23|Basislastschrift · Dunnhurst Telecom RE 983784 Kd 94122740|-2459
+15|21.11.23|Bargeldauszahlung · Ambrenwick Auszahlung 21.11. Kartennr. ****7544|-20000
+15|30.11.23|Gehaltsgutschrift · Kuestenfracht Logistik GmbH Gehalt 11/2023|177662
+15|30.11.23|Entgelte · Ambrenwick Bank AG Kontopaket 11/2023|-451
+16|02.08.21|Dauerauftrag · Hannah Neumann Miete 27C – 09/2021|-62700
+16|02.08.21|Debitkarte · Wyllcrest Hardware, München 30.07. 07:12 Kartennr. ****0822|-2450
+16|03.08.21|Debitkarte · Marktfrische Müller e.K., München 31.07. Kartennr. ****0822|-3952
+16|03.08.21|Debitkarte · Tammvale Energy Stop, Stuttgart 02.08. Kartennr. ****0822|-9275
+16|03.08.21|Debitkarte · Bavarian Pretzel & Beer GmbH, München 02.08. Kartennr. ****0822|-6820
+16|04.08.21|Debitkarte · Schmidt Tankstellen & Markt GmbH, Hannover 03.08. 11:18 Kartennr. ****0822|-4533
+16|05.08.21|Debitkarte · Bayerische Kraftstoff & Handel GmbH, München 04.08. 17:51 Kartennr. ****0822|-3470
+16|05.08.21|Debitkarte · Bayerische Kraftstoff & Handel GmbH, München Kartennr. ****0822 03.08. 10:00|-4511
+16|06.08.21|Basislastschrift · Caldbrook Energy Energie 08/2021 45118029|-14000
+16|06.08.21|Basislastschrift · Thalfield Insurance Co. Beitrag 08/2021 Police P136039118|-8015
+16|10.08.21|Basislastschrift · Falvale Connect Kundennr. 15666971 Rechnung 08/2021|-7868
+16|11.08.21|Debitkarte · Nordlicht Supermärkte KG, Hamburg 11.08. Kartennr. ****0822|-12961
+16|11.08.21|Debitkarte · Bavarian Pretzel & Beer GmbH, München Kartennr. ****0822 09.08. 18:57|-1845
+16|16.08.21|Debitkarte · Müller's Bäckerei GmbH, München Kartennr. ****0822 15.08. 09:51|-2534
+16|16.08.21|Debitkarte · Bayerische Kraftstoff & Handel GmbH, München Kartennr. ****0822 13.08. 17:35|-9560
+16|17.08.21|Debitkarte · Brinstead DIY Centre, Hamburg 16.08. Kartennr. ****0822|-1824
+16|17.08.21|Debitkarte · Schmidt Tankstellen & Markt GmbH, Hannover Kartennr. ****0822 15.08. 09:18|-6261
+16|18.08.21|Debitkarte · Schwarzwald Gasthaus GmbH, Freiburg Kartennr. ****0822 17.08. 21:35|-9720
+16|18.08.21|Debitkarte · Caldhurst Market, Hannover 18.08. 16:09 Kartennr. ****0822|-2141
+16|19.08.21|Debitkarte · Bäckerei & Markt Müller GmbH, München 16.08. 11:43 Kartennr. ****0822|-4285
+16|19.08.21|Debitkarte · Müller's Bäckerei GmbH, München 16.08. 15:47 Kartennr. ****0822|-1781
+16|19.08.21|Debitkarte · Bayerische Kraftstoff & Handel GmbH, München 16.08. Kartennr. ****0822|-6694
+16|20.08.21|Debitkarte · Café Corrcombe, München Kartennr. ****0822 18.08. 10:37|-8034
+16|23.08.21|Debitkarte · Bayerische Kraftstoff & Handel GmbH, München 22.08. 10:19 Kartennr. ****0822|-9661
+16|24.08.21|Debitkarte · Bäckerei & Markt Müller GmbH, München 22.08. Kartennr. ****0822|-11379
+16|25.08.21|Gehaltsgutschrift · Lindenhof Einkaufszentren GmbH Bezüge 08/2021 PersNr. 56784|210408
+16|25.08.21|Debitkarte · Bäckerei & Markt Müller GmbH, München 23.08. 09:31 Kartennr. ****0822|-3058
+16|26.08.21|Debitkarte · Quillbrook Tool Depot, Mannheim Kartennr. ****0822 25.08. 21:34|-16815
+16|26.08.21|Debitkarte · Müller's Bäckerei GmbH, München 23.08. Kartennr. ****0822|-6436
+16|27.08.21|Debitkarte · Schmidt Tankstellen & Markt GmbH, Hannover 26.08. 13:30 Kartennr. ****0822|-8598
+16|30.08.21|Debitkarte · Marktfrische Müller e.K., München 28.08. 21:24 Kartennr. ****0822|-2349
+16|31.08.21|Debitkarte · Müller's Bäckerei GmbH, München Kartennr. ****0822 29.08. 19:43|-4306
+17|01 lut|Norrdale Noodle Bar, Wrocław POS purchase · Card no. ****1301 31 sty 18:23|-19671
+17|03 lut|Wyllvale Inn, Wrocław POS purchase · 31 sty Card no. ****1301|-55452
+17|05 lut|Ossenwick Cash machine · ATM Wrocław 05 lut|-100000
+17|08 lut|Bramthorne Telecom Direct debit · Mobile & internet 02/2016 – 46704494|-17847
+17|08 lut|Agnieszka Dąbrowski Transfer · Dinner last weekend|-120000
+17|09 lut|Zofia Dąbrowski Transfer · Dinner last weekend|-15000
+17|10 lut|Zielony Skarbiec Sp. z o.o., Kraków POS purchase · 08 lut 11:36 Card no. ****1301|-6085
+17|10 lut|Zielony Skarbiec Sp. z o.o., Kraków POS purchase · 07 lut 11:19 Card no. ****1301|-6810
+17|12 lut|Brinholm Energy Direct debit · Account 190223613 instalment 02/2016|-71000
+17|12 lut|Falcombe Energy Stop, Wrocław POS purchase · 12 lut Card no. ****1301|-14859
+17|12 lut|Quillfield Energy Stop, Wrocław POS purchase · 09 lut 20:07 Card no. ****1301|-41814
+17|15 lut|Zielony Skarbiec Sp. z o.o., Kraków POS purchase · 15 lut 14:40 Card no. ****1301|-35832
+17|17 lut|Dunnstow Petrol, Wrocław POS purchase · Card no. ****1301 16 lut 14:37|-20113
+17|22 lut|Ossenwick Cash machine · 22 lut 11:40 Card no. ****1301|-40000
+17|22 lut|Kelldale Fuel, Wrocław POS purchase · 20 lut Card no. ****1301|-25977
+17|23 lut|Larkgate Energy Stop, Warsaw POS purchase · 22 lut Card no. ****1301|-36165
+17|26 lut|Market Yarrholm, Poznań POS purchase · Card no. ****1301 23 lut 15:03|-15917
+17|29 lut|Sklepy Lipowa Aleja Sp. z o.o. Salary · Salary 02/2016|2108025
+17|29 lut|Ossenwick Cash machine · ATM Kraków 29 lut|-40000
+18|1 Gennaio 2025|Value 1 Gennaio 2025  Scheduled payment · Corrmoor Estates Rent Febbraio 2025 1C|-143000
+18|2 Gennaio 2025|Value 2 Gennaio 2025  POS purchase · Venezia Splendida S.r.l., Venice 02 Gen 10:07 card ****8206|-25413
+18|3 Gennaio 2025|Value 2 Gennaio 2025  POS purchase · Holwick Grocers, Genoa 02 Gen card ****8206|-8219
+18|6 Gennaio 2025|Value 6 Gennaio 2025  Direct debit · Acqua Verde Società a Responsabilità Limitata Account 954653408 instalment Gennaio 2025|-14000
+18|8 Gennaio 2025|Value 7 Gennaio 2025  POS purchase · Ristorante del Carburante S.r.l., Milan card ****8206 07 Gen 16:14|-6398
+18|9 Gennaio 2025|Value 9 Gennaio 2025  Direct debit · Yarrhurst Telecom Contract 95908932 bill Gennaio 2025|-8152
+18|9 Gennaio 2025|Value 8 Gennaio 2025  POS purchase · Milano Attrezzi S.r.l. 08 Gen 19:24 card ****8206|-25157
+18|9 Gennaio 2025|Value 9 Gennaio 2025  POS purchase · Ashcrest Fresh Market, Verona card ****8206 09 Gen 13:57|-14202
+18|9 Gennaio 2025|Value 8 Gennaio 2025  POS purchase · Selstead Fresh Market, Verona card ****8206 08 Gen 12:40|-6055
+18|13 Gennaio 2025|Value 13 Gennaio 2025  POS purchase · Fennstead Petrol, Verona 13 Gen card ****8206|-4185
+18|15 Gennaio 2025|Value 14 Gennaio 2025  POS purchase · Morrstead Fresh Market, Venice card ****8206 14 Gen 07:30|-3520
+18|15 Gennaio 2025|Value 13 Gennaio 2025  POS purchase · Ristorante del Carburante S.r.l., Milan card ****8206 13 Gen 11:46|-8115
+18|16 Gennaio 2025|Value 15 Gennaio 2025  POS purchase · Milano Attrezzi S.r.l. 15 Gen card ****8206|-3924
+18|16 Gennaio 2025|Value 15 Gennaio 2025  POS purchase · Ristorante del Carburante S.r.l., Milan 15 Gen 09:36 card ****8206|-9884
+18|17 Gennaio 2025|Value 17 Gennaio 2025  ATM withdrawal · Banca ATM Verona 17 Gen|-20000
+18|21 Gennaio 2025|Value 21 Gennaio 2025  POS purchase · Bramhaven Fresh Market, Rome card ****8206 21 Gen 15:05|-1179
+18|24 Gennaio 2025|Value 21 Gennaio 2025  POS purchase · Trattoria Gilstow, Turin 21 Gen card ****8206|-2649
+18|27 Gennaio 2025|Value 24 Gennaio 2025  POS purchase · Ellstead Fresh Market, Verona 24 Gen card ****8206|-8113
+18|29 Gennaio 2025|Value 29 Gennaio 2025  POS purchase · Milano Attrezzi S.r.l. 29 Gen card ****8206|-2437
+18|31 Gennaio 2025|Value 31 Gennaio 2025  Salary · Trasformatori Val Serena S.p.A. Net pay Gennaio 2025 emp. 76128|375807
+18|31 Gennaio 2025|Value 28 Gennaio 2025  POS purchase · Quenholm Foodhall, Verona card ****8206 28 Gen 20:32|-12397
+18|31 Gennaio 2025|Value 31 Gennaio 2025  Service charge · Banca Ossisdale Account maintenance fee Gennaio 2025|-451
