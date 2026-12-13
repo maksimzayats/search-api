@@ -1,32 +1,44 @@
 """The benchmark report: tables per slice and per query type, and every failed query."""
 
+import argparse
 import statistics
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Self, get_args
 
-from tests._support.benchmark_metrics import (
+from pydantic import BaseModel
+
+from tests.evals.harness.dataset import (
+    ALL_SLICE_NAMES,
+    HOLDOUT_SLICE_NAMES,
+    SLICE_NAMES,
+    SYNTHETIC,
+    Dataset,
+)
+from tests.evals.harness.metrics import (
     RECALL_CUTS,
     MetricsRow,
     QueryOutcome,
     nearest_rank_percentile,
+    paired_ndcg_p_value,
+    score,
 )
-from tests._support.benchmark_run import (
-    BASELINE_ROOT,
-    DEFAULT_VARIANT,
-    BenchmarkVariant,
-    SliceRun,
-)
-from tests._support.benchmark_slice import (
-    ALL_SLICE_NAMES,
-    HOLDOUT_SLICE_NAMES,
-    LONG_DOCUMENT_CHARS,
-    SLICE_NAMES,
-    BenchmarkSlice,
-    QueryType,
-)
+from tests.evals.harness.run import RUNS, Pipeline, QueryResult, Run
 
-QUERY_TYPES: tuple[str, ...] = get_args(QueryType.__value__)
-VARIANTS: tuple[BenchmarkVariant, ...] = get_args(BenchmarkVariant.__value__)
+ARCHIVE = RUNS / "synthetic_v1/archive"
+LONG_DOCUMENT_CHARS = 2500
+QUERY_TYPES = (
+    "exact_name",
+    "partial",
+    "typo",
+    "semantic",
+    "multilingual",
+    "document_type",
+    "scoped",
+    "ambiguous",
+    "negative",
+)
+VARIANTS: tuple[Pipeline, ...] = get_args(Pipeline.__value__)
 # The two sets of slices that the report keeps apart: rules were chosen on the first only.
 SLICE_SETS: dict[str, tuple[str, ...]] = {
     "benchmark": SLICE_NAMES,
@@ -47,67 +59,106 @@ CHANGE_HEADER = (
 FAILURE_HITS_SHOWN = 5
 
 
+class ArchivedRun(BaseModel):
+    """Only the API observations are needed from the original December 11 files."""
+
+    queries: list[QueryResult]
+
+
+def _archived(*, book: Dataset, variant: str) -> list[QueryOutcome]:
+    path = ARCHIVE / variant / f"{book.root.name}.json"
+    run = ArchivedRun.model_validate_json(path.read_bytes())
+    return score(queries=book.queries, results=run.queries)
+
+
+def _read_run(*, root: Path, name: str, sha: str, pipeline: Pipeline) -> Run:
+    path = root / name / f"clean__{pipeline}@{sha[:7]}.json"
+    run = Run.model_validate_json(path.read_bytes())
+    assert run.git_sha.startswith(sha), path
+    assert run.dataset == f"synthetic_v1/{name}", path
+    assert run.corpus_variant == "clean", path
+    assert run.pipeline_variant == pipeline, path
+    return run
+
+
+def _variants(*, root: Path, sha: str, books: list[Dataset]) -> dict[str, list[QueryOutcome]]:
+    """Use all slices from this commit or all from the published archive for a row."""
+    rows: dict[str, list[QueryOutcome]] = {}
+    for variant in VARIANTS:
+        filename = f"clean__{variant}@{sha[:7]}.json"
+        if all((root / book.root.name / filename).exists() for book in books):
+            runs = [
+                _read_run(root=root, name=book.root.name, sha=sha, pipeline=variant)
+                for book in books
+            ]
+            rows[variant] = [
+                outcome
+                for book, run in zip(books, runs, strict=True)
+                for outcome in score(queries=book.queries, results=run.queries)
+            ]
+        elif all((ARCHIVE / variant / f"{book.root.name}.json").exists() for book in books):
+            rows[f"{variant} (archived)"] = [
+                outcome for book in books for outcome in _archived(book=book, variant=variant)
+            ]
+    return rows
+
+
 @dataclass(frozen=True, kw_only=True, slots=True)
 class BenchmarkReport:
     """The slices, their runs, and the outcome of every query."""
 
-    slices: dict[str, BenchmarkSlice]
-    runs: dict[str, SliceRun]
+    slices: dict[str, Dataset]
+    runs: dict[str, Run]
     outcomes: dict[str, list[QueryOutcome]]
     # The same queries on the code before the search fixes, for the slices that have such a run.
     baseline: dict[str, list[QueryOutcome]]
     # Per slice set, its slices pooled, for every variant that has results for all of them.
-    variant_outcomes: dict[str, dict[BenchmarkVariant, list[QueryOutcome]]]
+    variant_outcomes: dict[str, dict[str, list[QueryOutcome]]]
 
     @classmethod
-    def load(cls) -> Self:
-        slices = {name: BenchmarkSlice.load(name=name) for name in ALL_SLICE_NAMES}
-        runs = {name: SliceRun.load(name=name) for name in ALL_SLICE_NAMES}
+    def load(cls, *, root: Path, sha: str, pipeline: Pipeline = "default") -> Self:
+        """Read one whole run by commit. Never pool the newest file of each slice."""
+        slices = {name: Dataset.load(root=SYNTHETIC / name) for name in ALL_SLICE_NAMES}
+        runs = {
+            name: _read_run(root=root, name=name, sha=sha, pipeline=pipeline)
+            for name in ALL_SLICE_NAMES
+        }
+        assert len({run.git_sha for run in runs.values()}) == 1
         return cls(
             slices=slices,
             runs=runs,
             outcomes={
-                name: runs[name].outcomes(benchmark_slice=slices[name]) for name in ALL_SLICE_NAMES
+                name: score(queries=book.queries, results=runs[name].queries)
+                for name, book in slices.items()
             },
             baseline={
-                name: SliceRun.load_baseline(name=name).outcomes(benchmark_slice=slices[name])
-                for name in ALL_SLICE_NAMES
-                if (BASELINE_ROOT / f"{name}.json").exists()
+                name: _archived(book=book, variant="baseline") for name, book in slices.items()
             },
             variant_outcomes={
-                set_name: cls._load_variant_outcomes(slices=slices, names=names)
-                for set_name, names in SLICE_SETS.items()
+                group: _variants(root=root, sha=sha, books=[slices[name] for name in names])
+                for group, names in SLICE_SETS.items()
             },
         )
 
-    @classmethod
-    def _load_variant_outcomes(
-        cls, *, slices: dict[str, BenchmarkSlice], names: tuple[str, ...]
-    ) -> dict[BenchmarkVariant, list[QueryOutcome]]:
-        return {
-            variant: [
-                outcome
-                for name in names
-                for outcome in SliceRun.load(name=name, variant=variant).outcomes(
-                    benchmark_slice=slices[name]
-                )
-            ]
-            for variant in VARIANTS
-            if all(SliceRun.path(name=name, variant=variant).exists() for name in names)
-        }
+    def write(self, *, root: Path) -> str:
+        markdown = self.markdown()
+        (root / "REPORT.md").write_text(markdown, encoding="utf-8")
+        return markdown
 
     def markdown(self) -> str:
         first_run = next(iter(self.runs.values()))
         parts = [
-            "# Benchmark report",
+            "# Synthetic v1 search report",
+            "Generated by `uv run pytest -m eval -s -q`. See EVALS.md for the method.",
             (
-                "Generated by `uv run pytest -m benchmark -s -q`. Do not edit by hand. "
-                "[EVALS.md](../../../../../EVALS.md) explains the method."
+                f"Run on {first_run.ran_on} at `{first_run.git_sha[:7]}` "
+                f"({'dirty' if first_run.dirty else 'clean'} working tree), "
+                f"pipeline `{first_run.pipeline_variant}`. "
+                f"Summary model: `{first_run.summary_model or 'disabled'}`."
             ),
-            f"Run on {first_run.ran_on}. Summaries by `{first_run.summary_model}`.",
             (
-                "`benchmark` is the three slices that the search rules were chosen on. "
-                "`holdout` is the slices that were frozen before those rules existed."
+                "`benchmark` pools the three dev books used for tuning. "
+                "`holdout` pools the two frozen test books."
             ),
             "## Corpus",
             self._corpus_table(),
@@ -116,6 +167,8 @@ class BenchmarkReport:
             *self._per_type_sections(),
             "## Negative queries (nothing in the slice answers them)",
             self._negative_table(),
+            "## Baseline and current run by slice",
+            self._slice_changes(),
             *self._change_sections(),
             *self._variant_sections(),
             "## Failed queries per slice and type (failed/all)",
@@ -145,7 +198,7 @@ class BenchmarkReport:
         return [outcome for outcome in outcomes if outcome.query.relevant]
 
     def _of_type(self, *, outcomes: list[QueryOutcome], query_type: str) -> list[QueryOutcome]:
-        return [outcome for outcome in outcomes if outcome.query.type == query_type]
+        return [outcome for outcome in outcomes if outcome.query.metadata.type == query_type]
 
     def _corpus_table(self) -> str:
         lines = [
@@ -160,8 +213,8 @@ class BenchmarkReport:
             run = self.runs[name]
             lines.append(
                 f"| {name} | {len(self.slices[name].clients)} | {len(documents)} | "
-                f"{sum(document.language != 'en' for document in documents)} | "
-                f"{sum(len(document.content) > LONG_DOCUMENT_CHARS for document in documents)} | "
+                f"{sum(document.metadata.lang != 'en' for document in documents)} | "
+                f"{sum(len(document.text) > LONG_DOCUMENT_CHARS for document in documents)} | "
                 f"{len(run.documents_without_summary)} | {len(run.queries)} | "
                 f"{run.reranker_timeouts} | {statistics.median(run.ingest_ms):.0f} |"
             )
@@ -214,6 +267,26 @@ class BenchmarkReport:
             )
         return "\n".join(lines)
 
+    def _slice_changes(self) -> str:
+        lines = [
+            "| Slice | Positive | Recall@10 | MRR@10 | nDCG@10 | Failed | Correct empty |",
+            "|---|---:|---:|---:|---:|---:|---:|",
+        ]
+        for name in ALL_SLICE_NAMES:
+            before = self.baseline[name]
+            after = self.outcomes[name]
+            old = MetricsRow.of_positive(group=name, outcomes=self._positive(outcomes=before))
+            new = MetricsRow.of_positive(group=name, outcomes=self._positive(outcomes=after))
+            empty_before = sum(not obs.hits for obs in before if not obs.query.relevant)
+            empty_after = sum(not obs.hits for obs in after if not obs.query.relevant)
+            lines.append(
+                f"| {name} | {new.queries} | {old.recall[10]:.2f} → {new.recall[10]:.2f} | "
+                f"{old.mrr:.2f} → {new.mrr:.2f} | {old.ndcg:.2f} → {new.ndcg:.2f} | "
+                f"{old.failures} → {new.failures} | "
+                f"{empty_before} → {empty_after} of {len(after) - new.queries} |"
+            )
+        return "\n".join(lines)
+
     def _change_sections(self) -> list[str]:
         """Compare this run with the baseline run, for every set that has a full baseline."""
         sections: list[str] = []
@@ -223,15 +296,17 @@ class BenchmarkReport:
             before = self._pooled_baseline(names=names)
             after = self._pooled(names=names)
             sections += [
-                f"## Before and after the search fixes: {set_name}",
+                f"## Before and after: {set_name}",
                 (
-                    "Every cell is `before -> after`. Before: the code at commit 99c29ec. "
-                    "The two runs are minutes or hours apart, so `p50 ms` also shows what "
-                    "else the machine did; EVALS.md has a latency comparison on an idle "
-                    "machine."
+                    "Each pair compares the original baseline at 99c29ec with this run. "
+                    "CPU load affects the timings."
                 ),
                 self._change_table(before=before, after=after),
                 self._changed_queries(before=before, after=after),
+                (
+                    "Two-sided paired t-test on positive queries, nDCG@10 "
+                    f"p = {paired_ndcg_p_value(before=before, after=after):.4g}."
+                ),
             ]
         return sections
 
@@ -267,12 +342,12 @@ class BenchmarkReport:
         old = MetricsRow.of_positive(group=group, outcomes=before)
         new = MetricsRow.of_positive(group=group, outcomes=after)
         recall = " | ".join(
-            f"{old.recall[cut]:.2f} -> {new.recall[cut]:.2f}" for cut in CHANGE_RECALL_CUTS
+            f"{old.recall[cut]:.2f} → {new.recall[cut]:.2f}" for cut in CHANGE_RECALL_CUTS
         )
         return (
-            f"| {group} | {new.queries} | {recall} | {old.mrr:.2f} -> {new.mrr:.2f} | "
-            f"{old.precision or 0:.2f} -> {new.precision or 0:.2f} | "
-            f"{old.failures} -> {new.failures} | {old.p50_ms:.0f} -> {new.p50_ms:.0f} |"
+            f"| {group} | {new.queries} | {recall} | {old.mrr:.2f} → {new.mrr:.2f} | "
+            f"{old.precision or 0:.2f} → {new.precision or 0:.2f} | "
+            f"{old.failures} → {new.failures} | {old.p50_ms:.0f} → {new.p50_ms:.0f} |"
         )
 
     def _negative_change_line(
@@ -283,8 +358,8 @@ class BenchmarkReport:
         new_p50 = statistics.median(outcome.latency_ms for outcome in after)
         return (
             f"| negative | {len(after)} | - | - | - | - | - | "
-            f"{sum(bool(outcome.hits) for outcome in before)} -> "
-            f"{sum(bool(outcome.hits) for outcome in after)} | {old_p50:.0f} -> {new_p50:.0f} |"
+            f"{sum(bool(outcome.hits) for outcome in before)} → "
+            f"{sum(bool(outcome.hits) for outcome in after)} | {old_p50:.0f} → {new_p50:.0f} |"
         )
 
     def _changed_queries(self, *, before: list[QueryOutcome], after: list[QueryOutcome]) -> str:
@@ -302,7 +377,7 @@ class BenchmarkReport:
         )
 
     def _query_names(self, *, outcomes: list[QueryOutcome]) -> str:
-        names = [f"{outcome.query.id} `{outcome.query.q}`" for outcome in outcomes]
+        names = [f"{outcome.query.id} `{outcome.query.text}`" for outcome in outcomes]
         return ", ".join(names) or "none"
 
     def _variant_sections(self) -> list[str]:
@@ -313,7 +388,8 @@ class BenchmarkReport:
                 "`no_threshold`: the reranker drops nothing. `no_reranker`: fusion order. "
                 "`no_summaries`: documents stored without a summary. The last two columns "
                 "count the negative queries. A variant shows only if it ran on every slice "
-                "of the set."
+                "of the set. Rows marked archived come from 11 December 2026. All others "
+                "use the commit shown above."
             ),
         ]
         for set_name in SLICE_SETS:
@@ -322,8 +398,6 @@ class BenchmarkReport:
 
     def _variants_table(self, *, set_name: str) -> str:
         variant_outcomes = self.variant_outcomes[set_name]
-        if set(variant_outcomes) == {DEFAULT_VARIANT}:
-            return "No diagnostic run found. See EVALS.md for the command."
         lines = [
             METRICS_HEADER.replace("| Group |", "| Variant |").replace(
                 "| p50 ms | p95 ms |", "| Negative | Returned nothing |"
@@ -385,7 +459,17 @@ class BenchmarkReport:
         more = len(outcome.hits) - FAILURE_HITS_SHOWN
         wanted = ", ".join(sorted(outcome.wanted())) or "(nothing)"
         return (
-            f"| {outcome.query.id} | {outcome.query.type} | {outcome.verdict()} | "
-            f"`{outcome.query.q.replace('|', '/')}` | {wanted} | "
+            f"| {outcome.query.id} | {outcome.query.metadata.type} | {outcome.verdict()} | "
+            f"`{outcome.query.text.replace('|', '/')}` | {wanted} | "
             f"{got or '(nothing)'}{f' (+{more} more)' if more > 0 else ''} |"
         )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("sha", help="Seven-character or full commit SHA of the measured run")
+    parser.add_argument("--root", type=Path, default=RUNS / "synthetic_v1")
+    parser.add_argument("--pipeline", choices=VARIANTS, default="default")
+    args = parser.parse_args()
+    report = BenchmarkReport.load(root=args.root, sha=args.sha, pipeline=args.pipeline)
+    report.write(root=args.root)

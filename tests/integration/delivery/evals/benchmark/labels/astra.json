@@ -1,9 +1,0 @@
-{
-  "slice": "astra",
-  "generator": "astra",
-  "checker": "neon",
-  "adjudicator": null,
-  "pairs_compared": 71,
-  "pairs_agreed": 71,
-  "disagreements": []
-}

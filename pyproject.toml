@@ -32,10 +32,9 @@ warn_unreachable = true
 
 [tool.pytest.ini_options]
 # Slow tests are skipped by default. Run them with: uv run pytest -m slow
-addopts = "-vv --strict-config --strict-markers --import-mode=importlib -m 'not slow and not benchmark and not eval'"
+addopts = "-vv --strict-config --strict-markers --import-mode=importlib -m 'not slow and not eval'"
 markers = [
     "slow: needs the real local models (downloads about 1.2 GB on the first run)",
-    "benchmark: the five-slice search benchmark on the real pipeline (about 15 minutes)",
     "eval: search quality on the real pipeline (about 15 minutes)",
 ]
 testpaths = ["tests"]
@@ -87,5 +86,6 @@ dev = [
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
+    "scipy>=1.18.1",
     "testcontainers[postgres]>=4.15.0",
 ]

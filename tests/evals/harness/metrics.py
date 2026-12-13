@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import Self
 
 import ir_measures as ir
+from scipy.stats import ttest_rel  # type: ignore[import-untyped]
 
 from tests.evals.harness.dataset import TOP_GRADE, Query
 from tests.evals.harness.run import QueryResult
@@ -134,3 +135,14 @@ class MetricsRow:
 def nearest_rank_percentile(*, numbers: list[float], percent: int) -> float:
     ordered = sorted(numbers)
     return ordered[math.ceil(percent / 100 * len(ordered)) - 1]
+
+
+def paired_ndcg_p_value(*, before: list[QueryOutcome], after: list[QueryOutcome]) -> float:
+    """Two-sided paired t-test on nDCG@10 for the same positive queries."""
+    previous = {obs.query.id: obs.ndcg() for obs in before if obs.query.relevant}
+    current = {obs.query.id: obs.ndcg() for obs in after if obs.query.relevant}
+    assert previous.keys() == current.keys()
+    if previous == current:
+        return 1.0
+    paired = [current[query_id] for query_id in previous]
+    return float(ttest_rel(a=list(previous.values()), b=paired).pvalue)
