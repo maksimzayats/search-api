@@ -138,6 +138,25 @@ These are one model's judgments and not yet the qrels. The 220 positive queries 
 disagreements. Words of a query can occur in unlisted records on purpose (`trust deed`
 against fund names with "Trust", `muller` against bakeries in German statements).
 
+### Pool for blind review
+
+[Blind instructions](annotations/blind-input.md) accompany [the pool](annotations/pool.jsonl).
+Each row contains only a query ID, text and sorted candidate IDs. The candidates combine
+all IDs in the writer's judgments with the first ten API hits from each of clean and
+bad OCR. For `exact_name`, `partial`, `typo`, `email_domain` and `description`, include
+all clients too. Search uses the default pipeline and the recorded summaries. Identical
+document titles and text share one Claude recording across variants.
+
+To rebuild, start Docker and run the following from the repository root. The first
+command writes unscored observations to `tests/evals/runs/local/advisor_book/`. The
+second writes the pool and reports sizes, search hits absent from the writer's labels
+and the subset supplied exclusively by search.
+
+```sh
+uv run pytest -m eval -s -q tests/evals/collect_advisor_book.py
+uv run python -m tools.advisor_book.pool "$(git rev-parse HEAD)"
+```
+
 ### Assigning splits after adjudication
 
 Supply a JSONL file with one `query_id` and `labels` map per query. For a trial only,

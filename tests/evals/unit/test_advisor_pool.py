@@ -3,7 +3,8 @@
 import json
 from pathlib import Path
 
-from tools.advisor_book.pool import PoolStats, write_pool
+from tools.advisor_book.annotations import read_labels
+from tools.advisor_book.pool import NAME_TYPES, PoolStats, write_pool
 
 from tests.evals.harness.dataset import DATASETS, Dataset
 
@@ -36,3 +37,22 @@ def test_pool_unions_both_runs_and_expands_only_name_queries(tmp_path: Path) -> 
     assert stats == PoolStats(
         minimum=4, median=4, maximum=4, pairs=8, search_without_writer=4, search_only=3
     )
+
+
+def test_committed_pool_is_blind_complete_and_sorted() -> None:
+    book = Dataset.load_unjudged(root=DATASETS / "advisor_book")
+    annotations = book.root / "annotations"
+    labels = read_labels(path=annotations / "generator.jsonl", book=book)
+    records = book.clients.keys() | book.documents.keys()
+
+    rows = [json.loads(line) for line in (annotations / "pool.jsonl").read_text().splitlines()]
+
+    for query, row in zip(book.queries, rows, strict=True):
+        assert row.keys() == {"query_id", "text", "candidates"}
+        assert row["query_id"] == query.id
+        assert row["text"] == query.text
+        candidates = set(row["candidates"])
+        assert row["candidates"] == sorted(candidates)
+        assert labels[query.id].keys() <= candidates <= records
+        if query.metadata.type in NAME_TYPES:
+            assert book.clients.keys() <= candidates
