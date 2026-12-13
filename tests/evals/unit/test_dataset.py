@@ -152,3 +152,30 @@ def test_incomplete_ocr_corpus_is_rejected_even_if_missing_documents_are_unjudge
 
     with pytest.raises(AssertionError, match="Incomplete corpus variant"):
         Dataset.load(root=mixed_book, variant="ocr_bad")
+
+
+def test_advisor_manifest_reserves_the_product_examples_for_dev() -> None:
+    book = Dataset.load_unjudged(root=DATASETS / "advisor_book")
+
+    examples = [query.id for query in book.queries if query.metadata.dev_only]
+
+    assert examples == ["advisor_book-q001", "advisor_book-q002", "advisor_book-q221"]
+    assert all(
+        query.metadata.dev_only == ("Must be dev" in query.metadata.note) for query in book.queries
+    )
+
+
+@pytest.mark.parametrize(
+    "variant",
+    [
+        pytest.param("clean", id="clean"),
+        pytest.param("ocr_mild", id="ocr_mild"),
+        pytest.param("ocr_bad", id="ocr_bad"),
+    ],
+)
+def test_advisor_recordings_cover_the_full_corpus(variant: str) -> None:
+    book = Dataset.load_unjudged(root=DATASETS / "advisor_book", variant=variant)
+
+    recordings = RecordedSummaries.load(dataset=book)
+
+    assert all(entry.summary for entry in recordings.summaries.values())

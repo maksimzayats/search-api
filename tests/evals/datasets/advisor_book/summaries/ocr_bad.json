@@ -1,0 +1,926 @@
+{
+  "model": "claude-haiku-5-5",
+  "recorded_on": "2026-12-13",
+  "summaries": {
+    "d-001-utility_bill-note": {
+      "content_sha256": "f1e571da4975ece75ff06d392e2e6ccf45f6417e0e18445175c31ac35a38af3d",
+      "summary": "This is a March electricity bill for the property at Kastanienbogen 23, still issued in the name of Lisa Küster, with the monthly advance payment dropping to 74 euros from April. An advisor can use it as proof of the client's residential address and to show a recurring household utility expense."
+    },
+    "d-001-meeting_note": {
+      "content_sha256": "b5dc0ec38871fbcc6e5b19104f3c9eb1dc2af18210b8799c02f082a1c1f43123",
+      "summary": "This is a short note, not a formal document, recording that Lisa brought in two savings books. She wants her two daughters to receive equal amounts at age 18, despite differing returns on the older daughter's account. The advisor can use it to plan equalising contributions or withdrawals across both accounts."
+    },
+    "d-002-email-note": {
+      "content_sha256": "af058e508cca41554fb9e62d21784f1758627274e7e2df044e257b8ef21be315",
+      "summary": "The document is an informal German note, not a formal bill, asking that the client's rental contract be used for the apartment and noting that a new gas bill belongs to the workshop and is in the business's name. An advisor could use it only as a loose reference to the client's residence and business premises, not as proof of address or income, since it has no issuer, date, or official content."
+    },
+    "d-002-driving_licence-note": {
+      "content_sha256": "0fb720ed74661aa68ee17aa77dd0410373fbacfd0ef2c9b4083e2b9462f2797f",
+      "summary": "This is a scan of the back and front of Hannah Seidel's German driving licence, valid until May 2031, which was rescanned because the first copy cut off the vehicle categories. An advisor can use it as proof of identity and to confirm the licence is current, and the full scan shows which vehicle categories are covered."
+    },
+    "d-003-meeting_note": {
+      "content_sha256": "f0fd94e900766e284a4c4ee899f338d51a2af57a0c7a757582bf3c5598832387",
+      "summary": "This is a file note from a call with the client, Jesús, in August, saying he has postponed a longer sailing trip until spring 2027 so that the deposit can stay untouched for now. An advisor can use it as a record of the client's changed liquidity plans and timing, relevant to cash-flow and withdrawal planning."
+    },
+    "d-003-utility_bill-note": {
+      "content_sha256": "0c43507d2da68809e12206d5fcc8a0fa0ed9097b242e87ba3bfe21017d465708",
+      "summary": "This is an electricity bill from Iberia Clean Power, addressed to Jesús Riera Solé at Carrer de la Brisa 75, Palma, for €130, paid by direct debit on 8 May 2024. An advisor can use it as proof of address for the client, since it shows a utility account at that Palma property."
+    },
+    "d-004-email-note": {
+      "content_sha256": "08d530c802a60a07fc09db5a86aa535841b7fb37f6f411ce8d5109d84f1f2063",
+      "summary": "The document is a short written note from the client, in Portuguese, saying they have received the remaining €16,000 from the sale of their van, with the transfer visible on the March 2025 bank statement. An advisor can use it as supporting context for a source of funds or wealth entry, pointing to the March 2025 statement as the record to check against."
+    },
+    "d-004-meeting_note": {
+      "content_sha256": "abfcf4200cdbcbc711fef03092e395a9909493507816b16b3a4dfa06409e7a69",
+      "summary": "This is an informal note about a possible partnership buy-in, where the buyer would acquire a stake over three years if a senior partner retires, and the buyer declines to give a personal guarantee. An advisor can use it as context on the client's prospective business interests and pending deal terms, and should obtain the draft partnership terms from Silva before the Friday call."
+    },
+    "d-005-payslip-note": {
+      "content_sha256": "715653b37c1bd4532ba009ce66b02f579494c27a30f81ba1321b0d76235239ed",
+      "summary": "The document is a Polish payslip for September (\"Pasek za wrzesień\"), in which the school added a homeroom-teacher allowance and the client Ewa confirmed she does not receive it during the summer holidays. An advisor can use it as evidence of the client's monthly employment income and to check whether that income varies over the year."
+    },
+    "d-005-passport-note": {
+      "content_sha256": "5251b2626ef917ab7c346ae2a342164910a036753e338bb99296624ea2051f84",
+      "summary": "This is a scan of a Polish passport issued to Ewa Król, valid until 14 June 2030. It can serve as proof of identity for the client, though the surname appears without an accent on an airline booking, so the spelling difference should be reconciled before it is relied on for other records."
+    },
+    "d-006-email-note": {
+      "content_sha256": "2682c91668cd832c1a759171ba7f988513899d7b468b71bb6175b155bfc30822",
+      "summary": "This is a short internal note from a payroll contact, signed Lukas, stating that the second half of a retention award will not be paid until February and should not be counted toward a December deposit. An advisor can use it as evidence of the timing of this income, so it should not be included in the client's cash flow or deposit projections for December."
+    },
+    "d-006-utility_bill-note": {
+      "content_sha256": "91472c6e8161b4b61799e4c4d7ce15496f1036f45d77ab2c4c56d4b808c8fcdc",
+      "summary": "This is a heating bill from Rheinland for the period, addressed to Lukas Bär at Erlenbachweg 17, for the meter ending 3618 that serves the flat. The advisor can use it as proof of address for Lukas Bär."
+    },
+    "d-007-meeting_note": {
+      "content_sha256": "07ded8e3244394507bee1752cf15d9ff5fb6cf15561860763e8eaa8b6a208f20",
+      "summary": "The document is an informal note, with no issuer or date, saying that Louis kept the sale contract for a restaurant and that the remaining 120,000 euros are expected in January 2028. An advisor can use it as evidence of a future expected inflow of 120,000 euros from a restaurant sale, and to exclude that amount from this year's withdrawal planning."
+    },
+    "d-007-email-note": {
+      "content_sha256": "f4296e2edfb77252e849115ddf007824025740ac3de38dd59ea125b522df3f6c",
+      "summary": "This is a short note from Louis, a client, asking the advisor to resend the annual figures in a printed form because the phone version cannot be enlarged. It shows a request for a paper copy of the annual figures, useful for recording the client's preferred format for accessible communications."
+    },
+    "d-008-utility_bill-note": {
+      "content_sha256": "d19e188b3a03f41b6e6f17f5aba28bfd01919183b2aa414e445c85b571223998",
+      "summary": "This is a water utility bill for September, issued to Diogo at Avenida da Murta 60, Amadora. The consumption was estimated because the meter could not be read, and the bill can be used as proof of address for the client, though its estimated consumption figure is not reliable for income or wealth purposes."
+    },
+    "d-008-meeting_note": {
+      "content_sha256": "665baaa1f410c4966a73934f4bb5dcf28f45ba16f4ea7132959525bca1f9e9db",
+      "summary": "This is a note, not a formal financial document, recording that the client sends his mother €240 each month and that six payments should be held back while she awaits a survivor pension decision. An advisor can use it to account for a recurring family transfer and the reserved amount in the client's cash flow and liquidity planning."
+    },
+    "d-009-meeting_note": {
+      "content_sha256": "3821a6ddaf534cc4c2cb74760bc36e8acfac10fb167f26d727607a5d35192f7f",
+      "summary": "The document is a short note, in German, about a roof extension (Dachausbau) project. It states that the quote for the dormer window (Gaube) is missing the scaffolding, and that Björn is asking the roofer for the final price before drawing the next instalment. An advisor could use it to track the client's construction spending and upcoming payment obligations."
+    },
+    "d-009-email-note": {
+      "content_sha256": "afd7f6eff0578a472160d056d52da38096dd75ee3cc717376f5a35f0c944c8f4",
+      "summary": "This is a short personal note, not a formal financial record, and it mentions a €97.05 refund from the merchant Wyllmoor credited to a March 2024 statement on the 25th, the same day the client's salary arrived. An advisor could use it as supporting context for the client's cash flow and refund history, but it is not an official statement on its own."
+    },
+    "d-010-sale_receipt-note": {
+      "content_sha256": "a4f0fea5bd600994d11109b68319ae51d340ded08507eaa8cff7a7e49d335096",
+      "summary": "This note records that the harbour negatives were collected from Noordkade on 17 September, and that the client Sanne showed a €13,000 credit on her phone. It is not a formal bank document, so the advisor still needs the bank PDF to use the balance as evidence in the file."
+    },
+    "d-010-passport-note": {
+      "content_sha256": "2b4fa2bbf0774889b3cd6ed76a762be39a481e242e935e0896c9030a8b35ae8a",
+      "summary": "This document is an advisor's note, not the passport itself, recording that a Dutch passport belonging to Sanne van Daalen was viewed and that its signature differs from the one on an earlier mandate, so both copies are kept together. An advisor can use it as a record that identity documents were checked, and as a flag to confirm the signature difference before relying on the mandate."
+    },
+    "d-011-email-note": {
+      "content_sha256": "b11e67c7cf78a651cddf3db4f59a1f51d733db9e5e740d82345e6b8ffd6cf918",
+      "summary": "This is a short note, in Italian, describing a 280-euro transfer sent in September to Ilaria De Luca as a birthday gift and not a recurring payment. An advisor can use it as a record explaining a one-off outgoing transfer, for example when reviewing the client's cash flows or answering questions about payments to third parties."
+    },
+    "d-011-meeting_note": {
+      "content_sha256": "f8cd2c269f4e119c7f8a199539c28a277fa3d294732f0d984f92580a074f0ea2",
+      "summary": "This is an internal note on the client Sara's overdraft review, recording that she cleared an overdraft on payday but went back into it after paying rent. It advises keeping a fund order paused until she has been in credit for two full months, which signals that her cash-flow stability is not yet established."
+    },
+    "d-012-utility_bill-note": {
+      "content_sha256": "b47705e5fb6bbc538a3a4f9eb78c6f6ec9e85cb3618300c380bce22c2cd7d248",
+      "summary": "This is a landline telephone bill for October for Jonas Fröhlich, with the installation address at Weidenbogen 57, Stuttgart, circled because the invoice is sent to his accountant. An advisor can use it as proof of address for the client, since a utility bill showing the residential address is commonly accepted for that purpose."
+    },
+    "d-012-meeting_note": {
+      "content_sha256": "2ba8e1b111adc62d7a97ff0ca02e9570cfcd6e3a23038074f0512e91e572c397",
+      "summary": "This is a short note, not a formal financial record. It says that Felix has found a room near a technical college, and that Jonas plans to cover the deposit in March while Felix pays the rent himself. An advisor could use it as context for planned family support or a one-off payment, but it is not usable as proof of identity, address, income, or source of wealth."
+    },
+    "d-013-email-note": {
+      "content_sha256": "32142ea0ad1004e40bebc3e009cf8a2b873aa0e100641e7ab7f0cc0ee99304eb",
+      "summary": "This is a short French message from the client asking their advisor to remind them of the amount to set aside for taxes before sending an order for the March options window, which closes on the 19th at night. It is useful as evidence of the client's timing instructions and their request for a tax reserve figure before trading."
+    },
+    "d-013-payslip-note": {
+      "content_sha256": "555e779c9727a406ff44ba30a51c71c7d195c18d0b7226eaccd14f2df401da47",
+      "summary": "A pay advice from Lumesol for July 2020 showing the client's net pay of €6,122.14, including a commission catch-up for two cancelled exhibitions. An advisor can use it as evidence of the client's income for that period, and the commission element shows that part of that income was irregular."
+    },
+    "d-014-meeting_note": {
+      "content_sha256": "758f88de23d7a41be015e04ff39a6e9d227dd3b6046ea5ca08af8fd1f563a37c",
+      "summary": "This is an informal note about a holiday flat booking, in which Jörg paid the booking and Hannah later repaid her share, including a cleaning fee transfer in October. An advisor could use it as a record of a personal shared expense between the two clients, though it shows no income or asset value."
+    },
+    "d-014-utility_bill-note": {
+      "content_sha256": "7c7115cdb42d77df28d810761495db1645c6173ee4382b5823fa660a70326fdb",
+      "summary": "This is a gas bill issued to the client, Hannah Küster, for the address Erlenbachweg 57 in Nürnberg, showing a €63 credit owed to her after a meter reading. It can serve as proof of address for the client."
+    },
+    "d-015-email-note": {
+      "content_sha256": "31734bf50b318a627fb4d4af7670536928164fe4cb194a6e532d37030296763b",
+      "summary": "The document is an informal note, undated and without an issuer, in which the client mentions paperwork from a first dispatch job and says references are still missing for two agency pensions. An advisor can treat it as a prompt to chase those pension records, not as proof of any income, identity, or source of wealth."
+    },
+    "d-015-passport-note": {
+      "content_sha256": "eecbad16043c751990ccc7e0ece2d8b8cfc20df99f57f8e5d5d9ec53e600c5df",
+      "summary": "A scanned copy of a passport belonging to Laura Müller-Berg, noted as readable apart from glare over the seal, with the advisor asking the client to bring the original on Thursday. It can serve as proof of identity once the original has been checked."
+    },
+    "d-016-meeting_note": {
+      "content_sha256": "e9a4c3f1240da23f8ff4d0f04caa1c09d619cf7de1010ce9c0b4e79411561cc6",
+      "summary": "This document is a short informal note, not a formal financial record, and it does not name an issuer or date. It mentions that Florian brought club accounts by mistake and is paying a personal share of studio work directly to the builder, so it offers no usable proof of identity, address, income, or source of wealth."
+    },
+    "d-016-utility_bill-note": {
+      "content_sha256": "ceff9c31e9fecc6f98148862a970d522cd26ab6c43ed51f9e5883135614ea23e",
+      "summary": "This is an electricity bill from Caldbrook for Florian Süß at Speicheranger 16, München, with a debit reference of 45118029 and an instalment of €140. The advisor can use it as proof of address for the client and as evidence of recurring household energy costs."
+    },
+    "d-017-email-note": {
+      "content_sha256": "1796249e86c0b5b701a18c334d14fcc3ee08762bf3c27f3176f20e4d78675543",
+      "summary": "The document is an informal note, undated and unsigned, in which the client says they handed in their parking access card in May when selling parking space W17, and asks that the parking fee no longer be counted in their expenses. An advisor can use it to update the client's recurring expense figures, since the parking cost should be removed from their budget and cash-flow calculations."
+    },
+    "d-017-meeting_note": {
+      "content_sha256": "621264227520581546bb237a6ab414a5cdec9a2f65e58fe5aa8e077b7ab02287",
+      "summary": "This is a short personal note, not a formal document, recording that the client expects half of a bonus in cash, with the remainder tied to next year's store openings and therefore excluded from the household budget. An advisor can use it to understand the client's expected income and to plan around the uncertain portion of the bonus."
+    },
+    "d-018-utility_bill-note": {
+      "content_sha256": "3ac83935a16f4e2e0f9d8825d391e362aa6b4f227f6f18773299293e09985476",
+      "summary": "This is a January utility bill from Acqua Verde, issued to Alessia Cortesi at Via del Salice 19, Verona, under account number 954653408. The advisor can use it as proof of address for the client, since it is a recent utility bill in the client's name."
+    },
+    "d-018-meeting_note": {
+      "content_sha256": "81d043670423e42cb9e5a9a09e34d48c5a06cfb7e3feab6d552d29af7f703f8f",
+      "summary": "This is a short, informal note in Italian about the client Alessia, who will stay in Verona until her sister's company relocates, and who wants to keep cash liquid for the move. It is not an official document, so it cannot serve as proof of identity or address, but an advisor can use it to understand the client's near-term liquidity needs and to plan for the move."
+    },
+    "d-019-meeting_note": {
+      "content_sha256": "3a6582e930f78c37cf812f739ac872bed483afbef283e9692b4fa36065e6c330",
+      "summary": "The document is a short note, with no issuer or date given, saying that Piotr needs the bank's written consent before buying shares in individual companies, and that the regulations will be sent before a Friday meeting. An advisor can use it as a reminder that a written bank approval is required before any single-stock purchase for this client."
+    },
+    "d-019-payslip-note": {
+      "content_sha256": "57667f60d8e9bde4dbf1b006f5f9f39fd0eec5980e58630393a6d2c0bcbf52b7",
+      "summary": "This is a Warsaw payroll slip for Piotr Wroński showing PLN 10,000 gross basic pay, with a separate portfolio bonus line for the quarter. An advisor can use it as evidence of the client's employment income and as part of the source-of-wealth record."
+    },
+    "d-020-utility_bill-note": {
+      "content_sha256": "28c93a43f13770d170741bccbb8bbfd6a198863f0f11ca111d7f304ea9d711ae",
+      "summary": "This is a gas bill from November, issued in the name of Léa Dumont-Faure at 86 passage des Ormes in Nice, with the former Lyon address removed by the supplier. It can be used as proof of address for the client, since it is recent and shows the current residence."
+    },
+    "d-020-email-note": {
+      "content_sha256": "7ad4c35ae1fc138e61983ba7acacfc4710b181359561e364f8e0ade8fe0c4dfa",
+      "summary": "This note is a client's informal message about travel costs: the client pays for train fares to Lyon and claims them back at month-end. It is not an official document, so it can be used to tell the advisor that the refunds should be excluded from the client's regular income figures, but not as proof of income, identity, or address."
+    },
+    "d-021-reference_note": {
+      "content_sha256": "f1cac4fb314187396f26de53f5f573ccdb7513a32c4a27903d82e70379aec771",
+      "summary": "The document is a note about a reference request from Elian to a garden company, with a February 2026 date at the top and a stated end of employment in November 2024. It is not a formal employment record, so an advisor should not rely on it as proof of employment dates without confirmation from the employer."
+    },
+    "d-021-passport-note": {
+      "content_sha256": "dbc097550858db015a13ff164b20f16f052623ff35b457ea131a58e8c3f6d082",
+      "summary": "A certified copy of a passport belonging to Elian Winterfeld, with the certification stamp on a separate sheet behind the photo page. The advisor can use it as proof of identity for the client, since the stamp confirms it matches the original document."
+    },
+    "d-022-email-note": {
+      "content_sha256": "b2ba907f1b5c5ef84791f9a105deb94fede3ba754dd31d828155ea0091852595",
+      "summary": "This document is an informal note, not an official record, saying the client found a letter about closing an advisory service in Fukuoka and is missing the final settlement statement for a private debt. An advisor could use it as a prompt to request the missing settlement statement, with a portal screenshot as a possible substitute, but it cannot serve as evidence on its own."
+    },
+    "d-022-council_tax-note": {
+      "content_sha256": "8af2152a344d53fba4268622a2ea135d9cf9290c8f6908d89943d890e52589fd",
+      "summary": "This is a 2026–27 council tax notice from Bristol addressed to Hayato Mori at 41 Alder Slip, setting out monthly instalments from April to January. An advisor can use it as proof of address for the client and as a record of a recurring household bill in the client's cash flow."
+    },
+    "d-023-utility_bill-note": {
+      "content_sha256": "fb71818af4e63ccf611d760d300f47f0edf985cf1b2f3a00f70f5ff565ac95a8",
+      "summary": "This is a utility bill from Hearth Electricity covering 12 Mill Lane, Bath, for the period 1 to 31 March 2025, addressed to John Doe. It can be used as proof of address for the client."
+    },
+    "d-023-meeting_note": {
+      "content_sha256": "6ae27bdfba6f597b8a89a8b11b5f17bca8deb620320189423711ce132799221d",
+      "summary": "This is a personal note, apparently from a meeting, with no formal document type or issuer. It records that John would like to spend a year in Porto before selling the house in Bath, and that Joanna needs time to finish binding orders. The advisor can use it as a record of the couple's planned relocation and a request to model the costs with rent in euros."
+    },
+    "d-024-mortgage_statement-note": {
+      "content_sha256": "d45a0da2bd6ef94c6c4ac0ba0c3b36c4e2bd7149a0b991b6c0d983cdcf7152c6",
+      "summary": "This annual mortgage statement from West Orchard names Joanna Hartwell and John Doe at 12 Mill Lane, with the fixed rate ending on 30 September 2027. It can serve as proof of the clients' address and shows a current mortgage commitment relevant to their liabilities and cash flow planning."
+    },
+    "d-024-email-note": {
+      "content_sha256": "23d15b605787363b752102c22b9a77f6a1595c3c95a2bbe0661018e0fbd661af",
+      "summary": "This is a short informal note from Joanna about a hand press that has arrived and a guillotine still on order, with plans to send two invoices together later. It has no financial figures, so it offers little beyond showing equipment purchases and pending invoices that an advisor could use to track business expenses."
+    },
+    "d-025-meeting_note": {
+      "content_sha256": "613fa87ec3fd824d9ba6718e20cc2fd754bd03e2d5141f307527cf457f7e3014",
+      "summary": "This document is a short informal note, with no issuer or date, about renovation work at the client's studio: João already has a quote for the skylights, and a second proposal for the studio's soundproofing is still missing. An advisor could use it as context on planned home or studio improvements and possible upcoming expenses, but not as proof of identity, address, income, or source of wealth."
+    },
+    "d-025-utility_bill-note": {
+      "content_sha256": "6b556ba709850db26441f4a71e8d5ddf8c723334a8d691b988966c279b744c04",
+      "summary": "This is a water bill for the property at Rua da Amendoeira 54, Porto, with the account held in João da Costa e Silva's name alone. It can serve as proof of address for João da Costa e Silva at that Porto property."
+    },
+    "d-026-bank_letter-note": {
+      "content_sha256": "e1578dba0e80e736ab419e9e8305bc6bb496471e39fc1edd0c11a6d55008a6b7",
+      "summary": "A branch letter dated 14 October, signed by the branch manager, confirms that Inês Ferreira-Sousa holds the address Rua da Amendoeira 54, Porto. An advisor can use it as proof of address for the client's file."
+    },
+    "d-026-payslip-note": {
+      "content_sha256": "c01ed279cb96ff60bf3a3fc6fd6cfd63bced38ef9dba64641e068d0b1977e72d",
+      "summary": "This document is an informal note about a payslip from a hospital payroll, referring to a pharmacy weekend allowance that Inês highlighted and that payroll confirmed counts toward the pension match. An advisor can use it as context for the client's pension contributions and employer matching, though the note itself is not a formal payroll record."
+    },
+    "d-027-utility_bill-note": {
+      "content_sha256": "88b80df2afa406563b8a8da130418621703ce11656edb30c3fd7324ed0ead83f",
+      "summary": "A gas bill from Riverstone Gas addressed to Jon O'Neill at 8 Mill Close, York, showing a £62.10 charge for August. The advisor can use it as proof of address, since it is a recent utility bill in the client's name at that location."
+    },
+    "d-027-email-note": {
+      "content_sha256": "6e55e55eebf38bdb594dac020b716dff759a8e26ca3d0d309157d0ecec6b6e7c",
+      "summary": "This is a short note from the client about an August debit to North Quay, clarifying that it relates to the cello rather than the car. It asks the advisor to set a July reminder to obtain a fresh valuation of the cello, which may be useful for tracking the value of a personal asset."
+    },
+    "d-028-council_tax-note": {
+      "content_sha256": "5f0711e164433b800767447ee8bef5adf21b7eb4d55bfd4ef0af22c8335488ce",
+      "summary": "This is a revised council tax demand for 17 Chalk Mews, Oxford, sent to Anne Müller, with a single person discount applying from April. An advisor can use it as proof of the client's council tax liability and their current discount status, which may matter for budgeting and cash-flow planning."
+    },
+    "d-028-meeting_note": {
+      "content_sha256": "e5caf754d6e87a07f136e83c8c5c647ec90f3e299d84dbe79a117c234796032a",
+      "summary": "The document is a short informal note about a charitable pledge: the client has promised her July royalties to a language summer school and wants a bursary named after her former tutor. For an advisor, it is useful as evidence of a charitable commitment and its intended purpose, which may matter for planning cash flow and recording giving."
+    },
+    "d-029-email-note": {
+      "content_sha256": "2c3e0d7bfbb73301fb896eb59850c3164e3fe44ef1aea198c8f6149fe6c46106",
+      "summary": "This is an informal note from the client stating that the lease sent on Friday covers a studio on Flint Road, not the client's home on Cinder Walk, and that another agreement for the home will be brought to the next meeting. The advisor can use it to know that the Flint Road lease is not proof of home address and to follow up for the Cinder Walk residence agreement."
+    },
+    "d-029-driving_licence-note": {
+      "content_sha256": "9cf7022bd5221ff446bdb6fe7c2c863d891cc56fc16b8152dc5f358f067d12ff",
+      "summary": "A copy of Anna Muller's driving licence, showing her address as 22 Cinder Walk, Leeds. It can be used as proof of identity and proof of address for the client's file, and the name and address match her signed form."
+    },
+    "d-030-payslip-note": {
+      "content_sha256": "30ec1590cc7c6ac4c3c7e41fbaa373637b1334304c910a7be38ff8aa6a25b04e",
+      "summary": "This document is a note about Sofía's September work schedule, showing five night shifts on the children's ward and a loss of the night supplement during study leave. An advisor can use it as context for Sofía's changing income, since the night supplement affects her monthly earnings and should be considered when planning cash flow."
+    },
+    "d-030-passport-note": {
+      "content_sha256": "2e3d22155d823d0c11bc7b122e322ae6f6baaf9e01b925ac8476820296387487",
+      "summary": "This is a scan of a Spanish passport for Sofía García Márquez, valid until July 2032, kept alongside a college enrolment form because the college offer letter uses only \"García\". The passport can serve as proof of identity, and the enrolment form helps explain the surname difference on the file."
+    },
+    "d-031-meeting_note": {
+      "content_sha256": "2912d79bed84e7e5f08d3aae520d73b0bec8db15cff933263d8c55550409e89e",
+      "summary": "This is a short note recording that the client, Lorrie, received the final $34,000 payment on 15 August for a sold coupe, and that the buyer collected the car the following day. It can serve as supporting evidence of a vehicle sale and its proceeds when tracing the client's source of funds."
+    },
+    "d-031-utility_bill-note": {
+      "content_sha256": "694cb102a33ed75d9e6ac4539cee97914d9e3c35844e525d05a9ec5ff7fad9a3",
+      "summary": "This is a Desert Mesa Power utility bill addressed to Lorrie Nunez at 221 Ralph Avenue, Phoenix, covering a billing period when a new cooling unit was installed. An advisor can use it as proof of the client's current residential address and as a record of household utility costs."
+    },
+    "d-032-email-note": {
+      "content_sha256": "ad884ff30499da33817af508da422b3900910b871e9a4534ebc1f81b86160eb9",
+      "summary": "This document is a short note, with no issuer or date given, about a retirement plan contribution that Stelaecor paid in July and that appears on two pay stubs. The advisor can use it as a prompt to check that the contribution was counted only once in the client's retirement plan records, so the balance is not overstated."
+    },
+    "d-032-passport-note": {
+      "content_sha256": "7b0b4087b2bc04431d6f71717f72e403ae5a29588b2350c03b4a63be3d32f533",
+      "summary": "This document is a note from a video call in which Maureen Glass showed her replacement passport after her earlier one, reported lost, was cancelled in June. The advisor can use it as a record that the client has a valid replacement passport, which supports identity checks, though the note itself is not a copy of the passport."
+    },
+    "d-033-meeting_note": {
+      "content_sha256": "3cfa55faf0543483a28a8cfa8d0f4bad1a736c121408a0a8935b052b89c1e97f",
+      "summary": "This note concerns a client named Henrietta and a stock option grant from March. It says she cannot sell shares until compliance lifts a trading blackout, and that the March options expire before the July batch, so the advisor should review them first."
+    },
+    "d-033-payslip-note": {
+      "content_sha256": "6f9142f320fcae0220bb42121fe15f1932fe8131fb4e01ffb929acb08cd3fe24",
+      "summary": "This document is a pay stub for Henrietta Bonner, showing 18 shares withheld on the vesting of Geekol stock. The client wants the broker confirmation attached before the tax folder is closed, so the advisor can use it to reconcile the vesting against her tax records."
+    },
+    "d-034-email-note": {
+      "content_sha256": "28e7e2bca8014a960a881eb2eb55a8966a40104659403bd20cb0a0b6e24d058e",
+      "summary": "This is an informal note, not a formal invoice, saying the client's day job is at Digial and that quarterly deposits from Paper Kite are for translating catalogues, with invoices to follow separately. An advisor could use it as partial evidence of the client's income sources and source of wealth, but the actual invoices are needed to verify the amounts."
+    },
+    "d-034-utility_bill-note": {
+      "content_sha256": "16027966fb9242e908c266f96117e6d8741af1607503cb601150b9076b0ebff0",
+      "summary": "This is a City of Austin water bill addressed to Agnes Hooper at 865 Hanson Place, Austin, which notes a high June reading caused by a leaking garden tap. An advisor can use it as proof of address for the client, and it shows the property's utility billing history."
+    },
+    "d-035-meeting_note": {
+      "content_sha256": "c234226c2ba1522cd6b6caff34e7122378add1aae05971a9b3f493a6ad4aba3b",
+      "summary": "This is an informal note about a client's summer earnings, indicating that the work ended in late September. The advisor should not use the summer overtime income when sizing the new standing order, so it can't serve as a reliable basis for that figure."
+    },
+    "d-035-driving_licence-note": {
+      "content_sha256": "ddc03895ce6c474cd78f616bd9bd5da2bbf3aaa90f116b64a0828eff83e5b582",
+      "summary": "A scanned copy of a Florida driver's licence for Dorsey Sosa, of 270 Aberdeen Street, Jacksonville, checked against the original on 7 October. The advisor can use it as proof of identity and as proof of address."
+    },
+    "d-036-payslip-note": {
+      "content_sha256": "8c641587d9e85f490d830ef4b608677a0a4e18b69e9e7b52ec783f4dfce1ef0e",
+      "summary": "This is a pay stub from Emtrak for Jessie, showing pay split into regular hours, night differential, and overtime. An advisor can use it as evidence of the client's employment income, and should base the household budget on the regular-hours figure rather than the variable night and overtime pay."
+    },
+    "d-037-email-note": {
+      "content_sha256": "718f3eeea47c530df211538a08d369da62e52445a4e3f13ee543c95007700107",
+      "summary": "This is a short personal note signed by Mercer about the cabin split, stating that the client's sisters will pay the roofer directly and the client's loan covers only the cedar boards and the septic tank. An advisor can use it as evidence of how the cabin costs are divided and that the client carries a loan for part of the work, which bears on the client's debt obligations and cash flow."
+    },
+    "d-038-meeting_note": {
+      "content_sha256": "bff18e520f18c55dad18414720936fc708a51dc0af1b600a3276b2655046f32e",
+      "summary": "This is a letter from a repair shop in Des Moines, kept on file with a research job offer. The client, Gould, wants it filed alongside the offer because its dates explain an employment gap before the Mobildata role, so an advisor can use it to account for that gap in the client's work history."
+    },
+    "d-039-will-note": {
+      "content_sha256": "dffeb9fbb5910aac221b82ee15fc94dad07cbf2026d63b186917250ab20dbbe7",
+      "summary": "A signed will for Marion Schneider, dated 2 May 2024, naming her brother as executor, with the original held by an attorney in Boise. An advisor can use it to confirm the client's wishes on estate distribution and the named executor, and to check that estate and succession plans match it."
+    },
+    "d-040-email-note": {
+      "content_sha256": "fe6cbcd1ce97318c4c6c6895b4782774e71f14be8c3bb5663724b8a696a2dfde",
+      "summary": "A short note dated November 2025, in which the client Lynn reports that the seller has agreed a deposit on an optical practice and that the client is awaiting an independent valuation of the testing equipment before signing. An advisor can use it as evidence of a pending acquisition and a planned outflow of funds, so the purchase should be reflected in the client's liquidity and cash-flow planning."
+    },
+    "d-041-passport-note": {
+      "content_sha256": "b2555f4e6ff235229a163d2fa57cdafb419fef0a19ee31a29db0df95c73674f6",
+      "summary": "The document is a ship's office certified copy of a passport belonging to Cross Floyd, certified while the vessel was in Seattle and kept ahead of a Norway trip. An advisor can use it as a certified copy of the client's identity document, though the original and the certification date should be checked before relying on it."
+    },
+    "d-042-meeting_note": {
+      "content_sha256": "8adf4205a33bc70cb8ff4bc30bd18f70ed096d9fb7755a2001e84e7bbf9794dd",
+      "summary": "This is an internal note about a client's college offer, indicating that the first tuition bill is expected in August 2029 and that a science scholarship should not be counted until the award letter arrives. It can be used to plan education-related cash flow and to flag a pending scholarship that is not yet confirmed income."
+    },
+    "d-043-utility_bill-note": {
+      "content_sha256": "a6501ddf44e0fd167cddc11ce5ace0cad9d06113e5fe2e09da9f8aeebbbf5bb0",
+      "summary": "This is an electricity bill issued to Ellis Sullivan for 877 Coyle Street, Austin, kept as a December usage reading. The advisor can use it as proof of the client's residential address and as a baseline to compare energy use after a heat pump is installed."
+    },
+    "d-044-probate-note": {
+      "content_sha256": "7d2a9f89bf83503d106ee7a549b70d6aa84e72f502b826b0aa830a701469f128",
+      "summary": "This is an estate file note recording that a grant of probate for the client's aunt, Annie Lyons, arrived with a broker letter, and that two certificates are still waiting for the registrar's stamp. The advisor can treat the probate grant as evidence of the estate's legal authority to pass assets, but should not rely on the certificates until the stamp is added."
+    },
+    "d-045-email-note": {
+      "content_sha256": "e005997d98309571694aad6068e777e5f354f7fdbf9ab8d19102a9aa5df9cd71",
+      "summary": "This is a short handwritten-style note from a client, Banks, saying that the remaining $20,000 for a trailer was paid by Ridgeway in April and that the amplifiers should stay covered under the home insurance policy. An advisor could use it as evidence of a $20,000 trailer sale and of the client's need to keep the amplifiers insured, though it is not formal proof of the payment itself."
+    },
+    "d-001-bank_statement": {
+      "content_sha256": "9da92060f7dda02ae7cb67b4d5987087694d12e90b3b8cf4b7e07f00d7c533fb",
+      "summary": "This is a April 2018 current account statement from Ambrenwick Bank AG for Lisa Küster's EUR account, showing an opening balance of 8,453.74 and closing balance of 10,286.04, with recurring rent, insurance, utility and card payments plus a monthly salary credit from Fenndale Services Ltd. The advisor can use it as proof of the client's address in Köln, as evidence of regular income and monthly outgoings, and as part of the source-of-wealth and risk-profile review."
+    },
+    "d-002-bank_statement": {
+      "content_sha256": "13a18ba6672b8beaf13d2aa2fceaded9cf18c7b87c0cab7d9369709a6909a7f2",
+      "summary": "This is a June 2019 current account statement from Thalridge Kreditbank for Hannah Seidel's EUR account, showing an opening balance of 11,838.25 and a closing balance of 14,558.48, with regular rent, energy, insurance and salary credits. An advisor can use it as proof of address and as evidence of the client's regular income and spending pattern, which supports the source-of-wealth and risk-profile review."
+    },
+    "d-003-bank_statement": {
+      "content_sha256": "80ecb556f53baf6a26605aa5efae1dd31666530b88dfbb233f74fee09478765e",
+      "summary": "A May 2024 current account statement from Banco Brammcombe (EUR account ending 2812) for Jesús Riera Solé, showing an opening balance of 5,418.55 and a closing balance of 6,247.06 with a 3,544.82 payroll credit. An advisor can use it as proof of the client's regular income and spending pattern, and as proof of address since it lists a Palma street address."
+    },
+    "d-004-bank_statement": {
+      "content_sha256": "dc5650fd9f68b7ce3f0364b654a0e8f59e06b1230dce3bbc0588439a94d0bbef",
+      "summary": "This is the April 2023 current account statement (EUR account ending 6255) from Banco Orrholt for Filipe Matos Reis, showing an opening balance of 12,448.20 and a closing balance of 14,430.59. The advisor can use it as proof of the client's Faro address and as evidence of regular income, such as the April 2023 salary credit, for cash flow and source-of-wealth review."
+    },
+    "d-005-bank_statement": {
+      "content_sha256": "e1fe30125864881334060ca48dd4c27bd4bd97fc6228dfbf1022e51786a93fb1",
+      "summary": "This is a May 2016 current account statement from Elmenwick Bank (PLN account ending 1721) in the name of Ewa Król, showing an opening balance of 16,289.96 and a closing balance of 25,333.70. An advisor can use it as evidence of the client's cash flow and income, notably a net salary credit of 15,210.51 on 31 May, and as a record of recurring bills and card spending."
+    },
+    "d-006-bank_statement": {
+      "content_sha256": "4f675eeb1fd6658aef9ce3bfb7cc811b2ae211e1481af77ace613b89f55371be",
+      "summary": "This is a January 2025 current account statement from Ambrenwick Bank AG for account ending 0791 in EUR, held by Lukas Bär of Nürnberg. It shows an opening balance of 8,849.71 EUR, a salary credit of 5,011.60 EUR on 31 January, and a closing balance of 12,342.02 EUR. It can serve as evidence of the client's regular income and of the account balance, and can support proof of address as the statement is addressed to the client in Nürnberg."
+    },
+    "d-007-bank_statement": {
+      "content_sha256": "17b8e0ac28798b4513729a6d23aebedfd501b167e2b25fd350876f0f4a1de958",
+      "summary": "This is a June 2018 current account statement in EUR from Crédit Velreach for Louis Rochefort, showing an opening balance of 7,026.75 and a closing balance of 10,179.02, with a salary credit from Café de la Paix SAS. It can serve as proof of address and as evidence of the client's monthly income and spending pattern."
+    },
+    "d-008-bank_statement": {
+      "content_sha256": "79dd55ff60beb9168a310b5263dac4c15cd77bd55a6a8ec9189ecdebaa57a836",
+      "summary": "This is a February 2022 current account statement in EUR from Banco Wendthorne for Diogo Vaz Pereira (account ending 6312), showing an opening balance of 1,950.31 and a closing balance of 2,572.18. It records monthly rent, insurance, utilities, card spending, and a salary credit from Lisboa Electricidade & Energia Lda., so an advisor can use it as proof of the client's regular income and of an address in Amadora, and as evidence of cash flow and spending habits."
+    },
+    "d-009-bank_statement": {
+      "content_sha256": "379cf43cad5067d541e312b6bae893f1a03b058fbd40f1e4f2416783fdfbbbb7",
+      "summary": "This is the March 2024 current account statement (EUR, account ending 3187) from Thalridge Kreditbank for Björn Hähnel of Dresden, showing a closing balance of €8,702.85 and a salary credit of €3,334.78 from Berliner Licht & Leitung e.K. on 25 March. The advisor can use it as proof of the client's address and as evidence of regular monthly income and account activity."
+    },
+    "d-010-bank_statement": {
+      "content_sha256": "7e7024e0ad1e52867b1a67870242e881da031c39160f2d229589a26ed0d91529",
+      "summary": "This is a December 2016 current account statement from Ossthorne Bank (EUR account ending 8461) for Sanne van Daalen, showing an opening balance of 14,560.56 and a closing balance of 16,948.75. It can be used as evidence of the client's regular income (a 5,667.85 salary credit from Delft Blue Hotels B.V.) and of their monthly spending and fixed obligations, such as rent, insurance premiums and utilities."
+    },
+    "d-011-bank_statement": {
+      "content_sha256": "8f36e8ca65db88ffabfcd0eee6b7716d0b8bba7edd1e459f23513e601abae735",
+      "summary": "This is a September 2025 current account statement from Banca Marrbrook for Sara Bellandi of Via delle Vele 50, Rome, showing opening and closing balances, a salary credit of 4,123.17 and a range of rent, insurance, utility and card payments. An advisor can use it as proof of address, as evidence of the client's monthly income, and to review spending patterns and cash flow for the client's risk profile."
+    },
+    "d-012-bank_statement": {
+      "content_sha256": "ef315c91f739db29644c8e930d0ea4f04877ecafeea6d0eb0c570a7e6d73aa09",
+      "summary": "This is a October 2019 current account statement from Ambrenwick Bank AG for account ending 2832 in EUR, held by Jonas Fröhlich of Stuttgart. It shows an opening balance of 4,755.93 and closing balance of 7,755.27, with a salary credit of 5,015.94 from Elektro Weber GmbH. The advisor can use it as proof of address and to evidence the client's regular income and cash flow."
+    },
+    "d-013-bank_statement": {
+      "content_sha256": "bd277e17c9c422e10daf46653944ea777974415dbb47bdcfc69533f04179cb72",
+      "summary": "A July 2020 current account statement from Banque Sallowenwick in EUR for Mathieu Delaunay, showing a monthly salary credit of 6,122.14 from Lumesol Connectique SAS, rent and utility payments, and a closing balance of 19,171.39. Useful as proof of the client's address in Lille, evidence of regular income, and a record of monthly spending for the risk and cash-flow profile."
+    },
+    "d-014-bank_statement": {
+      "content_sha256": "d21dbf50857cb8a7ec7405e81b9c19b1157a0652e7e98cd6d19add0441b335f0",
+      "summary": "This is a October 2020 current account statement from Quillridge Bank AG for the client Hannah Küster, showing the opening balance of 2,947.58 EUR and closing balance of 6,480.71 EUR, with a monthly salary credit from Sonnenfeld Leistungselektronik GmbH. An advisor can use it as proof of address and identity-linked banking details, and as evidence of the client's regular income and spending pattern."
+    },
+    "d-015-bank_statement": {
+      "content_sha256": "1007d3b51e3f07d80e1e9b898a43cc0e8a9a202c3460489f7f5a83431a3c105b",
+      "summary": "This is a November 2023 current account statement (EUR) from Ambrenwick Bank AG for Laura Müller-Berg, the client, showing an opening balance of 2,407.67 and a closing balance of 3,378.72 across regular utility, insurance, card and telecom debits and a salary credit of 1,776.62 on 30 November. It can serve as proof of the client's address in Nürnberg, evidence of regular monthly income, and supporting evidence of the client's cash flow and source of wealth."
+    },
+    "d-016-bank_statement": {
+      "content_sha256": "8041ecc3a46b2e519dbd5d865326269a8e7384e534b7cdf51c8308864881a967",
+      "summary": "This is a August 2021 current account statement from Quillridge Bank AG for the client Florian Süß, showing an opening balance of 2,452.74 EUR and a closing balance of 1,978.46 EUR, with a salary credit from Lindenhof Einkaufszentren GmbH on 25.08.2021. An advisor can use it as proof of the client's monthly income and spending pattern, and as supporting evidence of liquidity and source of funds."
+    },
+    "d-017-bank_statement": {
+      "content_sha256": "d0132fc4a5dc31b5e615994417ecd8da129e6306fc406c717c6f82abf14c389b",
+      "summary": "This is a February 2016 current account statement in PLN from Ossenwick Bank for Marek Pawlowski, showing an opening balance of 12,026.17 and a closing balance of 26,281.00 after a 21,080.25 salary credit. An advisor can use it as proof of address (Wroclaw) and as evidence of the client's regular monthly income and account activity."
+    },
+    "d-018-bank_statement": {
+      "content_sha256": "d814d66c0178afa24589c5d9d311232b116783c1d8ce89295db52cd20c786737",
+      "summary": "This is a January 2025 current account statement in EUR from Banca Ossisdale for Alessia Cortesi, showing an opening balance of 9,681.10 and a closing balance of 10,164.67. It shows regular net salary income of 3,758.07 from Trasformatori Val Serena S.p.A. and recurring outflows such as rent, utilities, and card spending, which an advisor can use as evidence of the client's income and cash flow pattern and as proof of address at Via del Salice 19, Verona."
+    },
+    "d-023-bank_statement-2025-01": {
+      "content_sha256": "943d82c24db0b19cad8f574679150797b56740999fbafc6480388ac95f2693b0",
+      "summary": "This is the January 2025 current account statement for the client, John Doe, issued by West Orchard Bank for account ending 0728 in GBP, with an address at 12 Mill Lane, Bath. It can serve as proof of address and as evidence of the client's regular income and spending, including a monthly salary credit from NevisWealth payroll."
+    },
+    "d-023-bank_statement-2025-02": {
+      "content_sha256": "2d5078464f06fc5293b86da70ff56bef67da4d7feb25109e4163853d47ce745f",
+      "summary": "This is a February 2025 current account statement from West Orchard Bank (GBP account ending 0728) for the client, showing an opening balance of £6,456.30 and a closing balance of £8,038.36. An advisor can use it as proof of address and to see the client's regular income and outgoings, such as a payroll credit and monthly standing orders, which supports the risk profile and cash-flow picture."
+    },
+    "d-023-bank_statement-2025-03": {
+      "content_sha256": "b47e2fcced8a22bef3b5ca2a524bed8b9813ec4aabcdfbceeeed87843e6e7b36",
+      "summary": "This is a March 2025 current account statement for John Doe (sole-account holder at 12 Mill Lane, Bath) with West Orchard Bank, running from an opening balance of £8,038.36 to a closing balance of £9,072.50. It can be used as proof of address and as evidence of regular income (a NevisWealth payroll credit of £4,260.18), and it shows recurring outgoings such as a mortgage, pension contributions and life cover."
+    },
+    "d-023-bank_statement-2025-04": {
+      "content_sha256": "20d2f77b447a9244d94bc4ef8552a8143234f2aab744272ec7e9682a9098f3c4",
+      "summary": "This is a West Orchard Bank current account statement in GBP (account ending 0728) for John Doe, covering April 2025, with an opening balance of £9,072.50 and a closing balance of £10,177.11. It can serve as evidence of the client's banking activity, regular income via payroll, and recurring outgoings, and it can help show address and account details."
+    },
+    "d-023-bank_statement-2025-05": {
+      "content_sha256": "28e68145f9c3ff7b27ccb243a65a87a0712caf27fdc4441bae9ea8923f3dbf66",
+      "summary": "This is a May 2025 current account statement from West Orchard Bank for account ending 0728 in GBP, held by John Doe of 12 Mill Lane, Bath. It shows an opening balance of 10,177.11 and a closing balance of 12,255.70, with regular outgoings such as a mortgage and pension contribution, and a monthly payroll credit from NevisWealth. An advisor can use it as proof of address and as evidence of the client's income and regular cash flow."
+    },
+    "d-023-bank_statement-2025-06": {
+      "content_sha256": "c8f6a6700a04a7e6454ef4b51d6b9714da66e296bf3f9e42dd5d9825aee67a7f",
+      "summary": "This is a June 2025 current account statement from West Orchard Bank for account ending 0728 in GBP, held by John Doe of Bath. It shows the closing balance of £13,566.24 and recurring payments such as a mortgage, pension contributions, and a payroll credit from NevisWealth, which an advisor can use as evidence of the client's income, regular outgoings, and liquid assets, and as proof of address."
+    },
+    "d-023-bank_statement-2025-07": {
+      "content_sha256": "33ba1b15cbac8c103975ed43b923dffb056c704472db82869413919e5ccfada9",
+      "summary": "This is a July 2025 current account statement from West Orchard Bank for the client John Doe, showing an opening balance of £13,566.24 and a closing balance of £14,608.01. The advisor can use it as evidence of the client's regular income (a NevisWealth payroll credit of £4,260.18) and recurring outgoings, such as mortgage, pension contributions and life cover, to inform the client's cash flow and risk profile."
+    },
+    "d-023-bank_statement-2025-08": {
+      "content_sha256": "18ceedfc666a67744b86b18ccebeed07bb64076635800582259302a8e7046518",
+      "summary": "This is the August 2025 current account statement for John Doe (the client), issued by West Orchard Bank for a GBP account ending 0728, showing the address 12 Mill Lane, Bath. An advisor can use it as proof of address and to see the client's regular outgoings and income, including a payroll credit, mortgage, pension contributions and life cover payments, as part of the source of wealth and risk profile review."
+    },
+    "d-023-bank_statement-2025-09": {
+      "content_sha256": "ead9f37b372abe3d82e9d732826e04b562e95a37e716ae04551a4c386da3b351",
+      "summary": "This is a September 2025 current account statement from West Orchard Bank (GBP account ending 0728) in the name of John Doe, 12 Mill Lane, Bath. It shows the client's monthly income and outgoings, including a NevisWealth payroll credit, and can be used as proof of address and as evidence of regular income and spending patterns for the risk profile."
+    },
+    "d-023-bank_statement-2025-10": {
+      "content_sha256": "72a1a28484351df31473731124c6e40bc033ae8332e5671e5cbe23759d1cc648",
+      "summary": "This is a October 2025 current account statement from West Orchard Bank for a client named John Doe, showing an opening balance of £16,900.54 and a closing balance of £17,362.42. An advisor can use it as proof of address and as evidence of the client's regular income and spending patterns, such as the NevisWealth payroll credit and a monthly pension contribution."
+    },
+    "d-023-bank_statement-2025-11": {
+      "content_sha256": "06579c99912474cb4175e7449387f0564c986a088daed73a2bd088d59a3f07f2",
+      "summary": "This is a November 2025 current account statement from West Orchard Bank for a GBP account (ending 0728) held in the name of John Doe, with an opening balance of £17,362.42 and a closing balance of £18,610.39. It can serve as proof of the client's address in Bath, and it shows regular income from payroll and recurring outgoings, which helps evidence the client's cash flow and source of funds."
+    },
+    "d-023-bank_statement-2025-12": {
+      "content_sha256": "5c9838ad59f5c61df88fdd4130ddf8510f965049caedd98d5f9e10b27eed6815",
+      "summary": "This is a December 2025 current account statement from West Orchard Bank (account ending 0728, in GBP) for the client, showing an opening balance of £18,610.39 and a closing balance of £23,151.88. It records regular outgoings such as a mortgage, insurance, utilities and pension contributions, plus income from NevisWealth payroll and profit share; an advisor can use it as proof of address, to evidence the client's income and regular commitments, and to support the source-of-wealth or affordability review."
+    },
+    "d-027-bank_statement-2025-01": {
+      "content_sha256": "f545cf615b55632451191f157245364b8ba22adf0ae8d201edd7bd49051db164",
+      "summary": "This is a January 2025 current account statement from Ouse Valley Building Society for Jon O'Neill of 8 Mill Close, York, showing the account opening balance, all money in and out, and the closing balance. It can serve as proof of address and as evidence of regular income, such as the salary credited from Beck & Toll, and of normal spending patterns."
+    },
+    "d-027-bank_statement-2025-02": {
+      "content_sha256": "7da4639965919b255d25917a1136148731a5d8378c0a691852daeb7fff602817",
+      "summary": "This is a February 2025 current account statement from Ouse Valley Building Society for Jon O'Neill of 8 Mill Close, York, showing an opening balance of £4,859.89 and a closing balance of £5,853.05. It can serve as proof of address and shows a salary credit from Beck & Toll, useful as evidence of the client's income and account activity for the file."
+    },
+    "d-027-bank_statement-2025-03": {
+      "content_sha256": "2563b7c21e834dd5917b3d057e198ad4c27ddbc41a4c2b53b4029b7c2baedfe9",
+      "summary": "This is a March 2025 current account statement from Ouse Valley Building Society for account ending 6317 in GBP, held by Jon O'Neill of 8 Mill Close, York, showing an opening balance of 5,853.05 and a closing balance of 7,462.93. An advisor can use it as proof of the client's address and as evidence of regular income, such as the salary and travel expense payments, and typical monthly outgoings."
+    },
+    "d-027-bank_statement-2025-04": {
+      "content_sha256": "8f12d3f2e8a6f5021baa3799768b0daf2de9c508a7c6eaf0658a4e08745ea95a",
+      "summary": "This is a current account statement from Ouse Valley Building Society for account 6317 in GBP, covering April 2025, in the name of Jon O'Neill of 8 Mill Close, York. It shows an opening balance of £7,462.93, a salary credit from Beck & Toll, and a closing balance of £8,606.13, so an advisor can use it as proof of address and as evidence of the client's monthly income and spending pattern."
+    },
+    "d-027-bank_statement-2025-05": {
+      "content_sha256": "5f45fcbebbc099c121779f4cc3343b88d28e20d6c4d6dec57b1c820a8b08354d",
+      "summary": "This is the May 2025 current account statement for Jon O'Neill at Ouse Valley Building Society (account ending 6317, in GBP), opening at £8,606.13 and closing at £10,310.51. It shows the client's regular income (a salary from Beck & Toll) and recurring outgoings such as rent, pension contributions and utilities, so it can be used as proof of address and evidence of income and cash flow."
+    },
+    "d-027-bank_statement-2025-06": {
+      "content_sha256": "6914428d39935dbaf7cda59201e4c12f8bb20d49b8916dd588b68deb1f98d233",
+      "summary": "This is a June 2025 current account statement from Ouse Valley Building Society for Jon O'Neill, with an opening balance of £10,310.51 and a closing balance of £11,158.41. It shows regular income from a salary and his monthly outgoings, so an advisor can use it as evidence of the client's income, spending pattern and cash flow for the risk profile."
+    },
+    "d-027-bank_statement-2025-07": {
+      "content_sha256": "760e6112b884efa33c81e7ae76cbea125fb4446c8bb664254be796de0dd67f33",
+      "summary": "This is a July 2025 current account statement from Ouse Valley Building Society for Jon O'Neill of 8 Mill Close, York, showing an opening balance of £11,158.41 and a closing balance of £12,358.81. It can serve as proof of address and as evidence of the client's regular salary (from Beck & Toll) and spending pattern."
+    },
+    "d-027-bank_statement-2025-08": {
+      "content_sha256": "d7a4a9f915eec682ecda4f8d8b228c2faa15282457b16ee2f392268771c7c224",
+      "summary": "This is an August 2025 current account statement from Ouse Valley Building Society (account ending 6317, GBP) for Jon O'Neill of 8 Mill Close, York YO1 7DB. It shows the client's income, outgoings and a closing balance of £13,493.91, and can be used as proof of address and as evidence of regular salary and spending patterns."
+    },
+    "d-027-bank_statement-2025-09": {
+      "content_sha256": "dc27ce4850aea171ffd36f4ca629c7fb72ba31455f2c8ceb2fbcca5bef9cfcbd",
+      "summary": "This is a September 2025 current account statement from Ouse Valley Building Society (GBP account ending 6317) for Jon O'Neill of 8 Mill Close, York, showing an opening balance of £13,493.91 and a closing balance of £15,190.58. It shows regular salary income from Beck & Toll, rent payments and a pension contribution, so it can serve as proof of address, evidence of regular income, and support for the client's cash flow and source of wealth."
+    },
+    "d-027-bank_statement-2025-10": {
+      "content_sha256": "66ad983cf6109d65117e7458eaece156348155aa1ca4a48136c395f279b8ec17",
+      "summary": "A current account statement for October 2025 from Ouse Valley Building Society, in GBP, for Jon O'Neill of 8 Mill Close, York. It shows money in of £3,587.26 (including a salary credit from Beck & Toll), money out of £2,425.79 (including £1,035 rent and a pension contribution), and a closing balance of £16,352.05, usable as proof of address and evidence of the client's regular income and spending."
+    },
+    "d-027-bank_statement-2025-11": {
+      "content_sha256": "516b26c26e7f4f897bd411215c273aad15b6ba6c6832b5d331a24304924ad3af",
+      "summary": "This is a November 2025 current account statement for Jon O'Neill at Ouse Valley Building Society, showing an opening balance of £16,352.05 and a closing balance of £17,231.96. It can serve as evidence of the client's address on 8 Mill Close, York, and shows a regular monthly salary credit from Beck & Toll, which supports the client's income and cash-flow profile."
+    },
+    "d-027-bank_statement-2025-12": {
+      "content_sha256": "b03f1bd5bfb100fbdf1480de2139308f0444a02283891619aabb7fa3b86996c0",
+      "summary": "This is a December 2025 current account statement for account ending 6317 at Ouse Valley Building Society, held in GBP by Jon O'Neill, showing an opening balance of £17,231.96 and a closing balance of £20,736.72. It can serve as proof of address for the client and shows regular salary and project income from Beck & Toll alongside recurring rent and bill payments."
+    },
+    "d-023-investment_policy": {
+      "content_sha256": "3573720810a2f0f1955df0b57819b033d7e76b47f1c850599913f98f34ddf8bd",
+      "summary": "This investment policy statement, dated 15 January 2026, sets out the discretionary mandate for the client's Porto retirement account, covering a target allocation of 55% world equities, 30% investment grade bonds and 15% cash, with review due January 2027. The advisor can use it as the governing instruction for monitoring the account, rebalancing within the stated bands, and checking spending needs such as the GBP 45,000 cash reserve and fee terms."
+    },
+    "d-028-investment_policy": {
+      "content_sha256": "3f1f7322488fd8f3a4f181dc339958be072a8488db6eb6f664d9a08551a2f0d8",
+      "summary": "This Investment Policy Statement, effective 15 January 2026 and running through December 2030, sets out the mandate for Anne Müller's individual discretionary account, funded by translation royalties and intended to cover her monthly household payments and a GBP 6,000 roof levy. The advisor can use it as the agreed record of the client's spending plan, target allocation (35% equities, 45% bonds, 20% cash), risk limits, fees and review schedule."
+    },
+    "d-033-investment_policy": {
+      "content_sha256": "0967173b0bc8c57fc5a297a38a9a8a791b28297668801566487dac0580206927",
+      "summary": "This investment policy statement, effective 15 January 2026 in USD and running through December 2035, sets out how the advisor manages Henrietta Bonner's individual discretionary account for diversifying vested Geekol options held with an outside broker, with a 70/20/10 target allocation across world equities, investment grade bonds and cash. The advisor can use it as evidence of the client's agreed investment mandate, risk limits, fee schedule (0.45% advice, 0.12% custody) and planned liquidity reserves, which support suitability checks, source-of-wealth context and the scheduled January 2027 review."
+    },
+    "d-042-investment_policy": {
+      "content_sha256": "3ce65b90ddd2268e5a5069e488e5e09e4b6dd98ff1ad8788ed7ae89f178d00dd",
+      "summary": "This investment policy statement, effective 15 January 2026 with a planning horizon through December 2029, sets out the discretionary mandate for Irwin Pugh's university tuition reserve, covering the first invoice due August 2029. It can be used as evidence of the client's agreed investment objectives, risk limits, liquidity requirements, and the adviser's authority and fee terms, and as a signed record of the client's instructions."
+    },
+    "d-044-investment_policy": {
+      "content_sha256": "01dc67d4da75c976b5d66ddafa989ba0b16229abb3af3a03502d96c58d709fbc",
+      "summary": "This investment policy statement, effective 15 January 2026, sets out how an advisor manages a USD inherited share account for the client, Annie Lyons, through December 2034. An advisor can use it as the governing mandate for allocation bands, liquidity reserves, risk limits, fee terms and the review schedule, with next review due January 2027."
+    },
+    "d-007-investment_policy": {
+      "content_sha256": "602375ebf5d66d0233aeda4ee3c3a61be888679bc90535e9538327acf965c6bd",
+      "summary": "This investment policy statement, effective 15 January 2026 and running through December 2031, sets out how the client, Louis Rochefort, wants his managed account run after selling his share of a family restaurant in Nimes. It can serve as evidence of the client's source of wealth and of the agreed spending plan, cash reserves, asset allocation limits and fee terms that the advisor must follow."
+    },
+    "d-009-loan_schedule": {
+      "content_sha256": "fb366aa62f9c5a045a23cf630462dfb915968da8391f9ef329262f7ad5e85e70",
+      "summary": "This is a fixed-instalment repayment schedule from Fenbridge Lending for a EUR 72,000 advance to Björn Hähnel of Dresden, dated 15 December 2025, for dormer works and a structural survey on a loft conversion. It runs at 4.25% nominal annual interest with monthly instalments of EUR 737.55 through December 2035, and it is usable as evidence of the client's borrowing commitments and monthly debt-service obligation, not as confirmation that payments have been made."
+    },
+    "d-012-loan_schedule": {
+      "content_sha256": "a7c6199ad5ef7cb21e55c457cf8ba69083698cd6176d341802dd8e60ab93c942",
+      "summary": "This is a fixed-instalment repayment schedule from Fenbridge Lending for a EUR 93,000 advance dated 15 December 2025, secured on the garden flat at Weidenbogen 57, 70173 Stuttgart, held under Jonas Fröhlich's name. It runs monthly at 3.8% nominal interest with payments of EUR 932.77 from January 2026 to December 2035. An advisor can use it to show the client's ongoing debt obligations and monthly outgoings, and as evidence of the property-backed liability when assessing the client's net worth and risk profile. It is a projection only and does not confirm that payments were made."
+    },
+    "d-016-loan_schedule": {
+      "content_sha256": "0b5ad9a4210d14fc6f0888e2b06b9d3e37fc716ec5ebc4d12c969c0b5543fcce",
+      "summary": "This is a fixed-instalment repayment schedule from Fenbridge Lending for an EUR 36,000 advance to Florian Süß, dated 15 December 2025, to fund the client's personal share of leasehold improvements for a climbing studio. It runs monthly instalments of EUR 383.60 at 5.1% nominal interest until final payoff in December 2035. The advisor can use it as evidence of the client's debt obligations and monthly repayment commitment, which affects the client's cash flow and liabilities in the risk profile. It is a projection only and does not confirm payments made."
+    },
+    "d-020-loan_schedule": {
+      "content_sha256": "f08d37e6413031f97a59c0192adfc82cb561aa3d0ba28f4cdc28d5ea0fecef55",
+      "summary": "This is a fixed-instalment repayment schedule from Fenbridge Lending for a EUR 42,000 heat pump retrofit loan advanced to Léa Dumont-Faure on 15 December 2025, at 3.45% nominal annual interest with monthly payments of EUR 414.34 running from January 2026 to December 2035. It shows the projected balance falling to zero, but it is a projection only and does not confirm that payments were made, so it can evidence the client's loan commitments and debt-service obligations."
+    },
+    "d-024-loan_schedule": {
+      "content_sha256": "b5a3583adb4fcedab0e517c8dac64c603d839d8649a8bf2179b6de5f5419769c",
+      "summary": "This is a five-page fixed-instalment repayment schedule from Fenbridge Lending for a GBP 28,000 advance made on 15 December 2025 to Joanna Hartwell of Bath, financing bindery equipment (a hand press and guillotine), at 4.75% nominal interest with monthly payments of GBP 293.57 running to December 2035. The advisor can use it to evidence the client's committed monthly debt payments and outstanding liability for the bindery equipment, which feed into the client's debt and cash-flow picture."
+    },
+    "d-025-loan_schedule": {
+      "content_sha256": "82c4c35ef7e9a136b86cd21e81b043049aefbb733eaa989ae6c320f7a942d762",
+      "summary": "This is a 120-month repayment schedule for a EUR 66,000 fixed-instalment loan from Fenbridge Lending, advanced on 15 December 2025 to João da Costa e Silva for a studio refurbishment at a 4.2% nominal annual rate. It shows monthly instalments of EUR 674.51 running to December 2035, and can be used to evidence the client's debt obligations and monthly repayment commitment when assessing cash flow and liabilities."
+    },
+    "d-030-loan_schedule": {
+      "content_sha256": "9510c9514a1cf653ded9d7d71a3c8e812e170287870ca208a0f1bbc39df8a143",
+      "summary": "This is a fixed-instalment repayment schedule from Fenbridge Lending for a EUR 21,000 advance dated 15 December 2025, taken out for postgraduate course fees and study leave, at 3.95% nominal annual interest. It runs from January 2026 to December 2035 with monthly payments of EUR 212.12, and shows the client's ongoing loan obligation, which the advisor can use to assess monthly debt servicing and cash-flow commitments."
+    },
+    "d-037-loan_schedule": {
+      "content_sha256": "fbd35d524540425c6da32146e55b6bc5b12e79b6a298eeca1a39e1df5b40547c",
+      "summary": "This is a 60-month fixed-instalment repayment schedule from Fenbridge Lending for a USD 54,000 advance made on 15 December 2025 to Mercer Pratt, of 608 Perry Place, Portland OR, for cedar cladding and septic tank repairs at 5.85% nominal annual interest, with monthly payments of USD 595.45 running from 15 January 2026 to 15 December 2035. It can serve as evidence of the client's outstanding loan obligation and monthly debt-service commitment, but the schedule is a projection only and does not confirm that any payment was made."
+    },
+    "d-040-loan_schedule": {
+      "content_sha256": "fea1fd662d823bbf367fb9ca451458fdebbe0a41007b8678e16652bdcd7d95aa",
+      "summary": "This is a fixed-instalment repayment schedule from Fenbridge Lending for a USD 135,000 loan advanced to Lynn Tran on 15 December 2025 to buy an optical practice, at 5.45% nominal annual interest with monthly payments of USD 1,461.76 running from January 2026 to December 2035. It can show the client's committed monthly debt payments and the outstanding balance over time, which is relevant when assessing liabilities, cash flow and the client's capacity to take on risk."
+    },
+    "d-043-loan_schedule": {
+      "content_sha256": "2ffe95d668e514e63a8bb4e4c18eaf61fc1dcd489348bbba90336ee1ab2f8577",
+      "summary": "This is a fixed-instalment repayment schedule from Fenbridge Lending for a USD 48,000 loan advanced on 15 December 2025 to Ellis Sullivan, financing a geothermal borehole and circulation pump at 4.9% nominal interest. It runs monthly payments of USD 506.77 from January 2026 to December 2035. An advisor can use it to show the client's ongoing debt obligations and monthly cash outflow, and to assess affordability within the client's risk profile."
+    },
+    "d-001-contents_insurance": {
+      "content_sha256": "b28bb4789ba428ce965d8646c474615adc3a66bb67e4968290456fbde9de08a3",
+      "summary": "This is a home contents insurance schedule from Ash Beck Mutual for the client Lisa Küster at Kastanienbogen 23, Köln, policy HC-84109, covering 1 April 2026 to 31 March 2027 in EUR. It can be used to confirm the client's insured address and the cover in place, including a 48,000 EUR contents limit and 3,400 EUR agreed value for two gold pocket watches."
+    },
+    "d-004-contents_insurance": {
+      "content_sha256": "f004c80505fa4050d2b2f7ac65c0058a1af3e772d52abedfc160201424e456b6",
+      "summary": "This is a home contents insurance schedule issued by Ash Beck Mutual for policy HC-70116, covering Filipe Matos Reis's household possessions at Rua do Mirante 81, Faro, for 1 April 2026 to 31 March 2027. It can be used as evidence of the client's current contents cover, including a specified road bike valued at 2,600 EUR, and as proof of the insured address."
+    },
+    "d-006-contents_insurance": {
+      "content_sha256": "0c86bd51279a25b3a613b31c00d221c726d02dc58b36e90a328527bd466de192",
+      "summary": "This is a home contents insurance schedule issued by Ash Beck Mutual for Lukas Bär at his Nürnberg address, covering household contents from 1 April 2026 to 31 March 2027 with a EUR 63,000 per-event limit and a specified walnut dining suite insured at EUR 6,100. It can be used to show the client's insured home contents cover and what the client pays for it (EUR 244 annual premium)."
+    },
+    "d-008-contents_insurance": {
+      "content_sha256": "60bfdb26ca05f9c63ca76682bd5d2b2a4d0ce7e1df71ec0e66db1c014ec33ca8",
+      "summary": "This is a home contents insurance schedule from Ash Beck Mutual for Diogo Vaz Pereira's home in Amadora, covering the period 1 April 2026 to 31 March 2027, with a contents limit of EUR 41,000 and a specified tenor saxophone insured at EUR 3,300. An advisor can use it as evidence of the client's active property insurance, the cover level for household contents, and the annual premium of EUR 181 when reviewing outgoings or protection gaps."
+    },
+    "d-010-contents_insurance": {
+      "content_sha256": "0c21605e98977ea1f903537d9e24487cddfe9513d2f89a45090e79cc9c186ec6",
+      "summary": "A home contents insurance schedule for Sanne van Daalen's Amsterdam address (policy HC-19834), covering 1 April 2026 to 31 March 2027 with a contents limit of EUR 66,000 and specified items including bellows cameras and glass plates. An advisor can use it as evidence of the client's home insurance coverage and as a reference for valuing and insuring the client's possessions."
+    },
+    "d-014-contents_insurance": {
+      "content_sha256": "38262cc9dd462b174e1bbe5cda6df3254b41c5b66cc6d923ad4aea5816240569",
+      "summary": "This is a home contents insurance schedule issued by Ash Beck Mutual for policy HC-26571, covering Hannah Küster's household possessions at her Nürnberg address from 1 April 2026 to 31 March 2027. An advisor can use it as proof of insurance cover, including the EUR 46,000 contents limit, the specified alpine skis, and the EUR 211 annual premium."
+    },
+    "d-017-contents_insurance": {
+      "content_sha256": "9b46286e76a64b762e23dbea7b7de32a4c101f8129e6d5b3908c0d62f996b9b1",
+      "summary": "This is a home contents insurance schedule issued by Ash Beck Mutual for Marek Pawłowski at an address in Wrocław, covering 1 April 2026 to 31 March 2027 in PLN with a 220,000 per-event limit. It can serve as evidence of the client's home contents insurance cover, including a specified Baltic amber necklace insured at 14,500, and it shows the premium of PLN 945 paid in a single collection."
+    },
+    "d-018-contents_insurance": {
+      "content_sha256": "0628edee80827e310c62830197ce4d9dd9648bb20e97cc0a6046c5f4ee900784",
+      "summary": "This is a home contents insurance schedule issued by Ash Beck Mutual for the client, Alessia Cortesi, covering her Verona address for 1 April 2026 to 31 March 2027. It shows a EUR 47,500 contents limit per event, a EUR 4,800 agreed-value item (grandmother's silver cutlery), and a EUR 238 annual premium, so it can serve as evidence of insured household assets and a recurring insurance cost."
+    },
+    "d-021-contents_insurance": {
+      "content_sha256": "d5396122223b6aafec88eaaeaff360af3f24d03cbd21e60f1250fcb4fc3b2729",
+      "summary": "This is a home contents insurance schedule issued by Ash Beck Mutual for policy HC-16359, covering the client Elian Winterfeld's household possessions at Farnwinkel 13, Dortmund, for 1 April 2026 to 31 March 2027. It can be used to show the client's contents cover limit of EUR 51,000 and the insured address, and it lists specified botanical prints insured at EUR 2,850."
+    },
+    "d-022-contents_insurance": {
+      "content_sha256": "ba32e688be4464ff490dff3248bbbdccaf47194775a3ef8902aeb21df730ff08",
+      "summary": "This is a home contents insurance schedule issued by Ash Beck Mutual for policy HC-99742, covering the period 1 April 2026 to 31 March 2027, with a contents limit of £71,000 per event and a specified lacquer writing desk insured at an agreed value of £7,200. It can be used as evidence of the client's home contents cover and of the insured property at 41 Alder Slip, Bristol, and it documents the client's insurance arrangements."
+    },
+    "d-028-contents_insurance": {
+      "content_sha256": "456c4b5d0cb592e076eadd22a069993a3a5724300d1108eedad6db01fccd719a",
+      "summary": "This is a home contents insurance schedule issued by Ash Beck Mutual for the policyholder, Anne Müller, covering her home at 17 Chalk Mews, Oxford, for the period 1 April 2026 to 31 March 2027. It sets a contents limit of GBP 68,000 per event, specified property of German first editions valued at GBP 5,700, and shows the annual premium of GBP 279; an advisor can use it as evidence of the client's insured home contents and related coverage."
+    },
+    "d-029-contents_insurance": {
+      "content_sha256": "33c22ee98c8c3340cc2afb3486c08dd48814ef9dc3b5b9a3f752c8ebb12ab594",
+      "summary": "This is a home contents insurance schedule issued by Ash Beck Mutual to Anna Muller, the policyholder, for the period 1 April 2026 to 31 March 2027, covering contents at 22 Cinder Walk, Leeds. An advisor can use it as evidence of the client's insurance cover and its limits, such as the 26,000 GBP per-event cap and the 1,700 GBP specified stoneware collection, when assessing her household risk and protection."
+    },
+    "d-032-contents_insurance": {
+      "content_sha256": "b3908b168267b7065b0d3f4345859d4632c8bddcccff24911cd79938711a70d6",
+      "summary": "This is a home contents insurance schedule issued by Ash Beck Mutual to Maureen Glass, covering household contents at 140 Amherst Street, Denver, for the period 1 April 2026 to 31 March 2027. It can be used to show the client's current contents cover, including a 72,000 USD limit and a 5,300 USD agreed-value item (diamond earrings), which is relevant to assessing insurance coverage and the client's insured assets."
+    },
+    "d-039-contents_insurance": {
+      "content_sha256": "d895e0331d0221867bea31a2e85131e5616f2e4f279187eaaac1de160a8a9d88",
+      "summary": "This is a home contents insurance schedule from Ash Beck Mutual for Marion Schneider's address in Boise, Idaho, covering the period 1 April 2026 to 31 March 2027 under policy HC-10765. It can be used as proof of home contents coverage, with a 49,000 USD limit per event and a specified maple rocking chair insured at 2,850 USD agreed value."
+    },
+    "d-045-contents_insurance": {
+      "content_sha256": "2a515b686240736574b0a073472f12572d07b2ebb325df1f44303891c301337f",
+      "summary": "This is a home contents insurance schedule issued by Ash Beck Mutual for Banks Sawyer's home at 652 Doone Court, Portland OR, policy HC-27384, covering 1 April 2026 to 31 March 2027. It shows the client's contents cover (up to $83,500 per event, with $8,200 agreed value for vintage guitar amplifiers) and can be used to evidence the insured property and coverage in force."
+    },
+    "d-002-travel_insurance": {
+      "content_sha256": "853887965fdb035821852dc5ae95c18a78b99610f5f621e17706dc63858d1924",
+      "summary": "This is a single-journey travel insurance certificate (JM-64841) from Juniper Mile, issued 18 December 2025 to Hannah Seidel of Nürnberg for a trip to Iceland from 6 to 19 June 2026. An advisor can use it as evidence of the client's travel cover and its limits, such as trip cancellation up to EUR 2,300 and emergency medical care up to EUR 1,000,000, with the premium of EUR 89 paid in full."
+    },
+    "d-003-travel_insurance": {
+      "content_sha256": "c21a227f314416230fb6b9ff8d71865078855e11d6ae589a2aacaf62e64f7e5d",
+      "summary": "This is a single-journey travel insurance certificate (JM-37064) issued by Juniper Mile on 18 December 2025 to Jesús Riera Solé of Palma, covering a Greece trip from 3 to 30 May 2026. An advisor can use it as evidence of the client's travel cover, including the trip cancellation, medical, baggage and missed-connection limits, and its sailing endorsement for the Cyclades."
+    },
+    "d-005-travel_insurance": {
+      "content_sha256": "16ac5d49469359eea13700a801b68c9dddd82c878be28d7ef1d7e3750c264d3a",
+      "summary": "This is a single-journey travel insurance certificate (JM-19218) issued by Juniper Mile on 18 December 2025 to Ewa Król, of ul. Wrzosowa 13, Torun, covering a trip to Austria from 12 to 20 January 2026. An advisor can use it as proof of the client's home address and to confirm her travel cover, including its benefit limits and the ski lessons endorsement."
+    },
+    "d-007-travel_insurance": {
+      "content_sha256": "2875353b4073cd95f9a069e5542991d164504124f388a6396ae3a29260297ee7",
+      "summary": "This is a travel insurance certificate JM-21028 from Juniper Mile, issued 18 December 2025 to Louis Rochefort for a single trip to Morocco from 18 to 26 March 2026, including a cookery course endorsement. The advisor can use it as evidence of the client's travel cover and benefit limits, such as the EUR 3,900 trip cancellation maximum, but not as proof of identity or address."
+    },
+    "d-011-travel_insurance": {
+      "content_sha256": "78066aa56ed6254ea05495195a5cdf3d172cbbdb86dba064551a0a6346270ebd",
+      "summary": "A single-journey travel insurance certificate (JM-97543) issued by Juniper Mile on 18 December 2025 to Sara Bellandi of Rome, covering a trip to Slovenia from 8 to 15 August 2026. The advisor can use it as evidence of the client's travel cover and benefit limits for that trip, with the policy number needed for any claims correspondence."
+    },
+    "d-013-travel_insurance": {
+      "content_sha256": "d3e997fc4632d2c5dcc772d68ec79f7e0bf94afb9d0a15226eb301cb59f4fb38",
+      "summary": "This is a single-journey travel insurance certificate (JM-87241) from Juniper Mile, issued 18 December 2025 to Mathieu Delaunay for a trip to Canada from 4 to 19 July 2026. It can serve as proof of cover for the trip, showing the benefit limits, excesses, and the inland-lake canoe endorsement, and it confirms the premium of EUR 264 was paid in full."
+    },
+    "d-015-travel_insurance": {
+      "content_sha256": "bf1f0e4052cc2794c96f3705e4ccbea532ce419b6b7e1d7d3d0445eea59d9c2a",
+      "summary": "A single-journey travel insurance certificate (JM-25433) issued by Juniper Mile on 18 December 2025 to Laura Müller-Berg for a cycling trip to Denmark from 2 to 10 April 2026, with a premium of EUR 47 paid in full. An advisor can use it as evidence of the client's travel cover and its benefit limits and excesses, but it is not proof of identity or address, and it covers only the named traveller."
+    },
+    "d-019-travel_insurance": {
+      "content_sha256": "88352688800777b052eef8a617714b6cbf83f7408672b909a309d1a2eb328c20",
+      "summary": "This is a single-journey travel insurance certificate (JM-68342) issued on 18 December 2025 by Juniper Mile to Piotr Wroriski for a trip to Italy from 10 to 18 May 2026, with a painting course endorsement. An advisor can use it as evidence of the client's travel cover and the home address listed on it, and it shows the PLN 295 premium was paid in full."
+    },
+    "d-026-travel_insurance": {
+      "content_sha256": "d9eaafc09f95d62a8da8507e40c729a74d2cd18abe3a32c6c7c1fee1e1b23582",
+      "summary": "This is a single-journey travel insurance certificate (JM-41285) from Juniper Mile, issued 18 December 2025 to Inés Ferreira-Sousa of Porto for a France trip from 4 to 17 September 2026. It shows the coverage limits and excesses, and it can be used as proof of the client's travel insurance and their home address on file."
+    },
+    "d-031-travel_insurance": {
+      "content_sha256": "cee5acddfaccd48fc132e452734c571341a2d06a386046f3f3881f0a880312c3",
+      "summary": "A single-journey travel insurance certificate (JM-14857) issued by Juniper Mile on 18 December 2025 to Lorrie Nunez, covering a trip to Costa Rica from 1 to 9 November 2026. An advisor can use it as proof of the client's travel insurance cover and its benefit limits for that trip, including the rainforest photography endorsement."
+    },
+    "d-036-travel_insurance": {
+      "content_sha256": "fe040a7315cafac364e7867862f86517b57812271f8734830c709458f5fb9db9",
+      "summary": "This is a single-journey travel insurance certificate (JM-22486) issued by Juniper Mile on 18 December 2025 to Jessie Mayer, covering a trip to Mexico from 14 to 21 February 2026. An advisor can use it as evidence of the client's travel cover and benefit limits, including trip cancellation up to USD 3,200 and emergency medical care up to USD 1,000,000."
+    },
+    "d-041-travel_insurance": {
+      "content_sha256": "bad516181a041581a15d4de30faade464d99cc0f996f07657401422236274023",
+      "summary": "This is a single-journey travel insurance certificate (JM-77261) issued by Juniper Mile on 18 December 2025 to Cross Floyd of Seattle, covering a leisure trip to Norway from 5 to 21 October 2026. An advisor can use it as proof of the client's travel insurance cover and its benefit limits, such as the USD 6,800 trip cancellation maximum, but not as proof of identity or address."
+    },
+    "d-023-tax_voucher": {
+      "content_sha256": "115d3a9c65a8244436c657982d312f3cc2dc857eafa522026fcd15f3819245a9",
+      "summary": "This is a consolidated income voucher for 2025 issued by Whitebeam Custody on 16 February 2026 for John Doe of 12 Mill Lane, Bath, covering cash distributions of £1,158.49 gross from the Orchard Short Bond Income fund over the year. The advisor can use it as evidence of the client's investment income for the year, to support tax reporting, and to check against other provider records for the same period."
+    },
+    "d-024-tax_voucher": {
+      "content_sha256": "98c7eaedab3b028ccc11d68253e51462b9d90f931cefa6c265ca13c63f07de58",
+      "summary": "This is a 2025 consolidated income voucher (reference IV-2740, issued 16 February 2026) from Whitebeam Custody for the client Joanna Hartwell, listing £385.47 gross cash distributions from the Beech Lane Smaller Companies fund with no tax withheld. It can be used to show the client's investment income for the year, support a tax return, and provide proof of the client's postal address at 12 Mill Lane, Bath."
+    },
+    "d-025-tax_voucher": {
+      "content_sha256": "677159723f498d27d6b6e0a166a579253de36eef54f62106303cc46ffea6f021",
+      "summary": "This consolidated income voucher, reference IV-9931, was issued by Whitebeam Custody on 16 February 2026 and covers the client's 2025 cash distributions from the Tagus Infrastructure Income fund, totalling €1,840.28 gross with no tax withheld. The advisor can use it to show the client's annual investment income for tax preparation, noting that disposals and reinvested amounts are excluded and appear in separate reports."
+    },
+    "d-027-tax_voucher": {
+      "content_sha256": "fa1efb166cbb1df1385c8b0ba0b9ae206aef75e43d7c1c047ac2d8f7a67af5c6",
+      "summary": "This consolidated income voucher for 2025, reference IV-7015, issued 16 February 2026 by Whitebeam Custody, shows the client Jon O'Neill's cash distributions of £784.50 from the Minster UK Equity fund for 1 January to 31 December 2025, with no tax withheld. The advisor can use it as evidence of the client's investment income for the year and to prepare the client's tax return, noting that it excludes disposals and any other provider's vouchers."
+    },
+    "d-030-tax_voucher": {
+      "content_sha256": "4033ad8a0dc1cf73e2e29b121dedabc9f33f8deee0e3ff68a67e1bfb26541cc1",
+      "summary": "This is a 2025 consolidated income voucher (reference IV-4003, issued 16 February 2026) from Whitebeam Custody for the client Sofía Garcia Márquez, showing EUR 327.05 in gross distributions from the Alba European Rent Fund across four 2025 payment dates, with no tax withheld. The advisor can use it as evidence of the client's investment income for the year, for tax reporting and for checking against cash activity, though it excludes disposal proceeds and interest."
+    },
+    "d-033-tax_voucher": {
+      "content_sha256": "d00ef8789610a2e2fa4e9aebb8aa3f0a221d225a0e8da7cb7bddd565b80b0fe2",
+      "summary": "This is a 2025 consolidated income voucher (reference IV-8435, issued 16 February 2026) from Whitebeam Custody for Henrietta Bonner, listing four quarterly USD cash distributions from Huckleberry Treasury Income totalling 2,811.97 with no tax withheld. An advisor can use it to show the client's investment income for 2025 when preparing a tax return or reviewing income and cash flow."
+    },
+    "d-034-tax_voucher": {
+      "content_sha256": "024a22b134c48778b65f7974aa9a30cf14d3b4e091a8d69df0e78f5cd548e950",
+      "summary": "This consolidated income voucher for 2025, issued 16 February 2026 by Whitebeam Custody, reports US$776.92 in cash distributions from Maple Prairie Utilities paid to Agnes Hooper's account across four 2025 payment dates, with no tax withheld. The advisor can use it as evidence of the client's 2025 investment income for tax reporting and to check against cash activity in the account."
+    },
+    "d-035-tax_voucher": {
+      "content_sha256": "06235a11ab81419b0e196753670f55d16810a7d1b8be8b5466bd7d1ecfd43282",
+      "summary": "A consolidated income voucher for 2025 issued on 16 February 2026 by Whitebeam Custody, showing the client Dorsey Sosa's cash distributions of USD 251.97 from the Haven Short Duration fund across four payments, with no tax withheld. An advisor can use it to evidence the client's investment income for the year, for tax reporting and as a check against cash activity, noting it excludes disposals and retained amounts."
+    },
+    "d-038-tax_voucher": {
+      "content_sha256": "73543f3d36e4892c794aac874c9a1b6488a499d425c4e4d3cd9cae0677472c74",
+      "summary": "This is a 2025 consolidated income voucher (reference IV-1195) issued by Whitebeam Custody on 16 February 2026 for account holder Gould Carson, listing four USD cash distributions from Blue Fir Industrial Trust totalling 898.23 with no tax withheld. The advisor can use it as evidence of the client's 2025 distribution income for tax reporting and to check against cash activity, noting that disposals and reinvested amounts are excluded."
+    },
+    "d-040-tax_voucher": {
+      "content_sha256": "7a2921ee6923c7f2bff5ed5884a2de78069c9ec77d4e85ea3786da715fdc98ea",
+      "summary": "A consolidated income voucher issued by Whitebeam Custody on 16 February 2026 for the client Lynn Tran's cash distributions from Oyster Bay Credit units over 2025, totalling 3,377.04 USD gross with no tax withheld. The advisor can use it as evidence of the client's 2025 investment income for tax reporting and for assessing income-related parts of the client's financial position."
+    },
+    "d-043-tax_voucher": {
+      "content_sha256": "3effba01540560f910e0171054c367264f55c373554ba6a80b7076b8f71b2d0b",
+      "summary": "This is a 2025 consolidated income voucher from Whitebeam Custody for Ellis Sullivan, reporting four quarterly cash distributions from Starling Municipal Income units totalling USD 1,031.76 gross, with no tax withheld. An advisor can use it as evidence of the client's 2025 investment income for tax preparation and to confirm the income figures match the account's cash activity."
+    },
+    "d-044-tax_voucher": {
+      "content_sha256": "7f7d05b3546132d52cc228ef7fdcd7ec5adf138d25c05c78d5d88268b759ce6d",
+      "summary": "This is a 2025 consolidated income voucher (reference IV-2578, issued 16 February 2026) from Whitebeam Custody for account holder Annie Lyons, listing USD cash distributions of 970.66 from Cedar Brook Dividend units with no tax withheld. An advisor can use it as evidence of the client's dividend income for 2025, to match against cash activity and support tax reporting."
+    },
+    "d-020-employment_contract": {
+      "content_sha256": "7579dcc21a405eb6136471ec87f57b83d0c03e240e88fb4312f39e4205713e16",
+      "summary": "This is an indefinite-term employment contract dated 2 February 2022 between Sinabis Géothermie in Lyon and the client, Léa Dumont-Faure, for an R&D Systems Engineer role with a 140,000 EUR gross base salary. An advisor can use it as evidence of the client's employment income and as a record of the confidentiality and notice terms that may affect their finances."
+    },
+    "d-022-termination_letter": {
+      "content_sha256": "de249f07a35bab76e2ae33bba6c159116de39b0813438cc2fa4efe809c3bda84",
+      "summary": "This is a notice from Sinabis Private Wealth terminating the client's Premier Legacy Advisory service, with a 30-day notice period and instructions due by 4 November 2022. It shows a current portfolio value of JPY 12,800,000 and could be used as evidence of the client's wealth position and the scheduled transfer of holdings."
+    },
+    "d-019-employment_contract": {
+      "content_sha256": "f3d171b8e1dc9f7c2a57d4bc68c76070edba8edfbe7c31ca9d0d289f5adc9906",
+      "summary": "This is an employment contract dated 13 October 2023 between Sinabis Bank, represented by Ewa Wiśniewska, and Piotr Wroński, hired as a Private Wealth Associate. It sets his salary at 120,000 PLN gross per year, plus a performance bonus. An advisor could use it as evidence of the employee's position and pay, but it is not relevant to the client's own wealth or identity."
+    },
+    "d-035-employment_contract": {
+      "content_sha256": "6253f9c642c7a468e1232f74bf8e08b1715e1b6022e4f36af60f224f72409431",
+      "summary": "This is a seasonal employment agreement dated January 19, 2026, between Sinabis Fire Inspection Services LLC and Dorsey Sosa for a June 1 to September 30, 2026 sprinkler inspector role at $34.50 per hour. An advisor can use it as evidence of the client's current employment and expected income for the period, though it is a temporary, fixed-term contract."
+    },
+    "d-031-employment_contract": {
+      "content_sha256": "e170541605cfef86f02b20d3d207b65ba9fce486197f3e5236c37bccca8d77d0",
+      "summary": "This is an employment agreement, dated 8 May 2017, between Sinabis Auto Service Phoenix LLC and the client, Lorrie Nunez, for a part-time (20 hours per week) Service Liaison Officer role at an annual salary of USD 32,000. It can serve as evidence of the client's employment income and employment status, and it may be relied on as a source-of-income document for the client's risk profile."
+    },
+    "d-021-reference_letter": {
+      "content_sha256": "bd81e98d5eb5335e3caaf7ea0bf0f751605a34d9557f6901c1378042632c2819",
+      "summary": "This is a qualified employment reference (Arbeitszeugnis) from Sinabis Gartenbau GmbH in Munich, dated 24 February 2026, for Elian Winterfeld, who was Leitender Botanik-Experte there from February 2021 to November 2024. An advisor can use it as evidence of the client's employment history and a 2021 to 2024 income source, and as a professional background reference for their work experience."
+    },
+    "d-038-reference_letter": {
+      "content_sha256": "313b4e0b2a7286ad8485bb7ae7cbcfa99852e348a7f43d9566abbf564e759c76",
+      "summary": "A January 26, 2017 employment reference from Sinabis Auto Service Des Moines LLC, signed by its Workshop Manager William Medina, confirms that Gould Carson worked there as Lead Diagnostic Technician and resigned to pursue research opportunities. It praises the client's automotive diagnostic skills and reports 12 complex transmission faults resolved over six months, with no comeback repairs."
+    },
+    "d-001-tax_certificate": {
+      "content_sha256": "8e5628761b10cb0019b58f876f437e56b8b3f7d1303eddf5d1fb2e03a6de5121",
+      "summary": "This is the 2025 interest statement from Uferbogen Privatbank for the client Lisa Küster's Linden Sparbrief 4821 account, showing gross interest credited of EUR 317.00 for the calendar year 2025 (EUR 164.00 for January to June and EUR 153.00 for July to December), before any tax deduction. An advisor can use it as evidence of the client's interest income for 2025 when reviewing tax matters or income in the client's financial profile."
+    },
+    "d-009-tax_certificate": {
+      "content_sha256": "d4768bf5c09db26907bfbd65ebf657df0a66605b77e4e7aa537ecf9760a1b97c",
+      "summary": "This is the 2025 interest statement from Uferbogen Privatbank for Björn Hähnel's Elbufer Festgeld 1306 account, showing gross interest credits of EUR 606.00 for the calendar year (EUR 290.00 for January to June and EUR 316.00 for July to December), issued 12 February 2026. An advisor can use it as evidence of the client's interest income for tax purposes and to check the account's yield in the client's financial overview."
+    },
+    "d-007-tax_certificate": {
+      "content_sha256": "3dd03cfa2c0ef06c8ab0cf02e69962267ee8a79987d6f41ed507cb597bb58300",
+      "summary": "This is the 2025 annual certificate from Banque du Val Brun confirming gross interest of €1,133.00 credited to the client's Livret Amandier 7710 savings account in 2025 (€502.00 in the first half, €631.00 in the second), issued 12 February 2026. An advisor can use it to document the client's savings interest income for tax purposes, as it is intended for the tax file."
+    },
+    "d-020-tax_certificate": {
+      "content_sha256": "09dbf843bddfa7840d48cbaf133e3966c52cc09e88209fb8e7ca4fd38b994f48",
+      "summary": "This is the 2025 annual interest certificate from Banque du Val Brun's deposit service, addressed to the client Léa Dumont-Faure, and it reports gross interest of 738,00 euros credited to deposit account 2581 for 2025 (347,00 in the first half and 391,00 in the second). An advisor can use it as evidence of the client's interest income for tax purposes and as a record of how that deposit account performed in 2025."
+    },
+    "d-025-tax_certificate": {
+      "content_sha256": "160525666e7f4b2360a36fd9518b7f2e05593b39ed301db85b3ad599be33f935",
+      "summary": "A Banco da Encosta statement for tax purposes, issued on 12 February 2026, confirming €390.00 in gross interest credited to the client's Conta Miradouro 5614 for 2025 (€179.00 for the first half and €211.00 for the second). An advisor can use it as evidence of the client's interest income for the year, for tax reporting and for assessing the client's cash-deposit returns."
+    },
+    "d-008-tax_certificate": {
+      "content_sha256": "a4d7222048ad47bb6da9119ebe286c443aa960abc34c410e14f30eed6bfd5730",
+      "summary": "A 2025 tax-purposes declaration of gross interest from Banco da Encosta, issued 12 February 2026, showing €183.00 credited to deposit account 3670 for the client Diogo Vaz Pereira (€98.00 for the first half and €85.00 for the second). An advisor can use it as evidence of the client's annual interest income and to confirm the account's yield for the risk profile."
+    },
+    "d-005-tax_certificate": {
+      "content_sha256": "81363dc084d9a0b9da2e19be94d3d3e9171ac3207c29bb95354ac41b379752ef",
+      "summary": "The document is a 2025 annual interest certificate from Bank Nadbrzeżny for the client Ewa Król, covering the deposit account \"Lokata Wiosenna 3044\", dated 12 February 2026. It shows gross interest of 2,058.00 PLN for the year (986.00 in the first half, 1,072.00 in the second), usable as evidence of the client's interest income for tax purposes."
+    },
+    "d-018-tax_certificate": {
+      "content_sha256": "bf70352ceb74e66a9ecba35d071e87f3b0ec1b4185c0f5084492240667017fe9",
+      "summary": "This is an annual statement from Banca del Cedro listing gross interest credited on deposit account 6507 held by Alessia Cortesi of Verona, totaling 332,00 euro for calendar year 2025 (153,00 for the first half and 179,00 for the second). An advisor can use it as documentary evidence of the client's interest income from this deposit for tax purposes, and it is meant to be filed with the June and December account statements."
+    },
+    "d-004-sale_contract": {
+      "content_sha256": "b639b2034c33b7393340d5da35d2d9967120468cc11327213115229265844cbd",
+      "summary": "A private sale agreement dated February 2025 between seller Filipe Matos Reis and buyer Telha Clara for a work van and ladder rack, total consideration EUR 18,200 with EUR 2,200 paid on signing and EUR 16,000 due later. An advisor can use it as evidence of a source of wealth or a major asset purchase, but it does not prove receipt of the final instalment, which would need a separate receipt."
+    },
+    "d-007-sale_contract": {
+      "content_sha256": "1eff11003dc51dd47247588bc3a6323c6d1615d343292f0d16f8f4bdde5bb8f1",
+      "summary": "A private sale agreement dated February 2025 between seller Louis Rochefort and buyer Maison de la Cour, for a minority interest in Courtil Dining at a total price of EUR 480,000 (EUR 360,000 initial payment, EUR 120,000 final instalment). It can help the advisor evidence the client's source of wealth or a transfer of business ownership, but it does not prove the final instalment was received."
+    },
+    "d-010-sale_contract": {
+      "content_sha256": "6f5030e343d26f91630f67a000e586ada59366977f64a51bff57667e0655d16b",
+      "summary": "This private sale agreement, dated February 2025, records Sanne van Daalen (the seller) selling a collection of marine negatives to Noordkade Studios for a total of EUR 15,600, with EUR 2,600 paid on signing and a EUR 13,000 final instalment due later. An advisor can use it as evidence of a large asset sale and source of funds, though it does not by itself confirm the final payment was received."
+    },
+    "d-014-sale_contract": {
+      "content_sha256": "e13a93c719daf464c7fac3c2a8fffbd97936938028eb470669ab3ec65f5eace4",
+      "summary": "This is a private sale agreement dated February 2025 under which Hannah Küster, the seller, agrees to sell a share in a touring caravan to Wiesenbogen Freizeit for a total of EUR 13,400, with a EUR 1,400 initial payment acknowledged and a EUR 12,000 final instalment. An advisor can use it as evidence of a purchase of an asset and the client's related payment obligations, but not as proof that the final instalment was received, since a separate receipt would be needed for that."
+    },
+    "d-017-sale_contract": {
+      "content_sha256": "5fd1ac55a69a4c1099f1a4b3d032394fba4593bbf537df1b30c1f8e529b41f38",
+      "summary": "This is a private sale agreement dated February 2025 in which Marek Pawłowski, the seller, agrees to sell warehouse parking unit W17 to Koral Handel for a total of PLN 87,500, with a PLN 17,500 initial payment and a PLN 70,000 final instalment. The advisor can use it as evidence of a property sale and the price, as a record of the client's or counterparty's source of wealth, but not as proof that the final instalment was received, since the document states it is only a schedule."
+    },
+    "d-022-sale_contract": {
+      "content_sha256": "82f9ca8b8e049e5b7f6162fa8a1ebb01a366d6e14a54d679721a90a6f6b0113e",
+      "summary": "This is a private sale agreement dated February 2025 between seller Hayato Mori and buyer Alder Slip Antiques for a pair of cedar screens, totalling £9,700 with a £1,700 initial payment acknowledged on signing. An advisor can use it as evidence of a transaction and the client's asset disposal, but it does not prove the final instalment was received."
+    },
+    "d-031-sale_contract": {
+      "content_sha256": "c60f00b934ab7d5805f9a4c8575dd9fc0d30001c2d964dd5da8775d5db2c3cfb",
+      "summary": "This is a February 2025 private sale agreement in which Lorrie Nunez, the seller, agrees to sell a restored open-top coupe to Foothill Vintage for a total of $38,400, with a $4,400 initial payment and a $34,000 final instalment. An advisor can use it as evidence of a vehicle sale and the client's source of funds or wealth, but not as proof that the final instalment was received."
+    },
+    "d-045-sale_contract": {
+      "content_sha256": "427008ec419035e7b84cdfb78256718f6f59a5ced5907a3cbc9c188701bd291e",
+      "summary": "A private sale agreement dated February 2025 between seller Banks Sawyer and buyer Ridgeway Sound for a mobile recording trailer, with a total price of $26,500 ($6,500 paid on signing and a $20,000 final instalment). An advisor can use it as evidence of a property sale and of the client's source of funds or wealth, but it does not prove the final payment was received."
+    },
+    "d-002-tenancy_agreement": {
+      "content_sha256": "f8d2e917a47ea84ca12c454dc97f8b064d22ac942468433c65ebc0a800412974",
+      "summary": "This is a signed residential tenancy agreement between Holzmarkt Wohnen (landlord) and Hannah Seidel (tenant) for the dwelling at Moosbirkenweg 18, 90402 Nürnberg, starting 4 January 2021 (serial date 45108) with monthly rent of 1,350 EUR and a 2,700 EUR deposit. It can serve as proof of the client's residential address, since the dwelling is the tenant's principal home, and as evidence of recurring housing costs in the client's monthly outgoings."
+    },
+    "d-003-tenancy_agreement": {
+      "content_sha256": "f9e2dd380b2c4ef0f7e8c050a4beaff6b737e42f079336cd2a71db6db6430c66",
+      "summary": "This is a signed residential tenancy agreement between Mar de Llevant (landlord) and Jesús Riera Solé (tenant) for the dwelling at Carrer de la Brisa 75, Palma, at a monthly rent of 1,260 EUR with a 1,260 EUR deposit, with possession beginning on 45292 (a serial date). It can serve as proof of the client's principal residence and of a recurring rent obligation, which may be relevant to assessing monthly outgoings and the client's housing arrangements."
+    },
+    "d-006-tenancy_agreement": {
+      "content_sha256": "d36d0c3fbb195c61b588b5616ea94eee5ec862a255b35328e3f73f2cba7bdbbd",
+      "summary": "A signed residential tenancy agreement between landlord Kiesel Hof and tenant Lukas Bär for the dwelling at Erlenbachweg 17, 90402 Nürnberg, with possession from 45717 (a spreadsheet-style date) at 970 EUR monthly rent and a 1,940 EUR deposit. An advisor can use it as proof of the client's principal residence and recurring housing costs, which may matter for a client's expenses and liquidity planning."
+    },
+    "d-008-tenancy_agreement": {
+      "content_sha256": "c2bef850cc721af021b160f8348004f87f2b8e1ca85f55257a03e3871637fd7e",
+      "summary": "This is a signed residential tenancy agreement between landlord Marralva Casas and tenant Diogo Vaz Pereira for the property at Avenida da Murta 60, Amadora, with monthly rent of 514 EUR and a 1028 EUR security deposit. An advisor can use it as evidence of the client's principal residence and regular rental outgoings, which supports proof of address and expense analysis."
+    },
+    "d-011-tenancy_agreement": {
+      "content_sha256": "3a29f4d5376b4c51d808d7f8d9ea8ae3fc8812f6cdb3d16a8a7b06dd1b5fd846",
+      "summary": "This is a signed residential tenancy agreement between Castagno Locazioni (landlord) and Sara Bellandi (tenant) for a flat at Via delle Vele 50, Rome, with monthly rent of 1,390 EUR and a 2,780 EUR security deposit. An advisor can use it as proof of the client's principal residence and of a fixed housing cost, relevant to the client's monthly expenses and liabilities."
+    },
+    "d-013-tenancy_agreement": {
+      "content_sha256": "6eca11e8dcf1e65ce8acd8723a2909491e1eac707daa48ea5a2d34665eb16df8",
+      "summary": "This is a signed residential tenancy agreement between Cour des Saules (landlord) and Mathieu Delaunay (tenant) for 28 chemin des Saules Bleus, 59000 Lille, starting 44958 with monthly rent and deposit of 1,640 EUR each. Its signed terms can serve as evidence of the client's residential address and of a recurring housing cost in the client's budget."
+    },
+    "d-015-tenancy_agreement": {
+      "content_sha256": "375c2720e28485e504457b334722315aa941aeef459bcb92c13ed880a2a5cea5",
+      "summary": "This is a signed residential tenancy agreement between Rotdorn Hausverwaltung (landlord) and Laura Müller-Berg (tenant) for the flat at Lärchensteg 26, 90402 Nürnberg, with monthly rent of 735 EUR and a 1,470 EUR deposit. It can serve as evidence of the client's principal residence and of a recurring housing cost, which is useful for proof of address and for expense planning in the client's financial profile."
+    },
+    "d-027-tenancy_agreement": {
+      "content_sha256": "faa59b44881a4dab572757fade8dbe0d045ef4946503b5fca37ce0c56072f1ca",
+      "summary": "This is a signed residential tenancy agreement between Vale Lettings (landlord) and Jon O'Neill (tenant) for 8 Mill Close, York, with a monthly rent of £1,035, a £1,150 security deposit, and an inventory addendum. An advisor can use it as proof of the client's residential address and as evidence of recurring housing costs."
+    },
+    "d-029-tenancy_agreement": {
+      "content_sha256": "a3ebffc2f1b6080923034340fe420ddb897f98604e25f8ae3afc04948397f7b9",
+      "summary": "This is a signed residential tenancy agreement between Foxglove Homes (landlord) and Anna Muller (tenant) for 22 Cinder Walk, Leeds, with possession beginning 45870 (a date serial, likely 2025) at £825 monthly rent and a £900 deposit. The advisor can use it as evidence of the client's principal home address and of monthly housing costs in her living expenses and cash-flow review."
+    },
+    "d-034-tenancy_agreement": {
+      "content_sha256": "f50cb9e9bdceff0565d6f5e3b4f80c637c87fed4dccbf100f8c44c0c7f2ebbcd",
+      "summary": "This is a signed residential tenancy agreement between Blue Sage Homes (landlord) and Agnes Hooper (tenant) for 865 Hanson Place, Austin, TX 78701, with monthly rent of 1,760 USD and a matching security deposit. The advisor can use it as proof of the client's principal residence and as evidence of recurring housing costs in the client's budget."
+    },
+    "d-001-pension_statement": {
+      "content_sha256": "35cf42d96e8555d6a781b62d456c95c84f504d8177dc2cd5fae5b2c561c26215",
+      "summary": "This is the annual benefit statement for the Linden Staff Fund, issued in early 2026 for the period ending 31 December 2025, showing an account balance of EUR 186,420 for the client, Lisa Küster. An advisor can use it as evidence of the client's pension asset value and as a basis for estimating retirement income (about EUR 7,457 a year at age 65), though it is illustrative only and a transfer quotation would be needed for an accurate figure."
+    },
+    "d-005-pension_statement": {
+      "content_sha256": "6c02ed7626fae14b1383f9fcef140a50aaff76d2eaa10326b2f2a5a6874051df",
+      "summary": "This annual benefit statement for Ewa Król's Rotor Works Plan account, valued at 31 December 2025, shows an account balance of PLN 358,900 and an illustrative annual income of PLN 14,356 at reference retirement age 63. The advisor can use it to confirm the client's address on file, the plan membership and the current account value for planning and transfer discussions."
+    },
+    "d-012-pension_statement": {
+      "content_sha256": "0661a9291c502199d91f2071d943db403d323a232d976b7814489062955334c4",
+      "summary": "This is the annual benefit statement for member Jonas Fröhlich of the Electro Trades Reserve pension plan, valued at 31 December 2025, showing an account balance of EUR 251,813 and an illustrative annual income of EUR 10,073 at reference retirement age 66. An advisor can use it as evidence of the client's pension savings and address on file, and to gauge retirement readiness."
+    },
+    "d-016-pension_statement": {
+      "content_sha256": "f2f2fb767ce6acdee35cf19e543dd2d3bdc131ef5134cc4d7b0315680e6f045d",
+      "summary": "This is the 2025 annual benefit statement from Retail Managers Trust for member Florian Süß, showing an account balance of EUR 82,500 at 31 December 2025 and an illustrative annual income of EUR 3,300 at age 65. An advisor can use it as evidence of the client's pension account value and for planning retirement income, though the figure is an illustration only and not a binding quote."
+    },
+    "d-018-pension_statement": {
+      "content_sha256": "f0870623076ab7b0c1f85975c373135627279621ac27384547268bff801bea2f",
+      "summary": "This is the annual benefit statement from Serena Staff Savings for Alessia Cortesi, valued at 31 December 2025 with an account balance of EUR 65,260 and an illustrative retirement income of EUR 2,610 a year at age 67. An advisor can use it as proof of the client's address on file in Verona and as evidence of current pension savings and expected retirement income."
+    },
+    "d-021-pension_statement": {
+      "content_sha256": "2ae50d0161af2a06e8caa187b621e239aaf7a8ddfce59e731d5776a2d852a084",
+      "summary": "This annual benefit statement from the Garden Trades Fund, valued at 31 December 2025, shows the client's account balance of EUR 23,180 and a reference retirement age of 66. It can serve as evidence of the client's pension savings, the address on file, and contribution history, which ended on 30 November 2024."
+    },
+    "d-026-pension_statement": {
+      "content_sha256": "498c81682c1177ae3ea81fa3c01dfbb0c6d67b2a03b1b035fb8ca9fcca5b46cf",
+      "summary": "This annual benefit statement for the Hospital Pharmacy Fund, valid at 31 December 2025, records the client Inês Ferreira-Sousa's account balance of EUR 162,700 and an illustrative retirement income of about EUR 6,508 a year at age 65. The address on file is Rua da Amendoeira 54, 4000-125 Porto, so it can serve as proof of address and as evidence of the client's pension wealth."
+    },
+    "d-032-pension_statement": {
+      "content_sha256": "20834aa18482943f9d5ff8d1bc409559653bcf4a217fbd6b7a798fec33582b62",
+      "summary": "This is the annual benefit statement for Maureen Glass's account in the Stelaecor Retirement Plan, valued at 31 December 2025, with a closing balance of USD 71,900. An advisor can use it as evidence of the client's retirement savings, to show her address on file at 140 Amherst Street, Denver, and to illustrate her possible annual income at age 65 (about USD 2,876), noting it is only a rough comparison figure."
+    },
+    "d-036-pension_statement": {
+      "content_sha256": "69177191e2fe72d8d14d4ff85e7e2d7e8e61ac0afda5eca4f23e6ad8f8b4e8d9",
+      "summary": "This is an annual benefit statement from the Emtrak Savings Plan, issued in 2025 (valuation as at 31 December 2025), showing the member Jessie Mayer's account balance of USD 138,120 and an illustrative annual income of USD 5,525 at reference retirement age 64. The advisor can use it as evidence of the client's pension savings and address on file, which is also usable as proof of address, and as a basis for the client's retirement income planning."
+    },
+    "d-039-pension_statement": {
+      "content_sha256": "07c198b8ca648dff368dff47cd1e74b96471183aaba4a076a0a05a087652dc4f",
+      "summary": "This annual benefit statement from the Evidends Staff Account, covering the period to 31 December 2025, shows Marion Schneider's address on file as 574 Everett Avenue, Boise, Idaho, and an account balance of USD 264,150. An advisor can use it as proof of address and as evidence of the client's retirement savings, with the illustrated annual income of USD 10,566 useful for assessing retirement income needs."
+    },
+    "d-002-portfolio_export": {
+      "content_sha256": "9bb607f854890de7ada9db75a994fe3ee2e86cf6bd59637965527ebd81b15d17",
+      "summary": "This custody export, account EX-1715 held by Hannah Seidel, lists seven settled positions valued in EUR as of serial date 46022 (about 2025-12-31), totalling €187,834.96 including €4,256.18 in cash. An advisor can use it to show the client's current holdings and their value, for example as evidence of source of wealth or to inform the client's risk profile and portfolio review."
+    },
+    "d-003-portfolio_export": {
+      "content_sha256": "12ec3e14614a62c353bf9cf4fefd1bca36ac7b7f5e70cde512c7a64fb848519b",
+      "summary": "This custody export (EX-2980) lists settled positions in eight EUR-denominated funds and securities, with a total account value of EUR 193,780.91 as of serial date 46022 (2025-12-31), held by Jesús Riera Solé. An advisor can use it as evidence of the client's current holdings and total portfolio value, for reconciling against the custodian's records and for assessing the client's asset allocation."
+    },
+    "d-006-portfolio_export": {
+      "content_sha256": "466f53725f412d2ce39eddb86da6975848c66236c4ce88c5dd5a4e5b84127ba5",
+      "summary": "This custody export for account EX-1329, held by Lukas Bär, lists seven settled positions valued at EUR 198,829.55 in total as of serial date 46022 (about 2026-01-08), including EUR 3,022.60 in cash. An advisor can use it to show the client's current holdings and their value, for portfolio review, asset allocation checks, and reconciling the account balance."
+    },
+    "d-010-portfolio_export": {
+      "content_sha256": "58d6fbfdbc4d234930dba4a4bf884c31ee25326c98eddf9b4486bbcf668911bb",
+      "summary": "This custody export (account EX-9654, held by Sanne van Daalen, valued as of 46022 in EUR) lists seven fund positions totalling about EUR 158,165 plus EUR 2,794 in cash, for a total of EUR 160,958. An advisor can use it as evidence of the client's current holdings and portfolio value, for reconciliation, and as input to the risk profile."
+    },
+    "d-013-portfolio_export": {
+      "content_sha256": "511abaeae66f86944714e7536b8eb5c5c4100c7f57b2ffb21837343cb8787d14",
+      "summary": "This is a custody export for account EX-8847 held by Mathieu Delaunay, valued at 46022 (a spreadsheet date serial, roughly 1 January 2026), showing eight EUR-denominated fund and securities positions totalling 240,945.81 EUR. An advisor can use it to evidence the client's current holdings and total portfolio value, for example as a reconciliation record or for the source-of-wealth and asset-allocation review."
+    },
+    "d-015-portfolio_export": {
+      "content_sha256": "332c8cde1404aa092584b58a7423cd9cb00971014cbe4838e2190c14a4f21939",
+      "summary": "This custody export for account EX-3412, held by Laura Müller-Berg, lists seven fund and bond positions valued in EUR as of serial date 46022, totalling €237,096.16 including €2,861.10 in cash. An advisor can use it to show the client's current holdings and portfolio value, for example as evidence of source of wealth or as input to the risk profile."
+    },
+    "d-026-portfolio_export": {
+      "content_sha256": "e5dfc45265f6e19ee42138898d25dff2393a131553a802a6bddbd144eacb8f40",
+      "summary": "This custody export for account EX-2350, held by Inês Ferreira-Sousa, lists eight settled fund positions valued in EUR as of serial date 46022, totalling €271,461.98 including €10,121.25 in cash. An advisor can use it as evidence of the client's current holdings and total portfolio value, for reconciling positions, and for setting the baseline for a risk profile or asset allocation review."
+    },
+    "d-027-portfolio_export": {
+      "content_sha256": "b6be581489eacb5cae389315a2670a8a5846cad46fdd40254c444eb301ff661d",
+      "summary": "This custody export (EX-8810) records the settled positions held for client Jon O'Neill as of serial date 46022, valued in GBP at a total of 159,514.41, including 152,893.09 in securities and 6,621.32 in cash. An advisor can use it to confirm the client's current holdings and total portfolio value, for example when reviewing allocation or reconciling the client's account against other records."
+    },
+    "d-034-portfolio_export": {
+      "content_sha256": "d4b49b3acd586902a7c02fa1b297d654ed8802d6ca079e30a4977791f1d4f866",
+      "summary": "This is a custody export for account EX-1047 held by Agnes Hooper, valued at 46022 (a spreadsheet date serial, roughly 2025-12-31) in USD. It lists seven settled positions across funds, equities and bonds, with a securities total of 94,259.11 and cash of 5,505.83, for a total of 99,764.94. An advisor can use it to confirm current holdings and account value for portfolio reviews and reconciliation against the custodian's records."
+    },
+    "d-041-portfolio_export": {
+      "content_sha256": "81059cb574c8f0749ac1875600db9ad2e558ea494793bd7e88d2bfaba9f0841d",
+      "summary": "This is a custody export for account EX-3301, held by Cross Floyd, showing seven settled positions in USD funds, leasing, property and healthcare holdings, valued at a total of 151,838.08 USD (140,088.07 in securities and 11,750.01 in cash) as of serial date 46022. An advisor can use it to confirm the client's current holdings and total portfolio value for the risk profile and asset allocation review."
+    }
+  }
+}
