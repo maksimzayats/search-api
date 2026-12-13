@@ -1,0 +1,9 @@
+number|language|title|account|spring|autumn
+1|de|Zinsbescheinigung 2025|Linden Sparbrief 4821|164|153
+9|de|Zinsbescheinigung 2025|Elbufer Festgeld 1306|290|316
+7|fr|Attestation annuelle 2025|Livret Amandier 7710|502|631
+20|fr|Attestation annuelle 2025|Dépôt Montrose 2581|347|391
+25|pt|Declaração anual de juros|Conta Miradouro 5614|179|211
+8|pt|Declaração anual de juros|Depósito Maré 3670|98|85
+5|pl|Zaświadczenie o odsetkach|Lokata Wiosenna 3044|986|1072
+18|it|Attestazione degli interessi|Deposito Castello 6507|153|179

@@ -1,0 +1,21 @@
+#Residential tenancy agreement
+Parties|Capacity
+{landlord}|Landlord
+{name}|Tenant
+The landlord agrees to let the dwelling at {address} as the tenant's principal home. The inventory signed at handover records the condition of the fixtures and the meter readings.
+#Payment schedule
+Term|Agreed amount or date
+Possession begins|{date}
+Monthly rent|{currency} {rent}
+Security deposit|{currency} {deposit}
+The rent is payable in advance on the first day of the month by standing order. If a payment covers a later month, quote that month in the transfer reference. The landlord will provide a receipt for the deposit separately.
+#Access and maintenance
+Please report leaks or loss of heating promptly to the property manager. Except in an emergency the manager will arrange access by appointment. The landlord maintains the exterior and fixed services. The tenant pays for electricity, water and telephone service used during the letting.
+#Inventory addendum
+Space included|Handover condition
+{room}|Inspected together, keys handed over
+{clause}
+#End of occupation
+The tenant will return all access devices, supply final readings and provide a forwarding address. A check against the signed inventory will distinguish damage from ordinary wear. The manager must send a written breakdown of any proposed deduction from the deposit.
+Signed for the landlord|Signed by the tenant
+{landlord}|{name}

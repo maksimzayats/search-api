@@ -1,0 +1,21 @@
+#Annual benefit statement
+{scheme}
+Member|Address on file
+{name}|{address}
+This statement records the units credited to your individual account at 31 December 2025. We have included all payments allocated by the administrator before the close of business. A payment sent in December may appear in January if the payroll file arrived late.
+#Membership record
+Event|Date
+Joined the plan|{joined}
+Valuation|2025-12-31
+Statement issued|2026-02-09
+#Benefit illustration
+Basis|Amount
+Account balance|{currency} {pot}
+Reference retirement age|{age}
+Illustrative annual income|{currency} {income}
+The illustration uses four per cent of the current account balance, rounded to a whole currency unit. It assumes no further payments or growth. It is a comparison figure only. Any pension quote will depend on your age, the income option you choose and the terms available when you apply.
+#Service note
+{option}
+#Your records
+Check the address and service dates above. Send the administrator the relevant pay advice if a payment is missing. If you have moved between participating employers, please quote both membership references.
+You can ask for a transfer quotation and a breakdown of charges. A transfer valuation is calculated on the date of the quotation and may differ from the figure printed here. Review any beneficiary nomination after a change in family circumstances.

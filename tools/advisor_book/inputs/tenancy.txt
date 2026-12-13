@@ -1,0 +1,11 @@
+number|landlord|date|rent|deposit|room|clause
+2|Holzmarkt Wohnen|2023-07-01|1350|2700|cellar B4|The tenant may store hand tools in the cellar. Battery charging is restricted to the apartment.
+3|Mar de Llevant|2024-01-01|1260|1260|mooring locker 16|A locker key is included. The letting conveys no right to a berth in the harbour.
+6|Kiesel Hof|2025-03-01|970|1940|underground bay 22|The charging point is metered separately and the tenant must register the meter on arrival.
+8|Marralva Casas|2022-01-01|514|1028|attic store 7|Keep the skylight accessible for the annual roof inspection. No items may be suspended from the rafters.
+11|Castagno Locazioni|2025-01-01|1390|2780|terrace 38A|The tenant is responsible for the awning. The timber screen belongs to the adjoining flat.
+13|Cour des Saules|2023-02-01|1640|1640|garden studio|Use as a home office is permitted. Overnight accommodation in the studio is excluded.
+15|Rotdorn Hausverwaltung|2024-04-01|735|1470|cycle cage 9|Return the brass padlock and both keys at checkout. Motorcycles must be left outside the courtyard.
+27|Vale Lettings|2024-10-01|1035|1150|rear music room|Acoustic practice is permitted between ten and six. There is no consent for public lessons.
+29|Foxglove Homes|2025-08-01|825|900|yard shed|The shed is for domestic storage. The lease excludes the separate pottery studio on Flint Road.
+34|Blue Sage Homes|2025-05-01|1760|1760|covered carport C|The tenant may keep one canoe above the parking bay using the installed brackets.

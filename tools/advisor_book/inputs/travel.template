@@ -1,0 +1,22 @@
+#Juniper Mile   /   Single journey certificate
+Insured traveller|{name}
+Home address|{address}
+Certificate|{policy} issued 18 December 2025
+Destination|{place}
+Departure and return|{start} 2026 to {end} 2026
+#Benefit schedule in {currency}
+Benefit|Maximum payment|Excess
+Trip cancellation|{cost}|100
+Emergency medical care|1000000|150
+Baggage in transit|1500|75
+Missed connection|600|None
+The cancellation benefit begins on issue. Other cover begins when the insured traveller leaves home on the departure date. It ends on return to the home address or at midnight on the return date, whichever comes first.
+#Activity endorsement   /   {activity}
+{clause}
+#If travel is interrupted
+Ask the carrier for written confirmation of the reason for the delay and the next available departure. Keep receipts for additional accommodation and local transport. We deduct any refund from the carrier before applying the benefit limit.
+For a missing bag, obtain a property report before leaving the terminal. Include the baggage tag and a list of purchases with your claim. Any later recovery must be reported to the claims desk.
+#Cost of cover
+Premium paid in full|{currency} {premium}
+Documents issued|Certificate, benefit schedule and activity endorsement
+This certificate covers the named traveller only. Quote {policy} in all correspondence with the assistance centre.

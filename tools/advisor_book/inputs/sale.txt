@@ -1,0 +1,9 @@
+number|buyer|asset|price|advance|remainder|date|proviso
+4|Telha Clara|work van and ladder rack|18200|2200|16000|2025-03-14|The seller retains the pipe camera. Both sets of ignition keys pass with the van.
+7|Maison de la Cour|minority interest in Courtil Dining|480000|360000|120000|2028-01-15|The seller has no further voting rights after signing. The final instalment is unsecured and carries no interest.
+10|Noordkade Studios|collection of marine negatives|15600|2600|13000|2025-09-17|The buyer takes the negatives and contact sheets. The cameras remain with the seller.
+14|Wiesenbogen Freizeit|share in a touring caravan|13400|1400|12000|2025-06-20|The site licence is excluded. The buyer will arrange removal from the lake before handover.
+17|Koral Handel|warehouse parking unit W17|87500|17500|70000|2025-05-13|The electronic barrier pass must be reissued in the buyer's name by the facilities manager.
+22|Alder Slip Antiques|pair of cedar screens|9700|1700|8000|2025-11-26|The lacquer desk is specifically excluded. The buyer is responsible for packing and transport.
+31|Foothill Vintage|restored open-top coupe|38400|4400|34000|2025-08-15|The original wheels travel with the car. The registration plate is retained by the seller.
+45|Ridgeway Sound|mobile recording trailer|26500|6500|20000|2025-04-22|The trailer is sold with the mixing desk. The vintage amplifiers remain at the seller's home.

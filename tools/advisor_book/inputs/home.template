@@ -1,0 +1,21 @@
+#Ash Beck Mutual   /   Personal lines
+Policyholder|{name}
+Address insured|{address}
+Policy number|{policy}
+Period of insurance|1 April 2026 to 31 March 2027 inclusive
+Currency|{currency}
+#Contents at the address
+We will pay the cost of repairing or replacing household possessions damaged by fire, escape of water, storm or theft following forced entry. The most we will pay for all contents in one event is {limit}. This figure includes the articles listed below.
+Section|Limit per event|Excess
+General contents|{limit}|{excess}
+Temporary accommodation|5000 in addition|None
+Replacement locks|450 within contents|None
+#Specified property
+{piece}|{insured} agreed value
+{condition}
+If the same event damages more than one article we apply the excess once. Keep the remains until we agree that they can be disposed of. For theft, give us the incident number and an inventory of what is missing.
+#Changes during the year
+Please tell your broker before letting any room, starting structural work or leaving the property empty for longer than sixty consecutive days. This schedule covers the contents only. The owner of the building arranges structural cover separately.
+Annual premium|{currency} {premium} including charges
+Payment method|Single collection on 1 April 2026
+Renewal|We will send terms to the address above in March.
