@@ -7,6 +7,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from experiments.decision_model.export import result
+from experiments.decision_model.extended import extended_queries
 from experiments.decision_model.judge import BOOK, ROOT
 from experiments.decision_model.router_run import LEDGER, MODELS, WORK, Job, records
 from tests.evals.harness.dataset import Dataset
@@ -71,7 +72,7 @@ def covered_pairs() -> set[tuple[str, str]]:
 def metrics(path: Path, split: str) -> None:
     run = Run.model_validate_json(path.read_bytes())
     book = Dataset.load(root=BOOK, variant=run.corpus_variant)
-    queries = [q for q in book.queries if q.metadata.split == split]
+    queries = extended_queries([q for q in book.queries if q.metadata.split == split])
     ids = {q.id for q in queries}
     results = [r for r in run.queries if r.id in ids]
     outcomes = score(queries=queries, results=results)

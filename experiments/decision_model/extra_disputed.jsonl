@@ -1,0 +1,26 @@
+{"query_id": "advisor_book-q036", "text": "utilty bill", "candidates": ["d-003-bank_statement", "d-007-bank_statement", "d-009-bank_statement", "d-010-bank_statement"]}
+{"query_id": "advisor_book-q042", "text": "hartwellbindery.co.uk", "candidates": ["d-023-meeting_note"]}
+{"query_id": "advisor_book-q043", "text": "flint road ceramics", "candidates": ["d-029-contents_insurance"]}
+{"query_id": "advisor_book-q049", "text": "who is at optyk", "candidates": ["d-040-email-note", "d-040-loan_schedule"]}
+{"query_id": "advisor_book-q050", "text": "electrician", "candidates": ["d-002-bank_statement"]}
+{"query_id": "advisor_book-q052", "text": "sailing sabbatical", "candidates": ["d-003-tenancy_agreement"]}
+{"query_id": "advisor_book-q054", "text": "plays cello", "candidates": ["d-027-tenancy_agreement"]}
+{"query_id": "advisor_book-q055", "text": "retired restaurateur", "candidates": ["d-007-bank_statement"]}
+{"query_id": "advisor_book-q063", "text": "retirement abroad", "candidates": ["d-023-bank_statement-2025-04"]}
+{"query_id": "advisor_book-q065", "text": "proof of income", "candidates": ["d-023-tax_voucher", "d-025-tax_voucher", "d-027-tax_voucher", "d-030-tax_voucher", "d-033-tax_voucher", "d-034-tax_voucher", "d-035-tax_voucher", "d-038-tax_voucher", "d-040-tax_voucher", "d-043-tax_voucher", "d-044-tax_voucher"]}
+{"query_id": "advisor_book-q068", "text": "name spelled differently on documents", "candidates": ["d-010-passport-note"]}
+{"query_id": "advisor_book-q070", "text": "share options about to expire", "candidates": ["d-033-payslip-note"]}
+{"query_id": "advisor_book-q075", "text": "Stromrechnung", "candidates": ["d-001-bank_statement", "d-009-bank_statement", "d-011-bank_statement", "d-012-bank_statement", "d-013-bank_statement", "d-015-bank_statement", "d-016-bank_statement", "d-023-bank_statement-2025-01", "d-023-bank_statement-2025-02", "d-023-bank_statement-2025-03"]}
+{"query_id": "advisor_book-q076", "text": "justificatif de domicile", "candidates": ["d-020-employment_contract"]}
+{"query_id": "advisor_book-q084", "text": "restaurant sale money still owed", "candidates": ["c-007"]}
+{"query_id": "advisor_book-q086", "text": "facture d'eau", "candidates": ["d-018-bank_statement"]}
+{"query_id": "advisor_book-q092", "text": "council tax bill", "candidates": ["d-001-utility_bill-note", "d-003-utility_bill-note", "d-006-utility_bill-note", "d-008-utility_bill-note", "d-014-utility_bill-note", "d-016-utility_bill-note", "d-018-utility_bill-note", "d-023-utility_bill-note", "d-025-utility_bill-note", "d-027-utility_bill-note", "d-031-utility_bill-note", "d-034-utility_bill-note", "d-043-utility_bill-note"]}
+{"query_id": "advisor_book-q115", "text": "pension", "candidates": ["d-023-bank_statement-2025-01", "d-023-bank_statement-2025-02", "d-023-bank_statement-2025-03", "d-023-bank_statement-2025-04", "d-023-bank_statement-2025-05", "d-023-bank_statement-2025-06", "d-023-bank_statement-2025-07", "d-023-bank_statement-2025-09", "d-027-bank_statement-2025-01", "d-028-investment_policy"]}
+{"query_id": "advisor_book-q171", "text": "restriction on buying own employer's shares", "candidates": ["c-019", "c-033"]}
+{"query_id": "advisor_book-q174", "text": "date of death valuation", "candidates": ["c-044", "d-044-probate-note"]}
+{"query_id": "advisor_book-q175", "text": "what happens if the university offer is deferred", "candidates": ["c-042"]}
+{"query_id": "advisor_book-q183", "text": "when is björn's loan paid off", "candidates": ["d-009-meeting_note"]}
+{"query_id": "advisor_book-q193", "text": "how many orchid species did he look after", "candidates": ["c-021", "d-021-reference_note"]}
+{"query_id": "advisor_book-q207", "text": "contrat de vente", "candidates": ["d-007-investment_policy"]}
+{"query_id": "advisor_book-q209", "text": "Tilgungsplan", "candidates": ["d-009-meeting_note"]}
+{"query_id": "advisor_book-q215", "text": "investment policy anne müller", "candidates": ["d-028-meeting_note"]}
