@@ -23,11 +23,22 @@ constant across parses. Use `text` as the document body. The ids, metadata and
 [working inventory](../../../../tools/advisor_book/INVENTORY.md) are for bookkeeping only.
 
 There are 30 authored European profiles and 15 identities adapted from Elasticsearch.
-John and Jane Doe share household `h-023`. João and Inês share `h-025`. The two Küsters
+John Doe and Joanna Hartwell share household `h-023`. João and Inês share `h-025`. The two Küsters
 belong to different households. Keep couples, their documents and all parses of a document
-together when splitting. Reserve the Doe household for dev under the TASK.md rule.
+together when splitting. Reserve household `h-023` for dev under the TASK.md rule.
 This release contains the corpus only. Query writing and independent relevance judgments
 follow separately.
+
+The 30 authored profiles use 15 personal addresses at public mail providers and 15
+work addresses on fictional business domains, including the TASK.md address. All local
+parts are invented. The mailboxes occur in the register and inventory. The short email
+records contain message bodies only.
+
+During the contact review we replaced the spouse’s placeholder name with Joanna Hartwell.
+We edited the corresponding name and transfer references in both frozen OCR variants
+of five PDFs without rerunning Vision. The February and September statements, investment
+policy, bindery loan schedule and income voucher retain their original recognition errors.
+We regenerated the clean extracts and updated the hashes for the revised files.
 
 ## Coverage
 
@@ -127,7 +138,8 @@ led to separate spending histories for Bath and York, working-day collection dat
 a matching March electricity note and clearer terms for the proposed partnership.
 
 * All people, financial amounts and scenarios are fictional. Treat the addresses and
-  email domains as inert fixtures. Some example domains may resolve. Never send mail.
+  mailboxes as inert fixtures. Real providers and coincidentally matching domains may
+  accept mail. Never contact these addresses.
 * These are edited, re-typeset records. They preserve selected source facts and introduce
   new household context. They cannot measure fidelity to the publisher's exact layout.
   Language follows the body, so local names and dates often occur in English statements.

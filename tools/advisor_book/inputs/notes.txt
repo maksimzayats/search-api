@@ -43,9 +43,9 @@
 22|en|email|Old yen account|Fukuoka liquidation statement outstanding|I found the letter about closing the advisory service in Fukuoka. I haven't got the final settlement statement for the private debt. Would a portal screenshot help?
 22|en|council_tax|Bristol annual demand|41 Alder Slip, 2026–27|Council tax notice for Hayato Mori at 41 Alder Slip, Bristol, for 2026–27. The instalments run from April through January.
 23|en|utility_bill|Utility bill, March 2025|Hearth Electricity, 12 Mill Lane|Hearth Electricity billed John Doe for 12 Mill Lane, Bath, from 1 to 31 March. The £84.20 direct debit went out on Monday the 10th.
-23|en|meeting_note|Coffee with John and Jane|Porto trial year, keep Bath home|John would like to try a year in Porto before selling the house in Bath. Jane needs time to finish the binding orders. Run the figures with rent in euros.
-24|en|mortgage_statement|Annual mortgage letter|Joint loan, West Orchard|West Orchard's mortgage statement names Jane and John Doe at 12 Mill Lane. Jane has marked the date the fixed rate ends, 30 September 2027.
-24|en|email|New press|Bindery loan, hand press invoice|The hand press arrived yesterday but the guillotine is still on order. I'll send the two invoices together when it turns up. Jane
+23|en|meeting_note|Coffee with John and Joanna|Porto trial year, keep Bath home|John would like to try a year in Porto before selling the house in Bath. Joanna needs time to finish the binding orders. Run the figures with rent in euros.
+24|en|mortgage_statement|Annual mortgage letter|Joint loan, West Orchard|West Orchard's mortgage statement names Joanna Hartwell and John Doe at 12 Mill Lane. Joanna has marked the date the fixed rate ends, 30 September 2027.
+24|en|email|New press|Bindery loan, hand press invoice|The hand press arrived yesterday but the guillotine is still on order. I'll send the two invoices together when it turns up. Joanna
 25|pt|meeting_note|Obras no atelier|Second quote for acoustic panels|O João já tem o orçamento das claraboias. Falta uma segunda proposta para o isolamento acústico do atelier.
 25|en|utility_bill|Porto water bill|João only, no Inês|Water account at Rua da Amendoeira 54, Porto, is in João da Costa e Silva's name alone. Inês is sending a separate letter from the bank.
 26|en|bank_letter|Confirmation of residence|Inês, joint home in Porto|Branch letter confirms the address held for Inês Ferreira-Sousa at Rua da Amendoeira 54, Porto. It's stamped 14 October and signed by the branch manager.
