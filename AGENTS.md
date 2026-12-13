@@ -26,10 +26,21 @@ In this project that means:
 - Tests need a running Docker (one Postgres testcontainer per session).
 - Tests marked `slow` (the real embedding model) are skipped by default. Run them with
   `uv run pytest -m slow`; the first run downloads the models (about 1.2 GB).
-- The search benchmark (marker `benchmark`, about 15 minutes) is skipped by default. Run it with
-  `uv run pytest -m benchmark -s -q`. It measures and asserts no quality; see `EVALS.md`.
+- The search benchmark (marker `eval`, about 15 minutes) is skipped by default. Run it with
+  `uv run pytest -m eval -s -q`. It reports quality without a passing threshold.
+  See `tests/evals/README.md`.
 - Check everything before you commit:
-  `uv run pytest && uv run ruff format --check . && uv run ruff check . && uv run mypy src tests`
+  `uv run pytest && uv run ruff format --check . && uv run ruff check . && uv run mypy src tests tools`
+
+## Test layout
+
+- Shared fixtures live in `tests/conftest.py`. Unit and integration tests live in
+  `tests/unit/` and `tests/integration/`. Common application helpers live in `tests/_support/`.
+- Search quality lives in `tests/evals/`. Keep datasets in `datasets/`, scoring and API helpers
+  in `harness/`, their fast tests in `unit/`, and measured runs in `runs/` there.
+  `runs/local/` is ignored. Dataset builders live in `tools/<dataset>/`.
+- Run the 15-case smoke check with `uv run pytest -m slow -s -q tests/evals/test_smoke.py`.
+  Both suites replay recorded summaries by default.
 
 ## Project rules
 

@@ -170,7 +170,7 @@ Per slice:
 | holdout_astra | GPT-6.2 Astra, new session | 47 | 0.61 → 0.73 | 0.57 → 0.74 | 19 → 12 | 6 → 6 of 6 |
 | holdout_fable | Claude Fable 5.2, new session | 50 | 0.68 → 0.76 | 0.70 → 0.82 | 14 → 9 | 6 → 6 of 6 |
 
-[REPORT.md](tests/integration/delivery/evals/benchmark/REPORT.md) has all measures, the
+[REPORT.md](tests/evals/runs/synthetic_v1/REPORT.md) has all measures, the
 list of the queries that changed, and every failed query with what it wanted and what it got.
 
 ### Latency
@@ -201,7 +201,7 @@ best estimate for the new code.
 
 ## How the benchmark was made
 
-1. **One spec.** [SPEC.md](tests/integration/delivery/evals/benchmark/SPEC.md) describes the
+1. **One spec.** [SPEC.md](tests/evals/datasets/synthetic_v1/SPEC.md) describes the
    product, the data format, and the label rules. It comes from TASK.md, the README, and public
    checklists of what a wealth advisor keeps on file (identity and address documents for KYC,
    source-of-wealth evidence, tax returns, statements, trust deeds, wills, powers of attorney,
@@ -218,8 +218,9 @@ best estimate for the new code.
    texts, not the labels and not the query types.
 5. **A third model decided every disagreement**, also blind. The final grade of a contested
    pair is the median of the three grades.
-   [labels/](tests/integration/delivery/evals/benchmark/labels) has the checker's labels, the
-   third model's grades with a reason for each, and the log of every disagreement.
+   Each slice keeps the checker's labels, the third model's grades and reasons, and
+   the disagreement log in `annotations/`
+   ([Fable example](tests/evals/datasets/synthetic_v1/fable/annotations/)).
 
 | Slice | Writer | Checker, third model | Pairs compared | Agreed | Same set of wanted records | Changed after the check |
 | --- | --- | --- | ---: | ---: | ---: | --- |
@@ -239,9 +240,11 @@ sessions show that it read only the blind input.
    `GET /search?q=...&limit=10` with the real embedding model, full-text search, trigram
    search, fusion, and the real reranker. No reranker call timed out.
 
-The summaries are saved in
-[summaries.json](tests/integration/delivery/evals/benchmark/summaries.json). A normal run
-replays them, so it needs no Anthropic key and scores the same texts again.
+Each slice saves its summaries in `summaries/clean.json`
+([Fable example](tests/evals/datasets/synthetic_v1/fable/summaries/clean.json)).
+The harness checks the SHA-256 of each document before replay. A normal run needs no
+Anthropic key. The [dataset card](tests/evals/datasets/synthetic_v1/README.md) explains
+how the original files became JSONL and qrels.
 
 ### The held-out slices
 
@@ -276,28 +279,30 @@ What limits the value of the held-out check:
 Docker must run. The first run downloads about 1.2 GB of model weights.
 
 ```sh
-uv run pytest -m benchmark -s -q        # about 15 minutes: five slices, then the report
+uv run pytest -m eval -s -q        # about 15 minutes: five slices, then the report
 ```
 
-The run writes the raw hits to `benchmark/results/<slice>.json` and the report to
-[REPORT.md](tests/integration/delivery/evals/benchmark/REPORT.md). The report compares the
-run with the runs of the old code in `benchmark/results/baseline/` and lists every failed
-query with what it wanted and what it got. The run asserts no quality level: a bad result is
-a result.
+The run writes raw hits and a Markdown report under `tests/evals/runs/local/synthetic_v1/`.
+The [committed report](tests/evals/runs/synthetic_v1/REPORT.md) compares the measured
+pipeline with the [original baseline](tests/evals/runs/synthetic_v1/archive/baseline/)
+and lists every failure. The benchmark has no quality pass threshold.
+See the [eval guide](tests/evals/README.md) for saving runs and replaying the report.
 
 ```sh
 # Ask Claude for new summaries (needs ANTHROPIC_API_KEY, 155 short calls) and save them:
-SEARCH_API_BENCHMARK_RECORD_SUMMARIES=1 uv run pytest -m benchmark -s -q
+SEARCH_API_BENCHMARK_RECORD_SUMMARIES=1 uv run pytest -m eval -s -q
 
-# Diagnostic runs with one part switched off. Results go to benchmark/results/<variant>/:
-SEARCH_API_BENCHMARK_VARIANT=no_threshold uv run pytest -m benchmark -s -q
-SEARCH_API_BENCHMARK_VARIANT=no_reranker uv run pytest -m benchmark -s -q
-SEARCH_API_BENCHMARK_VARIANT=no_summaries uv run pytest -m benchmark -s -q
+# Diagnostic runs with one part switched off. The filenames include the variant.
+SEARCH_API_BENCHMARK_VARIANT=no_threshold uv run pytest -m eval -s -q
+SEARCH_API_BENCHMARK_VARIANT=no_reranker uv run pytest -m eval -s -q
+SEARCH_API_BENCHMARK_VARIANT=no_summaries uv run pytest -m eval -s -q
 ```
 
 ## Measures
 
-All measures use the 10 hits of each query.
+The harness scores the first ten hits in API order with `ir-measures` and the trec_eval
+provider. It passes 1/rank as the score because a promoted client may precede a document
+with a higher API score. The original API scores remain in the run JSON.
 
 - **Recall@k**: the share of the wanted records (grade 2) in the first k hits.
 - **MRR@10**: 1 / rank of the first wanted record, 0 if none.
@@ -506,7 +511,7 @@ Nothing here is done.
 Run from the checkout with Docker running. The first run downloads about 1.2 GB of model weights.
 
 ```sh
-uv run pytest -m slow -s -q tests/integration/delivery/evals
+uv run pytest -m slow -s -q tests/evals/test_smoke.py
 ```
 
 If Docker Desktop uses a per-user socket, set `DOCKER_HOST` to the active Docker endpoint first.
@@ -521,7 +526,7 @@ the controller and real-model tests. Each query calls `GET /search?q=...&limit=3
 with the real embedding model, full-text and trigram search, vector search, fusion, and reranker.
 
 Only the summaries are not live. They are hand-written in the style of the summary prompt and
-replayed from [corpus.json](tests/integration/delivery/evals/corpus.json), so the run is
+replayed from [clean.json](tests/evals/datasets/smoke/summaries/clean.json), so the run is
 repeatable and needs no Anthropic key. Two payment documents have no summary, like documents
 stored without a key. The corpus is small: the numbers show that the pipeline works end to end
 and where it fails, not how it behaves on a large book of clients.
@@ -567,9 +572,8 @@ The 2-6 seconds in the [README](README.md) are for 10 full-size candidates.
 
 ### Add a case
 
-Add a row to [queries.json](tests/integration/delivery/evals/queries.json). Give it a case name,
-the exact query, all relevant record labels, and the expected HTTP status. Labels come from
-[corpus.json](tests/integration/delivery/evals/corpus.json). Use an empty label list for a
-no-match or invalid query. For a required product example, set `require_hit` to `true` so
-the command fails if all relevant records disappear. Each run prints the ranked labels,
-status, and latency for every query.
+Add one line to [queries.jsonl](tests/evals/datasets/smoke/queries.jsonl) and a grade-2
+row in [dev.tsv](tests/evals/datasets/smoke/qrels/dev.tsv) for every relevant client or document.
+For an invalid or no-match query, set `metadata.expect_empty` to true and omit qrels.
+Use `metadata.status` for the HTTP status and `metadata.require_hit` for a required example.
+The [eval guide](tests/evals/README.md) describes the file format.

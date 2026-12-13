@@ -186,7 +186,7 @@ each retriever and the reranker on or off and set the thresholds.
 
 ```sh
 uv sync
-uv run pytest && uv run ruff format --check . && uv run ruff check . && uv run mypy src tests
+uv run pytest && uv run ruff format --check . && uv run ruff check . && uv run mypy src tests tools
 uv run pytest -m slow    # also the tests with the real models (downloads about 1.2 GB)
 ```
 
@@ -194,11 +194,13 @@ Tests need a running Docker: they start a Postgres container. The code structure
 injection, test style, and migrations are in [docs/development.md](docs/development.md). The
 rules that the architecture tests enforce are in [AGENTS.md](AGENTS.md).
 
-Search quality is measured in two ways, both described in [EVALS.md](EVALS.md):
+[EVALS.md](EVALS.md) explains the quality results. The [eval guide](tests/evals/README.md)
+covers the datasets, reports and diagnostic runs.
 
 - The benchmark: 276 labelled queries on 155 documents of 53 clients, written by three
   different models and run on the real pipeline. Two of its five slices were frozen before
-  the last search fixes, as a held-out check. `uv run pytest -m benchmark -s -q` takes
-  about 15 minutes and writes the report with every failed query.
+  the last search fixes, as a held-out check. `uv run pytest -m eval -s -q` takes
+  about 15 minutes and lists each failed query. See the
+  [committed report](tests/evals/runs/synthetic_v1/REPORT.md).
 - The smoke eval: 15 labelled cases on the README examples.
-  `uv run pytest -m slow -s -q tests/integration/delivery/evals`.
+  `uv run pytest -m slow -s -q tests/evals/test_smoke.py`.
