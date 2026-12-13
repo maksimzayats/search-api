@@ -117,6 +117,8 @@ def decode(body: dict, batch: tuple[Passage, ...], kind: str) -> list[dict]:
 class Meter:
     spent: float
     pending: int = 0
+    ledger: Path = LEDGER
+    cap: float = 12
 
     @classmethod
     def load(cls) -> Meter:
@@ -124,7 +126,7 @@ class Meter:
         return cls(sum(r["charge"] for r in records(LEDGER) if r.get("status") != 402))
 
     async def send(self, api: httpx.AsyncClient, body: dict, row: dict) -> dict:
-        if self.spent + (self.pending + 1) * 0.01 > 12:
+        if self.spent + (self.pending + 1) * 0.01 > self.cap:
             msg = "budget"
             raise RuntimeError(msg)
         self.pending += 1
@@ -225,7 +227,7 @@ class Job:
             }
             reply = await meter.send(api, body, row)
             parsed = checked_decode(reply, batch, kind, row)
-            append(LEDGER, row)
+            append(meter.ledger, row)
             if "error" not in row:
                 return parsed
             if terminal(row, attempt, self.split):

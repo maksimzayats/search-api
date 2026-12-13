@@ -1,0 +1,10 @@
+{
+  "weight": 0.25,
+  "paid": [0.2, 0.25],
+  "pplx": [0.125, 0.225],
+  "primary": "Maximize clean dev nDCG with precision >= 0.72. For paid v1.2, the tune-only sweep independently picks the same gate.",
+  "secondary": "First grid point with at least 0.80 precision and 8/8 correct empty.",
+  "haiku": [0.2, 0.1],
+  "haiku_comparison": "Compare the same scores at 100 and the frozen prefix at 30. Gate 0.20 matches the paid primary gate and 0.10 matches the previous bake-off.",
+  "prompt": "Fixed 0.20 gate. Select the highest tune nDCG among new prompts with precision >= 0.72 and 4/4 correct empty. If none qualify, prioritize fewest incorrect empties, then precision >= 0.72, then nDCG. Check that single prompt against the original on holdout and report it on test even if it loses."
+}
