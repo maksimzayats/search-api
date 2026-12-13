@@ -1,6 +1,8 @@
 # Search decisions on the advisor book
 
-**Latest result** — [Paid Perplexity v1.2 at a 0.20 gate](#threshold-wider-haiku-and-prompt-tuning) reached 0.895 clean nDCG@10 and 0.726 precision at 771 ms median. The [earlier finalists](#finalist-test) used a more permissive gate.
+**Latest result** — [Whole-book Perplexity](#simpler-search-lexical-only-and-whole-book) had zero top-three failures on both test corpora at $4.48 per thousand searches. Lexical-only retrieval found no grade-2 record for 17 clean searches.
+
+[Paid Perplexity v1.2 at a 0.20 gate](#threshold-wider-haiku-and-prompt-tuning) reached 0.895 clean nDCG@10 and 0.726 precision at 771 ms median. The [earlier finalists](#finalist-test) used a more permissive gate.
 
 ## Original hypothesis test
 
@@ -492,3 +494,96 @@ Paid v1.2 at 0.20 improved nDCG over original Haiku B on both corpora (paired p 
 1. Pilot paid Perplexity v1.2 with the original rules, 100 candidates in batches of ten, 25% retrieval weight and a 0.20 gate. It cut failures from 26 and 25 to seven per corpus for about $1 per thousand searches.
 2. Keep 0.25 for a stricter precision target. It delivered 0.799 and 0.788 precision at the cost of one more failure per corpus. Neither prompt editing nor wide Haiku improved the overall trade-off.
 3. Verify provider retention and access terms before sending client data. Keep a local fallback for timeouts and use the free route only as a synthetic benchmark.
+
+## Simpler search: lexical-only and whole-book
+
+**Setup.** All three Perplexity arms used paid `perplexity/pplx-decider-v1.2`, the original rules, ordered scores and batches of ten (a partial last batch when needed). Each gate applies to the expected grade divided by two. The [extended judgments](#blind-review-results) and harness scoring are unchanged.
+
+- **Hybrid** reuses the current frozen 100 candidates, including the original narrow prefix, and stored paid answers at 0.20.
+- **L** starts from an empty list. The [experiment](lexical.py) calls the app’s search use case with vector search and reranking disabled. Postgres trigram finds clients. Full-text search matches chunk content, with up to 400 chunks before the usual RRF, best chunk per document and client merge. We take up to 100 records with no backfill. A constant vector satisfies the insert schema and a query embedding would raise an error. L and hybrid both show recorded summaries to the decision model, then rank survivors by 75% decision score and 25% inverse square root of retrieval rank.
+- **A-pplx** uses the original A inputs without summaries. Each search covers every chunk and all client profiles in 53 separate requests. A record keeps its maximum chunk score. Ranking uses only that score, with ties in corpus order. No retrieval, embedding or cross-encoder runs.
+
+**Clean dev first.** We reused the previous phase’s precision target of 0.72. We started A at 0.20 and replayed 35 gates from 0.10 to 0.95 on the same stored answers. The best dev nDCG meeting the target was at **0.375**. We committed the [selection and complete curve](runs/simple/selection.json) at `bb88f93` before generating either test pool or running either test arm. L stayed at the requested 0.20. The test sets were used in earlier phases, with no new tuning here.
+
+| Clean dev · 112 positives | nDCG@10 | R@3 | R@10 | Failed | Precision | Empty / 8 | p50 / p95 ms | $/1k | Judged@10 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Hybrid 0.20 | 0.9305 | 0.866 | 0.933 | 2 | 0.743 | 8 | 736 / 1279 | 1.04 | 91.3% |
+| L 0.20 | 0.8176 | 0.784 | 0.823 | 14 | 0.805 | 8 | 538 / 1009 | 0.37 | 94.3% |
+| A-pplx 0.20 | 0.9691 | 0.899 | 0.965 | 0 | 0.624 | 8 | 1317 / 1877 | 4.48 | 89.7% |
+| A-pplx 0.375 | 0.9583 | 0.899 | 0.960 | 0 | 0.744 | 8 | 1317 / 1877 | 4.48 | 93.9% |
+
+### Simpler search test
+
+There are 108 positives and seven negatives per corpus. Failure means no grade 2 in the top three. Precision excludes positives that returned nothing. Latency covers positives and includes measured retrieval where applicable. Costs, input tokens and calls per search average all 115 queries. The baseline has no per-query external API charge. Judged@10 covers returned hits in either blind pool, with all other hits scored zero. The original Haiku B and baseline use stored results.
+
+| Corpus · setup | nDCG@10 | R@3 | R@10 | Failed | Precision | Empty / 7 | p50 / p95 ms | $/1k | Judged@10 | Input/q | Calls/q |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Clean · Baseline | 0.6672 | 0.638 | 0.683 | 26 | 0.741 | 7 | 1601 / 2117 | 0.00 | 100.0% | 0 | 0.00 |
+| Clean · Haiku B ≤30 | 0.8388 | 0.780 | 0.846 | 11 | 0.721 | 6 | 3730 / 8835 | 2.38 | 100.0% | 18,949 | 2.99 |
+| Clean · Hybrid | 0.8950 | 0.815 | 0.896 | 7 | 0.726 | 7 | 771 / 1218 | 1.02 | 90.6% | 50,982 | 10.00 |
+| Clean · L | 0.7697 | 0.724 | 0.772 | 20 | 0.853 | 7 | 486 / 908 | 0.29 | 96.9% | 14,474 | 3.10 |
+| Clean · A-pplx | 0.9666 | 0.890 | 0.985 | 0 | 0.750 | 7 | 1035 / 1831 | 4.48 | 95.9% | 224,224 | 53.00 |
+| Bad OCR · Baseline | 0.6822 | 0.652 | 0.685 | 25 | 0.735 | 7 | 1673 / 2118 | 0.00 | 100.0% | 0 | 0.00 |
+| Bad OCR · Haiku B ≤30 | 0.8445 | 0.789 | 0.846 | 11 | 0.765 | 7 | 3470 / 8263 | 2.37 | 100.0% | 19,058 | 3.00 |
+| Bad OCR · Hybrid | 0.9004 | 0.821 | 0.901 | 7 | 0.754 | 7 | 736 / 1183 | 1.01 | 90.7% | 50,565 | 10.00 |
+| Bad OCR · L | 0.7906 | 0.749 | 0.797 | 17 | 0.844 | 7 | 471 / 798 | 0.29 | 95.8% | 14,347 | 3.09 |
+| Bad OCR · A-pplx | 0.9663 | 0.893 | 0.984 | 0 | 0.731 | 7 | 897 / 1731 | 4.48 | 94.8% | 224,003 | 53.00 |
+
+### Candidate coverage and query families
+
+Macro recall averages over positives before any decisions or gates. Grade 2 counts the requested records, and grade 1+2 adds useful context. A-pplx covers every record by construction. Candidate counts include negatives. The last column counts positives with no grade-2 candidate, followed by the number of top-three failures.
+
+| Split | Pool | Mean records | R@100 grade 2 | R@100 grade 1+2 | No grade 2 / failed |
+|---|---|---:|---:|---:|---:|
+| Clean dev | hybrid | 100.0 | 0.952 | 0.906 | 1 / 2 |
+| Clean dev | L | 32.0 | 0.836 | 0.757 | 13 / 14 |
+| Clean test | hybrid | 100.0 | 0.925 | 0.891 | 5 / 7 |
+| Clean test | L | 26.3 | 0.807 | 0.731 | 17 / 20 |
+| Bad OCR test | hybrid | 100.0 | 0.925 | 0.891 | 5 / 7 |
+| Bad OCR test | L | 26.1 | 0.817 | 0.740 | 16 / 17 |
+
+**Clean test by query type.** The two recall columns compare hybrid → L before reranking. The last two columns compare hybrid / L / A-pplx after ranking. The [clean dev](runs/simple/clean_dev.json), [clean test](runs/simple/clean_test.json) and [bad OCR test](runs/simple/ocr_bad_test.json) files include every individual query, exact family ID and type, including negatives.
+
+| Type | n | Grade 2 R@100 | Grade 1+2 R@100 | nDCG@10 | Failed |
+|---|---:|---:|---:|---:|---:|
+| ambiguous | 4 | 1.000 → 0.773 | 0.992 → 0.711 | 0.995 / 0.786 / 0.986 | 0 / 0 / 0 |
+| description | 5 | 1.000 → 1.000 | 1.000 → 0.650 | 0.947 / 0.862 / 0.946 | 0 / 0 / 0 |
+| document_type | 7 | 1.000 → 0.827 | 1.000 → 0.707 | 0.983 / 0.828 / 0.961 | 0 / 0 / 0 |
+| email_domain | 5 | 0.800 → 0.800 | 0.800 → 0.600 | 0.800 / 0.721 / 1.000 | 1 / 1 / 0 |
+| exact_name | 4 | 1.000 → 1.000 | 1.000 → 1.000 | 1.000 / 1.000 / 0.986 | 0 / 0 / 0 |
+| identifier | 9 | 1.000 → 0.889 | 0.944 → 0.833 | 0.961 / 0.850 / 0.961 | 0 / 1 / 0 |
+| long | 11 | 1.000 → 1.000 | 0.879 → 0.742 | 0.798 / 0.837 / 0.966 | 2 / 1 / 0 |
+| multilingual | 15 | 0.745 → 0.400 | 0.754 → 0.472 | 0.768 / 0.447 / 0.926 | 3 / 9 / 0 |
+| near_duplicate | 3 | 1.000 → 1.000 | 1.000 → 1.000 | 1.000 / 1.000 / 1.000 | 0 / 0 / 0 |
+| partial | 7 | 1.000 → 1.000 | 0.929 → 0.857 | 0.975 / 0.950 / 0.988 | 0 / 0 / 0 |
+| scoped | 8 | 1.000 → 1.000 | 0.958 → 0.958 | 0.963 / 0.815 / 0.966 | 0 / 2 / 0 |
+| semantic | 16 | 0.827 → 0.646 | 0.758 → 0.591 | 0.814 / 0.658 / 0.961 | 1 / 4 / 0 |
+| table | 6 | 1.000 → 0.833 | 1.000 → 0.833 | 1.000 / 0.833 / 1.000 | 0 / 1 / 0 |
+| typo | 8 | 0.929 → 0.875 | 0.938 → 0.875 | 0.947 / 0.875 / 0.982 | 0 / 1 / 0 |
+
+**Where lexical search lost answers.** The model could not recover 17 of L’s 20 clean failures or 16 of its 17 bad-OCR failures because the pool had no grade-2 record. L’s high precision also excludes 12 unanswered positives on clean and ten on bad OCR, versus two and one for hybrid. At the same gate and weights the L decrease in nDCG versus hybrid was significant on both corpora (paired p < 0.0001). The comparison includes different batch neighbors, retrieval order and selected chunks as well as candidate membership.
+
+- On both test corpora, L missed nine of 15 multilingual searches and four of 16 semantic searches. All four semantic failures had zero wanted candidates. For “proof of identity” hybrid had ten wanted candidates, and for “proof of income” it had four. Neither pool found a wanted record for “who keeps going into the red”. A-pplx succeeded on all of them.
+- The owner’s example “address proof” is on dev. Of 29 grade-2 records, hybrid found 18 and L found 13. L missed utility bills including “May electricity” and “Heating account”. It still filled the top ten with grade-2 hits, as did hybrid and A-pplx. All three scored 1.0 nDCG and 10/29 recall at ten. Across all 14 semantic dev queries the gap was visible, with nDCG of 0.838, 0.690 and 0.944 respectively.
+- On bad OCR, multilingual nDCG was 0.769 / 0.445 / 0.920 and semantic nDCG was 0.804 / 0.649 / 0.958 for hybrid / L / A-pplx. Exact names and near duplicates were much less sensitive to removing vectors on clean.
+
+**Whole-book quality.** A-pplx beat hybrid on both test corpora (paired p = 0.00091 clean and 0.00083 bad OCR). Every positive got a grade-2 hit in the top three. Recall@10 remains below 1 because a query can have multiple wanted records. A-pplx returned 18/437 clean and 23/444 bad-OCR hits outside the pools. Precision could reach at most 0.776 and 0.768 if every unjudged hit were useful. We added no labels. These are two renderings of the same synthetic book and queries. The comparison changes the gate, summaries and rank formula as well as coverage.
+
+### Whole-book scaling
+
+The book has 45 client records and 230 documents. The application chunker yields 484 document chunks on clean and 479 on bad OCR. L ran up to nine searches concurrently, with at most ten calls per search. A-pplx ran two searches concurrently, each submitting 53 requests to a shared HTTP client. Latency includes the slowest batch per query. The table uses **mean** wall time across all searches for the scaling calculation. Only 1× was measured.
+
+| Corpus | Size | Passages | Input tokens/search | Calls/search | $/search | Mean seconds/search |
+|---|---:|---:|---:|---:|---:|---:|
+| Clean | 1× | 529 | 224,224 | 53 | 0.00448 | 1.14 |
+| Clean | 10× | 5,290 | 2,242,243 | 529 | 0.04484 | 11.42 |
+| Clean | 100× | 52,900 | 22,422,433 | 5,290 | 0.44845 | 114.16 |
+| Bad OCR | 1× | 524 | 224,003 | 53 | 0.00448 | 1.02 |
+| Bad OCR | 10× | 5,240 | 2,240,033 | 524 | 0.04480 | 10.17 |
+| Bad OCR | 100× | 52,400 | 22,400,333 | 5,240 | 0.44801 | 101.66 |
+
+Calls round up after dividing total passages by ten. The estimates multiply observed token usage, charges and mean time by size at fixed concurrency, similar passage lengths and unchanged throughput. They ignore the small savings from packing partial batches together. Queues, rate limits and retries could materially increase time. Quality at larger sizes is unknown.
+
+**Recommendation.** For a small, permission-filtered book, whole-book search is a credible option if the provider can receive all authorized records on every request. It cost about 4.4 times hybrid and added 161–264 ms at the median here. Keep hybrid as the scalable default. L is inexpensive for literal lookups but drops too many multilingual and semantic answers for general search.
+
+**Phase spend.** [OpenRouter usage](runs/simple/usage.json) totaled **$1.67928110 of $2.50**. Perplexity served all 19,699 calls as `perplexity/pplx-decider-v1.2-20261016`, with zero retries or schema failures. The account usage delta matched the sum of the receipts. We reused controls and made no Anthropic calls. [Offline replay](README.md#simpler-search) checks every saved score, the dev selection and the rankings.

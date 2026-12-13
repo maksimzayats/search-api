@@ -1,0 +1,119 @@
+{
+  "usd": 1.6792810999999999,
+  "jobs": {
+    "L_clean_dev": {
+      "complete_queries": 120,
+      "requests": 437,
+      "status": {
+        "200": 437
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "Perplexity": 437
+      },
+      "model": {
+        "perplexity/pplx-decider-v1.2-20261016": 437
+      },
+      "input": 2197486,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.04394972
+    },
+    "A_clean_dev": {
+      "complete_queries": 120,
+      "requests": 6360,
+      "status": {
+        "200": 6360
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "Perplexity": 6360
+      },
+      "model": {
+        "perplexity/pplx-decider-v1.2-20261016": 6360
+      },
+      "input": 26906044,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.53812088
+    },
+    "L_clean_test": {
+      "complete_queries": 115,
+      "requests": 357,
+      "status": {
+        "200": 357
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "Perplexity": 357
+      },
+      "model": {
+        "perplexity/pplx-decider-v1.2-20261016": 357
+      },
+      "input": 1664469,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.03328938
+    },
+    "L_ocr_bad_test": {
+      "complete_queries": 115,
+      "requests": 355,
+      "status": {
+        "200": 355
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "Perplexity": 355
+      },
+      "model": {
+        "perplexity/pplx-decider-v1.2-20261016": 355
+      },
+      "input": 1649875,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.0329975
+    },
+    "A_clean_test": {
+      "complete_queries": 115,
+      "requests": 6095,
+      "status": {
+        "200": 6095
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "Perplexity": 6095
+      },
+      "model": {
+        "perplexity/pplx-decider-v1.2-20261016": 6095
+      },
+      "input": 25785798,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.51571596
+    },
+    "A_ocr_bad_test": {
+      "complete_queries": 115,
+      "requests": 6095,
+      "status": {
+        "200": 6095
+      },
+      "retries": 0,
+      "errors": {},
+      "provider": {
+        "Perplexity": 6095
+      },
+      "model": {
+        "perplexity/pplx-decider-v1.2-20261016": 6095
+      },
+      "input": 25760383,
+      "cached": 0,
+      "cache_reported": 0,
+      "usd": 0.51520766
+    }
+  }
+}

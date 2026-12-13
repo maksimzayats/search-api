@@ -232,3 +232,34 @@ uv run --locked --group experiments python -um experiments.decision_model.prompt
 uv run --locked --group experiments python -um experiments.decision_model.haiku_wide clean:test ocr_bad:test > experiments/decision_model/local/refine/haiku-test.log
 uv run --locked --group experiments python -m experiments.decision_model.refine_report export
 ```
+
+## Simpler search
+
+To replay from committed scores, without keys, Docker or new requests, run
+
+```sh
+uv run --locked --group experiments python -m experiments.decision_model.simple_report
+```
+
+The [simple results directory](runs/simple) includes six harness runs, the actual
+lexical pools with retrieval times, the dev gate curve and selection, and a
+compressed archive of ordered scores, probabilities and receipts. Each split
+JSON contains metrics for all five systems, scaling estimates, the candidate
+recall of each pool, per-query results, and aggregates by type and family.
+`pool_r2` counts grade 2 only. `pool_r1` includes grades 1 and 2.
+
+Fresh collection **spends money**. Use a clean copy of the experiment with
+`runs/simple` and `local/simple` empty. The lexical step needs Docker and the
+collection step reads the same external OpenRouter key as the earlier trials.
+The selection file and candidate lists use exclusive creation. Test collection
+requires a saved selection. Each successful batch is checkpointed in local/simple.
+
+```sh
+uv run --locked --group experiments python -m experiments.decision_model.lexical dev clean
+uv run --locked --group experiments python -m experiments.decision_model.simple dev
+uv run --locked --group experiments python -m experiments.decision_model.simple_score
+# Freeze selection.json before proceeding.
+uv run --locked --group experiments python -m experiments.decision_model.lexical test clean ocr_bad
+uv run --locked --group experiments python -m experiments.decision_model.simple test
+uv run --locked --group experiments python -m experiments.decision_model.simple_report export
+```
