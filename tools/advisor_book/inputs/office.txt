@@ -1,0 +1,8 @@
+number|extract|original|kind|language|title|facts
+20|6|0149291_HR-22-0821.docx|employment_contract|fr|CDI · GeoPulse|Four months on trial, EUR 140,000 salary
+22|23|0218082_KDG-2210-078.docx|termination_letter|en|Premier Legacy · termination|JPY 3.2m private debt, final service 6 November 2022
+19|5|0218394_HR-202300656.docx|employment_contract|pl|Umowa o pracę · Sinabis Bank|PLN 120,000 annual salary, quarterly performance bonus
+35|1|0255652_HR-2026-00372.docx|employment_contract|en|Seasonal inspection agreement|Aegis-Flow probation, overtime USD 51.75
+31|2|0255970_HR-000557.docx|employment_contract|en|Workshop liaison agreement|ClientFlow, 20 hours per week for USD 32,000 a year
+21|19|0255982_ZEU-26-0305.docx|reference_letter|de|Qualifiziertes Arbeitszeugnis|Exotic Canopy, 15 orchid species
+38|22|0318803_ZEU-2017-0814.docx|reference_letter|en|Employment reference · Des Moines|OptiScan Pro, twelve transmission faults

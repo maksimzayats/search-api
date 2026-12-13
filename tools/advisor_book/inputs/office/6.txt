@@ -1,0 +1,55 @@
+Sinabis Géothermie
+299 Chemin de Fennval  ·  69002 Lyon
+Léa Dumont-Faure
+86 passage des Ormes
+06000 Nice
+Réf.|Date
+HR-22-0821|02.02.2022
+CONTRAT DE TRAVAIL À DURÉE INDÉTERMINÉE
+Poste d'Ingénieur Systèmes R&D - Spécialisation Intégration GeoPulse
+Entre les soussignés :
+La société Sinabis Géothermie, dont le siège social est situé à Lyon, représentée par Camille Dubois, ci-après dénommée « l'Employeur »,
+Et
+Léa Dumont-Faure, demeurant au 86 passage des Ormes, 06000 Nice, ci-après dénommée « la Salariée »,
+Il a été convenu et arrêté ce qui suit dans le cadre d'un engagement de travail au sein de notre département d'innovation technologique.
+1 Description du poste et missions
+Dans le cadre de nos activités de pointe en matière de génie climatique, la Salariée est engagée en qualité d'Ingénieur Systèmes R&D. Son rôle est crucial pour le succès de notre nouveau projet de chauffage géothermique propriétaire. La Salariée aura pour mission principale de concevoir, de tester et d'optimiser les couches logicielles assurant l'interface entre le matériel de régulation et notre technologie de vanne intelligente GeoPulse.
+◦  Développement de l'algorithme de pilotage thermique pour la technologie GeoPulse.
+◦  Intégration logicielle des capteurs de flux dans l'écosystème Sinabis Cloud.
+◦  Tests de robustesse des protocoles de communication entre le matériel et les serveurs Sinabis Cloud.
+◦  Collaboration étroite avec les ingénieurs matériels au sein de Sinabis Tech Labs.
+◦  Rédaction de la documentation technique relative à l'architecture logicielle GeoPulse.
+2 Lieu de travail et environnement technique
+Le lieu de travail principal de la Salariée sera situé dans nos installations de pointe, les Sinabis Tech Labs, à Lyon, avec télétravail à Nice et déplacements mensuels à Lyon. Compte tenu de la nature hautement spécialisée des projets de recherche, la Salariée sera amenée à utiliser des environnements de développement sécurisés et des infrastructures de données spécifiques.
+Site de travail|Sinabis Tech Labs
+Hébergement des données|Sinabis Cloud
+Département|Innovation Géothermique
+Accès réseau|Réseau sécurisé Sinabis
+3 Durée du travail et période d'essai
+Le présent contrat est conclu pour une durée indéterminée. La durée hebdomadaire de travail est conforme à la législation en vigueur, avec des heures supplémentaires possibles selon les nécessités de la recherche et du développement.
+3.1 Période d'essai
+Le présent contrat ne deviendra définitif qu'à l'issue d'une période d'essai de quatre mois. Durant cette période, chacune des parties pourra rompre le contrat sans indemnité, sous réserve du respect des délais de prévenance légaux.
+4 Rémunération et avantages
+En contrepartie de ses fonctions et de son expertise technique, la Salariée percevra une rémunération annuelle brute fixe. Les détails de la structure de rémunération sont présentés dans le tableau suivant :
+Tableau 1: Détails de la rémunération annuelle
+Composante|Montant (EUR)|Fréquence
+Salaire de base brut|140 000 EUR|Annuel
+Prime de performance R&D|Sur objectifs|Annuel
+Avantages Sinabis Group|Selon politique|Mensuel
+5 Congés et préavis
+La Salariée bénéficiera des congés payés conformément aux dispositions légales et à la convention collective applicable. En cas de rupture du contrat, les parties devront respecter les conditions de préavis définies ci-dessous.
+Tableau 2: Conditions de rupture contractuelle
+Type de rupture|Délai de préavis|Condition
+Démission|6 mois|Sauf faute grave
+Licenciement|6 mois|Sauf faute grave
+Rupture conventionnelle|D'un commun accord|Selon procédure légale
+6 Confidentialité et Propriété Intellectuelle
+ℹ AVERTISSEMENT : CLAUSE DE CONFIDENTIALITÉ STRICTE: La Salariée reconnaît que l'accès aux algorithmes de la technologie GeoPulse et aux protocoles de Sinabis Cloud constitue un risque stratégique majeur pour l'entreprise. La violation de cette clause entraîne des conséquences juridiques immédiates.
+La Salariée s'engage à maintenir une confidentialité absolue concernant tous les secrets de fabrication, algorithmes, schémas de conception et données techniques relatifs au projet GeoPulse et à toute autre activité de Sinabis Géothermie. Cette obligation s'étend au-delà de la fin du contrat de travail.
+Toute divulgation non autorisée, qu'elle soit intentionnelle ou par négligence, de données hébergées sur Sinabis Cloud ou de codes sources propriétaires, entraînera l'application d'une clause pénale forfaitaire.
+Domaine de protection|Algorithmes GeoPulse / Sinabis Cloud
+Indemnité forfaitaire de rupture de confidentialité|50 000 EUR
+Durée de l'obligation|Indéfinie après le contrat
+Fait à Lyon, le 02.02.2022, en deux exemplaires originaux.
+Sinabis Géothermie
+Camille Dubois, pour l’employeur  ·  02.02.2022|Léa Dumont-Faure, salariée  ·  02.02.2022

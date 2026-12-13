@@ -1,0 +1,18 @@
+1|de|Ambrenwick Bank AG|April 2018|4861|845374|1028604|Penndale H249715714 and Ellcrest P467615530
+2|de|Thalridge Kreditbank|Juni 2019|7535|1183825|1455848|Elektro Weber salary, Bramstow K327469614
+3|en|Banco Brammcombe|May 2024|2812|541855|624706|Iberia Clean Power 786671311
+4|en|Banco Orrholt|April 2023|6255|1244820|1443059|Quencrest refund order 26008931
+5|en|Elmenwick Bank|May 2016|1721|1628996|2533370|Bałtyk Rotor net pay, employee 6869
+6|de|Ambrenwick Bank AG|Januar 2025|0791|884971|1234202|Brinhaven mobile 42736409
+7|en|Crédit Velreach|June 2018|3259|702675|1017902|Corrfield credit note 5736510
+8|en|Banco Wendthorne|February 2022|6312|195031|257218|Lisboa Electricidade & Energia payroll
+9|de|Thalridge Kreditbank|März 2024|3187|708429|870285|Wyllmoor refund 27122041
+10|en|Ossthorne Bank|December 2016|8461|1456056|1694875|Delft Blue Hotels payroll on 27 December
+11|en|Banca Marrbrook|September 2025|1372|-37517|71157|Birthday transfer to Ilaria De Luca, overdraft interest
+12|de|Ambrenwick Bank AG|Oktober 2019|2832|475593|775527|Leon Klein birthday gift
+13|en|Banque Sallowenwick|July 2020|3651|1557477|1917139|Gabriel Renard rent share
+14|de|Quillridge Bank AG|Oktober 2020|6483|294758|639785|Jörg Krause holiday flat transfer
+15|de|Ambrenwick Bank AG|November 2023|8431|240767|337872|Kuestenfracht salary, Kellstow insurance
+16|de|Quillridge Bank AG|August 2021|3005|245274|197846|Thalfield P136039118, Lindenhof payroll
+17|en|Ossenwick Bank|February 2016|7470|1202617|2628100|Brinholm Energy instalment 190223613
+18|en|Banca Ossisdale|January 2025|1857|968110|1016467|Val Serena net pay 76128

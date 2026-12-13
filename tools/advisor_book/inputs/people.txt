@@ -1,0 +1,45 @@
+1|Lisa|Küster|lisa.kuester@post.example|Kastanienbogen 23, 50667 Köln|EUR|Former Fenndale payroll manager. Keeps separate pots for her two godchildren.
+2|Hannah|Seidel|h.seidel@post.example|Moosbirkenweg 18, 90402 Nürnberg|EUR|Electrician who went freelance after Elektro Weber. Seasonal income.
+3|Jesús|Riera Solé|j.riera@correu.example|Carrer de la Brisa 75, 07001 Palma|EUR|Yarrhaven surveyor saving for a sailing sabbatical.
+4|Filipe|Matos Reis|f.matos@caixa.example|Rua do Mirante 81, 8000-321 Faro|EUR|Plumber at Silva & Filhos. Considering buying a share of the business.
+5|Ewa|Król|ewa.krol@poczta.example|ul. Wrzosowa 13, 87-001 Toruń|PLN|Mechanical engineer. Left Bałtyk Rotor to teach.
+6|Lukas|Bär|lukas.baer@post.example|Erlenbachweg 17, 90402 Nürnberg|EUR|Shift supervisor at Müller Energie & Wasser. Expecting a retention payment.
+7|Louis|Rochefort|louis.r@lilas.example|9 passage des Cistes, 30000 Nîmes|EUR|Retired restaurateur. Prefers paper statements and a call after lunch.
+8|Diogo|Vaz Pereira|dvaz@caixa.example|Avenida da Murta 60, 2700-401 Amadora|EUR|Works in electricity distribution and supports a parent in Porto.
+9|Björn|Hähnel|bjoern.h@post.example|Eisenfarnweg 58, 01067 Dresden|EUR|Grid designer at Berliner Licht & Leitung. Planning a loft conversion.
+10|Sanne|van Daalen|sanne.vd@kade.example|Vlierkade 75, 1011 AB Amsterdam|EUR|Hotel accountant on a four-day week. Collects vintage cameras.
+11|Sara|Bellandi|s.bellandi@posta.example|Via delle Vele 50, 00185 Rome|EUR|Transport planner. Wants a cash buffer before restarting monthly investments.
+12|Jonas|Fröhlich|jonas.f@post.example|Weidenbogen 57, 70173 Stuttgart|EUR|Former Elektro Weber estimator. Building a rental deposit fund for his son.
+13|Mathieu|Delaunay|mathieu.d@lilas.example|28 chemin des Saules Bleus, 59000 Lille|EUR|Lumesol sales director. Holds options with a quarterly exercise window.
+14|Hannah|Küster|h.kuester@post.example|Erlenbachweg 57, 90402 Nürnberg|EUR|Power electronics engineer. Shares the cost of a holiday flat with friends.
+15|Laura|Müller-Berg|laura.muellerberg@post.example|Lärchensteg 26, 90402 Nürnberg|EUR|Dispatch coordinator at Kuestenfracht. Wants to consolidate small pensions.
+16|Florian|Süß|florian.suess@post.example|Speicheranger 16, 80331 München|EUR|Shopping centre manager. Runs a youth climbing club at weekends.
+17|Marek|Pawłowski|marek.p@poczta.example|ul. Szafirowa 102, 50-001 Wrocław|PLN|Retail director with deferred bonuses. Often away in Kraków.
+18|Alessia|Cortesi|a.cortesi@posta.example|Via del Salice 19, 37121 Verona|EUR|Quality lead at Val Serena. Thinking of moving closer to her sister.
+19|Piotr|Wroński|piotr.w@poczta.example|ul. Szafirowa 21, 00-001 Warszawa|PLN|Private banking associate. Employer requires pre-clearance of personal trades.
+20|Léa|Dumont-Faure|lea.df@lilas.example|86 passage des Ormes, 06000 Nice|EUR|Geothermal controls engineer with a research bonus. Works remotely from Nice.
+21|Elian|Winterfeld|e.winterfeld@post.example|Farnwinkel 13, 44135 Dortmund|EUR|Botanist who left Munich in 2024. Now manages a private estate.
+22|Hayato|Mori|hayato.m@quays.example|41 Alder Slip, Bristol BS1 4QZ|GBP|Moved to Bristol from Tokyo in 2023. Still has investments in yen.
+23|John|Doe|john.doe@neviswealth.com|12 Mill Lane, Bath BA1 2XR|GBP|Product manager in Bath. Planning to retire in Porto with Jane.
+24|Jane|Doe|jane.doe@wren.example|12 Mill Lane, Bath BA1 2XR|GBP|John's wife. Runs a bookbindery and keeps her business finances separate.
+25|João|da Costa e Silva|joao.silva@caixa.example|Rua da Amendoeira 54, 4000-125 Porto|EUR|Architect in Porto. Shares a home with Inês and invoices clients in euros.
+26|Inês|Ferreira-Sousa|ines@caixa.example|Rua da Amendoeira 54, 4000-125 Porto|EUR|João's spouse. Pharmacist with a hospital pension.
+27|Jon|O'Neill|jon.oneill@quays.example|8 Mill Close, York YO1 7DB|GBP|Civil engineer at Beck & Toll. Plays cello with a chamber group.
+28|Anne|Müller|anne@wren.example|17 Chalk Mews, Oxford OX1 3XT|GBP|Recently retired translator. German state pension paid into a UK account.
+29|Anna|Muller|anna.m@quays.example|22 Cinder Walk, Leeds LS1 6DL|GBP|Ceramicist with a studio lease. Income peaks at Christmas.
+30|Sofía|García Márquez|sofia.gm@correu.example|Calle del Almez 67, 46001 Valencia|EUR|Paediatric nurse on rotating shifts. Saving for a postgraduate course.
+31|Lorrie|Nunez|lorrienunez@bullzone.com|221 Ralph Avenue, Phoenix AZ 85012|USD|Coordinates workshop bookings for Bullzone. Former service liaison.
+32|Maureen|Glass|maureenglass@stelaecor.com|140 Amherst Street, Denver CO 80206|USD|Stelaecor lab supervisor returning from family leave.
+33|Henrietta|Bonner|henriettabonner@geekol.com|461 Bond Street, Seattle WA 98101|USD|Developer at Geekol. Wants to sell vested shares in stages.
+34|Agnes|Hooper|agneshooper@digial.com|865 Hanson Place, Austin TX 78701|USD|Digial editor with freelance translation income.
+35|Dorsey|Sosa|dorseysosa@daycore.com|270 Aberdeen Street, Jacksonville FL 32202|USD|Back at Daycore after a summer contract inspecting sprinklers.
+36|Jessie|Mayer|jessiemayer@emtrak.com|683 Chester Avenue, Denver CO 80203|USD|Emtrak dispatcher. Wants the night differential excluded from the budget.
+37|Mercer|Pratt|mercerpratt@twiggery.com|608 Perry Place, Portland OR 97205|USD|Designs shop displays at Twiggery. Shares a cabin with two siblings.
+38|Gould|Carson|gouldcarson@mobildata.com|784 Pulaski Street, Houston TX 77002|USD|Research technician at Mobildata. Previously repaired transmissions in Iowa.
+39|Marion|Schneider|marionschneider@evidends.com|574 Everett Avenue, Boise ID 83702|USD|Evidends auditor. Plans to take a year off to care for family.
+40|Lynn|Tran|lynntran@optyk.com|741 Richmond Street, Boston MA 02110|USD|Optyk optician. Interested in buying the practice.
+41|Cross|Floyd|crossfloyd@maroptic.com|815 Herkimer Court, Seattle WA 98104|USD|Maroptic deck officer. Often offshore for six weeks.
+42|Irwin|Pugh|irwinpugh@idego.com|463 Shale Street, Boise ID 83702|USD|Idego project lead. Saving for a child's first year of college.
+43|Ellis|Sullivan|ellissullivan@enersave.com|877 Coyle Street, Austin TX 78701|USD|Energy assessor at Enersave. Planning a ground source heat pump.
+44|Annie|Lyons|annielyons@enerforce.com|518 Woods Place, Boston MA 02109|USD|Enerforce project manager. Received an inheritance in shares.
+45|Banks|Sawyer|bankssawyer@rooforia.com|652 Doone Court, Portland OR 97204|USD|Rooforia estimator. Paid commission on completed installations.

@@ -1,0 +1,13 @@
+number|reference|fund|first|second|third|fourth
+23|IV-6119|Orchard Short Bond Income|281.45|277.26|298.75|301.03
+24|IV-2740|Beech Lane Smaller Companies|84.15|0|186.28|115.04
+25|IV-9931|Tagus Infrastructure Income|450.50|426.89|447.23|515.66
+27|IV-7015|Minster UK Equity|124.78|201.35|140.74|317.63
+30|IV-4003|Alba European Rent Fund|79.31|71.59|83.48|92.67
+33|IV-8435|Huckleberry Treasury Income|714.10|695.71|720.96|681.20
+34|IV-5398|Maple Prairie Utilities|190.75|188.00|190.75|207.42
+35|IV-7451|Haven Short Duration|61.42|60.80|63.99|65.76
+38|IV-1195|Blue Fir Industrial Trust|186.63|235.39|194.57|281.64
+40|IV-6712|Oyster Bay Credit|833.90|840.63|810.04|892.47
+43|IV-9996|Starling Municipal Income|250.77|258.60|261.69|260.70
+44|IV-2578|Cedar Brook Dividend|0|0|479.54|491.12

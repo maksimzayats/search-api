@@ -1,0 +1,13 @@
+number|policy|place|start|end|premium|cost|activity|clause
+2|JM-64841|Iceland|6 June|19 June|89|2300|Whale watching|Only trips on licensed passenger boats are included. The additional premium for glacier walking was declined.
+3|JM-37064|Greece|3 May|30 May|212|5800|Sailing in the Cyclades|The boat must remain within twelve nautical miles of shore. Racing and delivery voyages are excluded.
+5|JM-19218|Austria|12 January|20 January|480|8500|Ski lessons|Equipment hired from the school is covered. Use of a closed run ends the winter sports extension.
+7|JM-21028|Morocco|18 March|26 March|112|3900|Cookery course in Fez|Prepaid class fees count towards cancellation costs. Ingredients purchased locally are excluded.
+11|JM-97543|Slovenia|8 August|15 August|65|1600|Guided walking|The guide must carry a route plan. Trails above 2500 metres are outside this extension.
+13|JM-87241|Canada|4 July|19 July|264|6400|Canoe tour|Travel on inland lakes is included. White water and timed events are excluded.
+15|JM-25433|Denmark|2 April|10 April|47|1300|Cycling holiday|The ferry booking is included in the trip cost. A hired bicycle needs separate damage cover.
+19|JM-68342|Italy|10 May|18 May|295|7200|Painting course|Tuition is included in cancellation cover. Paintings sent home by freight are excluded.
+26|JM-41285|France|4 September|17 September|92|2650|Canal cruise|This extension is for a fare-paying passenger. It does not cover the cost of chartering a boat.
+31|JM-14857|Costa Rica|1 November|9 November|184|4200|Rainforest photography|Portable lighting counts towards the baggage limit. Loss of digital files is excluded.
+36|JM-22486|Mexico|14 February|21 February|148|3200|Reef snorkelling|A local operator must supervise the trip. Scuba equipment hire is outside this policy.
+41|JM-77261|Norway|5 October|21 October|257|6800|Coastal rail and ferry pass|Only leisure travel is covered. Work as a ship's officer is excluded even if the route is unchanged.

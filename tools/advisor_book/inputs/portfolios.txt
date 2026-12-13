@@ -1,0 +1,11 @@
+number|account|cash|instrument|price|units|indices
+2|EX-1715|4256.18|Franconia Power Grid|26.81|215|014678
+3|EX-2980|8533.04|Balearic Ports Trust|41.03|146|2345679
+6|EX-1329|3022.60|Pelican Automation|18.33|395|013569
+10|EX-9654|2793.56|Delta Resilient Cities|80.17|147|024789
+13|EX-8847|7149.41|Flax Mill Logistics|32.19|411|1234789
+15|EX-3412|2861.10|North Sea Freight|29.28|93|045789
+26|EX-2350|10121.25|Atlantic Clinical Supplies|12.17|1631|0123589
+27|EX-8810|6621.32|Ridgeline Rail Income|99.95|130|234569
+34|EX-1047|5505.83|Elder Print Media|37.25|176|012468
+41|EX-3301|11750.01|Foghorn Marine Leasing|94.22|373|145679

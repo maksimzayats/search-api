@@ -1,0 +1,14 @@
+#Bank Nadbrzeżny
+Zestawienie roczne do dokumentacji podatkowej za rok 2025
+Dane posiadacza rachunku
+{name}
+{address}
+Potwierdzamy, że na rachunku {account} zaksięgowano odsetki w podanych niżej terminach. W tabeli wykazano kwoty brutto w złotych przed potrąceniem podatku.
+Data księgowania|Okres|Odsetki brutto
+2025-06-30|Pierwsze półrocze|{spring},00
+2025-12-31|Drugie półrocze|{autumn},00
+Razem|Rok kalendarzowy|{total},00
+#Zakres zaświadczenia
+Jeśli w trakcie półrocza zmieniło się oprocentowanie, w zestawieniu podajemy sumę odsetek za poszczególne okresy. Zestawienie nie obejmuje wypłat z funduszy ani odsetek z innych rachunków.
+Prosimy o zachowanie zaświadczenia wraz z wyciągami za czerwiec i grudzień. W razie rozbieżności prosimy podać numer lokaty oraz datę uznania rachunku.
+Dział depozytów, 12 lutego 2026 r.

@@ -1,0 +1,21 @@
+#Private sale agreement
+Contract date|2025-02-03
+Seller|{name}
+Correspondence address|{address}
+Buyer|{buyer}
+#Property and consideration
+The seller agrees to sell the following property to the buyer on the terms recorded below.
+Description|{asset}
+The buyer has inspected the supporting documents and has had the opportunity to ask about the seller's title. The seller confirms that no other agreement for sale remains in force.
+Payment schedule|Amount in {currency}|Due date
+Initial payment|{advance}|2025-02-03
+Final instalment|{remainder}|{date}
+Total consideration|{price}|As scheduled
+The initial payment is acknowledged on signing. The buyer will pay the outstanding balance by bank transfer from an account in the buyer's name. The payment reference must identify the seller and the contract date. A separate receipt will confirm cleared funds.
+#Special terms
+{proviso}
+#Delivery of records
+Each party will retain a signed copy and provide the other with any additional records reasonably required to register the change of ownership. If the transfer is delayed, the parties will agree a new date in writing. The price can be varied only by a signed amendment.
+The parties have read the payment schedule and special terms. The schedule records amounts due and is not evidence of receipt of the final instalment.
+Seller signature|For the buyer
+{name}|{buyer}

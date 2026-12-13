@@ -1,0 +1,11 @@
+number|scheme|joined|pot|income|age|option
+1|Linden Staff Fund|2004-07-01|186420|7457|65|Two small deferred benefits were combined in 2023. The older transfer retains a separate guarantee.
+5|Rotor Works Plan|2009-11-01|358900|14356|63|Teaching service since leaving the factory is recorded under a separate plan.
+12|Electro Trades Reserve|2001-08-01|251813|10073|66|A previous spouse nomination expired when the member elected individual cover.
+16|Retail Managers Trust|2013-02-01|82500|3300|65|A six-month service break for caring duties has already been excluded from the calculation.
+18|Serena Staff Savings|2015-06-01|65260|2610|67|The March transfer from the apprentice scheme was credited at the closing unit price.
+21|Garden Trades Fund|2021-02-12|23180|927|66|Contributions stopped on 30 November 2024. The employer has confirmed the final payment.
+26|Hospital Pharmacy Fund|2006-01-01|162700|6508|65|The weekend supplement counts towards the employer match from January 2023.
+32|Stelaecor Retirement Plan|2019-05-01|71900|2876|65|The family leave contribution was received in July and is included in the closing balance.
+36|Emtrak Savings Plan|2012-03-01|138120|5525|64|Night shift payments are excluded from the matching calculation under the current agreement.
+39|Evidends Staff Account|2008-09-01|264150|10566|66|Unpaid leave suspends the employer match. The member may continue personal deposits by transfer.

@@ -1,0 +1,16 @@
+number|policy|premium|excess|limit|piece|insured|condition
+1|HC-84109|198|250|48000|Two gold pocket watches|3400|Keep both serial numbers with the valuation from the jeweller in Bonn.
+4|HC-70116|162|150|35000|Road bike in shared garage|2600|The cycle must be secured to the floor anchor with the approved lock.
+6|HC-31762|244|200|63000|Walnut dining suite|6100|Cover includes the removable extension leaves stored in the attic.
+8|HC-16623|181|180|41000|Tenor saxophone|3300|Travel to rehearsals is included. Paid performances are excluded.
+10|HC-19834|360|300|66000|Bellows cameras and glass plates|8500|Transit between the flat and the conservation workshop requires rigid cases.
+14|HC-26571|211|250|46000|Alpine skis and touring bindings|1800|The resort locker must be locked. Damage on the piste is excluded.
+17|HC-76048|945|800|220000|Baltic amber necklace|14500|A replacement valuation is due before the next renewal.
+18|HC-80251|238|200|47500|Grandmother's silver cutlery|4800|The fitted canteen and twelve place settings are listed as one set.
+21|HC-16359|195|250|51000|Botanical prints|2850|The limit includes reframing after accidental glass breakage.
+22|HC-99742|325|300|71000|Lacquer writing desk|7200|The desk must be moved by a specialist carrier during any house move.
+28|HC-39084|279|250|68000|First editions in German|5700|A shelf list is accepted in place of individual receipts.
+29|HC-50017|154|150|26000|Domestic stoneware collection|1700|Stock intended for sale and the kiln at the studio are excluded.
+32|HC-88215|337|500|72000|Diamond earrings|5300|If a single stone is lost the jeweller must quote for a matching replacement.
+39|HC-10765|292|350|49000|Maple rocking chair|2850|The appraisal includes the cost of restoring the woven seat.
+45|HC-27384|408|500|83500|Vintage guitar amplifiers|8200|Basement storage is covered only on shelving above floor level.

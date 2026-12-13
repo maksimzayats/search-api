@@ -1,0 +1,14 @@
+#Banco da Encosta
+Declaração para efeitos fiscais · Ano de 2025
+Titular
+{name}
+{address}
+Declaramos que foram creditados na conta {account} os juros brutos indicados no quadro seguinte. Os valores estão expressos em euros e correspondem às datas de crédito no extrato da conta.
+Data|Período|Juros brutos
+2025-06-30|Primeiro semestre|{spring},00
+2025-12-31|Segundo semestre|{autumn},00
+Total|Ano civil|{total},00
+#Notas sobre os movimentos
+Cada linha reúne os juros dos depósitos associados à conta durante o semestre. Os juros vencidos e ainda não pagos ficam para a declaração do ano em que forem creditados. Os rendimentos de fundos de investimento constam de um documento separado.
+Guarde esta declaração com os extratos de junho e dezembro. Se encontrar alguma diferença, indique ao balcão a referência da conta e a data do movimento antes de pedir uma segunda via.
+Emitida pelo serviço de depósitos em 12 de fevereiro de 2026.

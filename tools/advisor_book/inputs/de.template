@@ -1,0 +1,14 @@
+#Uferbogen Privatbank
+Jahresübersicht für die Steuerunterlagen 2025
+Kontoinhaber und Anschrift
+{name}
+{address}
+Für das Konto {account} bestätigen wir die folgenden Zinsgutschriften. Maßgeblich ist jeweils der Tag, an dem der Betrag auf dem Konto gebucht wurde. Die Aufstellung enthält die Bruttobeträge vor einem möglichen Steuerabzug.
+Buchungstag|Zeitraum|Zinsen in EUR
+2025-06-30|Januar bis Juni|{spring},00
+2025-12-31|Juli bis Dezember|{autumn},00
+Gesamt|Kalenderjahr 2025|{total},00
+#Hinweis zur Abgrenzung
+Bei einer Änderung des Zinssatzes innerhalb eines Halbjahres wurden die einzelnen Teilbeträge zusammengefasst. Zinsen aus anderen Sparverträgen sowie Ausschüttungen aus dem Wertpapierdepot sind in dieser Übersicht nicht enthalten.
+Bitte vergleichen Sie die Beträge mit den Kontoauszügen zum Halbjahresende. Bei Rückfragen nennen Sie uns die letzten vier Stellen der Kontonummer und das Datum der Buchung.
+Erstellt am 12. Februar 2026 durch die Abteilung Einlagen.

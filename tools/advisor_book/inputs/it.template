@@ -1,0 +1,14 @@
+#Banca del Cedro
+Prospetto annuale per la documentazione fiscale 2025
+Intestatario
+{name}
+{address}
+Si attesta che sul conto {account} sono stati accreditati gli interessi indicati nella tabella. Gli importi sono espressi in euro al lordo delle eventuali ritenute.
+Data valuta|Periodo|Interessi lordi
+2025-06-30|Primo semestre|{spring},00
+2025-12-31|Secondo semestre|{autumn},00
+Totale|Anno solare|{total},00
+#Criteri di compilazione
+In caso di variazione del tasso nel corso del semestre, la voce riporta la somma degli interessi maturati nei singoli periodi e già liquidati. Le distribuzioni dei fondi e gli interessi su altri conti sono oggetto di comunicazioni separate.
+Conservare il prospetto insieme agli estratti conto di giugno e dicembre. Per richiedere una rettifica indicare la data di accredito e allegare copia del movimento interessato.
+Ufficio depositi, 12 febbraio 2026.

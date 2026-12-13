@@ -1,0 +1,20 @@
+#Whitebeam Custody   /   Tax reporting
+Account holder|{name}
+Postal address|{address}
+Voucher reference|{reference}
+Reporting period|1 January to 31 December 2025
+Issue date|16 February 2026
+#Cash distributions in {currency}
+{fund}   /   Distribution units
+Payment date|Gross income|Tax withheld|Net credit
+28 March 2025|{first}|0.00|{first}
+27 June 2025|{second}|0.00|{second}
+29 September 2025|{third}|0.00|{third}
+29 December 2025|{fourth}|0.00|{fourth}
+Total|{total}|0.00|{total}
+#Notes for your accountant
+This voucher lists cash credited to the income account in the calendar year. Dates are the fund payment dates. A zero entry means that no distribution was payable on this holding at that date. We have shown income before any reinvestment instruction.
+No tax was deducted by the custodian. The statement excludes any amounts retained within the fund, interest on the settlement account and proceeds from selling units. Details of disposals appear on a separate capital transactions report.
+#Checking the figures
+Match the payment dates against cash activity for account {reference}. Where units were purchased through another provider during the year, ask that provider for any earlier vouchers before preparing a return.
+Keep this statement with the year-end valuation. If we issue a corrected voucher it will carry the same reference and a later issue date. Use the most recent version only.

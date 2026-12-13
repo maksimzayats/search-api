@@ -1,0 +1,13 @@
+#Banque du Val Brun
+Service des dépôts à terme et livrets
+{name}
+{address}
+Nous certifions que les intérêts bruts ci-dessous ont été inscrits au crédit du compte {account} au cours de l’année 2025. Cette attestation est destinée à votre dossier fiscal. Les montants sont exprimés en euros avant retenue éventuelle.
+Date de valeur|Période|Intérêts bruts
+2025-06-30|Premier semestre|{spring},00
+2025-12-31|Second semestre|{autumn},00
+Total|Année civile|{total},00
+#Périmètre du relevé
+Les intérêts courus mais non versés au 31 décembre seront repris sur le relevé de l’année du versement. Les revenus de votre compte titres font l’objet d’une attestation distincte.
+Veuillez conserver ce document avec les avis de crédit de juin et de décembre. Pour toute demande de rectification, précisez la date du versement concerné et joignez une copie du relevé correspondant.
+Établi le 12 février 2026 par le service des dépôts.

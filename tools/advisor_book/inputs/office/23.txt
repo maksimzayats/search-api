@@ -1,0 +1,37 @@
+Sinabis Private Wealth
+Shinano-dori 455  ·  Fukuoka 810-0001
+Notice of Termination of Bespoke Advisory Services     KDG-2210-078
+Formal Notification regarding Premier Legacy Advisory Services Transition
+Hayato Mori
+Apartment 408, 4-12-8 Hikarigaoka-dori, Chiyoda-ku
+Tokyo 100-0001
+Ref.|Date|Adviser
+KDG-2210-078|7 October 2022|Minato Yoshida
+Dear Mr Mori,
+Following the recent integration between Sinabis Boutique Wealth and Sinabis Private Wealth, we are writing to formally notify you of a structural change in our service delivery model. As part of our efforts to streamline high-net-worth operations within the Metropolitan Financial District, we are transitioning away from manual bespoke advisory models toward a unified digital framework. Consequently, this letter serves as formal notice of the termination of your current service agreement.
+Contractual Details and Termination Schedule
+Service Type|Premier Legacy Advisory|Final Service Date|6 November 2022
+Current Portfolio Value|JPY 12,800,000|Issuer Entity|Sinabis Private Wealth
+Notice Period|30 Days
+In accordance with the terms of your existing engagement, the 30-day notice period begins on the date of this document. Due to the complexity of your specific holdings, your portfolio requires a manual liquidation and migration sequence rather than an automated transfer.
+Mandatory Transition Procedures
+Please submit your instructions by 4 November 2022. Any private debt that cannot settle before the final service date will remain in custody under a separate run-off agreement. We will issue a final tax statement after the last settlement.
+1.  Review the attached Asset Allocation Summary to confirm current holdings.
+2.  Authorize the 'Zenith Digital Portal' access via your secure Sinabis credentials.
+3.  Elect your preferred settlement account for the transfer of liquidated holdings.
+4.  Sign the 'Digital Transition Consent Form' to facilitate the move to the Sinabis Cloud platform.
+Summary of Transitioned Assets
+Table 1: Estimated Asset Breakdown for Manual Migration
+Asset Class|Current Valuation (JPY)|Target Platform|Complexity Rating
+Liquid Equities|5,400,000|Sinabis Digital Core|Low
+Private Debt Instruments|3,200,000|Sinabis Private Ledger|High
+Structured Derivatives|2,500,000|Sinabis Global Markets|Very High
+Cash Reserves|1,700,000|Sinabis Bank Account|Minimal
+Next Steps and Support
+☐ Verification of identity via Sinabis Secure ID – Pending
+☐ Approval of Final Settlement Statement – Not Started
+☐ Migration to Consolidated Digital Platform – Not Started
+Our dedicated transition team is available to assist you in navigating these changes. Please contact your assigned relationship manager within the Sinabis Private Wealth office in Fukuoka to expedite the closing of your bespoke manual accounts.
+We thank you for your continued trust in Sinabis as we evolve our services to better serve your long-term wealth objectives.
+Best regards
+Kohei Endo

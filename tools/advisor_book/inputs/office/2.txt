@@ -1,0 +1,53 @@
+Sinabis Auto Service Phoenix LLC
+Sinabis Auto Service Phoenix LLC · 363 Dunridge Avenue · Phoenix, AZ 85012
+Lorrie Nunez
+221 Ralph Avenue
+Phoenix, AZ 85012
+Ref.|Date
+HR-000557|5/8/2017
+EMPLOYMENT AGREEMENT
+Position: Service Liaison Officer
+This Employment Agreement (the "Agreement") is entered into as of 5/8/2017, by and between Sinabis Auto Service Phoenix LLC, a premium automotive service provider located in Phoenix, and Lorrie Nunez (the "Employee"). This document outlines the terms and conditions of the Employee's engagement with Sinabis Auto Service Phoenix LLC.
+I. Engagement and Role Overview
+The Employee is hired to fulfill the role of Service Liaison Officer. The primary objective of this position is to bridge the communication gap between the workshop technical staff and the premium clientele during high-volume service periods. The Employee will act as the primary point of contact for scheduling, digital inquiries, and administrative oversight of client interactions.
+1.1 Core Responsibilities
+◦  Manage and monitor the ClientFlow Dashboard to ensure real-time responsiveness to client queries.
+◦  Coordinate service appointments between vehicle owners and the technical workshop team.
+◦  Handle all digital platform inquiries, including SMS, mobile app notifications, and email correspondence.
+◦  Provide administrative support regarding service status updates and billing inquiries.
+◦  Maintain the integrity of client records within the internal workshop management software.
+II. Terms of Employment
+The specific terms regarding the Employee's compensation, schedule, and location are detailed in the table below.
+PARAMETER|DETAILS
+Job Title|Service Liaison Officer
+Employment Type|Part-Time / Hybrid
+Weekly Hours|20 Hours
+Annual salary for 20 hours per week|USD 32,000
+Primary Software|ClientFlow Dashboard
+Work Location|Downtown Phoenix workshop on Mondays and Tuesdays, remote on Fridays
+Annual Leave Allowance|10 Days
+Table 1: Employment Summary Data
+III. Probationary Period
+The first ninety (90) days of employment shall be considered a probationary period. During this time, both the Employer and the Employee will assess the suitability of the role and the fit within the workshop environment. Sinabis Auto Service Phoenix LLC reserves the right to terminate the agreement without notice during this period if performance standards are not met.
+IV. Compensation and Benefits
+Salary payments will be processed monthly via Sinabis Bank. All tax withholdings and statutory deductions will be applied in accordance with local regulations in Phoenix.
+Currency
+USD
+Payroll Provider
+Sinabis Financial Services
+Payment Frequency
+Monthly
+V. Confidentiality and Data Integrity
+CONFIDENTIALITY MANDATE: The Employee will have access to sensitive client data, including vehicle ownership details and contact information. Unauthorized disclosure of this information is strictly prohibited.
+The Employee agrees to maintain the highest level of confidentiality regarding Sinabis Auto Service Phoenix LLC's proprietary processes, client lists, and pricing models. Any breach of confidentiality, whether intentional or through negligence, may result in immediate termination and legal action through Sinabis Legal Defense.
+Maintain secure login credentials for ClientFlow Dashboard|true
+Adhere to Sinabis Data Security Protocols|true
+Report any unauthorized system access immediately|true
+VI. Termination and Notice
+Following the successful completion of the probationary period, the following notice periods shall apply:
+1.  Termination by the Employee: A minimum of two (2) weeks' written notice is required.
+2.  Termination by the Employer: A minimum of two (2) weeks' written notice will be provided, unless termination is 'for cause'.
+3.  Termination 'For Cause': Sinabis Auto Service Phoenix LLC may terminate employment immediately without notice for gross misconduct, theft, or severe breach of confidentiality.
+By signing below, both parties acknowledge that they have read, understood, and agreed to the terms set forth in this Agreement.
+Sinabis Auto Service Phoenix LLC
+Elise Rowland, Employer  ·  5/8/2017|Lorrie Nunez, Employee  ·  5/8/2017
