@@ -85,7 +85,7 @@ class SearchUseCase(UseCase):
         `SearchQuery(text="NevisWealth")` -> `[Client hit: john.doe@neviswealth.com (1.0)]`.
         `SearchQuery(text="address proof")` -> `[Document hit: Iberdrola utility bill (0.365)]`.
         `SearchQuery(text="xyzzy qwerty")` -> `[]` (every score is under
-        `min_weak_rerank_score=0.01`).
+        `min_weak_rerank_score=0.025`).
     """
 
     _settings: Injected[SearchSettings]

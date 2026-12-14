@@ -118,9 +118,9 @@ model `BAAI/bge-small-en-v1.5`, and stores the document and its chunks in Postgr
 3. **Fusion:** reciprocal rank fusion (k = 60) merges the two lists per document, so a document
    that both retrievers find ranks higher. The top 15 documents go on.
 4. **Reranking:** the local cross-encoder `BAAI/bge-reranker-base` scores each pair of query
-   and "title + summary + best chunk". To return any documents, the leader needs 0.03 if
-   only vector search found it, 0.02 for full-text alone, or 0.01 if both found it.
-   After that, documents scoring at least 0.1 stay. Weaker hits need at least 0.01
+   and "title + summary + best chunk". To return any documents, the leader needs 0.03
+   if one retriever found it or 0.025 if both found it.
+   After that, documents scoring at least 0.125 stay. Weaker hits need at least 0.025
    and at least a fifth of the best score.
 5. Clients and documents are merged, sorted by score, and cut at `limit`. One exception: if
    every word of the query matches a client's name or email, that client comes before the

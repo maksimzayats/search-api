@@ -39,5 +39,5 @@ class RerankerGateway(Gateway):
 
         Example:
             `query="xyzzy qwerty"`, `passages=[utility_bill_passage]` -> `[0.0001]` (dropped
-            by `min_weak_rerank_score=0.01`). On timeout -> `None`.
+            by `min_weak_rerank_score=0.025`). On timeout -> `None`.
         """

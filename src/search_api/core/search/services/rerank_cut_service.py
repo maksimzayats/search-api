@@ -12,9 +12,9 @@ from search_api.foundation.service import Service
 class RerankCutService(Service):
     """Check whether the query has an answer before filtering the remaining hits.
 
-    A weak leader needs support from retrieval. Both retrievers finding it is
-    stronger evidence than a word match alone. Vector search always supplies
-    neighbors, even for nonsense, so vector-only leaders need the highest score.
+    Both retrievers can find the same unrelated document, especially in a small
+    book. Apply the weak score floor even when they agree. A leader from a
+    single retriever must also clear that retriever's threshold.
     Strong scores bypass this check, including when the cut is disabled.
     """
 
@@ -28,7 +28,7 @@ class RerankCutService(Service):
         """Return one flag per candidate in fusion order, which also breaks ties.
 
         Example:
-            Scores [0.018, 0.012] keep both documents if both retrievers found the
+            Scores [0.028, 0.025] keep both documents if both retrievers found the
             leader. With only a vector match on the leader, neither stays.
         """
         if not scores:

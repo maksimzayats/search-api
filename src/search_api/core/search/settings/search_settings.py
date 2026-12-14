@@ -67,7 +67,7 @@ class SearchSettings(BaseSettings, Settings):
         description="Number of documents after fusion that go to the reranker.",
     )
     min_rerank_score: float = Field(
-        default=0.1,
+        default=0.125,
         ge=0,
         le=1,
         description=(
@@ -83,20 +83,19 @@ class SearchSettings(BaseSettings, Settings):
         description="Minimum best score to return documents when vector alone found the leader.",
     )
     min_full_text_only_leader_score: float = Field(
-        default=0.02,
+        default=0.03,
         ge=0,
         le=1,
         description="Minimum best score when full-text search alone found the leader.",
     )
     min_weak_rerank_score: float = Field(
-        default=0.01,
+        default=0.025,
         ge=0,
         le=1,
         description=(
             "Lowest reranker score of a weak document hit. A document between this score and "
             "min_rerank_score is a hit only if it is also close to the best document (see "
-            "min_weak_rerank_ratio). The reranker scores many right documents under 0.1, and "
-            "a query that nothing answers up to 0.02."
+            "min_weak_rerank_ratio). This floor also applies when both retrievers agree."
         ),
     )
     min_weak_rerank_ratio: float = Field(
