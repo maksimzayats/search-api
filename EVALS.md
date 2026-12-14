@@ -12,6 +12,75 @@ graded the clean records. Astra independently graded pooled candidates. They agr
 [same grades](tests/evals/datasets/advisor_book/README.md#labelling) for all parses
 before this measurement.
 
+## R2 multilingual models on dev (pending independent validation)
+
+On the M3 Pro, R2 recovered four more multilingual searches in the top three on each
+advisor corpus. It still missed `justificatif de domicile` and `Tilgungsplan` on both.
+The clean median increased by 498 ms to **1,848 ms**. Clean p95 increased by 953 ms.
+
+I rescored the checked-in R1 runs at `cc129a5` and measured two configurations on
+14 December 2026. Each used recorded summaries, all documents, and the same HTTP fixtures
+as the [evaluation harness](tests/evals/README.md). I filtered advisor requests to the
+120 dev queries per corpus and used only the three synthetic dev books. No reranker timed out.
+The [E5-only](tests/evals/runs/r2_dev/e5_only/) and [R2](tests/evals/runs/r2_dev/candidate/)
+records retain the original harness metadata (`d0830fe`, dirty working tree). They were
+measured before committing the combined change as `c304b1f`. The validator will measure
+the held-out queries separately.
+
+- E5 alone kept the R1 reranker and cut. It returned a reference letter for the negative
+  query “work permit” with bad OCR, so I did not keep this configuration.
+- R2 uses multilingual E5-small and BGE reranker v2 M3 INT8 on 15 candidates. I replayed
+  unfiltered scores from both advisor corpora and all three synthetic dev slices to choose
+  the cut. A leader needs 0.02, or 0.04 if the runner-up scores at least half as much.
+  Documents scoring at least 0.15 stay. Weaker hits need 0.02 and a quarter of the best score.
+
+### Advisor dev
+
+Each corpus has 112 positives and eight negatives. The last two columns show nDCG@10 for
+the 12 multilingual and 14 semantic positives. Latency is in milliseconds on warm positive
+queries. Failures count searches without a grade 2 hit in the top three.
+
+| Corpus | Step | nDCG@10 | R@3 | R@10 | Failed | Precision | Empty | p50 | p95 | Multilingual | Semantic |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| clean | R1 | 0.7683 | 0.7644 | 0.7964 | 16 | 0.7006 | 8/8 | 1350 | 2080 | 0.4811 | 0.5157 |
+| clean | E5 alone | 0.7745 | 0.7644 | 0.8016 | 14 | 0.6984 | 8/8 | 1370 | 2163 | 0.5208 | 0.5091 |
+| clean | R2 | 0.8158 | 0.7910 | 0.8414 | 12 | 0.7138 | 8/8 | 1848 | 3033 | 0.6488 | 0.6309 |
+| ocr_bad | R1 | 0.7656 | 0.7572 | 0.8080 | 18 | 0.7069 | 8/8 | 1374 | 2160 | 0.4795 | 0.5863 |
+| ocr_bad | E5 alone | 0.7684 | 0.7526 | 0.7954 | 18 | 0.7069 | 7/8 | 1373 | 2148 | 0.5208 | 0.5318 |
+| ocr_bad | R2 | 0.8110 | 0.8017 | 0.8460 | 12 | 0.6998 | 8/8 | 1800 | 2962 | 0.6389 | 0.6633 |
+
+Two-sided paired t-tests on positive nDCG@10 for R2 versus R1 gave p = 0.00598 on clean
+and 0.0391 on bad OCR. Treat these as descriptive because dev guided the cut.
+
+### Advisor dev with extended judgments
+
+I rescored the same responses with the decision-model experiment’s `qrels_extended/dev.tsv`.
+The extra grade 1 judgments leave recall, failures, empties and latency unchanged.
+
+| Corpus | Step | nDCG@10 | Precision | Multilingual | Semantic |
+|---|---|---:|---:|---:|---:|
+| clean | R1 | 0.7607 | 0.7036 | 0.4809 | 0.5110 |
+| clean | E5 alone | 0.7680 | 0.7033 | 0.5207 | 0.5070 |
+| clean | R2 | 0.8085 | 0.7176 | 0.6479 | 0.6262 |
+| ocr_bad | R1 | 0.7581 | 0.7079 | 0.4793 | 0.5812 |
+| ocr_bad | E5 alone | 0.7599 | 0.7078 | 0.5207 | 0.5267 |
+| ocr_bad | R2 | 0.8034 | 0.7026 | 0.6380 | 0.6586 |
+
+### Synthetic dev and smoke
+
+The pooled synthetic dev results cover 149 positives and 18 negatives across Fable, Astra
+and Neon. R2 improved multilingual ranking but lost one top-three success among the
+32 semantic queries. The paired nDCG@10 comparison with R1 gave p = 0.0165.
+
+| Step | nDCG@10 | Precision | Empty | Multilingual | Semantic |
+|---|---:|---:|---:|---:|---:|
+| R1 | 0.7589 | 0.6639 | 18/18 | 0.5172 | 0.5192 |
+| E5 alone | 0.7540 | 0.6574 | 18/18 | 0.5172 | 0.4881 |
+| R2 | 0.8013 | 0.6713 | 18/18 | 0.7932 | 0.4975 |
+
+Smoke passed all required checks. Recall@3 was 0.8750 and micro precision was 1.0000.
+The ambiguous income query returned nothing and address proof returned one of two bills.
+
 ## R1 validation
 
 On clean test queries, R1 found a wanted record in the top three for **90 of 108** searches,
