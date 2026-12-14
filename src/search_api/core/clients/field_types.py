@@ -1,4 +1,4 @@
-r"""Typed fields of the clients scope.
+"""Typed fields of the clients scope.
 
 Entities, DTOs, commands, and HTTP schemas use these aliases, so every layer shares one type
 per field. Pydantic reads the metadata for validation and OpenAPI; stdlib dataclasses ignore it.
@@ -6,7 +6,7 @@ per field. Pydantic reads the metadata for validation and OpenAPI; stdlib datacl
 Example:
     `FirstName` strips whitespace and enforces 1..100 chars (`"  John  "` -> `"John"`).
     `DocumentContent` keeps original whitespace so chunk borders stay exact, while rejecting
-    blank-only strings via `pattern=r"\S"`.
+    blank-only strings and NUL characters.
 """
 
 from datetime import datetime
@@ -16,6 +16,7 @@ from uuid import UUID
 from pydantic import EmailStr, Field, StringConstraints
 
 from search_api.core.clients.enums.client_matched_field_enum import ClientMatchedFieldEnum
+from search_api.core.shared.field_types import NO_NUL_PATTERN
 
 type ClientId = Annotated[
     UUID,
@@ -26,12 +27,12 @@ type ClientId = Annotated[
 ]
 type FirstName = Annotated[
     str,
-    StringConstraints(strip_whitespace=True, min_length=1, max_length=100),
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=100, pattern=NO_NUL_PATTERN),
     Field(description="First name of the client.", examples=["John"]),
 ]
 type LastName = Annotated[
     str,
-    StringConstraints(strip_whitespace=True, min_length=1, max_length=100),
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=100, pattern=NO_NUL_PATTERN),
     Field(description="Last name of the client.", examples=["Doe"]),
 ]
 type Email = Annotated[
@@ -40,7 +41,7 @@ type Email = Annotated[
 ]
 type ClientDescription = Annotated[
     str,
-    StringConstraints(strip_whitespace=True, max_length=2000),
+    StringConstraints(strip_whitespace=True, max_length=2000, pattern=NO_NUL_PATTERN),
     Field(
         description="Free-text notes about the client.",
         examples=["Retired engineer. Prefers low-risk ETFs."],
@@ -48,7 +49,7 @@ type ClientDescription = Annotated[
 ]
 type SocialLink = Annotated[
     str,
-    StringConstraints(strip_whitespace=True, max_length=2048, pattern=r"^https?://\S+$"),
+    StringConstraints(strip_whitespace=True, max_length=2048, pattern=r"^https?://[^\s\x00]+$"),
     Field(
         description="URL of a social profile. Must start with http:// or https://.",
         examples=["https://www.linkedin.com/in/johndoe"],
@@ -72,14 +73,14 @@ type DocumentId = Annotated[
 ]
 type DocumentTitle = Annotated[
     str,
-    StringConstraints(strip_whitespace=True, min_length=1, max_length=200),
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=200, pattern=NO_NUL_PATTERN),
     Field(description="Title of the document.", examples=["Utility bill, March 2026"]),
 ]
 type DocumentContent = Annotated[
     str,
-    # At least one non-space character: a blank text has nothing to search. The text is
-    # kept as sent (no strip), so chunk borders match the original.
-    StringConstraints(min_length=1, max_length=100_000, pattern=r"\S"),
+    # Require a non-space character and reject NUL throughout. Keep the original whitespace
+    # so chunk borders match the submitted text.
+    StringConstraints(min_length=1, max_length=100_000, pattern=r"^\s*[^\s\x00][^\x00]*$"),
     Field(
         description="Full text of the document. Must contain a non-space character.",
         examples=["Electricity bill for 12 Baker Street, London. Amount due: 84.20 GBP."],

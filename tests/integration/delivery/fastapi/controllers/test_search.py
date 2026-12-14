@@ -685,15 +685,20 @@ async def test_vector_search_off_does_not_embed_the_query(
     [
         pytest.param({}, id="missing"),
         pytest.param({"q": "   "}, id="blank"),
+        pytest.param({"q": "John\x00Doe"}, id="nul-in-query"),
         pytest.param({"q": "x", "limit": 0}, id="limit-zero"),
         pytest.param({"q": "x", "limit": 51}, id="limit-too-big"),
     ],
 )
 async def test_invalid_query_returns_422(
     api_client_factory: ApiClientFactory,
+    search_gateways: SearchGatewayFactory,
     params: dict[str, str],
 ) -> None:
+    embedding_gateway, _ = search_gateways.configure()
+
     async with api_client_factory.create() as api_client:
         response = await api_client.get("/search", params=params)
 
     assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
+    assert embedding_gateway.received_queries == []

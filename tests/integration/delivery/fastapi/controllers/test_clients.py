@@ -134,6 +134,10 @@ async def test_duplicate_email_in_other_case_returns_409(
     [
         pytest.param("email", "not-an-email", id="bad-email"),
         pytest.param("first_name", "   ", id="blank-first-name"),
+        pytest.param("first_name", "Jo\x00hn", id="nul-in-first-name"),
+        pytest.param("last_name", "D\x00oe", id="nul-in-last-name"),
+        pytest.param("description", "Notes\x00here", id="nul-in-description"),
+        pytest.param("social_links", ["https://example.com/\x00"], id="nul-in-link"),
         pytest.param("social_links", ["ftp://example.com"], id="non-http-link"),
         pytest.param("social_links", ["https://example.com"] * 21, id="too-many-links"),
     ],

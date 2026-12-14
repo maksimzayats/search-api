@@ -12,9 +12,12 @@ from typing import Annotated
 
 from pydantic import Field, StringConstraints
 
+# Postgres text cannot contain U+0000. Other characters, including newlines, are valid.
+NO_NUL_PATTERN = r"^[^\x00]*$"
+
 type SearchText = Annotated[
     str,
-    StringConstraints(strip_whitespace=True, min_length=1, max_length=500),
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=500, pattern=NO_NUL_PATTERN),
     Field(description="Free-text search query.", examples=["NevisWealth", "address proof"]),
 ]
 type Embedding = Annotated[

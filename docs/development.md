@@ -118,7 +118,7 @@ uses a type alias from `core/<scope>/field_types.py`:
 ```python
 type FirstName = Annotated[
     str,
-    StringConstraints(strip_whitespace=True, min_length=1, max_length=100),
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=100, pattern=NO_NUL_PATTERN),
     Field(description="First name of the client.", examples=["John"]),
 ]
 ```

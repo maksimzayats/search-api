@@ -325,17 +325,20 @@ async def test_location_header_points_to_the_new_document(
 
 
 @pytest.mark.parametrize(
-    "content",
+    ("title", "content"),
     [
-        pytest.param("", id="empty"),
-        pytest.param(" \n\t ", id="whitespace-only"),
+        pytest.param(TITLE, "", id="empty"),
+        pytest.param(TITLE, " \n\t ", id="whitespace-only"),
+        pytest.param(TITLE, "Bill\nOctober\x00scan", id="nul-in-content"),
+        pytest.param("Utility\x00bill", SHORT_CONTENT, id="nul-in-title"),
     ],
 )
 @pytest.mark.usefixtures("embedding_gateway")
-async def test_blank_content_returns_422_before_summary_and_embeddings(
+async def test_invalid_document_returns_422_before_summary_and_embeddings(
     stored_data: StoredData,
     summary_gateway: FakeSummaryGateway,
     api_client_factory: ApiClientFactory,
+    title: str,
     content: str,
 ) -> None:
     client = await stored_data.add_client()
@@ -343,7 +346,7 @@ async def test_blank_content_returns_422_before_summary_and_embeddings(
     async with api_client_factory.create() as api_client:
         response = await api_client.post(
             f"/clients/{client.id}/documents",
-            json={"title": TITLE, "content": content},
+            json={"title": title, "content": content},
         )
 
     assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
