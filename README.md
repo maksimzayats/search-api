@@ -9,20 +9,28 @@ See [SOLUTION.md](SOLUTION.md) for the search pipeline, benchmark results and wh
 Both examples from the task work:
 
 - `NevisWealth` returns the client with the email `john.doe@neviswealth.com`.
-- `address proof` finds a utility bill submitted as "proof of residence".
+- `address proof` finds a utility bill even though the bill never mentions proof of address.
 
 Stack: Python 3.14, FastAPI, PostgreSQL 18 with pgvector, pg_trgm, and unaccent, local models
-through fastembed (CPU), and Claude through the Anthropic API for optional document summaries.
+through fastembed (CPU), and Claude Haiku through the Anthropic API for document summaries.
 
 ## Quick start
 
-You need Docker with Compose. The examples below work without a key. For optional
-summaries, copy `.env.example` to `.env` and replace the `ANTHROPIC_API_KEY` placeholder
-with a valid key before starting. This sends document text to Anthropic at ingest.
+You need Docker with Compose and an **Anthropic API key** for full meaning-based
+search. At ingest, the API sends the document title and text to Claude Haiku
+for a summary. Searches run locally.
+
+Copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY` to your key before starting.
 
 ```sh
+cp -n .env.example .env
+# Edit .env and set ANTHROPIC_API_KEY before running the next command.
 docker compose up --build --wait
 ```
+
+Without a key the API still runs, but documents get no summary. Meaning-based search
+is weaker and `address proof` can miss the utility bill below. If you add a key later,
+run `docker compose up --wait` and upload the document again to generate its summary.
 
 `--wait` returns when the API is ready. On the first start the API downloads two local models
 (about 1.1 GB), so startup can take a few minutes. Later starts reuse the cached models.
@@ -30,24 +38,27 @@ To watch startup, run `docker compose logs -f api` in another terminal.
 
 Swagger UI: <http://127.0.0.1:8000/docs>. Every field has a description and an example.
 
-Try the two examples from the task:
+Try the two examples from the task. The responses below are abbreviated from one
+live run. Summary wording and document scores can vary between uploads.
 
 ```sh
 # 1. Create a client.
 curl -si -X POST http://127.0.0.1:8000/clients -H 'content-type: application/json' \
   -d '{"first_name": "John", "last_name": "Doe", "email": "john.doe@neviswealth.com"}'
 # HTTP/1.1 201 Created
-# location: /clients/2f492de4-c99f-4c31-a074-f0aca1b2a4d6
-# {"id": "2f492de4-...", "first_name": "John", "last_name": "Doe",
+# location: /clients/413dc259-46e3-43a9-bff0-53f839144d65
+# {"id": "413dc259-...", "first_name": "John", "last_name": "Doe",
 #  "email": "john.doe@neviswealth.com", "social_links": []}
 
 # 2. Add a document to the client (use the id from step 1).
 curl -s -X POST 'http://127.0.0.1:8000/clients/<client id>/documents' \
   -H 'content-type: application/json' \
-  -d '{"title": "Scan 2026-11-03", "content": "Here is my latest utility bill as proof of residence. John Doe, Calle de Serrano 41, Madrid. Electricity for October 2026, EUR 96.15."}'
+  -d '{"title": "Scan 2026-11-03", "content": "Attached is the latest utility bill from Iberdrola for the flat at Calle de Serrano 41, Madrid. Electricity for October 2026, 96.15 EUR."}'
 # {"id": "...", "client_id": "...", "title": "Scan 2026-11-03", "content": "...",
-#  "summary": null,
-#  "created_at": "2026-12-10T00:32:28.148799Z"}
+#  "summary": "This is an electricity bill from Iberdrola for the flat at Calle de Serrano 41,
+#              Madrid, covering October 2026 with a charge of 96.15 EUR. The advisor can use it
+#              as proof of the client's residential address and as evidence of recent utility payments.",
+#  "created_at": "2026-12-14T19:03:11.603404Z"}
 
 # 3. Search.
 curl -s 'http://127.0.0.1:8000/search?q=NevisWealth'
@@ -57,10 +68,11 @@ curl -s 'http://127.0.0.1:8000/search?q=NevisWealth'
 #   "document": null}]
 
 curl -s 'http://127.0.0.1:8000/search?q=address%20proof'
-# [{"type": "document", "score": 0.127, "matched_by": ["full_text", "vector"], "matched_field": null,
+# [{"type": "document", "score": 0.33960956872605946, "matched_by": ["full_text", "vector"],
+#   "matched_field": null,
 #   "client": {...the owner of the document...},
-#   "document": {"id": "...", "title": "Scan 2026-11-03", "created_at": "...", "summary": null,
-#                "snippet": "Here is my latest utility bill as proof of residence. ..."}}]
+#   "document": {"id": "...", "title": "Scan 2026-11-03", "created_at": "...", "summary": "...",
+#                "snippet": "Attached is the latest utility bill from Iberdrola ..."}}]
 
 curl -s 'http://127.0.0.1:8000/search?q=xyzzy%20qwerty'
 # []
@@ -145,9 +157,9 @@ If your `.env` pins R1 models or thresholds, update those entries from `.env.exa
    every word of the query matches a client's name or email, that client comes before the
    client's own documents, whatever their scores.
 
-The example bill says "proof of residence". A bare utility bill can fall below the
-score cut for `address proof` without a summary. A summary that explains the bill's
-use gives both the embedding model and the reranker that context.
+The bill mentions electricity and a Madrid flat. Haiku’s summary adds “proof of the
+client's residential address”. Full-text search, the embedding model and the reranker
+all use that context.
 
 ## Design choices
 

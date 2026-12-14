@@ -18,9 +18,11 @@ flowchart LR
     R --> M
 ```
 
-**Index once.** With an API key, Claude Haiku summarises each document at ingest,
-including what an advisor could use it for. We store the document, overlapping text
-chunks and their embeddings in Postgres. Search makes no LLM call.
+**Index once.** Claude Haiku summarises each document at ingest, including what an
+advisor could use it for. Full meaning-based search requires an Anthropic API key
+for these summaries, though the API still runs without one and can then miss the
+utility bill for `address proof`. We store the document, overlapping text chunks and
+their embeddings in Postgres. Search makes no LLM call.
 
 **Clients.** Postgres `pg_trgm` compares the query with each name, email and description.
 Matching short character sequences handles typos and parts of an email address.
