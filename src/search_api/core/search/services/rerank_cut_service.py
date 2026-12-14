@@ -41,7 +41,12 @@ class RerankCutService(Service):
         if best < min(settings.min_rerank_score, minimum):
             return [False] * len(scores)
 
-        weak_cut = max(settings.min_weak_rerank_score, settings.min_weak_rerank_ratio * best)
+        ratio = settings.min_weak_rerank_ratio
+        # Multiple strong results suggest a broad request such as a document type.
+        # Allow more supporting hits without changing admission of the first result.
+        if sum(score >= settings.min_rerank_score for score in scores) > 1:
+            ratio = min(ratio, settings.min_multi_hit_rerank_ratio)
+        weak_cut = max(settings.min_weak_rerank_score, ratio * best)
         return [score >= settings.min_rerank_score or score >= weak_cut for score in scores]
 
     def _has_close_runner_up(self, *, scores: list[RerankScore], leader: int) -> bool:

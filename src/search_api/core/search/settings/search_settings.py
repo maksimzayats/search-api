@@ -118,8 +118,17 @@ class SearchSettings(BaseSettings, Settings):
         ge=0,
         le=1,
         description=(
-            "A weak document hit must score at least this share of the best document's "
-            "score. Next to a document at 0.9, one at 0.05 is noise; next to one at 0.08, it "
-            "is the second-best answer."
+            "With at most one strong hit, a weak hit needs this share of the best "
+            "score. A 0.05 hit can accompany a 0.08 leader but falls below the cut "
+            "next to a 0.9 leader."
+        ),
+    )
+    min_multi_hit_rerank_ratio: float = Field(
+        default=0.05,
+        ge=0,
+        le=1,
+        description=(
+            "With two or more strong hits, lower the weak hit ratio to at most this share "
+            "of the best score. The absolute minimum still applies."
         ),
     )

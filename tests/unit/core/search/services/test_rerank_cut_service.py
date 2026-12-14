@@ -15,6 +15,16 @@ BOTH = (SearchRetrieverEnum.FULL_TEXT, SearchRetrieverEnum.VECTOR)
     ("scores", "expected"),
     [
         pytest.param([0.9, 0.2, 0.15], [True, True, True], id="strong-scores-always-stay"),
+        pytest.param(
+            [1.0, 0.15, 0.05, 0.049],
+            [True, True, True, False],
+            id="five-percent-with-two-strong-answers",
+        ),
+        pytest.param(
+            [0.3, 0.15, 0.02, 0.019],
+            [True, True, True, False],
+            id="multiple-answers-still-need-the-absolute-floor",
+        ),
         pytest.param([0.9, 0.149, 0.05], [True, False, False], id="weak-far-from-a-strong-best"),
         pytest.param([0.3, 0.09, 0.05], [True, True, False], id="weak-close-to-the-best"),
         pytest.param([0.07, 0.04, 0.01], [True, True, False], id="weak-only"),
@@ -78,7 +88,7 @@ def test_weak_level_is_off_when_its_cut_equals_the_strong_cut(
 
 def test_position_in_the_list_does_not_matter(rerank_cut_service: RerankCutService) -> None:
     keeps = rerank_cut_service.keeps(
-        scores=[0.05, 0.9, 0.2],
+        scores=[0.04, 0.9, 0.2],
         matched_by=[VECTOR, BOTH, FULL_TEXT],
         settings=SETTINGS,
     )

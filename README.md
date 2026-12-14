@@ -139,7 +139,8 @@ If your `.env` pins R1 models or thresholds, update those entries from `.env.exa
    found it, 0.04 if both retrievers found it, or 0.02 for full-text search alone.
    When another document scores at least half as much, the best needs at least 0.04.
    After that, hits scoring at least 0.15 stay. Weaker hits need at least 0.02 and
-   a quarter of the best score.
+   a quarter of the best score. When two or more documents reach 0.15, the required
+   share drops to 5%.
 5. Clients and documents are merged, sorted by score, and cut at `limit`. One exception: if
    every word of the query matches a client's name or email, that client comes before the
    client's own documents, whatever their scores.
