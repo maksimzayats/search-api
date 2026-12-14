@@ -18,11 +18,6 @@ class SearchHitDocumentDTO(DTO):
 
     Omits full `content` so search results stay fast to render; callers can
     `GET /clients/{id}/documents/{document_id}` for the full text.
-
-    Example:
-        `SearchHitDocumentDTO(id=bill_id, title="Scan 2026-11-03",
-        created_at=..., summary="Electricity bill; usable as proof of address.",
-        snippet="Attached is the latest utility bill from Iberdrola...")`.
     """
 
     id: DocumentId

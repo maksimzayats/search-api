@@ -11,12 +11,7 @@ CONSECUTIVE_MISSES = 3
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class RerankStopDTO(DTO):
-    """A confident answer and a run of misses allow skipping lower-ranked candidates.
-
-    Example:
-        For a leader threshold of 0.9 and a hit floor of 0.02, stop after
-        [0.95, 0.3, 0.01, 0.01, 0.01]. A weaker leader needs the rest of the list.
-    """
+    """A confident answer and a run of misses allow skipping lower-ranked candidates."""
 
     min_leader_score: RerankScore
     min_hit_score: RerankScore

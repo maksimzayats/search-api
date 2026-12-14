@@ -14,10 +14,6 @@ class SearchHitClientDTO(DTO):
 
     Carries only identity fields (`id`, `first_name`, `last_name`, `email`) so search
     responses stay compact; callers can `GET /clients/{id}` for full notes and social links.
-
-    Example:
-        `SearchHitClientDTO(id=john_id, first_name="John", last_name="Doe",
-        email="john.doe@neviswealth.com")`.
     """
 
     id: ClientId
@@ -27,12 +23,7 @@ class SearchHitClientDTO(DTO):
 
     @classmethod
     def from_entity(cls, *, entity: ClientEntity) -> Self:
-        """Project a full `ClientEntity` down to its compact search-hit fields.
-
-        Example:
-            `ClientEntity(id=john_id, ..., description="...", social_links=(...))` ->
-            `SearchHitClientDTO(id=john_id, first_name="John", last_name="Doe", email=...)`.
-        """
+        """Project a full `ClientEntity` down to its compact search-hit fields."""
         return cls(
             id=entity.id,
             first_name=entity.first_name,

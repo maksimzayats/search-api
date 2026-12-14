@@ -44,6 +44,7 @@ from search_api.core.search.infrastructure.fastembed.reranker_settings import Re
 from search_api.core.search.services.query_cleanup_service import QueryCleanupService
 from search_api.core.search.services.rank_fusion_service import RankFusionService
 from search_api.core.search.services.rerank_cut_service import RerankCutService
+from search_api.core.search.services.search_hit_service import SearchHitService
 from search_api.core.search.settings.search_settings import SearchSettings
 from search_api.core.search.use_cases.search import SearchUseCase
 from search_api.core.search.use_cases.warm_up_models import WarmUpModelsUseCase
@@ -78,12 +79,6 @@ def create_container() -> Container:
     Auto-registration is disabled (`MissingPolicy.ERROR`), so resolving an unregistered type
     fails immediately. Every resolved object lives as long as the container;
     `container.aclose()` closes all managed resources.
-
-    Example:
-        Production: `container = create_container(); app = container.resolve(FastAPIFactory)...`
-        Tests: `container.add_instance(FakeRerankerGateway(scores=[0.25]),
-        provides=RerankerGateway)` overrides only the external gateway while keeping real
-        Postgres repositories.
     """
     container = Container(
         missing_policy=MissingPolicy.ERROR,
@@ -120,6 +115,7 @@ def create_container() -> Container:
     container.add(QueryCleanupService)
     container.add(RankFusionService)
     container.add(RerankCutService)
+    container.add(SearchHitService)
 
     # Use cases.
     container.add(CreateClientUseCase)

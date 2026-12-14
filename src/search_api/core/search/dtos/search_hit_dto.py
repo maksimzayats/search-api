@@ -10,14 +10,7 @@ from search_api.foundation.dto import DTO
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class SearchHitDTO(DTO):
-    """One search hit: a client, or a document paired with its owner in `client`.
-
-    Example:
-        Client hit for `"NevisWealth"`: `type=CLIENT, score=1.0, matched_by=(TRIGRAM,),
-        matched_field=EMAIL, client=john, document=None`.
-        Document hit for `"address proof"`: `type=DOCUMENT, score=0.365,
-        matched_by=(VECTOR,), matched_field=None, client=john, document=bill_preview`.
-    """
+    """One search hit: a client, or a document paired with its owner in `client`."""
 
     type: SearchHitType
     score: SearchScore
