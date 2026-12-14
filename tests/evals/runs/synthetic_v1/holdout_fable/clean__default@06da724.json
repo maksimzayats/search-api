@@ -1,0 +1,1645 @@
+{
+  "pipeline_variant": "default",
+  "ran_on": "2026-12-14",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "reranker_model": "BAAI/bge-reranker-v2-m3-int8",
+  "summary_model": "claude-haiku-5-5",
+  "search_settings": {
+    "client_search_enabled": true,
+    "full_text_search_enabled": true,
+    "vector_search_enabled": true,
+    "reranker_enabled": true,
+    "reranker_early_stop_enabled": true,
+    "min_client_score": 0.5,
+    "retriever_limit": 20,
+    "rrf_k": 60,
+    "document_candidate_limit": 15,
+    "min_rerank_score": 0.15,
+    "min_ambiguous_leader_score": 0.04,
+    "min_agreement_leader_score": 0.04,
+    "min_vector_only_leader_score": 0.045,
+    "min_full_text_only_leader_score": 0.02,
+    "min_weak_rerank_score": 0.02,
+    "min_weak_rerank_ratio": 0.25,
+    "min_multi_hit_rerank_ratio": 0.05
+  },
+  "limit": 10,
+  "git_sha": "06da724ba3f2e7afab43f1582b232c63c1bdf5f2",
+  "dirty": false,
+  "dataset": "synthetic_v1/holdout_fable",
+  "corpus_variant": "clean",
+  "documents_without_summary": [],
+  "ingest_ms": [
+    81.493,
+    104.349,
+    54.738,
+    158.071,
+    52.828,
+    107.11,
+    134.157,
+    111.53699999999999,
+    241.96599999999998,
+    247.07399999999998,
+    44.181,
+    226.612,
+    114.668,
+    71.29,
+    311.481,
+    97.48700000000001,
+    100.49900000000001,
+    126.37200000000001,
+    317.787,
+    136.251,
+    108.778,
+    109.03,
+    63.083,
+    113.115,
+    269.50600000000003,
+    250.49900000000002,
+    145.52200000000002,
+    52.571,
+    111.269,
+    112.71000000000001,
+    47.748,
+    47.638,
+    126.604
+  ],
+  "reranker_timeouts": 0,
+  "queries": [
+    {
+      "id": "holdout_fable-q01",
+      "status": 200,
+      "latency_ms": 1367.9840000000002,
+      "hits": [
+        {
+          "label": "c-casper-lindqvist",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-lindqvist-casper-source-of-wealth",
+          "type": "document",
+          "score": 0.9901653020941188,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-casper-screening",
+          "type": "document",
+          "score": 0.9731461564223942,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-casper-custody-statement",
+          "type": "document",
+          "score": 0.9278017602312753,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-casper-spa",
+          "type": "document",
+          "score": 0.9174315195882848,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-aino-lindqvist",
+          "type": "client",
+          "score": 0.5882353186607361,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-lindqvist-aino-crs",
+          "type": "document",
+          "score": 0.10928144784013527,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q02",
+      "status": 200,
+      "latency_ms": 2109.2270000000003,
+      "hits": [
+        {
+          "label": "d-thorvaldsdottir-council-tax",
+          "type": "document",
+          "score": 0.3679143710250827,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-capraru-tenancy",
+          "type": "document",
+          "score": 0.28054931025141927,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-dellacqua-bolletta",
+          "type": "document",
+          "score": 0.2633139227232579,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-hribar-meldezettel",
+          "type": "document",
+          "score": 0.18778557965730167,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-zemaitis-bank-statement",
+          "type": "document",
+          "score": 0.14670530449510044,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-legoff-facture-electricite",
+          "type": "document",
+          "score": 0.09625514710301573,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-lindqvist-aino-crs",
+          "type": "document",
+          "score": 0.06823147705610366,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-thorvaldsdottir-settled-status",
+          "type": "document",
+          "score": 0.03557474083427104,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-vasconcelos-w8ben",
+          "type": "document",
+          "score": 0.0314377378358224,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-thorvaldsdottir-pension",
+          "type": "document",
+          "score": 0.028937145044240664,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q03",
+      "status": 200,
+      "latency_ms": 908.709,
+      "hits": [
+        {
+          "label": "c-ragnheidur-thorvaldsdottir",
+          "type": "client",
+          "score": 0.8333333134651184,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-thorvaldsdottir-pension",
+          "type": "document",
+          "score": 0.46933706819972143,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q04",
+      "status": 200,
+      "latency_ms": 2216.914,
+      "hits": [
+        {
+          "label": "d-capraru-passport",
+          "type": "document",
+          "score": 0.9296374249589368,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-zemaitis-passport",
+          "type": "document",
+          "score": 0.8335820713706936,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-thorvaldsdottir-settled-status",
+          "type": "document",
+          "score": 0.5664891884766041,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-nguyen-niederlassungserlaubnis",
+          "type": "document",
+          "score": 0.26690084321498947,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-hribar-meldezettel",
+          "type": "document",
+          "score": 0.17667257206462295,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q05",
+      "status": 200,
+      "latency_ms": 1575.199,
+      "hits": [
+        {
+          "label": "c-ragnheidur-thorvaldsdottir",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-thorvaldsdottir-pension",
+          "type": "document",
+          "score": 0.9326001729473067,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-thorvaldsdottir-council-tax",
+          "type": "document",
+          "score": 0.8820023655606238,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-thorvaldsdottir-settled-status",
+          "type": "document",
+          "score": 0.8115539937795873,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-thorvaldsdottir-payslip",
+          "type": "document",
+          "score": 0.3090055241551096,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q06",
+      "status": 200,
+      "latency_ms": 2604.285,
+      "hits": []
+    },
+    {
+      "id": "holdout_fable-q07",
+      "status": 200,
+      "latency_ms": 985.754,
+      "hits": [
+        {
+          "label": "d-hribar-risk-questionnaire",
+          "type": "document",
+          "score": 0.9978273196488034,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q08",
+      "status": 200,
+      "latency_ms": 1322.402,
+      "hits": [
+        {
+          "label": "c-aino-lindqvist",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-casper-lindqvist",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-lindqvist-casper-screening",
+          "type": "document",
+          "score": 0.9577994539559707,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-casper-source-of-wealth",
+          "type": "document",
+          "score": 0.9317284654445666,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-aino-crs",
+          "type": "document",
+          "score": 0.9054999604011353,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-casper-custody-statement",
+          "type": "document",
+          "score": 0.7737389073491475,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-casper-spa",
+          "type": "document",
+          "score": 0.7444017307982234,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-aino-email",
+          "type": "document",
+          "score": 0.5838481637909204,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q09",
+      "status": 200,
+      "latency_ms": 1980.5349999999999,
+      "hits": []
+    },
+    {
+      "id": "holdout_fable-q10",
+      "status": 200,
+      "latency_ms": 1015.188,
+      "hits": [
+        {
+          "label": "c-oisin-mac-giolla-bhride",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q11",
+      "status": 200,
+      "latency_ms": 2015.329,
+      "hits": []
+    },
+    {
+      "id": "holdout_fable-q12",
+      "status": 200,
+      "latency_ms": 1467.509,
+      "hits": [
+        {
+          "label": "d-nguyen-niederlassungserlaubnis",
+          "type": "document",
+          "score": 0.9384346185369941,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q13",
+      "status": 200,
+      "latency_ms": 902.121,
+      "hits": [
+        {
+          "label": "c-hanh-nguyen",
+          "type": "client",
+          "score": 0.8235294222831726,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-nguyen-niederlassungserlaubnis",
+          "type": "document",
+          "score": 0.9392198615879868,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-nguyen-gehaltsabrechnung",
+          "type": "document",
+          "score": 0.2896150073284051,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q14",
+      "status": 200,
+      "latency_ms": 725.075,
+      "hits": [
+        {
+          "label": "c-aino-lindqvist",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-casper-lindqvist",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-lindqvist-aino-crs",
+          "type": "document",
+          "score": 0.8871408024226369,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-aino-email",
+          "type": "document",
+          "score": 0.8207275461383924,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q15",
+      "status": 200,
+      "latency_ms": 1966.42,
+      "hits": [
+        {
+          "label": "d-hribar-dienstvertrag",
+          "type": "document",
+          "score": 0.07649729147306311,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q16",
+      "status": 200,
+      "latency_ms": 1796.263,
+      "hits": [
+        {
+          "label": "d-lindqvist-casper-source-of-wealth",
+          "type": "document",
+          "score": 0.07212423495477999,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-casper-screening",
+          "type": "document",
+          "score": 0.07010646324507147,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-legoff-meeting-notes",
+          "type": "document",
+          "score": 0.022364270243863303,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q17",
+      "status": 200,
+      "latency_ms": 923.652,
+      "hits": [
+        {
+          "label": "d-lindqvist-aino-crs",
+          "type": "document",
+          "score": 0.9974859848266294,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-aino-email",
+          "type": "document",
+          "score": 0.9020380033936766,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-aino-lindqvist",
+          "type": "client",
+          "score": 0.517241358757019,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-casper-lindqvist",
+          "type": "client",
+          "score": 0.517241358757019,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-lindqvist-casper-source-of-wealth",
+          "type": "document",
+          "score": 0.23592745875729823,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q18",
+      "status": 200,
+      "latency_ms": 1671.192,
+      "hits": []
+    },
+    {
+      "id": "holdout_fable-q19",
+      "status": 200,
+      "latency_ms": 798.2719999999999,
+      "hits": [
+        {
+          "label": "c-hanh-nguyen",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-nguyen-niederlassungserlaubnis",
+          "type": "document",
+          "score": 0.19186784396689396,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-nguyen-gehaltsabrechnung",
+          "type": "document",
+          "score": 0.0952778387884373,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q20",
+      "status": 200,
+      "latency_ms": 1686.039,
+      "hits": [
+        {
+          "label": "d-lindqvist-casper-custody-statement",
+          "type": "document",
+          "score": 0.970061612817066,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-zemaitis-bank-statement",
+          "type": "document",
+          "score": 0.9410019009421082,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-thorvaldsdottir-pension",
+          "type": "document",
+          "score": 0.9164610220874982,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-macgiollabhride-mortgage-offer",
+          "type": "document",
+          "score": 0.22622834990307533,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-lindqvist-casper-source-of-wealth",
+          "type": "document",
+          "score": 0.11217797998911888,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-macgiollabhride-fee-agreement",
+          "type": "document",
+          "score": 0.056823918407749585,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-aino-crs",
+          "type": "document",
+          "score": 0.05350703914852569,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q21",
+      "status": 200,
+      "latency_ms": 2402.3880000000004,
+      "hits": [
+        {
+          "label": "d-thorvaldsdottir-council-tax",
+          "type": "document",
+          "score": 0.7293428056371308,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q22",
+      "status": 200,
+      "latency_ms": 2282.069,
+      "hits": [
+        {
+          "label": "d-macgiollabhride-mortgage-offer",
+          "type": "document",
+          "score": 0.18055621736749528,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q23",
+      "status": 200,
+      "latency_ms": 2315.412,
+      "hits": [
+        {
+          "label": "d-capraru-tax-calculation",
+          "type": "document",
+          "score": 0.8263403440101296,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q24",
+      "status": 200,
+      "latency_ms": 794.882,
+      "hits": [
+        {
+          "label": "c-kestutis-zemaitis",
+          "type": "client",
+          "score": 0.800000011920929,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q25",
+      "status": 200,
+      "latency_ms": 2606.529,
+      "hits": [
+        {
+          "label": "d-vasconcelos-irs",
+          "type": "document",
+          "score": 0.2115442053462781,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q26",
+      "status": 200,
+      "latency_ms": 1825.941,
+      "hits": [
+        {
+          "label": "d-capraru-tenancy",
+          "type": "document",
+          "score": 0.3173084467636831,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q27",
+      "status": 200,
+      "latency_ms": 1698.769,
+      "hits": []
+    },
+    {
+      "id": "holdout_fable-q28",
+      "status": 200,
+      "latency_ms": 1348.024,
+      "hits": [
+        {
+          "label": "c-matei-capraru",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-capraru-passport",
+          "type": "document",
+          "score": 0.9874408537571645,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-capraru-tenancy",
+          "type": "document",
+          "score": 0.8715903934686945,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-capraru-tax-calculation",
+          "type": "document",
+          "score": 0.49441582552603713,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q29",
+      "status": 200,
+      "latency_ms": 839.16,
+      "hits": [
+        {
+          "label": "d-dellacqua-polizza-vita",
+          "type": "document",
+          "score": 0.9599245942076218,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q30",
+      "status": 200,
+      "latency_ms": 1833.9240000000002,
+      "hits": [
+        {
+          "label": "c-tiago-vasconcelos-de-almeida",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-maelle-le-goff-vasconcelos",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-vasconcelos-cartao-cidadao",
+          "type": "document",
+          "score": 0.939531537010563,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-vasconcelos-w8ben",
+          "type": "document",
+          "score": 0.9027258793330359,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-vasconcelos-irs",
+          "type": "document",
+          "score": 0.9022351488686771,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-legoff-succession",
+          "type": "document",
+          "score": 0.8452671783594246,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-legoff-facture-electricite",
+          "type": "document",
+          "score": 0.8205919240245495,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-legoff-meeting-notes",
+          "type": "document",
+          "score": 0.7111967009293085,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q31",
+      "status": 200,
+      "latency_ms": 1644.431,
+      "hits": [
+        {
+          "label": "c-casper-lindqvist",
+          "type": "client",
+          "score": 0.5384615659713745,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-lindqvist-casper-screening",
+          "type": "document",
+          "score": 0.9697912597179542,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "c-aino-lindqvist",
+          "type": "client",
+          "score": 0.5384615659713745,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-lindqvist-aino-crs",
+          "type": "document",
+          "score": 0.8694897267458294,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-casper-source-of-wealth",
+          "type": "document",
+          "score": 0.8509142326792823,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-aino-email",
+          "type": "document",
+          "score": 0.513598331678269,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q32",
+      "status": 200,
+      "latency_ms": 2728.581,
+      "hits": []
+    },
+    {
+      "id": "holdout_fable-q33",
+      "status": 200,
+      "latency_ms": 722.589,
+      "hits": [
+        {
+          "label": "d-lindqvist-casper-screening",
+          "type": "document",
+          "score": 0.9383493396170903,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q34",
+      "status": 200,
+      "latency_ms": 1886.516,
+      "hits": []
+    },
+    {
+      "id": "holdout_fable-q35",
+      "status": 200,
+      "latency_ms": 1307.8719999999998,
+      "hits": [
+        {
+          "label": "c-oisin-mac-giolla-bhride",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-macgiollabhride-gas-bill",
+          "type": "document",
+          "score": 0.9465966943049634,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-macgiollabhride-mortgage-offer",
+          "type": "document",
+          "score": 0.9380514413883871,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-macgiollabhride-will",
+          "type": "document",
+          "score": 0.9312908168219995,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-macgiollabhride-fee-agreement",
+          "type": "document",
+          "score": 0.8703280305897378,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q36",
+      "status": 200,
+      "latency_ms": 2001.036,
+      "hits": []
+    },
+    {
+      "id": "holdout_fable-q37",
+      "status": 200,
+      "latency_ms": 1841.174,
+      "hits": [
+        {
+          "label": "d-lindqvist-aino-email",
+          "type": "document",
+          "score": 0.5059347536564448,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q38",
+      "status": 200,
+      "latency_ms": 1152.485,
+      "hits": [
+        {
+          "label": "c-beatrice-dell-acqua",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-dellacqua-dividend-advice",
+          "type": "document",
+          "score": 0.9836755685662467,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-dellacqua-bolletta",
+          "type": "document",
+          "score": 0.950052326843872,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-dellacqua-polizza-vita",
+          "type": "document",
+          "score": 0.930256693742672,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q39",
+      "status": 200,
+      "latency_ms": 1895.362,
+      "hits": [
+        {
+          "label": "d-thorvaldsdottir-pension",
+          "type": "document",
+          "score": 0.664712323424382,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-ragnheidur-thorvaldsdottir",
+          "type": "client",
+          "score": 0.5789473652839661,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q40",
+      "status": 200,
+      "latency_ms": 958.778,
+      "hits": [
+        {
+          "label": "c-maelle-le-goff-vasconcelos",
+          "type": "client",
+          "score": 0.692307710647583,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-legoff-succession",
+          "type": "document",
+          "score": 0.9712036401085294,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-legoff-meeting-notes",
+          "type": "document",
+          "score": 0.9611972463679797,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-legoff-facture-electricite",
+          "type": "document",
+          "score": 0.8665118842800779,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-tiago-vasconcelos-de-almeida",
+          "type": "client",
+          "score": 0.692307710647583,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q41",
+      "status": 200,
+      "latency_ms": 1302.141,
+      "hits": [
+        {
+          "label": "c-matej-hribar",
+          "type": "client",
+          "score": 0.800000011920929,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-matei-capraru",
+          "type": "client",
+          "score": 0.800000011920929,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-capraru-passport",
+          "type": "document",
+          "score": 0.15001148015433108,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-casper-screening",
+          "type": "document",
+          "score": 0.053428500798969825,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q42",
+      "status": 200,
+      "latency_ms": 2435.161,
+      "hits": []
+    },
+    {
+      "id": "holdout_fable-q43",
+      "status": 200,
+      "latency_ms": 1192.836,
+      "hits": [
+        {
+          "label": "d-macgiollabhride-gas-bill",
+          "type": "document",
+          "score": 0.9863354804118996,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-dellacqua-bolletta",
+          "type": "document",
+          "score": 0.9519355176757718,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-legoff-facture-electricite",
+          "type": "document",
+          "score": 0.937629921940877,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q44",
+      "status": 200,
+      "latency_ms": 2115.003,
+      "hits": [
+        {
+          "label": "d-legoff-succession",
+          "type": "document",
+          "score": 0.8711507221951016,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-legoff-meeting-notes",
+          "type": "document",
+          "score": 0.4305083995330668,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-macgiollabhride-will",
+          "type": "document",
+          "score": 0.11402988715758526,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q45",
+      "status": 200,
+      "latency_ms": 2205.567,
+      "hits": []
+    },
+    {
+      "id": "holdout_fable-q46",
+      "status": 200,
+      "latency_ms": 2167.728,
+      "hits": [
+        {
+          "label": "d-macgiollabhride-will",
+          "type": "document",
+          "score": 0.0686672715806757,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q47",
+      "status": 200,
+      "latency_ms": 1168.418,
+      "hits": [
+        {
+          "label": "c-beatrice-dell-acqua",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-dellacqua-bolletta",
+          "type": "document",
+          "score": 0.9048060611820303,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-dellacqua-dividend-advice",
+          "type": "document",
+          "score": 0.8837381937476961,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-dellacqua-polizza-vita",
+          "type": "document",
+          "score": 0.6674056985320155,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q48",
+      "status": 200,
+      "latency_ms": 1255.473,
+      "hits": [
+        {
+          "label": "c-matej-hribar",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-hribar-dienstvertrag",
+          "type": "document",
+          "score": 0.9289250713359297,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-hribar-risk-questionnaire",
+          "type": "document",
+          "score": 0.6935957011062283,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-hribar-meldezettel",
+          "type": "document",
+          "score": 0.685689678086668,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q49",
+      "status": 200,
+      "latency_ms": 1201.1860000000001,
+      "hits": [
+        {
+          "label": "d-lindqvist-casper-custody-statement",
+          "type": "document",
+          "score": 0.9372923553287165,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-casper-source-of-wealth",
+          "type": "document",
+          "score": 0.7236760474823359,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q50",
+      "status": 200,
+      "latency_ms": 1148.485,
+      "hits": [
+        {
+          "label": "d-macgiollabhride-mortgage-offer",
+          "type": "document",
+          "score": 0.8482153140114275,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q51",
+      "status": 200,
+      "latency_ms": 2335.004,
+      "hits": []
+    },
+    {
+      "id": "holdout_fable-q52",
+      "status": 200,
+      "latency_ms": 1919.2350000000001,
+      "hits": []
+    },
+    {
+      "id": "holdout_fable-q53",
+      "status": 200,
+      "latency_ms": 1251.445,
+      "hits": [
+        {
+          "label": "d-dellacqua-dividend-advice",
+          "type": "document",
+          "score": 0.9908128626044311,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-beatrice-dell-acqua",
+          "type": "client",
+          "score": 0.5,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q54",
+      "status": 200,
+      "latency_ms": 2292.878,
+      "hits": [
+        {
+          "label": "d-dellacqua-polizza-vita",
+          "type": "document",
+          "score": 0.8292713194826512,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-macgiollabhride-will",
+          "type": "document",
+          "score": 0.31587562169673156,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-thorvaldsdottir-pension",
+          "type": "document",
+          "score": 0.24941416852736653,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-legoff-succession",
+          "type": "document",
+          "score": 0.14719246122171278,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-dellacqua-dividend-advice",
+          "type": "document",
+          "score": 0.0780353742579756,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holdout_fable-q55",
+      "status": 200,
+      "latency_ms": 1714.256,
+      "hits": []
+    },
+    {
+      "id": "holdout_fable-q56",
+      "status": 200,
+      "latency_ms": 2084.686,
+      "hits": [
+        {
+          "label": "d-vasconcelos-w8ben",
+          "type": "document",
+          "score": 0.8086259682214796,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    }
+  ]
+}

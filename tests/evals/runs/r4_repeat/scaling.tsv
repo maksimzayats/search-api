@@ -1,0 +1,217 @@
+version	copies	query	elapsed_ms
+main	1	proof of address	19.292125
+main	1	john doe	4.187167
+main	1	bank statement	17.149334
+main	1	tax voucher	4.450208
+main	1	utility bill	5.852250
+main	1	pension	5.837833
+main	1	2025	20.176250
+main	1	sale contract	6.286292
+main	1	notincorpus	0.636667
+main	1	translator	1.779625
+main	1	passport	0.923792
+main	1	loan schedule	17.545625
+main	1	proof of address	20.143083
+main	1	john doe	3.724208
+main	1	bank statement	17.001667
+main	1	tax voucher	3.959792
+main	1	utility bill	5.313208
+main	1	pension	5.548500
+main	1	2025	19.892750
+main	1	sale contract	6.172167
+main	1	notincorpus	0.593583
+main	1	translator	2.052625
+main	1	passport	0.998750
+main	1	loan schedule	16.636250
+main	1	proof of address	18.776458
+main	1	john doe	3.610666
+main	1	bank statement	17.114625
+main	1	tax voucher	4.105916
+main	1	utility bill	5.334542
+main	1	pension	5.894542
+main	1	2025	20.989875
+main	1	sale contract	6.591791
+main	1	notincorpus	0.737000
+main	1	translator	2.041417
+main	1	passport	0.990375
+main	1	loan schedule	16.740667
+R4	1	proof of address	1.737917
+R4	1	john doe	1.336458
+R4	1	bank statement	1.634250
+R4	1	tax voucher	1.151042
+R4	1	utility bill	1.204083
+R4	1	pension	0.838708
+R4	1	2025	1.124875
+R4	1	sale contract	0.683333
+R4	1	notincorpus	0.413000
+R4	1	translator	0.504000
+R4	1	passport	0.484209
+R4	1	loan schedule	0.922834
+R4	1	proof of address	1.311792
+R4	1	john doe	0.788208
+R4	1	bank statement	1.190875
+R4	1	tax voucher	0.637375
+R4	1	utility bill	0.706417
+R4	1	pension	0.644458
+R4	1	2025	1.161417
+R4	1	sale contract	0.698833
+R4	1	notincorpus	0.359125
+R4	1	translator	0.474792
+R4	1	passport	0.398000
+R4	1	loan schedule	0.884833
+R4	1	proof of address	1.161667
+R4	1	john doe	0.682041
+R4	1	bank statement	1.303500
+R4	1	tax voucher	0.815167
+R4	1	utility bill	0.805583
+R4	1	pension	0.834042
+R4	1	2025	1.378209
+R4	1	sale contract	0.893791
+R4	1	notincorpus	0.467834
+R4	1	translator	0.772583
+R4	1	passport	0.568792
+R4	1	loan schedule	1.038333
+main	10	proof of address	217.962333
+main	10	john doe	29.889792
+main	10	bank statement	192.258041
+main	10	tax voucher	40.689584
+main	10	utility bill	55.377500
+main	10	pension	60.720667
+main	10	2025	227.361333
+main	10	sale contract	64.532916
+main	10	notincorpus	3.722083
+main	10	translator	13.572208
+main	10	passport	5.600000
+main	10	loan schedule	187.538708
+main	10	proof of address	219.562209
+main	10	john doe	29.231333
+main	10	bank statement	197.930667
+main	10	tax voucher	41.540958
+main	10	utility bill	58.031250
+main	10	pension	62.660416
+main	10	2025	225.918792
+main	10	sale contract	64.392500
+main	10	notincorpus	3.947834
+main	10	translator	13.783250
+main	10	passport	5.753917
+main	10	loan schedule	186.032333
+main	10	proof of address	216.394958
+main	10	john doe	29.314542
+main	10	bank statement	193.049208
+main	10	tax voucher	40.241500
+main	10	utility bill	56.729875
+main	10	pension	60.248375
+main	10	2025	222.146750
+main	10	sale contract	65.003000
+main	10	notincorpus	3.921792
+main	10	translator	14.035667
+main	10	passport	5.752375
+main	10	loan schedule	186.523750
+R4	10	proof of address	10.524833
+R4	10	john doe	3.233166
+R4	10	bank statement	8.750167
+R4	10	tax voucher	3.298416
+R4	10	utility bill	3.107583
+R4	10	pension	2.779375
+R4	10	2025	9.231750
+R4	10	sale contract	3.146917
+R4	10	notincorpus	0.445958
+R4	10	translator	1.111292
+R4	10	passport	0.728791
+R4	10	loan schedule	6.449708
+R4	10	proof of address	10.113417
+R4	10	john doe	2.933458
+R4	10	bank statement	8.205125
+R4	10	tax voucher	2.675042
+R4	10	utility bill	3.290709
+R4	10	pension	3.159833
+R4	10	2025	9.146917
+R4	10	sale contract	3.151542
+R4	10	notincorpus	0.661500
+R4	10	translator	1.295334
+R4	10	passport	0.896417
+R4	10	loan schedule	6.370125
+R4	10	proof of address	10.177208
+R4	10	john doe	2.974000
+R4	10	bank statement	8.159375
+R4	10	tax voucher	2.801584
+R4	10	utility bill	3.012292
+R4	10	pension	2.808750
+R4	10	2025	8.863583
+R4	10	sale contract	3.107291
+R4	10	notincorpus	0.581500
+R4	10	translator	1.263500
+R4	10	passport	0.867167
+R4	10	loan schedule	6.734792
+main	50	proof of address	1191.303708
+main	50	john doe	181.836167
+main	50	bank statement	1041.457666
+main	50	tax voucher	205.235875
+main	50	utility bill	278.498166
+main	50	pension	311.526916
+main	50	2025	1243.488667
+main	50	sale contract	333.509375
+main	50	notincorpus	22.223833
+main	50	translator	86.236542
+main	50	passport	35.175292
+main	50	loan schedule	1016.585292
+main	50	proof of address	1190.735709
+main	50	john doe	181.820500
+main	50	bank statement	1036.950458
+main	50	tax voucher	204.046750
+main	50	utility bill	282.021166
+main	50	pension	309.069791
+main	50	2025	1222.408083
+main	50	sale contract	331.970000
+main	50	notincorpus	21.538167
+main	50	translator	85.260791
+main	50	passport	33.937875
+main	50	loan schedule	1030.051292
+main	50	proof of address	1182.164000
+main	50	john doe	182.035625
+main	50	bank statement	1037.113875
+main	50	tax voucher	207.712917
+main	50	utility bill	282.149375
+main	50	pension	311.889500
+main	50	2025	1216.585000
+main	50	sale contract	335.800125
+main	50	notincorpus	21.917541
+main	50	translator	86.539750
+main	50	passport	35.962458
+main	50	loan schedule	1019.285917
+R4	50	proof of address	52.204375
+R4	50	john doe	12.984250
+R4	50	bank statement	40.589917
+R4	50	tax voucher	12.738500
+R4	50	utility bill	13.585917
+R4	50	pension	12.428542
+R4	50	2025	43.327333
+R4	50	sale contract	14.273000
+R4	50	notincorpus	1.301541
+R4	50	translator	4.411750
+R4	50	passport	2.751000
+R4	50	loan schedule	33.011083
+R4	50	proof of address	53.046250
+R4	50	john doe	12.702125
+R4	50	bank statement	40.669500
+R4	50	tax voucher	12.401625
+R4	50	utility bill	13.053291
+R4	50	pension	12.558917
+R4	50	2025	43.226167
+R4	50	sale contract	13.870084
+R4	50	notincorpus	1.369709
+R4	50	translator	4.260750
+R4	50	passport	2.653333
+R4	50	loan schedule	35.416500
+R4	50	proof of address	51.265375
+R4	50	john doe	13.116417
+R4	50	bank statement	40.818250
+R4	50	tax voucher	12.548792
+R4	50	utility bill	13.813375
+R4	50	pension	12.708958
+R4	50	2025	44.454666
+R4	50	sale contract	14.791792
+R4	50	notincorpus	1.350792
+R4	50	translator	4.272500
+R4	50	passport	3.003959
+R4	50	loan schedule	33.513875

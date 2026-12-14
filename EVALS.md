@@ -12,13 +12,124 @@ graded the clean records. Astra independently graded pooled candidates. They agr
 [same grades](tests/evals/datasets/advisor_book/README.md#labelling) for all parses
 before this measurement.
 
-## R4 dev results pending independent validation
+## R4 validation
+
+Across 220 positive clean searches, median latency fell **23%**, from 1,777 to
+**1,368 ms**. The 95th percentile fell from 2,852 to 2,752 ms. The same searches
+still failed the top-three check on each advisor split. More supporting hits improved
+average nDCG@10, with some loss of precision and a risk of missing later answers.
+
+### Advisor book
+
+We ran the [API benchmark](tests/evals/README.md) on the same M3 Pro on 14 December
+2026. The baseline recordings at `7ef9f1b` match the application and harness on main
+at `06c5b5e`. The new recordings at `06da724` use the R4 defaults. Each run warmed
+the models and replayed recorded summaries. All 746 advisor and synthetic requests
+completed without reranker timeouts. We skipped mild OCR.
+
+Failures count positive searches without a grade 2 hit in the first three. Precision
+averages the fraction of grade 1 or 2 hits over nonempty positive results. Latency
+is in milliseconds for positive searches. The last column uses the decision-model
+experiment's extended judgments at `0544751` on the same responses. Other quality
+columns use the original judgments.
+
+| Corpus | Split | Revision | nDCG@10 | R@3 | R@10 | Failed | Precision | Correct empty | p50 | p95 | Extended nDCG@10 |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| clean | dev | [Main](tests/evals/runs/advisor_book/clean__default@7ef9f1b.json) | 0.8080 | 0.7821 | 0.8322 | 13/112 | 0.7101 | 8/8 | 1856 | 3062 | 0.8008 |
+| clean | dev | [R4](tests/evals/runs/advisor_book/clean__default@06da724.json) | 0.8118 | 0.7840 | 0.8347 | 13/112 | 0.7127 | 8/8 | 1458 | 2899 | 0.8046 |
+| clean | test | [Main](tests/evals/runs/advisor_book/clean__default@7ef9f1b.json) | 0.7947 | 0.7504 | 0.8053 | 12/108 | 0.7823 | 7/7 | 1747 | 2427 | 0.7902 |
+| clean | test | [R4](tests/evals/runs/advisor_book/clean__default@06da724.json) | 0.8027 | 0.7504 | 0.8160 | 12/108 | 0.7698 | 7/7 | 1300 | 2293 | 0.7982 |
+| ocr_bad | dev | [Main](tests/evals/runs/advisor_book/ocr_bad__default@7ef9f1b.json) | 0.8038 | 0.7928 | 0.8370 | 13/112 | 0.6969 | 8/8 | 1810 | 2969 | 0.7962 |
+| ocr_bad | dev | [R4](tests/evals/runs/advisor_book/ocr_bad__default@06da724.json) | 0.8056 | 0.7947 | 0.8317 | 13/112 | 0.6901 | 8/8 | 1516 | 2946 | 0.7987 |
+| ocr_bad | test | [Main](tests/evals/runs/advisor_book/ocr_bad__default@7ef9f1b.json) | 0.7759 | 0.7305 | 0.7827 | 14/108 | 0.7689 | 7/7 | 1699 | 2297 | 0.7712 |
+| ocr_bad | test | [R4](tests/evals/runs/advisor_book/ocr_bad__default@06da724.json) | 0.7801 | 0.7340 | 0.7886 | 14/108 | 0.7494 | 7/7 | 1315 | 2286 | 0.7754 |
+
+Two-sided paired t-tests on per-query nDCG@10 gave p = 0.0444 on clean dev and
+0.6908 on bad OCR dev. The test values were 0.0958 and 0.5268 respectively.
+With extended judgments the corresponding dev values were 0.0444 and 0.5772.
+Both test values stayed the same. The dev splits informed calibration. The small
+bad OCR dev gain varied between the earlier dev run and this independent run.
+
+The 0.05 precision tolerance held across the full splits. On near-duplicates alone,
+bad OCR dev precision fell from 0.6286 to 0.5700 across 13 queries. The three
+near-duplicate test queries also lost precision, from 0.3889 to 0.3333 on clean
+and to 0.2778 on bad OCR. Their nDCG@10 stayed unchanged.
+
+**Early stopping can omit wanted documents.** We scored complete lists for a
+targeted check of 101 document searches per advisor corpus, including cases with
+a confident hit or a wanted candidate absent from the response. We applied the R4
+cut and merge to both the full list and its stopped prefix. Stopping changed six
+clean lists and five bad OCR lists. One bad OCR table lookup lost five grade 2
+documents that full reranking kept. Running both modes on those same candidates
+confirmed the loss. A wanted result still ranked in the top three. No other
+checked advisor list lost a grade 2 document. Set
+`SEARCH_API_SEARCH_RERANKER_EARLY_STOP_ENABLED=false` to score every candidate.
+
+The same check covered 101 synthetic lists across the five books. Two lists
+changed and neither lost a grade 2 document.
+
+### Synthetic v1 and smoke
+
+We weighted each positive search across the [five synthetic books](tests/evals/runs/synthetic_v1/)
+equally. Each book kept all six negative searches empty. The number of
+top-three failures stayed at 44 of 246. All five individual books stayed within
+the precision tolerance.
+
+| Split | Positives | Main nDCG@10 | R4 nDCG@10 | Paired p | Main precision | R4 precision | Correct empty on both |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Dev | 149 | 0.7796 | 0.7838 | 0.0211 | 0.6715 | 0.6566 | 18/18 |
+| Holdout | 97 | 0.7603 | 0.7610 | 0.3198 | 0.7262 | 0.7090 | 12/12 |
+| Pooled | 246 | 0.7720 | 0.7748 | 0.0134 | 0.6924 | 0.6766 | 30/30 |
+
+[Main](tests/evals/runs/smoke/clean__default@7ef9f1b.json) and
+[R4](tests/evals/runs/smoke/clean__default@06da724.json) passed the 15 smoke cases.
+Both achieved Recall@3 of 0.8750, MRR@3 of 0.9167 and perfect precision on 11 hits.
+
+We reran the 40 additional clean negative probes on both revisions. All result
+lists matched, including the two wrong document types. Each version returned
+38 empty lists. These probes are separate from the benchmark negatives.
+
+### Repeat measurements
+
+We repeated the full clean book on each revision with fresh databases and the
+same harness. The [repeat runs](tests/evals/runs/r4_repeat/advisor_book/) used
+main source and migrations from `06c5b5e` and R4 at `06da724`. Both passes ran
+one job at a time. Across 220 positives, p50/p95 moved from 1,775/2,896 ms to
+1,351/2,777 ms. Clean dev p50 moved from 1,847 to 1,433 ms and test p50 from
+1,742 to 1,294 ms. The first pass remains the quality comparison above.
+
+The [SQL timings](tests/evals/runs/r4_repeat/scaling.tsv) use both prepared queries
+in one Postgres 18 testcontainer. We alternated which version ran first and used
+the [same 12 probes](tests/evals/runs/r4_dev/scaling.tsv) three times per size
+after warm-up and vacuum analysis. Embeddings were placeholders. All 108 paired
+top-20 lists and scores rounded to eight decimals matched on those probes.
+
+| Copies | Chunks | Main p50 ms | Main p95 ms | R4 p50 ms | R4 p95 ms |
+|---|---:|---:|---:|---:|---:|
+| 1 | 484 | 5.69 | 20.18 | 0.82 | 1.63 |
+| 10 | 4,840 | 59.14 | 225.92 | 3.13 | 10.18 |
+| 50 | 24,200 | 295.61 | 1,222.41 | 13.08 | 52.20 |
+
+We also compared the SQL on all 235 advisor searches on one copy of each corpus,
+using fixed IDs. The top-20 sets matched and no chunk score differed at eight
+decimals. Floating-point differences below 1e-14 reordered ties in two clean
+and five bad OCR searches. A separate stress case with a token repeated 300
+times in each body changed the leader. The old concatenated vector capped positions
+across fields. R4 can still count occurrences in other fields once the body
+reaches its position limit.
+
+Migration `0005` backfilled all 484 existing clean chunks with lengths equal to
+`length(content_tsv)`. Updates recalculated lengths, including zero for stop words.
+Downgrading and upgrading preserved the rows, vectors and IDs. Alembic detected
+no outstanding schema changes.
+
+## R4 development measurements
 
 I ran the [API harness](tests/evals/README.md) at `608b2f9` on the M3 Pro on 14 December
 2026, using recorded summaries, warm models and dev requests only. I rescored the dev
 responses from the checked-in R2 runs at `7ef9f1b` for comparison. Main at `06c5b5e` has the
 same application code. The [R4 recordings](tests/evals/runs/r4_dev/) cover 407 requests.
-No reranker timed out. Test and holdout evaluation remain with the validator.
+No reranker timed out. The independent runs above include test and holdout.
 
 ### Quality and search latency
 
