@@ -40,6 +40,6 @@ class RerankerSettings(BaseSettings, Settings):
         gt=0,
         description=(
             "Time limit for scoring the candidates of one search. On timeout, documents keep "
-            "their RRF order. 10 full-size candidates take about 2-6 s on a CPU."
+            "their RRF order. By default the reranker scores up to 15 candidates."
         ),
     )

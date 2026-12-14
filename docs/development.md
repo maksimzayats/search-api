@@ -33,7 +33,7 @@ Tests need a running Docker: they start one Postgres testcontainer per test sess
 ```sh
 uv run pytest          # tests, including the role check (see below)
 uv run pytest -m slow  # tests with the real local models, skipped by default (about 1.1 GB)
-uv run pytest -m eval -s -q  # the search benchmark, skipped by default (about 15 min)
+uv run pytest -m eval -s -q  # the search benchmark, skipped by default (about 35 min)
 uv run ruff check .    # style
 uv run mypy src tests tools  # types
 ```
@@ -106,8 +106,9 @@ async def test_invalid_query_returns_422(api_client_factory: ApiClientFactory) -
 
 HTTP tests use the anyio pytest plugin and call FastAPI in process through
 `httpx2.ASGITransport`. Local fakes live beside their tests. The real-model suite indexes the
-labelled corpus through the public endpoints. The benchmark (`-m eval`) runs 276 labelled
-queries on five larger slices and writes a report. Both use the fixtures in
+labelled corpus through the public endpoints. The benchmark (`-m eval`) runs 235 queries
+on each of three versions of the advisor book and 276 queries across five synthetic books.
+Both use the fixtures in
 `tests/conftest.py`. See the [eval guide](../tests/evals/README.md) and [results](../EVALS.md).
 
 ## Field types

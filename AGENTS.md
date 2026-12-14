@@ -25,8 +25,9 @@ In this project that means:
   `uv run alembic upgrade head`, `uv run alembic check`
 - Tests need a running Docker (one Postgres testcontainer per session).
 - Tests marked `slow` (the real embedding model) are skipped by default. Run them with
-  `uv run pytest -m slow`; the first run downloads the models (about 1.2 GB).
-- The search benchmark (marker `eval`, about 15 minutes) is skipped by default. Run it with
+  `uv run pytest -m slow`. The first run downloads the models (about 1.1 GB).
+- The search benchmark (marker `eval`, about 35 minutes across the advisor book and five
+  synthetic books) is skipped by default. Run it with
   `uv run pytest -m eval -s -q`. It reports quality without a passing threshold.
   See `tests/evals/README.md`.
 - Check everything before you commit:

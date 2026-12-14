@@ -30,7 +30,7 @@ Grade 2 means wanted, 1 means acceptable and unlisted records count as noise. Fo
 query the client is wanted. Only identity papers can also earn credit among their documents.
 A second model labelled shuffled queries blind. A third graded disputed pairs, with the
 median of the three judgments going into qrels. Each slice keeps the original checks and
-decisions under `annotations/`. See the [agreement counts](../../../../EVALS.md#how-the-benchmark-was-made).
+decisions under `annotations/`.
 Claude Haiku 5.5 wrote the summaries on 11 December 2026. All 155 are replayed.
 
 ## Limits

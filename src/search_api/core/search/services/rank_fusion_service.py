@@ -20,8 +20,9 @@ class RankFusionService(Service):
 
     Reciprocal rank fusion avoids comparing incompatible raw scores (`BM25` vs cosine
     similarity). Each document gets `1 / (k + rank)` from every list that contains it, where
-    `rank` is the 1-based position of that document's best chunk in that list. A document
-    found by both retrievers gets two terms and outranks single-list winners. Pure: no I/O.
+    `rank` counts distinct documents in order of first appearance. For chunks from A, A, B,
+    B ranks second. Choosing the best chunk for snippets and reranking uses the original
+    chunk positions.
 
     Example (with `k=60`):
         Full-text finds `[doc_A, doc_B]`; vector finds `[doc_B, doc_C]`.
@@ -51,8 +52,7 @@ class RankFusionService(Service):
         document_scores: dict[DocumentId, RrfScore] = defaultdict(float)
         matched_by: dict[DocumentId, list[SearchRetrieverEnum]] = defaultdict(list)
         for retriever, ranked_chunks in ranked_lists.items():
-            # dict.fromkeys keeps the first chunk of each document: its best chunk in the list.
-            # This prevents a long document with many matching chunks from dominating one list.
+            # Count each document once, in the order its first chunk appears.
             ranked_document_ids = dict.fromkeys(chunk.document_id for chunk in ranked_chunks)
             for rank, document_id in enumerate(ranked_document_ids, start=1):
                 document_scores[document_id] += self._reciprocal_rank(k=k, rank=rank)

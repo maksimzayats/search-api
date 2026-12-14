@@ -6,7 +6,9 @@ Level 2 asks about tables and clauses in longer records. Level 3 repeats the sam
 queries with damaged text. Every run indexes the whole book.
 
 Of 235 queries, 120 are dev and 115 are test. Paraphrases stay together, as do queries
-targeting a single household. Product examples stay in dev. Fable wrote the queries and
+targeting a single household. Product examples stay in dev.
+
+Three LLM agents wrote and graded the benchmark. Fable wrote the queries and
 graded the clean records. Astra independently graded pooled candidates. They agreed on
 92.8% of 4,102 pairs (Cohen’s κ = 0.83). Neon settled the 297 disputes. We froze the
 [same grades](tests/evals/datasets/advisor_book/README.md#labelling) for all parses

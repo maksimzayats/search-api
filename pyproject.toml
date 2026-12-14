@@ -40,7 +40,7 @@ ignore_missing_imports = true
 addopts = "-vv --strict-config --strict-markers --import-mode=importlib -m 'not slow and not eval'"
 markers = [
     "slow: needs the real local models (downloads about 1.1 GB on the first run)",
-    "eval: search quality on the real pipeline (about 15 minutes)",
+    "eval: search quality on the advisor and synthetic books (about 35 minutes)",
 ]
 testpaths = ["tests"]
 pythonpath = ["."] # Import offline builders from tools/ in eval unit tests.
@@ -80,8 +80,8 @@ max-complexity = 6
 [tool.ruff.lint.per-file-ignores]
 "**/__init__.py" = ["D104"]
 "tests/**/*.py" = ["D101", "D102", "D103", "S101", "ARG002"] # ARG002: fakes ignore some port arguments.
-"migrations/**/*.py" = ["INP001"]
-"src/search_api/ioc/container.py" = ["PLR0915"] # One flat list of registrations. # Alembic loads these files by path; they are not a package.
+"migrations/**/*.py" = ["INP001"] # Alembic loads these files by path outside a package.
+"src/search_api/ioc/container.py" = ["PLR0915"] # One flat list of registrations.
 
 [dependency-groups]
 dataset = [
