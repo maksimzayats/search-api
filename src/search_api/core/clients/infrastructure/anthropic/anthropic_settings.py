@@ -20,6 +20,7 @@ class AnthropicSettings(BaseSettings, Settings):
     model_config = SettingsConfigDict(
         env_prefix="SEARCH_API_ANTHROPIC_",
         env_file=".env",
+        env_ignore_empty=True,
         extra="ignore",  # .env also holds variables of other settings classes.
     )
 

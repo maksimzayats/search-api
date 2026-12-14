@@ -20,11 +20,11 @@ You need Docker with Compose and an **Anthropic API key** for full meaning-based
 search. At ingest, the API sends the document title and text to Claude Haiku
 for a summary. Searches run locally.
 
-Copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY` to your key before starting.
+Copy `.env.example` to `.env`, uncomment `ANTHROPIC_API_KEY` and set it to your key.
 
 ```sh
 cp -n .env.example .env
-# Edit .env and set ANTHROPIC_API_KEY before running the next command.
+# In .env, uncomment ANTHROPIC_API_KEY and set it to your key.
 docker compose up --build --wait
 ```
 

@@ -2,6 +2,7 @@ import logging
 from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
+from pathlib import Path
 from uuid import UUID, uuid4
 
 import pytest
@@ -230,14 +231,31 @@ async def test_stores_document_without_summary_when_gateway_returns_none(
     assert embedding_gateway.received_texts == [f"{TITLE}\n\n{SHORT_CONTENT}"]
 
 
+@pytest.mark.parametrize(
+    "env_contents",
+    [
+        pytest.param("", id="missing-key"),
+        pytest.param("TEST_ANTHROPIC_API_KEY=\n", id="blank-key"),
+    ],
+)
 @pytest.mark.usefixtures("embedding_gateway")
-async def test_summary_is_null_without_anthropic_api_key(
+async def test_skips_anthropic_without_api_key(
     stored_data: StoredData,
     container: Container,
     api_client_factory: ApiClientFactory,
+    tmp_path: Path,
+    env_contents: str,
 ) -> None:
     client = await stored_data.add_client()
-    container.add_instance(AnthropicSettings.model_construct(api_key=None))
+    # Isolate the key from the developer's shell and .env. The real client raises if opened.
+    env_file = tmp_path / ".env"
+    env_file.write_text(env_contents, encoding="utf-8")
+    # Mypy sees the model fields only, without the BaseSettings source options.
+    settings = AnthropicSettings(  # type: ignore[call-arg]
+        _env_file=env_file, _env_prefix="TEST_", _env_prefix_target="all"
+    )
+    assert settings.api_key is None
+    container.add_instance(settings)
 
     async with api_client_factory.create() as api_client:
         response = await api_client.post(
