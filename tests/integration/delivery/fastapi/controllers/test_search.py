@@ -22,7 +22,13 @@ from search_api.core.shared.gateways.embedding_gateway import EmbeddingGateway
 from tests._support.api_client_factory import ApiClientFactory
 from tests._support.stored_data import StoredData, default_search_settings, unit_vector
 
-K = 60
+# With both retrievers on, a first place in each gives the maximum fusion score.
+RRF_K = 60
+FIRST_RANK_SCORE = 1 / (RRF_K + 1)
+SECOND_RANK_SCORE = 1 / (RRF_K + 2)
+THIRD_RANK_SCORE = 1 / (RRF_K + 3)
+MAX_FUSION_SCORE = 2 * FIRST_RANK_SCORE
+
 # Axes of the fake embedding space. A document's vector mixes them; the query uses one.
 ADDRESS_AXIS = 0
 INVESTMENT_AXIS = 1
@@ -191,6 +197,14 @@ async def _store_bill_passport_and_portfolio(
     )
 
 
+@pytest.fixture
+async def john_with_documents(stored_data: StoredData) -> ClientEntity:
+    """John owns a utility bill, a passport and a portfolio review."""
+    john = await stored_data.add_client()
+    await _store_bill_passport_and_portfolio(stored_data=stored_data, client=john)
+    return john
+
+
 def _titles(*, hits: list[dict[str, object]]) -> list[object]:
     return [hit["document"]["title"] for hit in hits if isinstance(hit["document"], dict)]
 
@@ -279,13 +293,11 @@ async def test_limit_keeps_the_best_hits(
     assert [hit["client"]["id"] for hit in response.json()] == [str(exact.id)]
 
 
+@pytest.mark.usefixtures("john_with_documents")
 async def test_address_proof_finds_utility_bill_first_and_not_portfolio(
-    stored_data: StoredData,
     search_gateways: SearchGatewayFactory,
     api_client_factory: ApiClientFactory,
 ) -> None:
-    john = await stored_data.add_client()
-    await _store_bill_passport_and_portfolio(stored_data=stored_data, client=john)
     _, reranker_gateway = search_gateways.configure(
         scores_by_title={UTILITY_BILL_TITLE: 0.85, PASSPORT_TITLE: 0.3, PORTFOLIO_TITLE: 0.01},
         query_embedding=unit_vector(weights={ADDRESS_AXIS: 1.0}),
@@ -339,7 +351,9 @@ async def test_document_found_by_both_retrievers_ranks_higher(
     hits = response.json()
     assert _titles(hits=hits) == ["Dividend statement", "Payout notice"]
     assert [hit["matched_by"] for hit in hits] == [["full_text", "vector"], ["vector"]]
-    assert hits[0]["score"] == pytest.approx((1 / (K + 1) + 1 / (K + 2)) * (K + 1) / 2)
+    assert hits[0]["score"] == pytest.approx(
+        (FIRST_RANK_SCORE + SECOND_RANK_SCORE) / MAX_FUSION_SCORE
+    )
     assert hits[1]["score"] == pytest.approx(0.5)
 
 
@@ -389,13 +403,11 @@ async def test_search_stops_after_a_confident_hit_and_consecutive_misses(
     assert len(reranker.received_passages) == expected_pairs
 
 
+@pytest.mark.usefixtures("john_with_documents")
 async def test_nonsense_query_returns_empty_list(
-    stored_data: StoredData,
     search_gateways: SearchGatewayFactory,
     api_client_factory: ApiClientFactory,
 ) -> None:
-    john = await stored_data.add_client()
-    await _store_bill_passport_and_portfolio(stored_data=stored_data, client=john)
     _, reranker_gateway = search_gateways.configure()
 
     async with api_client_factory.create() as api_client:
@@ -438,15 +450,13 @@ async def test_nonsense_query_returns_empty_list(
         pytest.param({PORTFOLIO_TITLE: 0.02, PASSPORT_TITLE: 0.01}, [], id="nothing-answers"),
     ],
 )
+@pytest.mark.usefixtures("john_with_documents")
 async def test_reranker_cut_keeps_strong_hits_and_weak_hits_close_to_the_best(
-    stored_data: StoredData,
     search_gateways: SearchGatewayFactory,
     api_client_factory: ApiClientFactory,
     scores_by_title: dict[str, float],
     expected_titles: list[str],
 ) -> None:
-    john = await stored_data.add_client()
-    await _store_bill_passport_and_portfolio(stored_data=stored_data, client=john)
     search_gateways.configure(
         query_embedding=unit_vector(weights={ADDRESS_AXIS: 1.0}),
         scores_by_title=scores_by_title,
@@ -475,15 +485,13 @@ async def test_reranker_cut_keeps_strong_hits_and_weak_hits_close_to_the_best(
         ),
     ],
 )
+@pytest.mark.usefixtures("john_with_documents")
 async def test_reranker_cut_follows_the_settings(
-    stored_data: StoredData,
     search_gateways: SearchGatewayFactory,
     api_client_factory: ApiClientFactory,
     overrides: dict[str, float],
     expected_titles: list[str],
 ) -> None:
-    john = await stored_data.add_client()
-    await _store_bill_passport_and_portfolio(stored_data=stored_data, client=john)
     search_gateways.override_settings(**overrides)
     search_gateways.configure(
         query_embedding=unit_vector(weights={ADDRESS_AXIS: 1.0}),
@@ -506,14 +514,12 @@ async def test_reranker_cut_follows_the_settings(
     ],
 )
 async def test_client_found_by_name_comes_before_own_documents(
-    stored_data: StoredData,
+    john_with_documents: ClientEntity,
     search_gateways: SearchGatewayFactory,
     api_client_factory: ApiClientFactory,
     text: str,
     expected_types: list[str],
 ) -> None:
-    john = await stored_data.add_client()
-    await _store_bill_passport_and_portfolio(stored_data=stored_data, client=john)
     # The reranker scores John's passport above any trigram score of John.
     search_gateways.configure(scores_by_title={PASSPORT_TITLE: 1.0})
 
@@ -523,8 +529,25 @@ async def test_client_found_by_name_comes_before_own_documents(
     assert response.status_code == status.HTTP_200_OK
     hits = response.json()
     assert [hit["type"] for hit in hits] == expected_types
-    assert {hit["client"]["id"] for hit in hits} == {str(john.id)}
+    assert {hit["client"]["id"] for hit in hits} == {str(john_with_documents.id)}
     assert _titles(hits=hits) == [PASSPORT_TITLE]
+
+
+@pytest.mark.usefixtures("john_with_documents")
+async def test_promoting_a_named_client_preserves_both_scores(
+    search_gateways: SearchGatewayFactory,
+    api_client_factory: ApiClientFactory,
+) -> None:
+    search_gateways.configure(scores_by_title={PASSPORT_TITLE: 1.0})
+
+    async with api_client_factory.create() as api_client:
+        response = await api_client.get("/search", params={"q": "Jon Doe"})
+
+    assert response.status_code == status.HTTP_200_OK
+    client_hit, passport_hit = response.json()
+    assert client_hit["type"] == "client"
+    assert client_hit["score"] < passport_hit["score"]
+    assert passport_hit["score"] == 1.0
 
 
 async def test_named_client_stays_below_a_better_document_of_another_client(
@@ -550,13 +573,11 @@ async def test_named_client_stays_below_a_better_document_of_another_client(
     ]
 
 
+@pytest.mark.usefixtures("john_with_documents")
 async def test_reranker_timeout_keeps_rrf_order_and_drops_nothing(
-    stored_data: StoredData,
     search_gateways: SearchGatewayFactory,
     api_client_factory: ApiClientFactory,
 ) -> None:
-    john = await stored_data.add_client()
-    await _store_bill_passport_and_portfolio(stored_data=stored_data, client=john)
     search_gateways.configure(
         query_embedding=unit_vector(weights={ADDRESS_AXIS: 1.0}), timed_out=True
     )
@@ -566,14 +587,14 @@ async def test_reranker_timeout_keeps_rrf_order_and_drops_nothing(
 
     assert response.status_code == status.HTTP_200_OK
     hits = response.json()
-    # The bill matches both words. The passport summary also contains "proof".
+    # Both retrievers rank the bill first and the passport second. Only vector finds the portfolio.
     assert _titles(hits=hits) == [UTILITY_BILL_TITLE, PASSPORT_TITLE, PORTFOLIO_TITLE]
     assert hits[0]["matched_by"] == ["full_text", "vector"]
     assert [hit["score"] for hit in hits] == pytest.approx(
         [
-            (1 / (K + 1) + 1 / (K + 1)) * (K + 1) / 2,
-            (1 / (K + 2) + 1 / (K + 2)) * (K + 1) / 2,
-            (1 / (K + 3)) * (K + 1) / 2,
+            (FIRST_RANK_SCORE + FIRST_RANK_SCORE) / MAX_FUSION_SCORE,
+            (SECOND_RANK_SCORE + SECOND_RANK_SCORE) / MAX_FUSION_SCORE,
+            THIRD_RANK_SCORE / MAX_FUSION_SCORE,
         ],
     )
 
@@ -657,13 +678,11 @@ async def test_snippet_is_the_start_of_a_long_chunk(
     assert "\n" not in snippet
 
 
+@pytest.mark.usefixtures("john_with_documents")
 async def test_vector_search_off_does_not_embed_the_query(
-    stored_data: StoredData,
     search_gateways: SearchGatewayFactory,
     api_client_factory: ApiClientFactory,
 ) -> None:
-    john = await stored_data.add_client()
-    await _store_bill_passport_and_portfolio(stored_data=stored_data, client=john)
     search_gateways.override_settings(vector_search_enabled=False, reranker_enabled=False)
     embedding_gateway, _ = search_gateways.configure(
         query_embedding=unit_vector(weights={ADDRESS_AXIS: 1.0})
@@ -680,13 +699,11 @@ async def test_vector_search_off_does_not_embed_the_query(
     assert embedding_gateway.received_queries == []
 
 
+@pytest.mark.usefixtures("john_with_documents")
 async def test_query_is_cleaned_before_the_models_read_it(
-    stored_data: StoredData,
     search_gateways: SearchGatewayFactory,
     api_client_factory: ApiClientFactory,
 ) -> None:
-    john = await stored_data.add_client()
-    await _store_bill_passport_and_portfolio(stored_data=stored_data, client=john)
     embedding_gateway, _ = search_gateways.configure(
         query_embedding=unit_vector(weights={ADDRESS_AXIS: 1.0}),
         scores_by_title={UTILITY_BILL_TITLE: 0.6},
@@ -700,13 +717,11 @@ async def test_query_is_cleaned_before_the_models_read_it(
     assert embedding_gateway.received_queries == ["address proof"]
 
 
+@pytest.mark.usefixtures("john_with_documents")
 async def test_query_with_nothing_searchable_returns_empty_list(
-    stored_data: StoredData,
     search_gateways: SearchGatewayFactory,
     api_client_factory: ApiClientFactory,
 ) -> None:
-    john = await stored_data.add_client()
-    await _store_bill_passport_and_portfolio(stored_data=stored_data, client=john)
     embedding_gateway, _ = search_gateways.configure()
 
     async with api_client_factory.create() as api_client:

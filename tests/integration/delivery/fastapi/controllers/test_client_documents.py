@@ -170,34 +170,27 @@ async def test_stores_document_summary_and_embedded_chunks(
 
     assert response.status_code == status.HTTP_201_CREATED
     assert response.json()["summary"] == SUMMARY
+
     document_id = UUID(response.json()["id"])
-    document = await _stored_document(
-        document_id=document_id,
-        stored_data=stored_data,
-    )
+    document = await _stored_document(document_id=document_id, stored_data=stored_data)
     assert document is not None
-    assert (document.client_id, document.title, document.summary) == (
-        client.id,
-        TITLE,
-        SUMMARY,
-    )
-    # Each paragraph is one chunk: two paragraphs do not fit into one chunk, and the
-    # overlap (at most 200 characters, whole sentences) is too short for a sentence here.
+    assert document.client_id == client.id
+    assert document.title == TITLE
+    assert document.summary == SUMMARY
+
+    # Each paragraph fits alone and is too long to repeat in the overlap.
     expected_contents = [paragraph.strip() for paragraph in LONG_CONTENT.split("\n\n")]
-    chunks = await _stored_chunks(
-        document_id=document_id,
-        stored_data=stored_data,
-    )
+    chunks = await _stored_chunks(document_id=document_id, stored_data=stored_data)
     assert [chunk.chunk_index for chunk in chunks] == [0, 1, 2]
     assert [chunk.content for chunk in chunks] == expected_contents
     assert {chunk.client_id for chunk in chunks} == {client.id}
     assert {chunk.embedding_model for chunk in chunks} == {"fake-embedding-model"}
-    assert embedding_gateway.received_texts == [
-        f"{TITLE}\n\n{SUMMARY}\n\n{content}" for content in expected_contents
-    ]
-    assert [tuple(float(value) for value in chunk.embedding) for chunk in chunks] == [
-        _fake_vector(text=text) for text in embedding_gateway.received_texts
-    ]
+
+    expected_passages = [f"{TITLE}\n\n{SUMMARY}\n\n{content}" for content in expected_contents]
+    assert embedding_gateway.received_texts == expected_passages
+    for chunk, passage in zip(chunks, expected_passages, strict=True):
+        stored_embedding = tuple(float(component) for component in chunk.embedding)
+        assert stored_embedding == _fake_vector(text=passage)
 
 
 @pytest.mark.usefixtures("no_summary")
