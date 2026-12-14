@@ -15,13 +15,7 @@ from search_api.foundation.entity import Entity
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class ClientEntity(Entity):
-    """An advisor's client stored in Postgres and searched by trigram similarity.
-
-    Example:
-        `ClientEntity(id=UUID("8d0c1a52-..."), first_name="John", last_name="Doe",
-        email="john.doe@neviswealth.com", description="Retired engineer.",
-        social_links=("https://www.linkedin.com/in/johndoe",))`.
-    """
+    """An advisor's client stored in Postgres and searched by trigram similarity."""
 
     id: ClientId
     first_name: FirstName

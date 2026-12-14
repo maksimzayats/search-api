@@ -9,15 +9,7 @@ from search_api.foundation.dto import DTO
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class ClientMatchDTO(DTO):
-    """A client that matched a search query, with the best field and its similarity.
-
-    Example:
-        Query `"NevisWealth"` against John Doe (`john.doe@neviswealth.com`) ->
-        `ClientMatchDTO(client=john, matched_field=ClientMatchedFieldEnum.EMAIL, score=1.0,
-        is_name_query=True)`.
-        Query `"doe passport"` against John Doe -> `is_name_query=False`: the query also
-        asks for a passport.
-    """
+    """A client that matched a search query, with the best field and its similarity."""
 
     client: ClientEntity
     matched_field: ClientMatchedField

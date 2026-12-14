@@ -14,6 +14,7 @@ from search_api.core.clients.field_types import (
     ChunkContent,
     ClientId,
     DocumentContent,
+    DocumentSummary,
     DocumentTitle,
 )
 from search_api.core.clients.gateways.summary_gateway import SummaryGateway
@@ -34,12 +35,7 @@ from search_api.foundation.use_case import UseCase
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class AddClientDocumentCommand(Command):
-    """Input for adding a document to a client.
-
-    Example:
-        `AddClientDocumentCommand(client_id=john_id, title="Scan 2026-11-03",
-        content="Electricity bill from Iberdrola for Calle de Serrano 41, Madrid.")`.
-    """
+    """Input for adding a document to a client."""
 
     client_id: ClientId
     title: DocumentTitle
@@ -47,31 +43,14 @@ class AddClientDocumentCommand(Command):
 
 
 class AddClientDocumentResult(Result):
-    """Output of adding a document: the stored document (including generated summary).
-
-    Example:
-        `AddClientDocumentResult(document=DocumentDTO(id=..., summary="Usable as proof of
-        address.", ...))`.
-    """
+    """Output of adding a document: the stored document (including generated summary)."""
 
     document: DocumentDTO
 
 
 @dataclass(kw_only=True, slots=True)
 class AddClientDocumentUseCase(UseCase):
-    """Store a new document for an existing client, with its summary and searchable chunks.
-
-    Steps:
-    1. Check the client exists (transaction 1) so we fail fast before paying for an LLM call.
-    2. Split text into chunks, ask Claude for a summary, and embed each
-       `title + summary + chunk` passage (all outside any DB transaction).
-    3. Insert the document and all chunks together (transaction 2).
-
-    Example:
-        Input: John's `client_id` + Iberdrola utility bill ->
-        Output: `AddClientDocumentResult` with `summary="October 2026 electricity bill;
-        usable as proof of address."`, plus 1+ embedded chunks stored in `document_chunks`.
-    """
+    """Prepare searchable chunks between two short transactions."""
 
     _client_repository: Injected[ClientRepository]
     _document_repository: Injected[DocumentRepository]
@@ -85,43 +64,47 @@ class AddClientDocumentUseCase(UseCase):
     async def execute(self, *, command: AddClientDocumentCommand) -> AddClientDocumentResult:
         """Create the document and its chunks, and return the stored document.
 
-        Example:
-            `execute(command=AddClientDocumentCommand(client_id=john_id,
-            title="Utility bill", content="Electricity bill for 12 Baker Street."))` ->
-            `AddClientDocumentResult(document=DocumentDTO(...))`.
-
         Raises:
             ClientNotFoundError: If the client does not exist (also if it is deleted while
                 the summary and the embeddings are computed).
-
         """
-        # Transaction 1: verify client exists before calling external LLM / embedding models.
-        async with self._transaction_factory.begin() as transaction:
-            client = await self._client_repository.get(
-                client_id=command.client_id,
-                transaction=transaction,
-            )
-        if client is None:
-            raise ClientNotFoundError(client_id=command.client_id)
+        await self._require_client(client_id=command.client_id)
 
-        # Pure chunking + external gateways run with no DB connection held open.
         chunk_contents = self._chunking_service.split(text=command.content)
         summary = await self._summary_gateway.summarize(
-            title=command.title,
-            content=command.content,
+            title=command.title, content=command.content
         )
-        embeddings = await self._embedding_gateway.embed_passages(
-            texts=[
-                self._document_passage_service.build(
-                    title=command.title,
-                    summary=summary,
-                    chunk=chunk,
-                )
-                for chunk in chunk_contents
-            ],
+        embeddings = await self._embed_chunks(
+            title=command.title, summary=summary, chunk_contents=chunk_contents
         )
 
-        document = DocumentEntity(
+        document = self._new_document(command=command, summary=summary)
+        chunks = self._build_chunks(
+            document=document, chunk_contents=chunk_contents, embeddings=embeddings
+        )
+        await self._store(document=document, chunks=chunks)
+        return AddClientDocumentResult(document=DocumentDTO.from_entity(entity=document))
+
+    async def _require_client(self, *, client_id: ClientId) -> None:
+        # Reject unknown clients before paying for a summary.
+        async with self._transaction_factory.begin() as transaction:
+            client = await self._client_repository.get(client_id=client_id, transaction=transaction)
+        if client is None:
+            raise ClientNotFoundError(client_id=client_id)
+
+    async def _embed_chunks(
+        self, *, title: DocumentTitle, summary: DocumentSummary, chunk_contents: list[ChunkContent]
+    ) -> list[Embedding]:
+        passages = [
+            self._document_passage_service.build(title=title, summary=summary, chunk=chunk)
+            for chunk in chunk_contents
+        ]
+        return await self._embedding_gateway.embed_passages(texts=passages)
+
+    def _new_document(
+        self, *, command: AddClientDocumentCommand, summary: DocumentSummary
+    ) -> DocumentEntity:
+        return DocumentEntity(
             id=uuid4(),
             client_id=command.client_id,
             title=command.title,
@@ -129,20 +112,6 @@ class AddClientDocumentUseCase(UseCase):
             summary=summary,
             created_at=datetime.now(tz=UTC),
         )
-        chunks = self._build_chunks(
-            document=document,
-            chunk_contents=chunk_contents,
-            embeddings=embeddings,
-        )
-        # Transaction 2: persist document and chunks atomically (all or nothing).
-        async with self._transaction_factory.begin() as transaction:
-            await self._document_repository.add(document=document, transaction=transaction)
-            await self._document_chunk_repository.add_many(
-                chunks=chunks,
-                transaction=transaction,
-            )
-
-        return AddClientDocumentResult(document=DocumentDTO.from_entity(entity=document))
 
     def _build_chunks(
         self,
@@ -151,24 +120,25 @@ class AddClientDocumentUseCase(UseCase):
         chunk_contents: list[ChunkContent],
         embeddings: list[Embedding],
     ) -> list[DocumentChunkEntity]:
-        """Pair each chunk string with its embedding and 0-based `chunk_index`.
-
-        Example:
-            2 chunk texts + 2 vectors -> `[DocumentChunkEntity(chunk_index=0, ...),
-            DocumentChunkEntity(chunk_index=1, ...)]` tagged with the active model name.
-        """
+        """Pair each chunk string with its embedding and 0-based `chunk_index`."""
         embedding_model = self._embedding_gateway.model_name()
-        return [
-            DocumentChunkEntity(
+        chunks = []
+        embedded_chunks = zip(chunk_contents, embeddings, strict=True)
+        for chunk_index, (content, embedding) in enumerate(embedded_chunks):
+            chunk = DocumentChunkEntity(
                 id=uuid4(),
                 document_id=document.id,
                 client_id=document.client_id,
                 chunk_index=chunk_index,
-                content=chunk_content,
+                content=content,
                 embedding=embedding,
                 embedding_model=embedding_model,
             )
-            for chunk_index, (chunk_content, embedding) in enumerate(
-                zip(chunk_contents, embeddings, strict=True),
-            )
-        ]
+            chunks.append(chunk)
+        return chunks
+
+    async def _store(self, *, document: DocumentEntity, chunks: list[DocumentChunkEntity]) -> None:
+        # The document and its searchable chunks must become visible together.
+        async with self._transaction_factory.begin() as transaction:
+            await self._document_repository.add(document=document, transaction=transaction)
+            await self._document_chunk_repository.add_many(chunks=chunks, transaction=transaction)

@@ -17,13 +17,7 @@ from search_api.foundation.dto import DTO
 
 @dataclass(frozen=True, kw_only=True, slots=True)
 class ClientDTO(DTO):
-    """Client data returned by `CreateClientUseCase` and `GetClientUseCase`.
-
-    Example:
-        `ClientDTO(id=UUID("8d0c1a52-..."), first_name="John", last_name="Doe",
-        email="john.doe@neviswealth.com", description="Retired engineer.",
-        social_links=("https://www.linkedin.com/in/johndoe",))`.
-    """
+    """Client data returned by `CreateClientUseCase` and `GetClientUseCase`."""
 
     id: ClientId
     first_name: FirstName
@@ -34,11 +28,7 @@ class ClientDTO(DTO):
 
     @classmethod
     def from_entity(cls, *, entity: ClientEntity) -> Self:
-        """Build the DTO from a client entity.
-
-        Example:
-            `ClientEntity(id=..., first_name="John", ...)` -> `ClientDTO` with the same fields.
-        """
+        """Build the DTO from a client entity."""
         return cls(
             id=entity.id,
             first_name=entity.first_name,
