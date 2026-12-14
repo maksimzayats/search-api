@@ -14,7 +14,7 @@ services:
       # Postgres 18 images keep their data below /var/lib/postgresql.
       - postgres-data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD", "pg_isready", "-U", "search_api", "-d", "search_api"]
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "search_api", "-d", "search_api"]
       interval: 2s
       timeout: 5s
       retries: 30

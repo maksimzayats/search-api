@@ -16,9 +16,10 @@ through fastembed (CPU), and Claude Haiku through the Anthropic API for document
 
 ## Quick start
 
-You need Docker with Compose and an **Anthropic API key** for full meaning-based
-search. At ingest, the API sends the document title and text to Claude Haiku
-for a summary. Searches run locally.
+Use Docker Compose 2.24+ for the [optional `env_file`](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/)
+and Docker Engine 25+ for the [health check’s `start_interval`](https://docs.docker.com/reference/dockerfile/#healthcheck).
+Set an **Anthropic API key** for document summaries. At upload, the API sends the document
+title and text to Claude Haiku. Searches run locally.
 
 Copy `.env.example` to `.env`, uncomment `ANTHROPIC_API_KEY` and set it to your key.
 
