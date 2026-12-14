@@ -37,9 +37,10 @@ class SearchController(Controller[APIRouter]):
                 "accents ignored), and documents that match by content or meaning. Full-text "
                 "search also checks the title, summary and owner's name, email and description. "
                 "A matching term may be absent from the snippet. Hits are sorted by `score`. "
-                "If the query is a client's name or email, that "
-                "client comes before the client's own documents. Each document hit carries "
-                "its owner in `client`. No match: `[]`."
+                "For name or email matches, a returned client precedes their own documents. "
+                "Each document hit carries its owner in `client`. An empty array means no hits. "
+                "If reranking times out, documents keep their fused ranking without a "
+                "relevance filter, so unrelated documents can appear."
             ),
         )
 

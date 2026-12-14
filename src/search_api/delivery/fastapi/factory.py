@@ -13,6 +13,7 @@ from search_api.delivery.fastapi.schemas.clients_schema import (
     ClientResponseSchema,
     DocumentResponseSchema,
 )
+from search_api.delivery.fastapi.schemas.search_schema import SEARCH_RESPONSE_EXAMPLE
 from search_api.foundation.factory import Factory
 
 # OpenAPI component names from TASK.md. FastAPI names components after the Python class,
@@ -61,6 +62,9 @@ class FastAPIFactory(Factory):
         app.include_router(search_router)
 
         spec = app.openapi()
+        # FastAPI strips nulls from route examples. Both hit types have required null fields.
+        search_response = spec["paths"]["/search"]["get"]["responses"]["200"]
+        search_response["content"]["application/json"]["example"] = SEARCH_RESPONSE_EXAMPLE
         spec["components"]["schemas"] = {
             self._component_name(name=name): schema
             for name, schema in spec["components"]["schemas"].items()

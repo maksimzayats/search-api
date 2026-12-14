@@ -39,6 +39,24 @@ DOCUMENT_EXAMPLE = {
     "summary": "Electricity bill for 12 Baker Street, London; usable as proof of address.",
     "snippet": "Electricity bill for 12 Baker Street, London. Amount due: 84.20 GBP.",
 }
+SEARCH_RESPONSE_EXAMPLE = [
+    {
+        "type": "client",
+        "score": 1.0,
+        "matched_by": ["trigram"],
+        "matched_field": "email",
+        "client": CLIENT_EXAMPLE,
+        "document": None,
+    },
+    {
+        "type": "document",
+        "score": 0.365,
+        "matched_by": ["full_text", "vector"],
+        "matched_field": None,
+        "client": CLIENT_EXAMPLE,
+        "document": DOCUMENT_EXAMPLE,
+    },
+]
 
 
 class SearchHitClientResponseSchema(Schema):
