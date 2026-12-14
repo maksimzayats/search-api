@@ -85,7 +85,7 @@ class SearchUseCase(UseCase):
         `SearchQuery(text="NevisWealth")` -> `[Client hit: john.doe@neviswealth.com (1.0)]`.
         `SearchQuery(text="address proof")` -> `[Document hit: Iberdrola utility bill (0.365)]`.
         `SearchQuery(text="xyzzy qwerty")` -> `[]` (every score is under
-        `min_weak_rerank_score=0.03`).
+        `min_weak_rerank_score=0.01`).
     """
 
     _settings: Injected[SearchSettings]
@@ -303,8 +303,8 @@ class SearchUseCase(UseCase):
     ) -> list[SearchHitDTO]:
         """Score candidates with the reranker and drop weak matches, or fall back to RRF.
 
-        `RerankCutService` decides which scores stay: always from `min_rerank_score`, and
-        from `min_weak_rerank_score` if the score is close to the best one.
+        `RerankCutService` checks which retrievers found the leader before
+        comparing weak scores with the best score.
 
         Example:
             Candidates `[utility_bill, passport]` with rerank scores `[0.25, 0.008]` ->
@@ -322,9 +322,8 @@ class SearchUseCase(UseCase):
             ]
         keeps = self._rerank_cut_service.keeps(
             scores=rerank_scores,
-            min_score=self._settings.min_rerank_score,
-            min_weak_score=self._settings.min_weak_rerank_score,
-            min_weak_ratio=self._settings.min_weak_rerank_ratio,
+            matched_by=[candidate.fused_document.matched_by for candidate in candidates],
+            settings=self._settings,
         )
         return [
             self._document_hit(candidate=candidate, score=rerank_score)

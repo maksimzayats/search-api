@@ -1,9 +1,14 @@
 import pytest
 
+from search_api.core.search.enums.search_retriever_enum import SearchRetrieverEnum
+from search_api.core.search.field_types import MatchedBy
 from search_api.core.search.services.rerank_cut_service import RerankCutService
 from search_api.core.search.settings.search_settings import SearchSettings
 
 SETTINGS = SearchSettings.model_construct()
+VECTOR = (SearchRetrieverEnum.VECTOR,)
+FULL_TEXT = (SearchRetrieverEnum.FULL_TEXT,)
+BOTH = (SearchRetrieverEnum.FULL_TEXT, SearchRetrieverEnum.VECTOR)
 
 
 @pytest.mark.parametrize(
@@ -13,8 +18,8 @@ SETTINGS = SearchSettings.model_construct()
         pytest.param([0.9, 0.09, 0.05], [True, False, False], id="weak-far-from-a-strong-best"),
         pytest.param([0.3, 0.09, 0.05], [True, True, False], id="weak-close-to-the-best"),
         pytest.param([0.07, 0.04, 0.01], [True, True, False], id="weak-only"),
-        pytest.param([0.03], [True], id="at-the-weak-cut"),
-        pytest.param([0.029], [False], id="just-under-the-weak-cut"),
+        pytest.param([0.03], [True], id="at-the-vector-only-cut"),
+        pytest.param([0.029], [False], id="just-under-the-vector-only-cut"),
         pytest.param([0.02, 0.001, 0.0], [False, False, False], id="nothing-answers"),
         pytest.param([], [], id="no-candidates"),
     ],
@@ -26,9 +31,8 @@ def test_keeps_strong_scores_and_weak_scores_close_to_the_best(
 ) -> None:
     keeps = rerank_cut_service.keeps(
         scores=scores,
-        min_score=SETTINGS.min_rerank_score,
-        min_weak_score=SETTINGS.min_weak_rerank_score,
-        min_weak_ratio=SETTINGS.min_weak_rerank_ratio,
+        matched_by=[VECTOR] * len(scores),
+        settings=SETTINGS,
     )
 
     assert keeps == expected
@@ -39,9 +43,8 @@ def test_weak_level_is_off_when_its_cut_equals_the_strong_cut(
 ) -> None:
     keeps = rerank_cut_service.keeps(
         scores=[0.09, 0.07],
-        min_score=0.1,
-        min_weak_score=0.1,
-        min_weak_ratio=0.25,
+        matched_by=[BOTH, BOTH],
+        settings=SearchSettings.model_construct(min_weak_rerank_score=0.1),
     )
 
     assert keeps == [False, False]
@@ -50,9 +53,46 @@ def test_weak_level_is_off_when_its_cut_equals_the_strong_cut(
 def test_position_in_the_list_does_not_matter(rerank_cut_service: RerankCutService) -> None:
     keeps = rerank_cut_service.keeps(
         scores=[0.05, 0.9, 0.2],
-        min_score=0.1,
-        min_weak_score=0.03,
-        min_weak_ratio=0.25,
+        matched_by=[VECTOR, BOTH, FULL_TEXT],
+        settings=SETTINGS,
     )
 
     assert keeps == [False, True, True]
+
+
+@pytest.mark.parametrize(
+    ("leader", "expected"),
+    [
+        pytest.param(VECTOR, [False, False], id="semantic-neighbor-alone"),
+        pytest.param(FULL_TEXT, [False, False], id="word-match-alone"),
+        pytest.param(BOTH, [True, True], id="retrievers-agree"),
+    ],
+)
+def test_the_best_score_decides_whether_the_search_has_an_answer(
+    rerank_cut_service: RerankCutService, leader: MatchedBy, expected: list[bool]
+) -> None:
+    scores = [0.012, 0.018]
+
+    keeps = rerank_cut_service.keeps(scores=scores, matched_by=[BOTH, leader], settings=SETTINGS)
+
+    assert keeps == expected
+
+
+def test_full_text_leader_at_the_threshold_admits_close_scores(
+    rerank_cut_service: RerankCutService,
+) -> None:
+    scores = [0.02, 0.01, 0.009]
+
+    keeps = rerank_cut_service.keeps(
+        scores=scores, matched_by=[FULL_TEXT, VECTOR, BOTH], settings=SETTINGS
+    )
+
+    assert keeps == [True, True, False]
+
+
+def test_zero_cut_disables_the_leader_check(rerank_cut_service: RerankCutService) -> None:
+    settings = SearchSettings.model_construct(min_rerank_score=0.0)
+
+    keeps = rerank_cut_service.keeps(scores=[0.001], matched_by=[VECTOR], settings=settings)
+
+    assert keeps == [True]

@@ -76,8 +76,20 @@ class SearchSettings(BaseSettings, Settings):
             "proof', a passport 0.008, and nonsense 0.000."
         ),
     )
-    min_weak_rerank_score: float = Field(
+    min_vector_only_leader_score: float = Field(
         default=0.03,
+        ge=0,
+        le=1,
+        description="Minimum best score to return documents when vector alone found the leader.",
+    )
+    min_full_text_only_leader_score: float = Field(
+        default=0.02,
+        ge=0,
+        le=1,
+        description="Minimum best score when full-text search alone found the leader.",
+    )
+    min_weak_rerank_score: float = Field(
+        default=0.01,
         ge=0,
         le=1,
         description=(
@@ -88,7 +100,7 @@ class SearchSettings(BaseSettings, Settings):
         ),
     )
     min_weak_rerank_ratio: float = Field(
-        default=0.25,
+        default=0.2,
         ge=0,
         le=1,
         description=(

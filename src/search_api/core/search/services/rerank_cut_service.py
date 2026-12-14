@@ -2,45 +2,52 @@
 
 from dataclasses import dataclass
 
-from search_api.core.search.field_types import RerankScore
+from search_api.core.search.enums.search_retriever_enum import SearchRetrieverEnum
+from search_api.core.search.field_types import MatchedBy, RerankScore
+from search_api.core.search.settings.search_settings import SearchSettings
 from search_api.foundation.service import Service
 
 
 @dataclass(kw_only=True, slots=True)
 class RerankCutService(Service):
-    """Decide, from the reranker scores of one search, which documents stay in the result.
+    """Check whether the query has an answer before filtering the remaining hits.
 
-    One fixed cut does not work for `bge-reranker-base`: it scores a clear match 0.3 to 0.99,
-    but many right documents only 0.03 to 0.1, and the best document of a query that nothing
-    answers up to 0.02. So there are two levels:
-
-    - Strong: a score of `min_score` or more always stays.
-    - Weak: a score of `min_weak_score` or more stays only if it is at least
-      `min_weak_ratio` of the best score of this search. Next to a strong match a weak
-      document is noise; without one it is the best answer there is.
-
-    Pure: no I/O.
-
-    Example (`min_score=0.1`, `min_weak_score=0.03`, `min_weak_ratio=0.25`):
-        `[0.9, 0.2, 0.05]` -> `[True, True, False]` (0.05 is under a quarter of 0.9).
-        `[0.07, 0.04, 0.01]` -> `[True, True, False]` (0.01 is under `min_weak_score`).
-        `[0.02, 0.001]` -> `[False, False]` (a query that nothing answers).
+    A weak leader needs support from retrieval. Both retrievers finding it is
+    stronger evidence than a word match alone. Vector search always supplies
+    neighbors, even for nonsense, so vector-only leaders need the highest score.
+    Strong scores bypass this check, including when the cut is disabled.
     """
 
     def keeps(
         self,
         *,
         scores: list[RerankScore],
-        min_score: RerankScore,
-        min_weak_score: RerankScore,
-        min_weak_ratio: float,
+        matched_by: list[MatchedBy],
+        settings: SearchSettings,
     ) -> list[bool]:
-        """Return one flag per score, in the same order: True if the document stays.
+        """Return one flag per candidate in fusion order, which also breaks ties.
 
         Example:
-            `keeps(scores=[0.08, 0.02], min_score=0.1, min_weak_score=0.03,
-            min_weak_ratio=0.25)` -> `[True, False]`.
+            Scores [0.018, 0.012] keep both documents if both retrievers found the
+            leader. With only a vector match on the leader, neither stays.
         """
-        best_score = max(scores, default=0.0)
-        weak_cut = max(min_weak_score, min_weak_ratio * best_score)
-        return [score >= min_score or score >= weak_cut for score in scores]
+        if not scores:
+            return []
+        leader = max(range(len(scores)), key=scores.__getitem__)
+        best = scores[leader]
+        minimum = self._minimum_leader_score(matched_by=matched_by[leader], settings=settings)
+        if best < min(settings.min_rerank_score, minimum):
+            return [False] * len(scores)
+
+        weak_cut = max(settings.min_weak_rerank_score, settings.min_weak_rerank_ratio * best)
+        return [score >= settings.min_rerank_score or score >= weak_cut for score in scores]
+
+    def _minimum_leader_score(
+        self, *, matched_by: MatchedBy, settings: SearchSettings
+    ) -> RerankScore:
+        """Require more confidence when only one retriever found the best document."""
+        if SearchRetrieverEnum.FULL_TEXT not in matched_by:
+            return settings.min_vector_only_leader_score
+        if SearchRetrieverEnum.VECTOR not in matched_by:
+            return settings.min_full_text_only_leader_score
+        return settings.min_weak_rerank_score

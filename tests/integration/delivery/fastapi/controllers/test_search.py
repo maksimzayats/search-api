@@ -371,7 +371,12 @@ async def test_nonsense_query_returns_empty_list(
             [UTILITY_BILL_TITLE, PASSPORT_TITLE],
             id="weak-only",
         ),
-        pytest.param({UTILITY_BILL_TITLE: 0.02, PASSPORT_TITLE: 0.01}, [], id="nothing-answers"),
+        pytest.param(
+            {UTILITY_BILL_TITLE: 0.02, PASSPORT_TITLE: 0.01},
+            [UTILITY_BILL_TITLE, PASSPORT_TITLE],
+            id="weak-leader-found-by-both-retrievers",
+        ),
+        pytest.param({PORTFOLIO_TITLE: 0.02, PASSPORT_TITLE: 0.01}, [], id="nothing-answers"),
     ],
 )
 async def test_reranker_cut_keeps_strong_hits_and_weak_hits_close_to_the_best(
