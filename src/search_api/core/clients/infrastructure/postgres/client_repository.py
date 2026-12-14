@@ -105,7 +105,8 @@ class PostgresClientRepository(ClientRepository):
         Uses pg_trgm `word_similarity(query, field)`: similarity between the query and the
         most similar contiguous word/substring of the field, from 0 to 1, case-insensitive.
         Both sides go through `unaccent` first, so `"jurgen bottcher"` finds Jürgen Böttcher.
-        A full name with adjacent given-name letters swapped scores at least 0.8.
+        A two-word name with an exact surname scores at least 0.8 for one adjacent swap
+        in a given name of at least four characters.
         No index is used (every client is scored), which is fast for an advisor's client book.
 
         Order: best score first. On equal scores the better name match comes first, then the

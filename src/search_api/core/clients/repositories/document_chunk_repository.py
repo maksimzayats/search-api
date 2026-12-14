@@ -41,7 +41,7 @@ class DocumentChunkRepository(Repository):
         limit: int,
         transaction: Transaction,
     ) -> list[DocumentChunkMatchDTO]:
-        """Return chunks that contain any word of the text (full-text search), best first.
+        """Return chunks matching any query term in the body, header or owner profile.
 
         The query words are OR-ed: `"address proof"` finds chunks containing `"address"` or
         `"proof"`.

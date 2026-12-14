@@ -34,8 +34,10 @@ class SearchController(Controller[APIRouter]):
             summary="Search clients and documents",
             description=(
                 "Returns clients that match by name, email, or description (typos allowed, "
-                "accents ignored), and documents that match by content or meaning, in one "
-                "list sorted by `score`. If the query is a client's name or email, that "
+                "accents ignored), and documents that match by content or meaning. Full-text "
+                "search also checks the title, summary and owner's name, email and description. "
+                "A matching term may be absent from the snippet. Hits are sorted by `score`. "
+                "If the query is a client's name or email, that "
                 "client comes before the client's own documents. Each document hit carries "
                 "its owner in `client`. No match: `[]`."
             ),

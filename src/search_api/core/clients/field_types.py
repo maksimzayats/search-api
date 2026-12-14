@@ -137,8 +137,9 @@ type ClientMatchScore = Annotated[
         ge=0,
         le=1,
         description=(
-            "Trigram word similarity between the query and the best client field, from 0 to 1. "
-            "Typos still score high: 'NevisWelth' matches 'john.doe@neviswealth.com' at 0.64."
+            "Trigram word similarity of the best client field, from 0 to 1. For a two-word "
+            "name with an exact surname, one adjacent swap in a first name of at least "
+            "four characters scores at least 0.8."
         ),
         examples=[1.0],
     ),
