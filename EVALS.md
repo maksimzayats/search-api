@@ -12,7 +12,31 @@ graded the clean records. Astra independently graded pooled candidates. They agr
 [same grades](tests/evals/datasets/advisor_book/README.md#labelling) for all parses
 before this measurement.
 
-## R2 multilingual models on dev (pending independent validation)
+## R2 revised leader thresholds (pending independent validation)
+
+The first R2 candidate passed the dev negative checks but failed independent validation
+on negatives. I changed only the admission rule for the leading document. Vector-only
+leaders now need 0.045. When both retrievers agree the minimum is 0.04, since a nearby
+document of the wrong type can share some words with the query. Full-text-only leaders
+still need 0.02. The close-score check and thresholds for subsequent hits are unchanged.
+
+I replayed the new cut on the [first R2 dev responses](tests/evals/runs/r2_dev/candidate/)
+with the original dev judgments. The stricter rule only removed complete groups of document
+hits. No affected response contained a client. These are replay scores, with no new latency
+measurement. The original measurements below describe the earlier cut.
+
+| Dev corpus | nDCG@10 | Failed | Precision | Correct empty |
+|---|---:|---:|---:|---:|
+| Advisor clean | 0.8085 | 13/112 | 0.7111 | 8/8 |
+| Advisor bad OCR | 0.8036 | 13/112 | 0.6969 | 8/8 |
+| Synthetic pooled | 0.7796 | 25/149 | 0.6715 | 18/18 |
+
+I also ran 40 temporary negative probes through the API, written from the corpus contents
+alone. All 16 advisor probes and all eight per synthetic dev book returned empty results.
+Repeating the 16 advisor probes with bad OCR also returned 16 empty results. These probes
+guided calibration and are separate from the benchmark.
+
+## Initial R2 multilingual models on dev (superseded cut)
 
 On the M3 Pro, R2 recovered four more multilingual searches in the top three on each
 advisor corpus. It still missed `justificatif de domicile` and `Tilgungsplan` on both.

@@ -126,7 +126,8 @@ If your `.env` pins R1 models or thresholds, update those entries from `.env.exa
 3. **Fusion:** reciprocal rank fusion (k = 60) merges the two lists per document, so a document
    that both retrievers find ranks higher. The top 15 documents go on.
 4. **Reranking:** the local cross-encoder `BAAI/bge-reranker-v2-m3-int8` scores each pair of query
-   and "title + summary + best chunk". The best document needs a score of at least 0.02.
+   and "title + summary + best chunk". The best document needs 0.045 if only vector search
+   found it, 0.04 if both retrievers found it, or 0.02 for full-text search alone.
    When another document scores at least half as much, the best needs at least 0.04.
    After that, hits scoring at least 0.15 stay. Weaker hits need at least 0.02 and
    a quarter of the best score.

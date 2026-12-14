@@ -12,10 +12,10 @@ from search_api.foundation.service import Service
 class RerankCutService(Service):
     """Check whether the query has an answer before filtering the remaining hits.
 
-    M3 can give several unrelated documents similar weak scores. Require a
-    stronger leader when another document scores at least half as much.
-    A single retriever can also have a stricter floor. Strong hits bypass
-    both checks, including when the cut is disabled.
+    A nearby document of the wrong type can lead vector search, even with
+    some matching words. Check the floor for the retrievers that found the
+    leader and the floor for close scores separately. Neither floor applies
+    to strong hits or when the cut is disabled.
     """
 
     def keeps(
@@ -28,8 +28,8 @@ class RerankCutService(Service):
         """Return one flag per candidate in fusion order, which also breaks ties.
 
         Example:
-            Scores [0.03, 0.01] keep the clear leader. Scores [0.03, 0.02] keep
-            neither because the two low scores are too close.
+            With scores [0.03, 0.01], keep the leader if only full-text search
+            found it. When vector search found it too, neither score qualifies.
         """
         if not scores:
             return []
@@ -58,4 +58,4 @@ class RerankCutService(Service):
             return settings.min_vector_only_leader_score
         if SearchRetrieverEnum.VECTOR not in matched_by:
             return settings.min_full_text_only_leader_score
-        return settings.min_weak_rerank_score
+        return settings.min_agreement_leader_score

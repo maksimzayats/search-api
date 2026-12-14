@@ -18,13 +18,11 @@ BOTH = (SearchRetrieverEnum.FULL_TEXT, SearchRetrieverEnum.VECTOR)
         pytest.param([0.9, 0.149, 0.05], [True, False, False], id="weak-far-from-a-strong-best"),
         pytest.param([0.3, 0.09, 0.05], [True, True, False], id="weak-close-to-the-best"),
         pytest.param([0.07, 0.04, 0.01], [True, True, False], id="weak-only"),
-        pytest.param([0.02], [True], id="at-the-vector-only-cut"),
-        pytest.param([0.019], [False], id="just-under-the-vector-only-cut"),
+        pytest.param([0.045], [True], id="at-the-vector-only-cut"),
+        pytest.param([0.044], [False], id="just-under-the-vector-only-cut"),
         pytest.param([0.019, 0.001, 0.0], [False, False, False], id="nothing-answers"),
-        pytest.param([0.03, 0.014], [True, False], id="clear-leader"),
-        pytest.param([0.015, 0.03], [False, False], id="runner-up-at-half"),
-        pytest.param([0.03, 0.03], [False, False], id="weak-tie"),
-        pytest.param([0.04, 0.04], [True, True], id="tie-at-ambiguous-cut"),
+        pytest.param([0.03, 0.001], [False, False], id="weak-vector-leader-with-large-gap"),
+        pytest.param([0.045, 0.025], [True, True], id="admit-weaker-runner-up"),
         pytest.param([0.4, 0.1, 0.099], [True, True, False], id="quarter-of-best"),
         pytest.param([], [], id="no-candidates"),
     ],
@@ -39,6 +37,29 @@ def test_keeps_strong_scores_and_weak_scores_close_to_the_best(
         matched_by=[VECTOR] * len(scores),
         settings=SETTINGS,
     )
+
+    assert keeps == expected
+
+
+@pytest.mark.parametrize(
+    ("leader", "scores", "expected"),
+    [
+        pytest.param(FULL_TEXT, [0.03, 0.014], [True, False], id="clear-keyword-leader"),
+        pytest.param(FULL_TEXT, [0.03, 0.015], [False, False], id="runner-up-at-half"),
+        pytest.param(FULL_TEXT, [0.03, 0.03], [False, False], id="weak-tie"),
+        pytest.param(FULL_TEXT, [0.04, 0.04], [True, True], id="tie-at-ambiguous-cut"),
+        pytest.param(BOTH, [0.039, 0.001], [False, False], id="weak-agreement-with-large-gap"),
+        pytest.param(BOTH, [0.04, 0.001], [True, False], id="at-agreement-cut"),
+        pytest.param(VECTOR, [0.04, 0.001], [False, False], id="no-lexical-support"),
+    ],
+)
+def test_leader_must_clear_its_retriever_floor_and_the_ambiguity_check(
+    rerank_cut_service: RerankCutService,
+    leader: MatchedBy,
+    scores: list[float],
+    expected: list[bool],
+) -> None:
+    keeps = rerank_cut_service.keeps(scores=scores, matched_by=[leader, BOTH], settings=SETTINGS)
 
     assert keeps == expected
 
@@ -122,7 +143,7 @@ def test_ambiguous_leader_check_can_be_disabled(rerank_cut_service: RerankCutSer
     settings = SearchSettings.model_construct(min_ambiguous_leader_score=0.0)
 
     keeps = rerank_cut_service.keeps(
-        scores=[0.03, 0.02], matched_by=[BOTH, BOTH], settings=settings
+        scores=[0.03, 0.02], matched_by=[FULL_TEXT, BOTH], settings=settings
     )
 
     assert keeps == [True, True]

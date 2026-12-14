@@ -81,8 +81,14 @@ class SearchSettings(BaseSettings, Settings):
             "Set to zero to disable the extra check."
         ),
     )
+    min_agreement_leader_score: float = Field(
+        default=0.04,
+        ge=0,
+        le=1,
+        description="Minimum best score when full-text and vector search both found the leader.",
+    )
     min_vector_only_leader_score: float = Field(
-        default=0.02,
+        default=0.045,
         ge=0,
         le=1,
         description="Minimum best score to return documents when vector alone found the leader.",
