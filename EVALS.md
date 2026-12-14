@@ -12,6 +12,63 @@ graded the clean records. Astra independently graded pooled candidates. They agr
 [same grades](tests/evals/datasets/advisor_book/README.md#labelling) for all parses
 before this measurement.
 
+## R1 advisor dev results (pending independent validation)
+
+The [clean](tests/evals/runs/advisor_book/clean__default@8cc14f0.json) and [bad
+OCR](tests/evals/runs/advisor_book/ocr_bad__default@8cc14f0.json) runs used the frozen defaults at
+`8cc14f0`, both original BGE models and the recorded summaries. Each step below includes all
+earlier changes. The intermediate runs used the same API fixtures with only the 120 dev queries.
+The last rows use the dev portion of the full runs. Before freezing, the same cut measured .7909
+on clean and .7793 on bad OCR. Reindexing can change ranks, including ties broken by generated
+IDs. The test results below this section predate R1.
+
+Each corpus has 112 positive queries and eight negatives. Latency covers positive queries, in
+milliseconds. The extended rows rescore the same responses with the decision-model experiment’s
+`qrels_extended/dev.tsv`. The extended file adds 44 grade 1 pairs.
+
+### Original judgments
+
+| Step | Corpus | nDCG@10 | R@3 | R@10 | Failed | Precision | Correct empty | p50 | p95 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Recorded baseline | clean | 0.6951 | 0.7056 | 0.7235 | 22 | 0.6809 | 8/8 | 1722 | 2020 |
+| Recorded baseline | ocr_bad | 0.6746 | 0.6754 | 0.7108 | 28 | 0.6644 | 8/8 | 1735 | 2094 |
+| Name transpositions | clean | 0.7035 | 0.7145 | 0.7402 | 21 | 0.6909 | 8/8 | 1698 | 1992 |
+| Name transpositions | ocr_bad | 0.6858 | 0.6932 | 0.7255 | 25 | 0.6778 | 8/8 | 1692 | 1992 |
+| Field-weighted BM25 | clean | 0.7425 | 0.7461 | 0.7754 | 18 | 0.6935 | 8/8 | 1790 | 2096 |
+| Field-weighted BM25 | ocr_bad | 0.7469 | 0.7300 | 0.7793 | 21 | 0.7028 | 8/8 | 1882 | 2482 |
+| BGE on 15 candidates | clean | 0.7575 | 0.7550 | 0.7870 | 17 | 0.6804 | 8/8 | 1373 | 2138 |
+| BGE on 15 candidates | ocr_bad | 0.7546 | 0.7479 | 0.7972 | 19 | 0.6927 | 8/8 | 1384 | 2156 |
+| Refitted cut | clean | 0.7892 | 0.7785 | 0.8105 | 13 | 0.6948 | 8/8 | 1377 | 2145 |
+| Refitted cut | ocr_bad | 0.7785 | 0.7647 | 0.8153 | 16 | 0.6901 | 8/8 | 1391 | 2181 |
+
+Paired two-sided t-tests on per-query nDCG against the recorded `17c8bbb` baseline gave p =
+5.43e-05 on clean and p = 1.83e-05 on bad OCR.
+
+### Extended judgments
+
+| Step | Corpus | nDCG@10 | R@3 | R@10 | Failed | Precision | Correct empty | p50 | p95 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Recorded baseline | clean | 0.6875 | 0.7056 | 0.7235 | 22 | 0.6856 | 8/8 | 1722 | 2020 |
+| Recorded baseline | ocr_bad | 0.6687 | 0.6754 | 0.7108 | 28 | 0.6675 | 8/8 | 1735 | 2094 |
+| Name transpositions | clean | 0.6954 | 0.7145 | 0.7402 | 21 | 0.6931 | 8/8 | 1698 | 1992 |
+| Name transpositions | ocr_bad | 0.6793 | 0.6932 | 0.7255 | 25 | 0.6830 | 8/8 | 1692 | 1992 |
+| Field-weighted BM25 | clean | 0.7343 | 0.7461 | 0.7754 | 18 | 0.6955 | 8/8 | 1790 | 2096 |
+| Field-weighted BM25 | ocr_bad | 0.7384 | 0.7300 | 0.7793 | 21 | 0.7038 | 8/8 | 1882 | 2482 |
+| BGE on 15 candidates | clean | 0.7499 | 0.7550 | 0.7870 | 17 | 0.6835 | 8/8 | 1373 | 2138 |
+| BGE on 15 candidates | ocr_bad | 0.7471 | 0.7479 | 0.7972 | 19 | 0.6937 | 8/8 | 1384 | 2156 |
+| Refitted cut | clean | 0.7817 | 0.7785 | 0.8105 | 13 | 0.6977 | 8/8 | 1377 | 2145 |
+| Refitted cut | ocr_bad | 0.7707 | 0.7647 | 0.8153 | 16 | 0.6911 | 8/8 | 1391 | 2181 |
+
+Paired two-sided t-tests on per-query nDCG against the recorded `17c8bbb` baseline gave p =
+5.02e-05 on clean and p = 2.02e-05 on bad OCR.
+
+These comparisons are descriptive because dev guided the choices. The independent validator will
+compare with a fresh main run. Using MiniLM to reduce 30 documents to ten for BGE lost quality on
+bad OCR compared with BM25 on ten. With 100 chunks per retriever, it reached .7580 on clean and
+.7310 on bad OCR, where one negative also returned a document. Scoring 15 candidates individually
+with BGE avoids padding every passage to the length of the longest one. No paid API calls were
+made.
+
 ## Test results
 
 The [harness](tests/evals/README.md) ran the API at `17c8bbb` on 13 December 2026 with
