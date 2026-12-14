@@ -116,7 +116,7 @@ model `BAAI/bge-small-en-v1.5`, and stores the document and its chunks in Postgr
    fields count once. Rare terms get more weight. The length estimate counts distinct body
    lexemes. The second retriever uses pgvector cosine similarity to the query embedding.
 3. **Fusion:** reciprocal rank fusion (k = 60) merges the two lists per document, so a document
-   that both retrievers find ranks higher. The top 10 documents go on.
+   that both retrievers find ranks higher. The top 15 documents go on.
 4. **Reranking:** the local cross-encoder `BAAI/bge-reranker-base` scores each pair of query
    and "title + summary + best chunk". A document that scores 0.1 or more stays. A weaker
    document stays only if it scores at least 0.03 and at least a quarter of the best
@@ -172,7 +172,7 @@ summary.
   clients, not for millions of rows.
 - BM25 computes corpus size and average chunk length at query time. This scans the chunk
   table once per search. The GIN indexes filter candidates for term frequency scoring.
-- At most 10 documents per search, and the models are English-only.
+- At most 15 documents per search, and the models are English-only.
 - The reranker can discard the right document when it scores a weak match like noise.
   It also accounts for most of the CPU time per search.
 - No authentication, no update or delete endpoints, no pagination.

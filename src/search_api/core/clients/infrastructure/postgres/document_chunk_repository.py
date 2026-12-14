@@ -36,17 +36,23 @@ FULL_TEXT_SEARCH = sql_text("""
     ), corpus AS (
         SELECT count(*) AS total, avg(length(content_tsv)) AS average_length
         FROM document_chunks
-    ), frequencies AS (
-        SELECT chunks.id, length(chunks.content_tsv) AS body_length,
-               count(*) OVER (PARTITION BY terms.lexeme) AS frequency,
-               -- Title counts twice, owner notes a quarter, other occurrences once.
-               cardinality(weights) + cardinality(array_positions(weights, 'A'))
-                 - 0.75 * cardinality(array_positions(weights, 'C')) AS occurrences
+    ), passages AS MATERIALIZED (
+        -- Filter before expanding vectors. Otherwise the planner can unnest
+        -- all chunks, including those with no matching terms.
+        SELECT chunks.id, length(content_tsv) AS body_length,
+               header_tsv || content_tsv || profile_tsv AS passage
         FROM matching
         JOIN document_chunks chunks ON chunks.id = matching.id
         JOIN documents ON documents.id = chunks.document_id
         JOIN clients ON clients.id = documents.client_id
-        CROSS JOIN LATERAL unnest(header_tsv || content_tsv || profile_tsv) AS token
+    ), frequencies AS (
+        SELECT passages.id, body_length,
+               count(*) OVER (PARTITION BY terms.lexeme) AS frequency,
+               -- Title counts twice, owner notes a quarter, other occurrences once.
+               cardinality(weights) + cardinality(array_positions(weights, 'A'))
+                 - 0.75 * cardinality(array_positions(weights, 'C')) AS occurrences
+        FROM passages
+        CROSS JOIN LATERAL unnest(passage) AS token
         JOIN terms ON terms.lexeme = token.lexeme
     ), scores AS (
         -- BM25 with k1 = 1.2 and b = 0.75. A stop-word-only body can have length zero.

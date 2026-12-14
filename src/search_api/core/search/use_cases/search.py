@@ -232,8 +232,8 @@ class SearchUseCase(UseCase):
         skipped, so one deleted row never fails the whole search.
 
         Example:
-            20 full-text chunks + 20 vector chunks -> fused to top 10 `FusedDocumentDTO`s ->
-            up to 10 `DocumentCandidateDTO`s, each with its `DocumentEntity` and owner.
+            20 full-text chunks + 20 vector chunks -> fused to top 15 `FusedDocumentDTO`s ->
+            up to 15 `DocumentCandidateDTO`s, each with its `DocumentEntity` and owner.
         """
         ranked_lists = await self._retrieve_chunks(
             text=text,

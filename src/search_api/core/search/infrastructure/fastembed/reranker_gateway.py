@@ -76,7 +76,10 @@ class FastembedRerankerGateway(RerankerGateway):
         passages: list[RerankText],
     ) -> list[float]:
         """Run the blocking cross-encoder and return one raw logit per passage."""
-        return [float(logit) for logit in model.rerank(query=query, documents=passages)]
+        # A single long passage otherwise pads every other pair to its token count.
+        return [
+            float(logit) for logit in model.rerank(query=query, documents=passages, batch_size=1)
+        ]
 
     def _sigmoid(self, *, logit: float) -> RerankScore:
         """Map an unbounded logit to `(0, 1)` without floating-point overflow.

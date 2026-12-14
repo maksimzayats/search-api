@@ -25,7 +25,7 @@ type SearchLimit = Annotated[
         le=50,
         description=(
             "Maximum number of hits. Documents are also capped by the number of rerank "
-            "candidates (10 by default)."
+            "candidates (15 by default)."
         ),
         examples=[10],
     ),
