@@ -18,12 +18,15 @@ class RerankStopDTO(DTO):
 
     def reached(self, *, scores: list[RerankScore]) -> bool:
         """Check the scores in fusion order, including the most recent passage."""
-        # Broad requests can have another group of good matches after a gap.
-        # Continue whenever at least half the candidates are plausible answers.
+        if len(scores) < MIN_SCORED_PASSAGES:
+            return False
+
+        # A broad request can have another group of good matches after a gap.
         misses = sum(score < self.min_hit_score for score in scores)
-        return (
-            len(scores) >= MIN_SCORED_PASSAGES
-            and misses > len(scores) / 2
-            and max(scores) >= self.min_leader_score
-            and max(scores[-CONSECUTIVE_MISSES:]) < self.min_hit_score
-        )
+        if misses <= len(scores) / 2:
+            return False
+
+        has_confident_leader = max(scores) >= self.min_leader_score
+        recent_scores = scores[-CONSECUTIVE_MISSES:]
+        all_recent_missed = max(recent_scores) < self.min_hit_score
+        return has_confident_leader and all_recent_missed

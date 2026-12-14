@@ -7,9 +7,8 @@ from dataclasses import dataclass
 from search_api.core.shared.field_types import SearchText
 from search_api.foundation.service import Service
 
-# Emoji and other pictographs (So, Sk), invisible format characters such as the emoji joiner
-# and variation selectors (Cf, Mn below), control characters (Cc), and private or unassigned
-# code points (Co, Cn). They carry no search meaning.
+# Drop pictographs, format characters, private and unassigned code points.
+# Remove variation selectors separately so other combining marks survive.
 DROPPED_CATEGORIES = frozenset({"So", "Sk", "Cf", "Co", "Cn"})
 VARIATION_SELECTORS = re.compile("[\\ufe00-\\ufe0f]")
 # Exclamation marks and double or angle quotes lower the reranker score of a correct match
@@ -24,27 +23,22 @@ WHITESPACE = re.compile(r"\s+")
 
 @dataclass(kw_only=True, slots=True)
 class QueryCleanupService(Service):
-    """Normalize what a user may type around the words of a query.
-
-    Steps: Unicode NFKC (full-width letters and ligatures become plain ones), drop emoji,
-    invisible and control characters, drop exclamation marks and double quotes, collapse
-    repeated punctuation, and collapse whitespace. Plain text stays unchanged, including
-    case, accents, emails (`@ . - _`), commas, full stops, and question marks. Pure: no I/O.
-
-    Example:
-        `'  "address   proof"!!! '` plus an emoji -> `"address proof"`.
-        Full-width `Nevis` -> plain `Nevis`. An emoji alone -> `""` (nothing left to search).
-    """
+    """Preserve names, accents and email addresses while removing query noise."""
 
     def clean(self, *, text: SearchText) -> SearchText:
-        """Return the cleaned query text; an empty string means nothing searchable remains."""
+        """Return an empty string when nothing searchable remains."""
         normalized = unicodedata.normalize("NFKC", text)
-        visible = "".join(
-            " " if unicodedata.category(character) == "Cc" else character
-            for character in normalized
-            if unicodedata.category(character) not in DROPPED_CATEGORIES
-        )
-        visible = VARIATION_SELECTORS.sub("", visible)
+        visible = self._visible_text(text=normalized)
         without_noise = DROPPED_PUNCTUATION.sub(" ", visible)
         collapsed = REPEATED_PUNCTUATION.sub(r"\1", without_noise)
         return WHITESPACE.sub(" ", collapsed).strip()
+
+    def _visible_text(self, *, text: str) -> str:
+        characters = []
+        for character in text:
+            category = unicodedata.category(character)
+            if category in DROPPED_CATEGORIES:
+                continue
+            # Control characters such as tabs separate words.
+            characters.append(" " if category == "Cc" else character)
+        return VARIATION_SELECTORS.sub("", "".join(characters))

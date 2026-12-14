@@ -25,42 +25,51 @@ class RerankCutService(Service):
         matched_by: list[MatchedBy],
         settings: SearchSettings,
     ) -> list[bool]:
-        """Return one flag per candidate in fusion order, which also breaks ties.
-
-        Example:
-            With scores [0.03, 0.01], keep the leader if only full-text search
-            found it. When vector search found it too, neither score qualifies.
-        """
+        """Return one flag per candidate in fusion order, which also breaks ties."""
         if not scores:
             return []
+        # The first maximum wins ties, preserving fusion order.
         leader = max(range(len(scores)), key=scores.__getitem__)
+        minimum = self._leader_cut(
+            scores=scores, leader=leader, matched_by=matched_by[leader], settings=settings
+        )
         best = scores[leader]
-        minimum = self._minimum_leader_score(matched_by=matched_by[leader], settings=settings)
-        if self._has_close_runner_up(scores=scores, leader=leader):
-            minimum = max(minimum, settings.min_ambiguous_leader_score)
-        if best < min(settings.min_rerank_score, minimum):
+        if best < minimum:
             return [False] * len(scores)
 
-        ratio = settings.min_weak_rerank_ratio
-        # Multiple strong results suggest a broad request such as a document type.
-        # Allow more supporting hits without changing admission of the first result.
-        if sum(score >= settings.min_rerank_score for score in scores) > 1:
-            ratio = min(ratio, settings.min_multi_hit_rerank_ratio)
+        ratio = self._weak_hit_ratio(scores=scores, settings=settings)
         weak_cut = max(settings.min_weak_rerank_score, ratio * best)
         return [score >= settings.min_rerank_score or score >= weak_cut for score in scores]
 
-    def _has_close_runner_up(self, *, scores: list[RerankScore], leader: int) -> bool:
-        """Count ties as close, regardless of which candidate appeared first."""
-        return any(
-            score >= scores[leader] / 2 for index, score in enumerate(scores) if index != leader
-        )
-
-    def _minimum_leader_score(
-        self, *, matched_by: MatchedBy, settings: SearchSettings
+    def _leader_cut(
+        self,
+        *,
+        scores: list[RerankScore],
+        leader: int,
+        matched_by: MatchedBy,
+        settings: SearchSettings,
     ) -> RerankScore:
+        minimum = self._retriever_floor(matched_by=matched_by, settings=settings)
+        if self._has_close_runner_up(scores=scores, leader=leader):
+            minimum = max(minimum, settings.min_ambiguous_leader_score)
+        # A strong hit always qualifies, even with custom floors.
+        return min(settings.min_rerank_score, minimum)
+
+    def _retriever_floor(self, *, matched_by: MatchedBy, settings: SearchSettings) -> RerankScore:
         """Apply the configured floor for the retrievers that found the leader."""
         if SearchRetrieverEnum.FULL_TEXT not in matched_by:
             return settings.min_vector_only_leader_score
         if SearchRetrieverEnum.VECTOR not in matched_by:
             return settings.min_full_text_only_leader_score
         return settings.min_agreement_leader_score
+
+    def _has_close_runner_up(self, *, scores: list[RerankScore], leader: int) -> bool:
+        half_best = scores[leader] / 2
+        return any(index != leader and score >= half_best for index, score in enumerate(scores))
+
+    def _weak_hit_ratio(self, *, scores: list[RerankScore], settings: SearchSettings) -> float:
+        strong_count = sum(score >= settings.min_rerank_score for score in scores)
+        if strong_count <= 1:
+            return settings.min_weak_rerank_ratio
+        # Multiple strong hits suggest a broad request, so allow more supporting hits.
+        return min(settings.min_weak_rerank_ratio, settings.min_multi_hit_rerank_ratio)

@@ -14,10 +14,6 @@ class RerankerGateway(Gateway):
     Never call it inside a transaction. An embedding model reads the query and a passage
     separately. A cross-encoder reads them together, so its score is accurate enough to order
     the documents and to drop nonsense matches (`RerankCutService`).
-
-    Example:
-        `rerank(query="address proof", passages=[utility_bill_passage, passport_passage])` ->
-        `[0.25, 0.008]`.
     """
 
     __slots__ = ()
@@ -41,8 +37,4 @@ class RerankerGateway(Gateway):
 
         Return `None` if the reranker does not answer in time. The caller then keeps its own
         order. Never raise for a timeout.
-
-        Example:
-            `query="xyzzy qwerty"`, `passages=[utility_bill_passage]` -> `[0.0001]` (dropped
-            by `min_weak_rerank_score=0.02`). On timeout -> `None`.
         """

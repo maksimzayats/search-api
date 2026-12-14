@@ -23,12 +23,6 @@ class RankFusionService(Service):
     `rank` counts distinct documents in order of first appearance. For chunks from A, A, B,
     B ranks second. Choosing the best chunk for snippets and reranking uses the original
     chunk positions.
-
-    Example (with `k=60`):
-        Full-text finds `[doc_A, doc_B]`; vector finds `[doc_B, doc_C]`.
-        - `doc_B`: `1/62 + 1/61 = 0.0325` (`matched_by=(FULL_TEXT, VECTOR)`) -> #1
-        - `doc_A`: `1/61 = 0.0164` (`matched_by=(FULL_TEXT,)`) -> #2
-        - `doc_C`: `1/62 = 0.0161` (`matched_by=(VECTOR,)`) -> #3
     """
 
     def fuse(
@@ -38,17 +32,32 @@ class RankFusionService(Service):
         k: int,
         limit: int,
     ) -> list[FusedDocumentDTO]:
-        """Return at most `limit` fused documents, best first.
+        """Return at most `limit` documents, best first."""
+        document_scores, matched_by = self._score_documents(ranked_lists=ranked_lists, k=k)
+        best_chunks = self._best_chunks(ranked_lists=ranked_lists, k=k)
 
-        `ranked_lists` maps each active retriever to its chunks, best first. An active
-        retriever with an empty list still counts toward `max_score` so `normalized_rrf_score`
-        reflects partial retriever agreement.
+        # Include empty retrievers so the normalized score reflects partial agreement.
+        max_score = len(ranked_lists) * self._reciprocal_rank(k=k, rank=1)
+        # Stable sort keeps the first document seen on ties.
+        ranked_ids = sorted(document_scores, key=document_scores.__getitem__, reverse=True)
+        documents = []
+        for document_id in ranked_ids[:limit]:
+            best_chunk = best_chunks[document_id]
+            score = document_scores[document_id]
+            document = FusedDocumentDTO(
+                document_id=document_id,
+                client_id=best_chunk.client_id,
+                best_chunk=best_chunk,
+                rrf_score=score,
+                normalized_rrf_score=min(1.0, score / max_score),
+                matched_by=tuple(matched_by[document_id]),
+            )
+            documents.append(document)
+        return documents
 
-        Example:
-            2 active retrievers (`k=60`): a document at rank 1 in both gets
-            `rrf_score = 2/61`, `normalized_rrf_score = 1.0`. Rank 1 in only one retriever
-            gets `rrf_score = 1/61`, `normalized_rrf_score = 0.5`.
-        """
+    def _score_documents(
+        self, *, ranked_lists: RankedChunkLists, k: int
+    ) -> tuple[dict[DocumentId, RrfScore], dict[DocumentId, list[SearchRetrieverEnum]]]:
         document_scores: dict[DocumentId, RrfScore] = defaultdict(float)
         matched_by: dict[DocumentId, list[SearchRetrieverEnum]] = defaultdict(list)
         for retriever, ranked_chunks in ranked_lists.items():
@@ -57,23 +66,7 @@ class RankFusionService(Service):
             for rank, document_id in enumerate(ranked_document_ids, start=1):
                 document_scores[document_id] += self._reciprocal_rank(k=k, rank=rank)
                 matched_by[document_id].append(retriever)
-
-        best_chunks = self._best_chunks(ranked_lists=ranked_lists, k=k)
-        # Rank 1 in every active list. Dividing by it maps scores to 0..1.
-        max_score = len(ranked_lists) * self._reciprocal_rank(k=k, rank=1)
-        # sorted() is stable: on a tie the document seen first stays first.
-        best_document_ids = sorted(document_scores, key=document_scores.__getitem__, reverse=True)
-        return [
-            FusedDocumentDTO(
-                document_id=document_id,
-                client_id=best_chunks[document_id].client_id,
-                best_chunk=best_chunks[document_id],
-                rrf_score=document_scores[document_id],
-                normalized_rrf_score=min(1.0, document_scores[document_id] / max_score),
-                matched_by=tuple(matched_by[document_id]),
-            )
-            for document_id in best_document_ids[:limit]
-        ]
+        return document_scores, matched_by
 
     def _best_chunks(
         self,
@@ -81,13 +74,7 @@ class RankFusionService(Service):
         ranked_lists: RankedChunkLists,
         k: int,
     ) -> dict[DocumentId, DocumentChunkMatchDTO]:
-        """Pick one winning chunk per document using chunk-level RRF, for snippets and reranking.
-
-        Example:
-            If `doc_A` has `chunk_0` at full-text rank 2 and vector rank 1, while `chunk_1`
-            only appears at full-text rank 1, `chunk_0` wins (`1/62 + 1/61 > 1/61`). On a
-            tie, the chunk seen first wins.
-        """
+        """Pick one winning chunk per document using chunk-level RRF, for snippets and reranking."""
         chunks: dict[DocumentChunkId, DocumentChunkMatchDTO] = {}
         chunk_scores: dict[DocumentChunkId, RrfScore] = defaultdict(float)
         for ranked_chunks in ranked_lists.values():

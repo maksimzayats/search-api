@@ -23,10 +23,6 @@ class FastembedRerankerGateway(RerankerGateway):
 
     The model computes in a worker thread, so requests do not block the event loop. The
     model outputs raw logits in `(-inf, +inf)`; `_sigmoid` maps each logit to `(0, 1)`.
-
-    Example:
-        `rerank(query="address proof", passages=[bill_passage, passport_passage])` ->
-        raw logits `[-1.10, -4.82]` -> `[0.25, 0.008]`.
     """
 
     _settings: Injected[RerankerSettings]
@@ -43,28 +39,19 @@ class FastembedRerankerGateway(RerankerGateway):
         passages: list[RerankText],
         early_stop: RerankStopDTO | None = None,
     ) -> list[RerankScore] | None:
-        """Score passages in order until early_stop, or return None after the timeout.
-
-        Example:
-            `passages=[]` -> `[]` (does not load the model).
-            2 passages finishing in 1.8 s (< 15 s timeout) -> `[0.25, 0.008]`.
-            Inference exceeding `timeout_seconds` -> logs a warning and returns `None` so
-            `SearchUseCase` falls back to RRF order.
-        """
+        """Score passages in order until early_stop, or return None after the timeout."""
         if not passages:
             return []
-        model = await self._model()  # The same model every time; loaded on the first call.
+        model = await self._model()
+        prediction = asyncio.to_thread(
+            self._predict_scores,
+            model=model,
+            query=query,
+            passages=passages,
+            early_stop=early_stop,
+        )
         try:
-            return await asyncio.wait_for(
-                asyncio.to_thread(
-                    self._predict_scores,
-                    model=model,
-                    query=query,
-                    passages=passages,
-                    early_stop=early_stop,
-                ),
-                timeout=self._settings.timeout_seconds,
-            )
+            return await asyncio.wait_for(prediction, timeout=self._settings.timeout_seconds)
         except TimeoutError:
             # The worker thread finishes in the background; its result is dropped.
             logger.warning(
@@ -94,9 +81,6 @@ class FastembedRerankerGateway(RerankerGateway):
 
         Splitting on `logit >= 0` avoids `OverflowError` from `math.exp(-logit)` when a
         nonsense query produces a very negative logit.
-
-        Example:
-            `logit=0.0` -> `0.5`, `logit=-1.10` -> `0.25`, `logit=-9.0` -> `0.00012`.
         """
         if logit >= 0:
             return 1 / (1 + math.exp(-logit))
