@@ -120,7 +120,10 @@ model [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-sm
 and stores the document and its chunks in Postgres. E5 uses the prefix `passage: ` for
 chunks and `query: ` for searches in every language.
 
-**Searching.**
+**Searching.** First the query is cleaned: Unicode NFKC, and emoji, exclamation marks and
+double quotes are removed, because they lowered the reranker score of the right document
+(`address proof!!!` dropped from 0.23 to 0.03, and one emoji removed the hit). Case,
+accents, emails and other punctuation stay.
 
 1. **Clients:** pg_trgm `word_similarity` between the query and the name, the email, and the
    description. The best field wins. `NevisWealth` matches `john.doe@neviswealth.com` at 1.0,

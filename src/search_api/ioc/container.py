@@ -41,6 +41,7 @@ from search_api.core.search.infrastructure.fastembed.reranker_model import (
     FastembedRerankerModelResource,
 )
 from search_api.core.search.infrastructure.fastembed.reranker_settings import RerankerSettings
+from search_api.core.search.services.query_cleanup_service import QueryCleanupService
 from search_api.core.search.services.rank_fusion_service import RankFusionService
 from search_api.core.search.services.rerank_cut_service import RerankCutService
 from search_api.core.search.settings.search_settings import SearchSettings
@@ -116,6 +117,7 @@ def create_container() -> Container:
     # Services.
     container.add(ChunkingService)
     container.add(DocumentPassageService)
+    container.add(QueryCleanupService)
     container.add(RankFusionService)
     container.add(RerankCutService)
 

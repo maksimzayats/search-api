@@ -680,6 +680,43 @@ async def test_vector_search_off_does_not_embed_the_query(
     assert embedding_gateway.received_queries == []
 
 
+async def test_query_is_cleaned_before_the_models_read_it(
+    stored_data: StoredData,
+    search_gateways: SearchGatewayFactory,
+    api_client_factory: ApiClientFactory,
+) -> None:
+    john = await stored_data.add_client()
+    await _store_bill_passport_and_portfolio(stored_data=stored_data, client=john)
+    embedding_gateway, _ = search_gateways.configure(
+        query_embedding=unit_vector(weights={ADDRESS_AXIS: 1.0}),
+        scores_by_title={UTILITY_BILL_TITLE: 0.6},
+    )
+
+    async with api_client_factory.create() as api_client:
+        response = await api_client.get("/search", params={"q": ' "address   proof"!!! 🏠 '})
+
+    assert response.status_code == status.HTTP_200_OK
+    assert _titles(hits=response.json()) == [UTILITY_BILL_TITLE]
+    assert embedding_gateway.received_queries == ["address proof"]
+
+
+async def test_query_with_nothing_searchable_returns_empty_list(
+    stored_data: StoredData,
+    search_gateways: SearchGatewayFactory,
+    api_client_factory: ApiClientFactory,
+) -> None:
+    john = await stored_data.add_client()
+    await _store_bill_passport_and_portfolio(stored_data=stored_data, client=john)
+    embedding_gateway, _ = search_gateways.configure()
+
+    async with api_client_factory.create() as api_client:
+        response = await api_client.get("/search", params={"q": "🏠 !!!"})
+
+    assert response.status_code == status.HTTP_200_OK
+    assert response.json() == []
+    assert embedding_gateway.received_queries == []
+
+
 @pytest.mark.parametrize(
     "params",
     [

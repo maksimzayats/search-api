@@ -35,6 +35,10 @@ running costs for budgeting in 3 of 3 runs. The score then dropped below 0.001, 
 search missed the bill. Local models do not make this inference on their own: the bare bill
 text scores about 0.00003.
 
+**Clean the query.** Unicode NFKC, then emoji, exclamation marks and double quotes are
+removed. They lowered the reranker score of the right document, and one emoji was enough
+to lose the utility bill. None of the 525 benchmark queries change.
+
 **Clients.** Postgres `pg_trgm` compares the query with each name, email and description.
 Matching short character sequences handles typos and parts of an email address.
 

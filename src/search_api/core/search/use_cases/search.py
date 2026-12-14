@@ -26,6 +26,7 @@ from search_api.core.search.field_types import (
     Snippet,
 )
 from search_api.core.search.gateways.reranker_gateway import RerankerGateway
+from search_api.core.search.services.query_cleanup_service import QueryCleanupService
 from search_api.core.search.services.rank_fusion_service import (
     RankedChunkLists,
     RankFusionService,
@@ -73,6 +74,8 @@ class SearchUseCase(UseCase):
     """Search clients and documents, and return one list sorted by score.
 
     Pipeline:
+    0. Clean the query text (`QueryCleanupService`): NFKC, no emoji, exclamation marks, or
+       double quotes. If nothing is left, return no hits.
     1. Embed the query (outside any transaction).
     2. In one read transaction: find clients by trigram similarity, find document chunks by
        full-text search and by embedding, fuse the two chunk lists into document candidates
@@ -100,6 +103,7 @@ class SearchUseCase(UseCase):
     _rank_fusion_service: Injected[RankFusionService]
     _rerank_cut_service: Injected[RerankCutService]
     _document_passage_service: Injected[DocumentPassageService]
+    _query_cleanup_service: Injected[QueryCleanupService]
 
     async def execute(self, *, query: SearchQuery) -> SearchResult:
         """Run the full hybrid search pipeline and return at most `query.limit` hits.
@@ -108,6 +112,12 @@ class SearchUseCase(UseCase):
             `execute(query=SearchQuery(text="address proof", limit=5))` ->
             `SearchResult(hits=[SearchHitDTO(type=DOCUMENT, score=0.365, ...)])`.
         """
+        query = SearchQuery(
+            text=self._query_cleanup_service.clean(text=query.text), limit=query.limit
+        )
+        if not query.text:
+            return SearchResult(hits=[])
+
         # Embedding runs before the DB transaction so CPU inference never holds a connection.
         query_embedding = await self._embed_query(text=query.text)
 
