@@ -1,0 +1,1526 @@
+{
+  "pipeline_variant": "default",
+  "ran_on": "2026-12-14",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "reranker_model": "BAAI/bge-reranker-v2-m3-int8",
+  "summary_model": "claude-haiku-5-5",
+  "search_settings": {
+    "client_search_enabled": true,
+    "full_text_search_enabled": true,
+    "vector_search_enabled": true,
+    "reranker_enabled": true,
+    "min_client_score": 0.5,
+    "retriever_limit": 20,
+    "rrf_k": 60,
+    "document_candidate_limit": 15,
+    "min_rerank_score": 0.15,
+    "min_ambiguous_leader_score": 0.04,
+    "min_vector_only_leader_score": 0.02,
+    "min_full_text_only_leader_score": 0.02,
+    "min_weak_rerank_score": 0.02,
+    "min_weak_rerank_ratio": 0.25
+  },
+  "limit": 10,
+  "git_sha": "046f2f2f9072f5884dacfa443d21feefe03a0a7e",
+  "dirty": false,
+  "dataset": "synthetic_v1/neon",
+  "corpus_variant": "clean",
+  "documents_without_summary": [],
+  "ingest_ms": [
+    221.50400000000002,
+    122.386,
+    174.97299999999998,
+    115.545,
+    99.215,
+    245.992,
+    61.177,
+    191.309,
+    57.762,
+    64.542,
+    209.841,
+    285.04600000000005,
+    65.201,
+    108.91499999999999,
+    51.677,
+    63.099000000000004,
+    95.87700000000001,
+    40.985,
+    71.22,
+    219.973,
+    107.681,
+    37.068999999999996,
+    67.204,
+    106.94,
+    283.422,
+    195.357,
+    51.163,
+    115.32100000000001,
+    64.164,
+    89.631,
+    95.872,
+    110.53
+  ],
+  "reranker_timeouts": 0,
+  "queries": [
+    {
+      "id": "neon-q01",
+      "status": 200,
+      "latency_ms": 1376.692,
+      "hits": [
+        {
+          "label": "c-carmen-martinez-soler",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-martinez-property-sale",
+          "type": "document",
+          "score": 0.9776695306960328,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-martinez-council-tax",
+          "type": "document",
+          "score": 0.9326075308470838,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-martinez-ips",
+          "type": "document",
+          "score": 0.8608175106280733,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q02",
+      "status": 200,
+      "latency_ms": 2309.5,
+      "hits": [
+        {
+          "label": "c-hendrik-van-der-berg",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-van-der-berg-pension",
+          "type": "document",
+          "score": 0.9784468294557093,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-van-der-berg-bank-statement",
+          "type": "document",
+          "score": 0.9477202003553769,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-van-der-berg-trust-deed",
+          "type": "document",
+          "score": 0.8643222672169601,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q03",
+      "status": 200,
+      "latency_ms": 2175.1040000000003,
+      "hits": [
+        {
+          "label": "c-jurgen-bottcher",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q04",
+      "status": 200,
+      "latency_ms": 2335.439,
+      "hits": [
+        {
+          "label": "c-chiara-lombardi",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-lombardi-pep-screening",
+          "type": "document",
+          "score": 0.7443366969655266,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q05",
+      "status": 200,
+      "latency_ms": 2401.17,
+      "hits": [
+        {
+          "label": "c-ines-ferreira-costa",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-ferreira-will",
+          "type": "document",
+          "score": 0.9732188952874206,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-ferreira-bank-statement",
+          "type": "document",
+          "score": 0.9698704568481937,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-ferreira-inheritance",
+          "type": "document",
+          "score": 0.9543793977680226,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q06",
+      "status": 200,
+      "latency_ms": 2777.688,
+      "hits": [
+        {
+          "label": "c-thomas-gallagher",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-gallagher-tax-return",
+          "type": "document",
+          "score": 0.7059301897987553,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-gallagher-mortgage-offer",
+          "type": "document",
+          "score": 0.690910128648142,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q07",
+      "status": 200,
+      "latency_ms": 1913.635,
+      "hits": [
+        {
+          "label": "c-lukasz-zielinski",
+          "type": "client",
+          "score": 0.8571428656578064,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-zielinski-risk-questionnaire",
+          "type": "document",
+          "score": 0.4131834344094591,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q08",
+      "status": 200,
+      "latency_ms": 2676.4230000000002,
+      "hits": [
+        {
+          "label": "c-sabine-bottcher",
+          "type": "client",
+          "score": 0.8888888955116272,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-jurgen-bottcher",
+          "type": "client",
+          "score": 0.8888888955116272,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-bottcher-s-meeting-notes",
+          "type": "document",
+          "score": 0.7058934763094639,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-bottcher-s-pension",
+          "type": "document",
+          "score": 0.6476267409740198,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q09",
+      "status": 200,
+      "latency_ms": 2217.841,
+      "hits": [
+        {
+          "label": "c-tomasz-nowak",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-nowak-client-email",
+          "type": "document",
+          "score": 0.31009841285595796,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q10",
+      "status": 200,
+      "latency_ms": 2022.269,
+      "hits": [
+        {
+          "label": "c-thomas-gallagher",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-gallagher-mortgage-offer",
+          "type": "document",
+          "score": 0.920469243561228,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-gallagher-tax-return",
+          "type": "document",
+          "score": 0.8907532888368515,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-gallagher-passport",
+          "type": "document",
+          "score": 0.8675220710948293,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-gallagher-electricity-bill",
+          "type": "document",
+          "score": 0.6966163894574794,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q11",
+      "status": 200,
+      "latency_ms": 1974.172,
+      "hits": [
+        {
+          "label": "c-ines-ferreira-costa",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q12",
+      "status": 200,
+      "latency_ms": 1858.0520000000001,
+      "hits": [
+        {
+          "label": "c-jurgen-bottcher",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-sabine-bottcher",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-bottcher-j-custody-statement",
+          "type": "document",
+          "score": 0.9777432460461624,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-bottcher-j-tax-assessment",
+          "type": "document",
+          "score": 0.9673580559567259,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-bottcher-s-meeting-notes",
+          "type": "document",
+          "score": 0.7961922077777717,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-bottcher-j-electricity-bill",
+          "type": "document",
+          "score": 0.6314477109665076,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q13",
+      "status": 200,
+      "latency_ms": 1966.884,
+      "hits": [
+        {
+          "label": "c-soren-bjerregaard",
+          "type": "client",
+          "score": 0.8421052694320679,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-bjerregaard-crs",
+          "type": "document",
+          "score": 0.9813581188894568,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-bjerregaard-residence-permit",
+          "type": "document",
+          "score": 0.9421622166822788,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-bjerregaard-fee-agreement",
+          "type": "document",
+          "score": 0.8800262493414126,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q14",
+      "status": 200,
+      "latency_ms": 1791.4509999999998,
+      "hits": [
+        {
+          "label": "c-lukasz-zielinski",
+          "type": "client",
+          "score": 0.8823529481887817,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-zielinski-payslip",
+          "type": "document",
+          "score": 0.9828719807397857,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-zielinski-employment-contract",
+          "type": "document",
+          "score": 0.9808017741621154,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-zielinski-risk-questionnaire",
+          "type": "document",
+          "score": 0.9631211437695854,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q15",
+      "status": 200,
+      "latency_ms": 1622.893,
+      "hits": [
+        {
+          "label": "c-celine-lefevre-dubois",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-lefevre-passport",
+          "type": "document",
+          "score": 0.986647898973138,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lefevre-w8ben",
+          "type": "document",
+          "score": 0.984650752322543,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lefevre-power-of-attorney",
+          "type": "document",
+          "score": 0.9369784025916229,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lefevre-gas-bill",
+          "type": "document",
+          "score": 0.9193729867500436,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q16",
+      "status": 200,
+      "latency_ms": 2052.27,
+      "hits": [
+        {
+          "label": "d-gallagher-mortgage-offer",
+          "type": "document",
+          "score": 0.7555560258561386,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q17",
+      "status": 200,
+      "latency_ms": 2431.6040000000003,
+      "hits": []
+    },
+    {
+      "id": "neon-q18",
+      "status": 200,
+      "latency_ms": 2593.386,
+      "hits": [
+        {
+          "label": "d-ferreira-bank-statement",
+          "type": "document",
+          "score": 0.7562556605154016,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-van-der-berg-bank-statement",
+          "type": "document",
+          "score": 0.713577139430749,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-gallagher-electricity-bill",
+          "type": "document",
+          "score": 0.6068523488852547,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-bottcher-j-electricity-bill",
+          "type": "document",
+          "score": 0.5019403227294045,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-lefevre-gas-bill",
+          "type": "document",
+          "score": 0.48536305662718315,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-martinez-council-tax",
+          "type": "document",
+          "score": 0.3942090126127187,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q19",
+      "status": 200,
+      "latency_ms": 2477.5719999999997,
+      "hits": [
+        {
+          "label": "d-lombardi-life-insurance",
+          "type": "document",
+          "score": 0.07916312499258855,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-van-der-berg-pension",
+          "type": "document",
+          "score": 0.026883523042555212,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q20",
+      "status": 200,
+      "latency_ms": 2452.638,
+      "hits": []
+    },
+    {
+      "id": "neon-q21",
+      "status": 200,
+      "latency_ms": 2362.483,
+      "hits": []
+    },
+    {
+      "id": "neon-q22",
+      "status": 200,
+      "latency_ms": 2403.1240000000003,
+      "hits": [
+        {
+          "label": "d-van-der-berg-trust-deed",
+          "type": "document",
+          "score": 0.38978633930149165,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q23",
+      "status": 200,
+      "latency_ms": 2478.604,
+      "hits": [
+        {
+          "label": "d-martinez-ips",
+          "type": "document",
+          "score": 0.5808713606144706,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q24",
+      "status": 200,
+      "latency_ms": 2331.677,
+      "hits": [
+        {
+          "label": "d-bottcher-j-custody-statement",
+          "type": "document",
+          "score": 0.3826701861622973,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q25",
+      "status": 200,
+      "latency_ms": 1962.604,
+      "hits": [
+        {
+          "label": "d-martinez-ips",
+          "type": "document",
+          "score": 0.04937310800191415,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q26",
+      "status": 200,
+      "latency_ms": 2409.2709999999997,
+      "hits": [
+        {
+          "label": "d-bjerregaard-fee-agreement",
+          "type": "document",
+          "score": 0.307327411417601,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q27",
+      "status": 200,
+      "latency_ms": 2249.346,
+      "hits": [
+        {
+          "label": "d-ferreira-will",
+          "type": "document",
+          "score": 0.8627319835816556,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q28",
+      "status": 200,
+      "latency_ms": 2842.969,
+      "hits": []
+    },
+    {
+      "id": "neon-q29",
+      "status": 200,
+      "latency_ms": 1210.066,
+      "hits": [
+        {
+          "label": "d-gallagher-mortgage-offer",
+          "type": "document",
+          "score": 0.03859040441017883,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q30",
+      "status": 200,
+      "latency_ms": 2091.455,
+      "hits": [
+        {
+          "label": "d-lefevre-power-of-attorney",
+          "type": "document",
+          "score": 0.6008951479942338,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q31",
+      "status": 200,
+      "latency_ms": 2839.971,
+      "hits": [
+        {
+          "label": "d-zielinski-employment-contract",
+          "type": "document",
+          "score": 0.9061697047057151,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q32",
+      "status": 200,
+      "latency_ms": 2654.452,
+      "hits": [
+        {
+          "label": "d-zielinski-payslip",
+          "type": "document",
+          "score": 0.8666677175036853,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-van-der-berg-pension",
+          "type": "document",
+          "score": 0.2146505213559299,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q33",
+      "status": 200,
+      "latency_ms": 2098.35,
+      "hits": [
+        {
+          "label": "d-martinez-property-sale",
+          "type": "document",
+          "score": 0.7146770885460816,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q34",
+      "status": 200,
+      "latency_ms": 2556.333,
+      "hits": [
+        {
+          "label": "d-bottcher-j-tax-assessment",
+          "type": "document",
+          "score": 0.9433725561575869,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q35",
+      "status": 200,
+      "latency_ms": 2038.39,
+      "hits": [
+        {
+          "label": "d-gallagher-passport",
+          "type": "document",
+          "score": 0.8178835139171546,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lefevre-passport",
+          "type": "document",
+          "score": 0.758793031491891,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q36",
+      "status": 200,
+      "latency_ms": 2598.6699999999996,
+      "hits": [
+        {
+          "label": "d-lefevre-w8ben",
+          "type": "document",
+          "score": 0.9924006386395452,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q37",
+      "status": 200,
+      "latency_ms": 2252.886,
+      "hits": [
+        {
+          "label": "d-van-der-berg-bank-statement",
+          "type": "document",
+          "score": 0.7862686320325191,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-ferreira-bank-statement",
+          "type": "document",
+          "score": 0.7822985983981793,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-van-der-berg-pension",
+          "type": "document",
+          "score": 0.19100177690733777,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-ferreira-will",
+          "type": "document",
+          "score": 0.15406265850648537,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q38",
+      "status": 200,
+      "latency_ms": 2403.21,
+      "hits": [
+        {
+          "label": "d-gallagher-electricity-bill",
+          "type": "document",
+          "score": 0.9455772279275689,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-bottcher-j-electricity-bill",
+          "type": "document",
+          "score": 0.9131260756695782,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lefevre-gas-bill",
+          "type": "document",
+          "score": 0.7540241170879999,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q39",
+      "status": 200,
+      "latency_ms": 2613.896,
+      "hits": [
+        {
+          "label": "d-martinez-ips",
+          "type": "document",
+          "score": 0.9935355638873115,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q40",
+      "status": 200,
+      "latency_ms": 2101.9049999999997,
+      "hits": [
+        {
+          "label": "d-bjerregaard-crs",
+          "type": "document",
+          "score": 0.9841704101381114,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q41",
+      "status": 200,
+      "latency_ms": 2046.4129999999998,
+      "hits": [
+        {
+          "label": "d-gallagher-passport",
+          "type": "document",
+          "score": 0.9969023446223623,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-thomas-gallagher",
+          "type": "client",
+          "score": 0.5263158082962036,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q42",
+      "status": 200,
+      "latency_ms": 1797.234,
+      "hits": [
+        {
+          "label": "d-bottcher-s-pension",
+          "type": "document",
+          "score": 0.9963067469394901,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-jurgen-bottcher",
+          "type": "client",
+          "score": 0.7083333134651184,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-sabine-bottcher",
+          "type": "client",
+          "score": 0.6666666865348816,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-bottcher-s-meeting-notes",
+          "type": "document",
+          "score": 0.3248953712350852,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q43",
+      "status": 200,
+      "latency_ms": 1809.749,
+      "hits": [
+        {
+          "label": "d-zielinski-risk-questionnaire",
+          "type": "document",
+          "score": 0.9928751111797666,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-zielinski-payslip",
+          "type": "document",
+          "score": 0.787389262636139,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q44",
+      "status": 200,
+      "latency_ms": 2516.157,
+      "hits": [
+        {
+          "label": "d-nowak-client-email",
+          "type": "document",
+          "score": 0.9867034349058666,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-tomasz-nowak",
+          "type": "client",
+          "score": 0.5,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q45",
+      "status": 200,
+      "latency_ms": 1816.617,
+      "hits": [
+        {
+          "label": "d-bottcher-j-custody-statement",
+          "type": "document",
+          "score": 0.99339330050827,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-jurgen-bottcher",
+          "type": "client",
+          "score": 0.6666666865348816,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-sabine-bottcher",
+          "type": "client",
+          "score": 0.6666666865348816,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q46",
+      "status": 200,
+      "latency_ms": 1726.363,
+      "hits": [
+        {
+          "label": "c-jurgen-bottcher",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-sabine-bottcher",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-bottcher-j-tax-assessment",
+          "type": "document",
+          "score": 0.9372102722853116,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-bottcher-s-meeting-notes",
+          "type": "document",
+          "score": 0.9235631200000449,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-bottcher-j-custody-statement",
+          "type": "document",
+          "score": 0.9127626195019661,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-bottcher-s-pension",
+          "type": "document",
+          "score": 0.9016609368905528,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-bottcher-j-electricity-bill",
+          "type": "document",
+          "score": 0.5188935735098846,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q47",
+      "status": 200,
+      "latency_ms": 2508.5730000000003,
+      "hits": [
+        {
+          "label": "d-ferreira-bank-statement",
+          "type": "document",
+          "score": 0.9398579983483152,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-van-der-berg-pension",
+          "type": "document",
+          "score": 0.8720952058698267,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-van-der-berg-bank-statement",
+          "type": "document",
+          "score": 0.828536630661082,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-bottcher-j-custody-statement",
+          "type": "document",
+          "score": 0.7309155009394992,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-martinez-ips",
+          "type": "document",
+          "score": 0.6557616439347765,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-nowak-brokerage-statement",
+          "type": "document",
+          "score": 0.558206761812858,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-bottcher-s-pension",
+          "type": "document",
+          "score": 0.4306374399132952,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-gallagher-tax-return",
+          "type": "document",
+          "score": 0.22928443339299853,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-bjerregaard-crs",
+          "type": "document",
+          "score": 0.17732828779462234,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-ferreira-will",
+          "type": "document",
+          "score": 0.15464041806501908,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q48",
+      "status": 200,
+      "latency_ms": 2434.4700000000003,
+      "hits": [
+        {
+          "label": "d-bottcher-j-tax-assessment",
+          "type": "document",
+          "score": 0.9282048393808157,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lefevre-w8ben",
+          "type": "document",
+          "score": 0.8793445422539078,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-gallagher-tax-return",
+          "type": "document",
+          "score": 0.7670918046690912,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-bjerregaard-crs",
+          "type": "document",
+          "score": 0.557390934805208,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-ferreira-will",
+          "type": "document",
+          "score": 0.29122327683464455,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-van-der-berg-pension",
+          "type": "document",
+          "score": 0.19422601948338689,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q49",
+      "status": 200,
+      "latency_ms": 2003.728,
+      "hits": [
+        {
+          "label": "c-ines-ferreira-costa",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-ferreira-will",
+          "type": "document",
+          "score": 0.7496403036364034,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-ferreira-inheritance",
+          "type": "document",
+          "score": 0.6887720382878341,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-bottcher-s-meeting-notes",
+          "type": "document",
+          "score": 0.33003219193041056,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-van-der-berg-trust-deed",
+          "type": "document",
+          "score": 0.24255206871133747,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-q50",
+      "status": 200,
+      "latency_ms": 2294.175,
+      "hits": []
+    },
+    {
+      "id": "neon-q51",
+      "status": 200,
+      "latency_ms": 2096.297,
+      "hits": []
+    },
+    {
+      "id": "neon-q52",
+      "status": 200,
+      "latency_ms": 2429.186,
+      "hits": []
+    },
+    {
+      "id": "neon-q53",
+      "status": 200,
+      "latency_ms": 2197.894,
+      "hits": []
+    },
+    {
+      "id": "neon-q54",
+      "status": 200,
+      "latency_ms": 1778.743,
+      "hits": []
+    },
+    {
+      "id": "neon-q55",
+      "status": 200,
+      "latency_ms": 2682.402,
+      "hits": []
+    }
+  ]
+}

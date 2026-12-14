@@ -1,5 +1,8 @@
 # Advisor book results
 
+See [R2 validation](../../../../EVALS.md#r2-validation) for the comparison of
+`cc129a5` and `7ef9f1b`, including the earlier negative failures and calibration overlap.
+
 See [R1 validation](../../../../EVALS.md#r1-validation) for the 14 December comparison
 of `e57a2f7` and `cc129a5`, including links to all four advisor runs.
 

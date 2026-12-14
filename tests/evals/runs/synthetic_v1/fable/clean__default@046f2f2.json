@@ -1,0 +1,1666 @@
+{
+  "pipeline_variant": "default",
+  "ran_on": "2026-12-14",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "reranker_model": "BAAI/bge-reranker-v2-m3-int8",
+  "summary_model": "claude-haiku-5-5",
+  "search_settings": {
+    "client_search_enabled": true,
+    "full_text_search_enabled": true,
+    "vector_search_enabled": true,
+    "reranker_enabled": true,
+    "min_client_score": 0.5,
+    "retriever_limit": 20,
+    "rrf_k": 60,
+    "document_candidate_limit": 15,
+    "min_rerank_score": 0.15,
+    "min_ambiguous_leader_score": 0.04,
+    "min_vector_only_leader_score": 0.02,
+    "min_full_text_only_leader_score": 0.02,
+    "min_weak_rerank_score": 0.02,
+    "min_weak_rerank_ratio": 0.25
+  },
+  "limit": 10,
+  "git_sha": "046f2f2f9072f5884dacfa443d21feefe03a0a7e",
+  "dirty": false,
+  "dataset": "synthetic_v1/fable",
+  "corpus_variant": "clean",
+  "documents_without_summary": [],
+  "ingest_ms": [
+    179.982,
+    39.907,
+    45.543,
+    120.931,
+    40.992,
+    169.48,
+    90.20599999999999,
+    65.001,
+    167.432,
+    176.924,
+    58.138000000000005,
+    94.03,
+    85.39099999999999,
+    51.122,
+    55.61,
+    61.172,
+    34.513000000000005,
+    117.176,
+    99.339,
+    71.717,
+    42.12,
+    47.592000000000006,
+    202.685,
+    51.106,
+    43.535,
+    52.42,
+    51.135,
+    255.51299999999998,
+    59.970000000000006,
+    50.865
+  ],
+  "reranker_timeouts": 0,
+  "queries": [
+    {
+      "id": "fable-q01",
+      "status": 200,
+      "latency_ms": 2267.7529999999997,
+      "hits": [
+        {
+          "label": "c-henrik-lindqvist",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-ines-carvalho",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-lindqvist-passport",
+          "type": "document",
+          "score": 0.983952009720618,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-spa",
+          "type": "document",
+          "score": 0.9806007085602982,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-lisbon-water-bill",
+          "type": "document",
+          "score": 0.8954735469319367,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-lindqvist-ips",
+          "type": "document",
+          "score": 0.7373417466036462,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q02",
+      "status": 200,
+      "latency_ms": 2596.8,
+      "hits": [
+        {
+          "label": "c-oliver-hartley-brooks",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-hartley-brooks-probate",
+          "type": "document",
+          "score": 0.915781579790405,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-hartley-brooks-lpa",
+          "type": "document",
+          "score": 0.8906944140951377,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-hartley-brooks-council-tax",
+          "type": "document",
+          "score": 0.7638165717071604,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-hartley-brooks-will",
+          "type": "document",
+          "score": 0.7357207113410196,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q03",
+      "status": 200,
+      "latency_ms": 2562.0820000000003,
+      "hits": [
+        {
+          "label": "c-lukasz-wojcik",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-wojcik-sow-declaration",
+          "type": "document",
+          "score": 0.7712804208908552,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-wojcik-pep-screening",
+          "type": "document",
+          "score": 0.6263251346368182,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-wojcik-bank-statement",
+          "type": "document",
+          "score": 0.563797072200137,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q04",
+      "status": 200,
+      "latency_ms": 1884.635,
+      "hits": [
+        {
+          "label": "c-soren-aagaard",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-aagaard-custody-statement",
+          "type": "document",
+          "score": 0.8617624562004598,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q05",
+      "status": 200,
+      "latency_ms": 2466.273,
+      "hits": [
+        {
+          "label": "c-chiara-de-luca",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-de-luca-life-policy",
+          "type": "document",
+          "score": 0.9785113336051431,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-de-luca-fee-agreement",
+          "type": "document",
+          "score": 0.9259181948448372,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q06",
+      "status": 200,
+      "latency_ms": 2685.6429999999996,
+      "hits": [
+        {
+          "label": "c-ines-carvalho",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-carvalho-citizen-card",
+          "type": "document",
+          "score": 0.9764666501888728,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-carvalho-porto-lease",
+          "type": "document",
+          "score": 0.8479213403712966,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-ips",
+          "type": "document",
+          "score": 0.8206423398945756,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q07",
+      "status": 200,
+      "latency_ms": 1671.796,
+      "hits": [
+        {
+          "label": "c-henrik-lindqvist",
+          "type": "client",
+          "score": 0.8333333134651184,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-ines-carvalho",
+          "type": "client",
+          "score": 0.8333333134651184,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-lindqvist-passport",
+          "type": "document",
+          "score": 0.4026298822843109,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-spa",
+          "type": "document",
+          "score": 0.2802714974496417,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-ips",
+          "type": "document",
+          "score": 0.21596972794867114,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q08",
+      "status": 200,
+      "latency_ms": 2684.175,
+      "hits": [
+        {
+          "label": "c-katharina-mueller",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-mueller-k-risk-questionnaire",
+          "type": "document",
+          "score": 0.5640865937519169,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-mueller-j-succession-notes",
+          "type": "document",
+          "score": 0.406411004875125,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-mueller-k-payslip",
+          "type": "document",
+          "score": 0.23790244172657998,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q09",
+      "status": 200,
+      "latency_ms": 2775.2690000000002,
+      "hits": [
+        {
+          "label": "c-oliver-hartley-brooks",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-hartley-brooks-probate",
+          "type": "document",
+          "score": 0.7266475222270062,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-hartley-brooks-lpa",
+          "type": "document",
+          "score": 0.617210388962382,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-hartley-brooks-will",
+          "type": "document",
+          "score": 0.38513610011743177,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-hartley-brooks-council-tax",
+          "type": "document",
+          "score": 0.18502686862800077,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q10",
+      "status": 200,
+      "latency_ms": 1988.1390000000001,
+      "hits": [
+        {
+          "label": "c-lukasz-wojcik",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-wojcik-pep-screening",
+          "type": "document",
+          "score": 0.9819947332506367,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-wojcik-bank-statement",
+          "type": "document",
+          "score": 0.9463496492291051,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-wojcik-sow-declaration",
+          "type": "document",
+          "score": 0.9140145349797141,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q11",
+      "status": 200,
+      "latency_ms": 2265.683,
+      "hits": [
+        {
+          "label": "c-mario-garcia",
+          "type": "client",
+          "score": 0.875,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-garcia-mario-rsu",
+          "type": "document",
+          "score": 0.7408108737709563,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-garcia-mario-w9",
+          "type": "document",
+          "score": 0.7102578829459404,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-garcia-mario-permesso",
+          "type": "document",
+          "score": 0.5697599099154739,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-maria-garcia-lopez",
+          "type": "client",
+          "score": 0.5,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-henrik-lindqvist",
+          "type": "client",
+          "score": 0.5,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q12",
+      "status": 200,
+      "latency_ms": 2145.449,
+      "hits": [
+        {
+          "label": "c-jurgen-mueller",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-katharina-mueller",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-mueller-j-handelsregister",
+          "type": "document",
+          "score": 0.8165246513427346,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-mueller-j-succession-notes",
+          "type": "document",
+          "score": 0.6544275634462127,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-mueller-j-lombard",
+          "type": "document",
+          "score": 0.3297639838558665,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-mueller-k-payslip",
+          "type": "document",
+          "score": 0.3200351670645005,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-mueller-j-steuerbescheid",
+          "type": "document",
+          "score": 0.15859385987048077,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q13",
+      "status": 200,
+      "latency_ms": 2180.862,
+      "hits": [
+        {
+          "label": "c-lukasz-wojcik",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-wojcik-bank-statement",
+          "type": "document",
+          "score": 0.9825943986873683,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-wojcik-pep-screening",
+          "type": "document",
+          "score": 0.9819452821587339,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-wojcik-sow-declaration",
+          "type": "document",
+          "score": 0.9079301961205956,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q14",
+      "status": 200,
+      "latency_ms": 2442.88,
+      "hits": [
+        {
+          "label": "c-nguyen-thi-lan",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-nguyen-edf-bill",
+          "type": "document",
+          "score": 0.8908371784252899,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-nguyen-remittance",
+          "type": "document",
+          "score": 0.7615901620618647,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q15",
+      "status": 200,
+      "latency_ms": 2069.406,
+      "hits": [
+        {
+          "label": "c-henrik-lindqvist",
+          "type": "client",
+          "score": 0.5384615659713745,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-lindqvist-spa",
+          "type": "document",
+          "score": 0.9272214525280337,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-ips",
+          "type": "document",
+          "score": 0.8847716485386838,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-passport",
+          "type": "document",
+          "score": 0.8805951313705802,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-lindqvist-lisbon-water-bill",
+          "type": "document",
+          "score": 0.6556374969961926,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "c-ines-carvalho",
+          "type": "client",
+          "score": 0.5384615659713745,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q16",
+      "status": 200,
+      "latency_ms": 2302.618,
+      "hits": [
+        {
+          "label": "c-lukasz-wojcik",
+          "type": "client",
+          "score": 0.625,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-lindqvist-passport",
+          "type": "document",
+          "score": 0.6002057013611258,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q17",
+      "status": 200,
+      "latency_ms": 2307.458,
+      "hits": [
+        {
+          "label": "c-maria-garcia-lopez",
+          "type": "client",
+          "score": 0.8461538553237915,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-garcia-lopez-esg-email",
+          "type": "document",
+          "score": 0.9569229033921626,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-garcia-lopez-divorce",
+          "type": "document",
+          "score": 0.8616517920310037,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "c-mario-garcia",
+          "type": "client",
+          "score": 0.5384615659713745,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q18",
+      "status": 200,
+      "latency_ms": 2031.778,
+      "hits": [
+        {
+          "label": "d-lindqvist-lisbon-water-bill",
+          "type": "document",
+          "score": 0.7676065041212503,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-nguyen-edf-bill",
+          "type": "document",
+          "score": 0.6059351551907383,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-wojcik-bank-statement",
+          "type": "document",
+          "score": 0.5466576527373392,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-carvalho-porto-lease",
+          "type": "document",
+          "score": 0.5285020103942897,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-hartley-brooks-council-tax",
+          "type": "document",
+          "score": 0.41708137774123477,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-mueller-j-handelsregister",
+          "type": "document",
+          "score": 0.25696996947150785,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-garcia-mario-permesso",
+          "type": "document",
+          "score": 0.24776158074343968,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q19",
+      "status": 200,
+      "latency_ms": 2491.34,
+      "hits": [
+        {
+          "label": "c-henrik-lindqvist",
+          "type": "client",
+          "score": 0.5862069129943848,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-lindqvist-spa",
+          "type": "document",
+          "score": 0.07701708452823987,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-wojcik-sow-declaration",
+          "type": "document",
+          "score": 0.05574386304507072,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q20",
+      "status": 200,
+      "latency_ms": 2526.647,
+      "hits": [
+        {
+          "label": "d-mueller-j-steuerbescheid",
+          "type": "document",
+          "score": 0.6298167292319263,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-henrik-lindqvist",
+          "type": "client",
+          "score": 0.5,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q21",
+      "status": 200,
+      "latency_ms": 1545.963,
+      "hits": [
+        {
+          "label": "d-hartley-brooks-lpa",
+          "type": "document",
+          "score": 0.33872113417557514,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q22",
+      "status": 200,
+      "latency_ms": 2502.8489999999997,
+      "hits": [
+        {
+          "label": "d-wojcik-pep-screening",
+          "type": "document",
+          "score": 0.850152015151054,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q23",
+      "status": 200,
+      "latency_ms": 1783.028,
+      "hits": []
+    },
+    {
+      "id": "fable-q24",
+      "status": 200,
+      "latency_ms": 2076.518,
+      "hits": []
+    },
+    {
+      "id": "fable-q25",
+      "status": 200,
+      "latency_ms": 2053.6530000000002,
+      "hits": [
+        {
+          "label": "d-mueller-k-risk-questionnaire",
+          "type": "document",
+          "score": 0.796315653419537,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q26",
+      "status": 200,
+      "latency_ms": 2517.926,
+      "hits": []
+    },
+    {
+      "id": "fable-q27",
+      "status": 200,
+      "latency_ms": 2339.7549999999997,
+      "hits": []
+    },
+    {
+      "id": "fable-q28",
+      "status": 200,
+      "latency_ms": 2756.48,
+      "hits": [
+        {
+          "label": "d-hartley-brooks-lpa",
+          "type": "document",
+          "score": 0.03915792498096766,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q29",
+      "status": 200,
+      "latency_ms": 2109.09,
+      "hits": [
+        {
+          "label": "d-nguyen-edf-bill",
+          "type": "document",
+          "score": 0.07388281057129949,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q30",
+      "status": 200,
+      "latency_ms": 2601.1220000000003,
+      "hits": [
+        {
+          "label": "d-mueller-j-steuerbescheid",
+          "type": "document",
+          "score": 0.7739237586671437,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q31",
+      "status": 200,
+      "latency_ms": 2327.195,
+      "hits": [
+        {
+          "label": "d-garcia-mario-permesso",
+          "type": "document",
+          "score": 0.9351219208507184,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q32",
+      "status": 200,
+      "latency_ms": 1984.0439999999999,
+      "hits": [
+        {
+          "label": "d-garcia-lopez-divorce",
+          "type": "document",
+          "score": 0.11612474608949258,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q33",
+      "status": 200,
+      "latency_ms": 2685.171,
+      "hits": [
+        {
+          "label": "d-mueller-j-handelsregister",
+          "type": "document",
+          "score": 0.9787539415506965,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q34",
+      "status": 200,
+      "latency_ms": 2144.524,
+      "hits": [
+        {
+          "label": "d-aagaard-pension",
+          "type": "document",
+          "score": 0.9720653921221146,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q35",
+      "status": 200,
+      "latency_ms": 2192.905,
+      "hits": [
+        {
+          "label": "d-lindqvist-passport",
+          "type": "document",
+          "score": 0.6476711779471207,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-lukasz-wojcik",
+          "type": "client",
+          "score": 0.5555555820465088,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q36",
+      "status": 200,
+      "latency_ms": 2473.675,
+      "hits": [
+        {
+          "label": "d-garcia-mario-w9",
+          "type": "document",
+          "score": 0.9852799572122917,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-wojcik-pep-screening",
+          "type": "document",
+          "score": 0.16064978986285525,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q37",
+      "status": 200,
+      "latency_ms": 2357.447,
+      "hits": [
+        {
+          "label": "d-lindqvist-ips",
+          "type": "document",
+          "score": 0.5143870743744949,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-mueller-k-risk-questionnaire",
+          "type": "document",
+          "score": 0.4250033134520775,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q38",
+      "status": 200,
+      "latency_ms": 1846.1009999999999,
+      "hits": [
+        {
+          "label": "d-hartley-brooks-lpa",
+          "type": "document",
+          "score": 0.9356197988373814,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q39",
+      "status": 200,
+      "latency_ms": 2506.101,
+      "hits": [
+        {
+          "label": "d-hartley-brooks-council-tax",
+          "type": "document",
+          "score": 0.9901225511816572,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q40",
+      "status": 200,
+      "latency_ms": 2072.491,
+      "hits": [
+        {
+          "label": "d-hartley-brooks-will",
+          "type": "document",
+          "score": 0.46133864054178836,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-garcia-mario-w9",
+          "type": "document",
+          "score": 0.3189666520169103,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-garcia-lopez-esg-email",
+          "type": "document",
+          "score": 0.2061238632740754,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-wojcik-pep-screening",
+          "type": "document",
+          "score": 0.20603673901352285,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q41",
+      "status": 200,
+      "latency_ms": 1845.396,
+      "hits": [
+        {
+          "label": "d-lindqvist-lisbon-water-bill",
+          "type": "document",
+          "score": 0.9939880324876322,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q42",
+      "status": 200,
+      "latency_ms": 2614.485,
+      "hits": [
+        {
+          "label": "d-mueller-j-steuerbescheid",
+          "type": "document",
+          "score": 0.9277137765750955,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-jurgen-mueller",
+          "type": "client",
+          "score": 0.6363636255264282,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-katharina-mueller",
+          "type": "client",
+          "score": 0.6363636255264282,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-mueller-j-succession-notes",
+          "type": "document",
+          "score": 0.5274367086589101,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q43",
+      "status": 200,
+      "latency_ms": 1634.569,
+      "hits": [
+        {
+          "label": "d-hartley-brooks-probate",
+          "type": "document",
+          "score": 0.9936817117221762,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-hartley-brooks-will",
+          "type": "document",
+          "score": 0.7978878171159295,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-oliver-hartley-brooks",
+          "type": "client",
+          "score": 0.6521739363670349,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-hartley-brooks-lpa",
+          "type": "document",
+          "score": 0.2423892923554609,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q44",
+      "status": 200,
+      "latency_ms": 2104.7859999999996,
+      "hits": [
+        {
+          "label": "d-wojcik-bank-statement",
+          "type": "document",
+          "score": 0.9811005661061016,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-wojcik-sow-declaration",
+          "type": "document",
+          "score": 0.9475592886765778,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-wojcik-pep-screening",
+          "type": "document",
+          "score": 0.5323432086367822,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q45",
+      "status": 200,
+      "latency_ms": 2203.647,
+      "hits": [
+        {
+          "label": "d-garcia-mario-rsu",
+          "type": "document",
+          "score": 0.9887554657869702,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-mario-garcia",
+          "type": "client",
+          "score": 0.5,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q46",
+      "status": 200,
+      "latency_ms": 2360.027,
+      "hits": [
+        {
+          "label": "d-aagaard-custody-statement",
+          "type": "document",
+          "score": 0.9584718699120599,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q47",
+      "status": 200,
+      "latency_ms": 2356.446,
+      "hits": [
+        {
+          "label": "c-mario-garcia",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-maria-garcia-lopez",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-garcia-mario-permesso",
+          "type": "document",
+          "score": 0.8293262662463825,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-garcia-lopez-esg-email",
+          "type": "document",
+          "score": 0.6186413685169156,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-garcia-mario-w9",
+          "type": "document",
+          "score": 0.32874923743334905,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-garcia-mario-rsu",
+          "type": "document",
+          "score": 0.30193573409950764,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q48",
+      "status": 200,
+      "latency_ms": 2644.919,
+      "hits": [
+        {
+          "label": "d-lindqvist-ips",
+          "type": "document",
+          "score": 0.8186224781830127,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-wojcik-bank-statement",
+          "type": "document",
+          "score": 0.6569585147644086,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-aagaard-pension",
+          "type": "document",
+          "score": 0.5020315786781779,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-aagaard-custody-statement",
+          "type": "document",
+          "score": 0.30927538573721314,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-wojcik-sow-declaration",
+          "type": "document",
+          "score": 0.24172632218940504,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q49",
+      "status": 200,
+      "latency_ms": 2315.217,
+      "hits": [
+        {
+          "label": "d-garcia-mario-w9",
+          "type": "document",
+          "score": 0.06720737364163072,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q50",
+      "status": 200,
+      "latency_ms": 2710.274,
+      "hits": [
+        {
+          "label": "c-maria-garcia-lopez",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-lindqvist-spa",
+          "type": "document",
+          "score": 0.46342272148502484,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-hartley-brooks-council-tax",
+          "type": "document",
+          "score": 0.4596697932452885,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-garcia-mario-w9",
+          "type": "document",
+          "score": 0.4516240909546342,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-mueller-j-steuerbescheid",
+          "type": "document",
+          "score": 0.3010190695630324,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-mueller-k-payslip",
+          "type": "document",
+          "score": 0.1953152948594199,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-wojcik-sow-declaration",
+          "type": "document",
+          "score": 0.17262316401420577,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fable-q51",
+      "status": 200,
+      "latency_ms": 2046.099,
+      "hits": []
+    },
+    {
+      "id": "fable-q52",
+      "status": 200,
+      "latency_ms": 2862.269,
+      "hits": []
+    },
+    {
+      "id": "fable-q53",
+      "status": 200,
+      "latency_ms": 2169.181,
+      "hits": []
+    },
+    {
+      "id": "fable-q54",
+      "status": 200,
+      "latency_ms": 2326.999,
+      "hits": []
+    },
+    {
+      "id": "fable-q55",
+      "status": 200,
+      "latency_ms": 2087.134,
+      "hits": []
+    },
+    {
+      "id": "fable-q56",
+      "status": 200,
+      "latency_ms": 2313.307,
+      "hits": []
+    }
+  ]
+}

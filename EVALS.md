@@ -12,7 +12,108 @@ graded the clean records. Astra independently graded pooled candidates. They agr
 [same grades](tests/evals/datasets/advisor_book/README.md#labelling) for all parses
 before this measurement.
 
-## R2 revised leader thresholds (pending independent validation)
+## R2 validation
+
+R2 found a wanted record in the top three for **96 of 108** clean test queries, up from
+90 on R1. With bad OCR it found 94, up from 87. On clean multilingual test queries the
+failure count fell from nine to four out of 15. The cost was higher latency. Across the
+220 clean positives, p50 rose from 1,309 to **1,777 ms** and p95 from 2,038 to **2,852 ms**.
+
+**Calibration caveat.** The revised cut passed the aggregate checks on a second evaluation.
+The first evaluation had already revealed the approximate score range of two false hits.
+Two calibration probes also repeated test query text. Treat the revised negative counts
+as retest results. The [threshold analysis](#r2-threshold-analysis) shows the overlap and
+the results at lower floors.
+
+The [harness](tests/evals/README.md) ran on the same Apple M3 Pro on 14 December 2026.
+Main at `d0830fe` shares its application and harness with the recorded R1 baseline
+`cc129a5`. We reused those runs and rebuilt each book at `7ef9f1b` with multilingual
+E5-small and the INT8 BGE M3 reranker. All 746 advisor and synthetic requests completed
+with recorded summaries and no reranker timeouts. We did not rerun mild OCR.
+
+### Advisor book
+
+Failures count positives without a grade 2 record in the top three. Precision averages
+the grade 1 or 2 fraction over nonempty positive results. Latency covers warm positive
+searches in milliseconds. The last column rescores the same responses with the extended
+judgments from `0544751` in the decision-model experiment. These add 44 dev and 50 test
+grade 1 pairs. All other columns use the original judgments.
+
+| Corpus | Split | Revision | nDCG@10 | R@3 | R@10 | Failed | Precision | Correct empty | p50 | p95 | Extended nDCG@10 |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| clean | dev | [R1](tests/evals/runs/advisor_book/clean__default@cc129a5.json) | 0.7683 | 0.7644 | 0.7964 | 16/112 | 0.7006 | 8/8 | 1350 | 2080 | 0.7607 |
+| clean | dev | [R2](tests/evals/runs/advisor_book/clean__default@7ef9f1b.json) | 0.8080 | 0.7821 | 0.8322 | 13/112 | 0.7101 | 8/8 | 1856 | 3062 | 0.8008 |
+| clean | test | [R1](tests/evals/runs/advisor_book/clean__default@cc129a5.json) | 0.7495 | 0.7133 | 0.7676 | 18/108 | 0.7668 | 7/7 | 1242 | 1827 | 0.7459 |
+| clean | test | [R2](tests/evals/runs/advisor_book/clean__default@7ef9f1b.json) | 0.7947 | 0.7504 | 0.8053 | 12/108 | 0.7823 | 7/7 | 1747 | 2427 | 0.7902 |
+| ocr_bad | dev | [R1](tests/evals/runs/advisor_book/ocr_bad__default@cc129a5.json) | 0.7656 | 0.7572 | 0.8080 | 18/112 | 0.7069 | 8/8 | 1374 | 2160 | 0.7581 |
+| ocr_bad | dev | [R2](tests/evals/runs/advisor_book/ocr_bad__default@7ef9f1b.json) | 0.8038 | 0.7928 | 0.8370 | 13/112 | 0.6969 | 8/8 | 1810 | 2969 | 0.7962 |
+| ocr_bad | test | [R1](tests/evals/runs/advisor_book/ocr_bad__default@cc129a5.json) | 0.7285 | 0.6909 | 0.7367 | 21/108 | 0.7434 | 7/7 | 1251 | 1805 | 0.7247 |
+| ocr_bad | test | [R2](tests/evals/runs/advisor_book/ocr_bad__default@7ef9f1b.json) | 0.7759 | 0.7305 | 0.7827 | 14/108 | 0.7689 | 7/7 | 1699 | 2297 | 0.7712 |
+
+Two-sided paired t-tests on original nDCG@10 gave p = 0.0112 on clean dev and 0.0669
+on bad OCR dev. Test p-values were 0.0335 and 0.0411 respectively. Dev guided the cut.
+
+### Synthetic v1 and smoke
+
+The [five-slice report](tests/evals/runs/synthetic_v1/REPORT@7ef9f1b.md) lists the failures.
+Each positive query has equal weight. Precision rose in both pools. On Neon alone it fell
+from 0.7419 to 0.6902, a drop of 0.0517. The 0.05 tolerance holds for the pooled benchmark
+and both splits, but would fail on that individual slice.
+
+| Split | Positives | R1 nDCG@10 | R2 nDCG@10 | Paired p | R1 precision | R2 precision | Correct empty on both |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Dev | 149 | 0.7589 | 0.7796 | 0.1681 | 0.6639 | 0.6715 | 18/18 |
+| Holdout | 97 | 0.7457 | 0.7603 | 0.5280 | 0.7038 | 0.7262 | 12/12 |
+| Pooled | 246 | 0.7537 | 0.7720 | 0.1540 | 0.6795 | 0.6924 | 30/30 |
+
+[R1](tests/evals/runs/smoke/clean__default@cc129a5.json) and
+[R2](tests/evals/runs/smoke/clean__default@7ef9f1b.json) passed the 15-case smoke check.
+Both scored 0.8750 Recall@3, 0.9167 MRR@3 and 1.0000 precision across 11 returned hits.
+The negative returned nothing and both invalid requests returned HTTP 422.
+
+### R2 threshold analysis
+
+The first R2 run at `046f2f2` returned a passport note for “birth certificate” on both
+[clean](tests/evals/runs/advisor_book/clean__default@046f2f2.json) and
+[bad OCR](tests/evals/runs/advisor_book/ocr_bad__default@046f2f2.json). It also returned
+a screening document for “driving licence” in
+[holdout Fable](tests/evals/runs/synthetic_v1/holdout_fable/clean__default@046f2f2.json).
+The feedback before revision described scores around 0.02 to 0.04 without naming the queries.
+The 40 subsequent probes included “birth certificate” on the same advisor book and
+“driving licence” on dev Fable, a different book. The latter text also occurs in advisor dev.
+
+The [unfiltered leader scores](tests/evals/runs/r2_dev/negative_leaders.tsv) cover all
+34 dev negative requests and 56 probe requests including 16 bad OCR repeats. We ran the
+`no_threshold` pipeline on the original books with recorded summaries at `7ef9f1b`.
+Replaying the revised cut returned no hits for all 90 requests.
+
+- The largest vector-only negative scored 0.01691 on dev. Excluding both overlapping
+  probe texts, the probe maximum was 0.01486. The existing 0.020 floor clears both.
+  Including all probes raises the maximum to 0.02023595 on the bad OCR repeat of
+  “birth certificate”. On a 0.001 grid, floors from 0.021 through 0.024 preserve the
+  weakest wanted vector-only dev leader at 0.024068. A floor of 0.023 or 0.024 also removes
+  an irrelevant dev leader at 0.02256.
+- A separate probe with both retrievers scored 0.03658. A 0.040 agreement floor clears
+  it. Requiring at least that much evidence from vector alone also supports 0.040.
+  An extra 0.005 margin is a conservative choice. Dev cannot distinguish 0.040 from
+  0.045 here. Both lose wanted vector-only matches at 0.02407, 0.02682, 0.03325 and
+  0.03859. The next wanted one scores 0.04870.
+
+The table replays only the admission rule on the complete `046f2f2` responses, keeping
+the agreement floor at 0.040 and full-text floor at 0.020. The earlier cut admitted a
+superset of these documents. Rejection removes all documents and preserves client order.
+The numeric ranking columns show nDCG@10. Rebuilding the index can change candidate order,
+so these figures differ slightly from the fresh runs above.
+
+| Vector floor | Clean dev | Clean test | Bad OCR dev | Bad OCR test | Test empty per advisor corpus | Synthetic pooled | Synthetic empty |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 0.020 | 0.8148 | 0.7948 | 0.8110 | 0.7759 | 6/7 | 0.7833 | 29/30 |
+| 0.021 | 0.8148 | 0.7948 | 0.8110 | 0.7759 | 7/7 | 0.7833 | 29/30 |
+| 0.025 | 0.8148 | 0.7948 | 0.8110 | 0.7759 | 7/7 | 0.7793 | 29/30 |
+| 0.040 | 0.8074 | 0.7948 | 0.8036 | 0.7759 | 7/7 | 0.7720 | 30/30 |
+| 0.045 | 0.8074 | 0.7948 | 0.8036 | 0.7759 | 7/7 | 0.7720 | 30/30 |
+
+### Revised thresholds on the original dev recordings
 
 The first R2 candidate passed the dev negative checks but failed independent validation
 on negatives. I changed only the admission rule for the leading document. Vector-only
@@ -31,11 +132,6 @@ measurement. The original measurements below describe the earlier cut.
 | Advisor bad OCR | 0.8036 | 13/112 | 0.6969 | 8/8 |
 | Synthetic pooled | 0.7796 | 25/149 | 0.6715 | 18/18 |
 
-I also ran 40 temporary negative probes through the API, written from the corpus contents
-alone. All 16 advisor probes and all eight per synthetic dev book returned empty results.
-Repeating the 16 advisor probes with bad OCR also returned 16 empty results. These probes
-guided calibration and are separate from the benchmark.
-
 ## Initial R2 multilingual models on dev (superseded cut)
 
 On the M3 Pro, R2 recovered four more multilingual searches in the top three on each
@@ -48,8 +144,8 @@ as the [evaluation harness](tests/evals/README.md). I filtered advisor requests 
 120 dev queries per corpus and used only the three synthetic dev books. No reranker timed out.
 The [E5-only](tests/evals/runs/r2_dev/e5_only/) and [R2](tests/evals/runs/r2_dev/candidate/)
 records retain the original harness metadata (`d0830fe`, dirty working tree). They were
-measured before committing the combined change as `c304b1f`. The validator will measure
-the held-out queries separately.
+measured before committing the combined change as `c304b1f`. The validation above uses fresh runs
+of both R2 cuts.
 
 - E5 alone kept the R1 reranker and cut. It returned a reference letter for the negative
   query “work permit” with bad OCR, so I did not keep this configuration.

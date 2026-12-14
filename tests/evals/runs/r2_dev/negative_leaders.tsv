@@ -1,0 +1,91 @@
+dataset	corpus	source	id	query	matches_test_text	leader	retrievers	score	second_score
+advisor_book	clean	dev	advisor_book-q221	xyzzy qwerty	no	d-002-portfolio_export	vector	0.0007033766075269345	0.00040290789788441177
+advisor_book	clean	dev	advisor_book-q222	blorf zentriq	no	d-013-portfolio_export	vector	0.0003078507717543331	0.00018072886117730802
+advisor_book	clean	dev	advisor_book-q227	divorce settlement	no	d-022-email-note	full_text+vector	0.03340724280165488	0.021160343496161284
+advisor_book	clean	dev	advisor_book-q228	work permit	no	d-021-reference_letter	vector	0.016912296819973097	0.0009583415714836848
+advisor_book	clean	dev	advisor_book-q230	marriage certificate	yes	d-044-probate-note	full_text+vector	0.001208011089010161	0.00040722612241940193
+advisor_book	clean	dev	advisor_book-q231	sanctions screening result	no	d-022-sale_contract	full_text+vector	0.00029496247001928934	0.00023736875464944572
+advisor_book	clean	dev	advisor_book-q234	fatca self-certification	no	d-021-passport-note	full_text+vector	0.0002538681983983288	0.00024034776437025166
+advisor_book	clean	dev	advisor_book-q235	hedge fund subscription agreement	no	d-007-investment_policy	full_text+vector	0.012016472734099296	0.008038185926925252
+advisor_book	clean	probe	probe-0	birth certificate	yes	d-044-probate-note	full_text+vector	0.0025595849658649815	0.001546071316513372
+advisor_book	clean	probe	probe-1	vehicle registration certificate	no	d-031-sale_contract	full_text+vector	0.01215301350965291	0.004816536238363827
+advisor_book	clean	probe	probe-2	international driving permit	no	d-002-driving_licence-note	full_text+vector	0.020487052321355743	0.0011333789708858116
+advisor_book	clean	probe	probe-3	licence to operate a forklift	no	d-035-driving_licence-note	full_text+vector	0.001816038845181191	0.0013910333949750055
+advisor_book	clean	probe	probe-4	mortgage preapproval	no	d-024-mortgage_statement-note	full_text	0.005348385189182365	0.0018238592473871834
+advisor_book	clean	probe	probe-5	business incorporation papers	no	d-035-employment_contract	full_text	0.009546437317972894	0.007057861142041883
+advisor_book	clean	probe	probe-6	life insurance policy	no	d-032-contents_insurance	full_text+vector	0.006572385650332462	0.006413422012455333
+advisor_book	clean	probe	probe-7	energy performance certificate	no	d-035-employment_contract	full_text+vector	0.0008790000354488963	0.0005335974704988028
+advisor_book	clean	probe	probe-8	signed power of attorney	no	d-039-will-note	full_text+vector	0.036576649795475466	0.001323606616876669
+advisor_book	clean	probe	probe-9	proof of vaccination	no	d-015-passport-note	full_text+vector	0.008725828942504484	0.0036300801270386747
+advisor_book	clean	probe	probe-10	professional indemnity cover	no	d-021-reference_letter	full_text	0.0007280653182618921	0.0004075447674847053
+advisor_book	clean	probe	probe-11	child maintenance order	no	d-029-tenancy_agreement	full_text+vector	0.0017614680031654221	0.001663080094597398
+advisor_book	clean	probe	probe-12	certificat de nationalité	no	d-021-passport-note	vector	0.010310883680147898	0.003980326177244188
+advisor_book	clean	probe	probe-13	Gewerbeanmeldung	no	d-021-reference_letter	vector	0.003727303391947132	0.0005180325666785711
+advisor_book	clean	probe	probe-14	licencia de pesca	no	d-035-driving_licence-note	vector	0.0001297767723856158	7.33007514454444e-05
+advisor_book	clean	probe	probe-15	certidão de casamento	no	d-026-bank_letter-note	vector	0.0004973225000613845	0.0001245608045365103
+advisor_book	ocr_bad	dev	advisor_book-q221	xyzzy qwerty	no	d-023-investment_policy	vector	0.00022013002565739022	0.0001844625881327391
+advisor_book	ocr_bad	dev	advisor_book-q222	blorf zentriq	no	d-021-reference_letter	vector	0.00033383908915830536	6.91021285746823e-05
+advisor_book	ocr_bad	dev	advisor_book-q227	divorce settlement	no	d-022-email-note	full_text+vector	0.03340724280165488	0.029134924234847013
+advisor_book	ocr_bad	dev	advisor_book-q228	work permit	no	d-021-reference_letter	vector	0.0036572896453545595	0.0008626632405749537
+advisor_book	ocr_bad	dev	advisor_book-q230	marriage certificate	yes	d-044-probate-note	full_text+vector	0.001208011089010161	0.00040722612241940193
+advisor_book	ocr_bad	dev	advisor_book-q231	sanctions screening result	no	d-038-reference_letter	vector	0.0004789085922968601	0.0002468503581893575
+advisor_book	ocr_bad	dev	advisor_book-q234	fatca self-certification	no	d-021-passport-note	full_text+vector	0.0002538681983983288	0.00011095376124428148
+advisor_book	ocr_bad	dev	advisor_book-q235	hedge fund subscription agreement	no	d-028-investment_policy	full_text+vector	0.008552215250231223	0.006331561469948794
+advisor_book	ocr_bad	probe	probe-0	birth certificate	yes	d-015-passport-note	vector	0.020235953715019836	0.0025595849658649815
+advisor_book	ocr_bad	probe	probe-1	vehicle registration certificate	no	d-002-driving_licence-note	full_text+vector	0.004816536238363827	0.003677298042445129
+advisor_book	ocr_bad	probe	probe-2	international driving permit	no	d-002-driving_licence-note	full_text+vector	0.020487052321355743	0.0011333789708858116
+advisor_book	ocr_bad	probe	probe-3	licence to operate a forklift	no	d-035-driving_licence-note	full_text+vector	0.001816038845181191	0.0013910333949750055
+advisor_book	ocr_bad	probe	probe-4	mortgage preapproval	no	d-024-mortgage_statement-note	full_text+vector	0.005348385189182365	0.002506602803507278
+advisor_book	ocr_bad	probe	probe-5	business incorporation papers	no	d-007-investment_policy	full_text	0.012635373433635319	0.009577203674508225
+advisor_book	ocr_bad	probe	probe-6	life insurance policy	no	d-045-contents_insurance	full_text+vector	0.006052018097115825	0.005703708229402319
+advisor_book	ocr_bad	probe	probe-7	energy performance certificate	no	d-007-bank_statement	vector	0.004352811820523612	0.0007785977956386732
+advisor_book	ocr_bad	probe	probe-8	signed power of attorney	no	d-039-will-note	full_text+vector	0.036576649795475466	0.002451744832677394
+advisor_book	ocr_bad	probe	probe-9	proof of vaccination	no	d-015-passport-note	full_text+vector	0.008725828942504484	0.005431119527435557
+advisor_book	ocr_bad	probe	probe-10	professional indemnity cover	no	d-036-travel_insurance	full_text	0.000592769280143612	0.000518183437942476
+advisor_book	ocr_bad	probe	probe-11	child maintenance order	no	d-011-tenancy_agreement	full_text	0.0019301028727344563	0.0016379327045057898
+advisor_book	ocr_bad	probe	probe-12	certificat de nationalité	no	d-021-passport-note	vector	0.010310883680147898	0.003980326177244188
+advisor_book	ocr_bad	probe	probe-13	Gewerbeanmeldung	no	d-021-reference_letter	vector	0.0007410700196213728	0.0006233918811407416
+advisor_book	ocr_bad	probe	probe-14	licencia de pesca	no	d-035-driving_licence-note	vector	0.0001297767723856158	7.397360163398158e-05
+advisor_book	ocr_bad	probe	probe-15	certidão de casamento	no	d-026-bank_letter-note	vector	0.0004973225000613845	0.00015277460303703442
+synthetic_v1/astra	clean	dev	astra-q47	xovv yimpr	no	d-silvio-drawdown	vector	7.715390598768102e-05	6.082023677175547e-05
+synthetic_v1/astra	clean	dev	astra-q48	qzzmyl	no	d-aya-adviser-fees	vector	0.0018303798509606854	0.0006311667548979066
+synthetic_v1/astra	clean	dev	astra-q49	blupt narflek	no	d-silvio-bond-interest	vector	0.0001302861289393276	0.00011803023343544821
+synthetic_v1/astra	clean	dev	astra-q50	yacht charter agreement	no	d-matej-service-contract	full_text+vector	0.0007350287208737299	0.0004941614409922428
+synthetic_v1/astra	clean	dev	astra-q51	carbon credit registry extract	no	d-ines-home-finance	full_text+vector	0.003046778956266221	0.001202048743655594
+synthetic_v1/astra	clean	dev	astra-q52	veterinary practice valuation	no	d-aya-adviser-fees	full_text+vector	0.0005839835568771075	0.00042027161416509714
+synthetic_v1/astra	clean	probe	probe-0	pilot licence	no	d-edie-travel-book	vector	0.000962730206537102	0.0004625301653967995
+synthetic_v1/astra	clean	probe	probe-1	visa application	no	d-edie-travel-book	vector	0.0030304933431519092	0.0006111037897820958
+synthetic_v1/astra	clean	probe	probe-2	professional registration certificate	no	d-edie-nominee	full_text+vector	0.0006699510153419382	0.0006347497722487353
+synthetic_v1/astra	clean	probe	probe-3	articles of incorporation	no	d-cian-share-transfer	full_text+vector	0.0018920007416290982	0.00036440519894542507
+synthetic_v1/astra	clean	probe	probe-4	court order for child custody	no	d-edie-nominee	full_text+vector	0.0011234135612449333	0.00022659073492777135
+synthetic_v1/astra	clean	probe	probe-5	flood insurance policy	no	d-edith-life-cover	full_text+vector	0.0015011808272478596	0.0011146033197125297
+synthetic_v1/astra	clean	probe	probe-6	certificat de décès	no	d-edith-estate	full_text+vector	0.006518913020719105	0.0009979487997898557
+synthetic_v1/astra	clean	probe	probe-7	dowód rejestracyjny pojazdu	no	d-cian-travel-book	vector	0.0003332384227381768	0.00017888343614578416
+synthetic_v1/fable	clean	dev	fable-q51	xqzv blorf	no	d-lindqvist-ips	vector	7.887563113436173e-05	7.624666959558559e-05
+synthetic_v1/fable	clean	dev	fable-q52	asdkjh qwe 9911	no	d-aagaard-custody-statement	vector	0.002587970662387543	0.002033901192765749
+synthetic_v1/fable	clean	dev	fable-q53	zzzyx plomt vrenk	no	d-aagaard-custody-statement	vector	6.949890509066152e-05	6.321949066433112e-05
+synthetic_v1/fable	clean	dev	fable-q54	crypto wallet statement	yes	d-wojcik-bank-statement	full_text+vector	0.0006775492879910826	0.000555811208099928
+synthetic_v1/fable	clean	dev	fable-q55	yacht registration certificate	no	d-hartley-brooks-lpa	full_text+vector	0.0010823486728780598	0.0007282349798563737
+synthetic_v1/fable	clean	dev	fable-q56	student loan agreement	no	d-de-luca-fee-agreement	full_text	0.0009347630671176999	0.0008662009156645003
+synthetic_v1/fable	clean	probe	probe-0	driving licence	yes	d-wojcik-pep-screening	vector	0.002818325248690653	0.002440388873089289
+synthetic_v1/fable	clean	probe	probe-1	motor insurance certificate	no	d-garcia-mario-w9	full_text+vector	0.0008936665511802165	0.0006006714854650073
+synthetic_v1/fable	clean	probe	probe-2	certificate of naturalisation	no	d-garcia-mario-w9	full_text+vector	0.0194465479548812	0.008072240413500258
+synthetic_v1/fable	clean	probe	probe-3	trademark registration	no	d-wojcik-pep-screening	vector	0.010832470002743198	0.0029437418245411534
+synthetic_v1/fable	clean	probe	probe-4	construction permit	no	d-garcia-mario-permesso	full_text+vector	0.0020657463457527288	0.0018050272287490163
+synthetic_v1/fable	clean	probe	probe-5	university degree certificate	no	d-hartley-brooks-lpa	full_text+vector	0.0017844542345953807	0.0005915843030690808
+synthetic_v1/fable	clean	probe	probe-6	Kfz-Zulassung	no	d-mueller-j-succession-notes	vector	0.008590016261125624	0.005323484737593732
+synthetic_v1/fable	clean	probe	probe-7	justificatif de vaccination	no	d-hartley-brooks-lpa	vector	0.00018314274340311884	9.17241829732362e-05
+synthetic_v1/neon	clean	dev	neon-q50	zqxj florb	no	d-bottcher-j-custody-statement	vector	0.0001890882301712934	0.00013491066940857354
+synthetic_v1/neon	clean	dev	neon-q51	krmptv 99412	no	d-zielinski-employment-contract	vector	0.0002965293283809444	0.00020411048755456838
+synthetic_v1/neon	clean	dev	neon-q52	vbnm plokij	no	d-bjerregaard-fee-agreement	vector	0.00031919233307914726	7.647079647318586e-05
+synthetic_v1/neon	clean	dev	neon-q53	crypto wallet statement	yes	d-ferreira-bank-statement	full_text	0.0009802935618766953	0.0005290239459870461
+synthetic_v1/neon	clean	dev	neon-q54	divorce decree	no	d-ferreira-will	vector	0.007208354672167935	0.0008668156125274692
+synthetic_v1/neon	clean	dev	neon-q55	private jet lease	no	d-gallagher-mortgage-offer	full_text+vector	0.0006063738538571924	0.00017941074899906036
+synthetic_v1/neon	clean	probe	probe-0	medical licence	no	d-zielinski-risk-questionnaire	full_text+vector	0.0019812143969394776	0.001441160384283681
+synthetic_v1/neon	clean	probe	probe-1	vessel registration papers	no	d-van-der-berg-pension	vector	0.00022429508190832992	0.00021372425370103586
+synthetic_v1/neon	clean	probe	probe-2	adoption certificate	no	d-lefevre-w8ben	full_text+vector	0.001134255444695542	0.0007119301707197108
+synthetic_v1/neon	clean	probe	probe-3	certificate of good standing	no	d-lefevre-w8ben	full_text+vector	0.011453740053054698	0.006530488513079531
+synthetic_v1/neon	clean	probe	probe-4	liquor licence	no	d-lombardi-pep-screening	vector	0.0072203729650424904	0.000526570424585727
+synthetic_v1/neon	clean	probe	probe-5	warehouse lease	no	d-ferreira-will	vector	0.000994866894154612	0.00019171992117247776
+synthetic_v1/neon	clean	probe	probe-6	permis de conduire	no	d-lefevre-passport	full_text+vector	0.00239904070503233	0.0016262889182064757
+synthetic_v1/neon	clean	probe	probe-7	certificado de antecedentes penales	no	d-lefevre-w8ben	vector	0.014858148133698216	0.0018730386878710876
