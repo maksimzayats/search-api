@@ -4,28 +4,29 @@ A small REST API that lets a wealth advisor search across clients and their docu
 finds clients by name, email, or description, with typos allowed, and finds documents by their
 words or by their meaning. The task is in [TASK.md](TASK.md).
 
+See [SOLUTION.md](SOLUTION.md) for the search pipeline, benchmark results and why searches run locally.
+
 Both examples from the task work:
 
 - `NevisWealth` returns the client with the email `john.doe@neviswealth.com`.
-- `address proof` returns a document that says "utility bill", even though the document never
-  says "address proof".
+- `address proof` finds a utility bill submitted as "proof of residence".
 
 Stack: Python 3.14, FastAPI, PostgreSQL 18 with pgvector, pg_trgm, and unaccent, local models
 through fastembed (CPU), and Claude through the Anthropic API for optional document summaries.
 
 ## Quick start
 
-You need Docker. An Anthropic API key is optional: without it, documents get no summary, and
-meaning-based search is weaker.
+You need Docker with Compose. The examples below work without a key. For optional
+summaries, copy `.env.example` to `.env` and replace the `ANTHROPIC_API_KEY` placeholder
+with a valid key before starting. This sends document text to Anthropic at ingest.
 
 ```sh
-cp .env.example .env        # then set ANTHROPIC_API_KEY=sk-ant-... (optional)
 docker compose up --build --wait
 ```
 
 `--wait` returns when the API is ready. On the first start the API downloads two local models
-(about 1.1 GB), so that start takes a few minutes. Later starts take about 15 seconds. To watch
-the start, run `docker compose logs -f api`.
+(about 1.1 GB), so startup can take a few minutes. Later starts reuse the cached models.
+To watch startup, run `docker compose logs -f api` in another terminal.
 
 Swagger UI: <http://127.0.0.1:8000/docs>. Every field has a description and an example.
 
@@ -41,12 +42,11 @@ curl -si -X POST http://127.0.0.1:8000/clients -H 'content-type: application/jso
 #  "email": "john.doe@neviswealth.com", "social_links": []}
 
 # 2. Add a document to the client (use the id from step 1).
-curl -s -X POST http://127.0.0.1:8000/clients/<client id>/documents \
+curl -s -X POST 'http://127.0.0.1:8000/clients/<client id>/documents' \
   -H 'content-type: application/json' \
-  -d '{"title": "Scan 2026-11-03", "content": "Attached is the latest utility bill from Iberdrola for the flat at Calle de Serrano 41, Madrid. Electricity for October 2026, 96.15 EUR."}'
+  -d '{"title": "Scan 2026-11-03", "content": "Here is my latest utility bill as proof of residence. John Doe, Calle de Serrano 41, Madrid. Electricity for October 2026, EUR 96.15."}'
 # {"id": "...", "client_id": "...", "title": "Scan 2026-11-03", "content": "...",
-#  "summary": "This is an October 2026 electricity bill from Iberdrola ... An advisor can use
-#              it as proof of the client's residential address ...",
+#  "summary": null,
 #  "created_at": "2026-12-10T00:32:28.148799Z"}
 
 # 3. Search.
@@ -57,10 +57,10 @@ curl -s 'http://127.0.0.1:8000/search?q=NevisWealth'
 #   "document": null}]
 
 curl -s 'http://127.0.0.1:8000/search?q=address%20proof'
-# [{"type": "document", "score": 0.365, "matched_by": ["vector"], "matched_field": null,
+# [{"type": "document", "score": 0.127, "matched_by": ["full_text", "vector"], "matched_field": null,
 #   "client": {...the owner of the document...},
-#   "document": {"id": "...", "title": "Scan 2026-11-03", "created_at": "...", "summary": "...",
-#                "snippet": "Attached is the latest utility bill from Iberdrola ..."}}]
+#   "document": {"id": "...", "title": "Scan 2026-11-03", "created_at": "...", "summary": null,
+#                "snippet": "Here is my latest utility bill as proof of residence. ..."}}]
 
 curl -s 'http://127.0.0.1:8000/search?q=xyzzy%20qwerty'
 # []
@@ -145,9 +145,9 @@ If your `.env` pins R1 models or thresholds, update those entries from `.env.exa
    every word of the query matches a client's name or email, that client comes before the
    client's own documents, whatever their scores.
 
-The summary is what connects "address proof" to a utility bill: the bill does not say "proof
-of address", but its summary does, and both the embedding model and the reranker read the
-summary.
+The example bill says "proof of residence". A bare utility bill can fall below the
+score cut for `address proof` without a summary. A summary that explains the bill's
+use gives both the embedding model and the reranker that context.
 
 ## Design choices
 
@@ -214,9 +214,9 @@ injection, test style, and migrations are in [docs/development.md](docs/developm
 rules that the architecture tests enforce are in [AGENTS.md](AGENTS.md).
 
 The advisor book tests 235 queries across 45 clients and 230 documents. On clean text,
-R2 found a wanted record in the first three hits for **96 of 108** positive test
-queries and returned nothing for **7 of 7** negatives on retest. Recall@10 was **0.805** on
-clean text and **0.783** with bad OCR. See
-[search quality](EVALS.md#r2-validation) for the results and calibration overlap, and
+R4 found a wanted record in the first three hits for **96 of 108** positive test
+queries and returned nothing for **7 of 7** negatives on retest. Recall@10 was **0.816** on
+clean text and **0.789** with bad OCR. See the
+[results](EVALS.md#r4-validation), [calibration caveat](EVALS.md#r2-validation) and
 [the eval guide](tests/evals/README.md)
 for the benchmark and smoke commands.
