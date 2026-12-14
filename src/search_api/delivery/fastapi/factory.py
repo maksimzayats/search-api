@@ -33,14 +33,7 @@ type Lifespan = Callable[[FastAPI], AbstractAsyncContextManager[None]]
 
 @dataclass(kw_only=True, slots=True)
 class FastAPIFactory(Factory):
-    """Build the FastAPI app, register all controllers, and publish TASK.md schema names.
-
-    Example:
-        `factory.create(lifespan=lifespan)` -> `FastAPI` instance serving `/clients`,
-        `/clients/{id}/documents`, `/search`, and `/openapi.json` where
-        `ClientResponseSchema` is published as `Client` and `DocumentResponseSchema` as
-        `Document`.
-    """
+    """Build the FastAPI app, register all controllers, and publish TASK.md schema names."""
 
     _clients_controller: Injected[ClientsController]
     _search_controller: Injected[SearchController]
@@ -53,6 +46,11 @@ class FastAPIFactory(Factory):
         """
         app = FastAPI(title="Search API", version="0.1.0", redoc_url=None, lifespan=lifespan)
 
+        self._register_routes(app=app)
+        self._publish_openapi(app=app)
+        return app
+
+    def _register_routes(self, *, app: FastAPI) -> None:
         clients_router = APIRouter(tags=["clients"])
         self._clients_controller.register(registry=clients_router)
         app.include_router(clients_router)
@@ -61,6 +59,7 @@ class FastAPIFactory(Factory):
         self._search_controller.register(registry=search_router)
         app.include_router(search_router)
 
+    def _publish_openapi(self, *, app: FastAPI) -> None:
         spec = app.openapi()
         # FastAPI strips nulls from route examples. Both hit types have required null fields.
         search_response = spec["paths"]["/search"]["get"]["responses"]["200"]
@@ -71,32 +70,23 @@ class FastAPIFactory(Factory):
         }
         # FastAPI returns a cached `openapi_schema` when it is set.
         app.openapi_schema = {key: self._rename_refs(node=child) for key, child in spec.items()}
-        return app
 
     def _rename_refs(self, *, node: OpenApiNode) -> OpenApiNode:
-        """Recursively rewrite `$ref` strings inside an OpenAPI dict/list tree.
-
-        Example:
-            `{"$ref": "#/components/schemas/ClientResponseSchema"}` ->
-            `{"$ref": "#/components/schemas/Client"}`.
-        """
+        """Recursively rewrite `$ref` strings inside an OpenAPI dict/list tree."""
         if isinstance(node, list):
             return [self._rename_refs(node=element) for element in node]
         if not isinstance(node, dict):
             return node
-        return {
-            key: self._renamed_ref(ref=child)
-            if key == "$ref" and isinstance(child, str)
-            else self._rename_refs(node=child)
-            for key, child in node.items()
-        }
+        renamed: dict[str, OpenApiNode] = {}
+        for key, child in node.items():
+            if key == "$ref" and isinstance(child, str):
+                renamed[key] = self._renamed_ref(ref=child)
+            else:
+                renamed[key] = self._rename_refs(node=child)
+        return renamed
 
     def _renamed_ref(self, *, ref: str) -> str:
-        """Rewrite one `$ref` string if it points under `#/components/schemas/`.
-
-        Example:
-            `"#/components/schemas/DocumentResponseSchema"` -> `"#/components/schemas/Document"`.
-        """
+        """Rewrite one `$ref` string if it points under `#/components/schemas/`."""
         if not ref.startswith(_REF_PREFIX):
             return ref
         return _REF_PREFIX + self._component_name(name=ref.removeprefix(_REF_PREFIX))

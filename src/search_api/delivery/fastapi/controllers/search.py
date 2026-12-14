@@ -15,12 +15,7 @@ from search_api.foundation.controller import Controller
 
 @dataclass(kw_only=True, slots=True)
 class SearchController(Controller[APIRouter]):
-    """HTTP route for search across clients and documents.
-
-    Example:
-        `GET /search?q=NevisWealth` -> `[{"type": "client", "score": 1.0, ...}]`.
-        `GET /search?q=address%20proof&limit=5` -> `[{"type": "document", "score": 0.365, ...}]`.
-    """
+    """HTTP route for search across clients and documents."""
 
     _search_use_case: Injected[SearchUseCase]
 
@@ -51,7 +46,5 @@ class SearchController(Controller[APIRouter]):
         limit: Annotated[SearchLimit, Query(description="Maximum number of hits.")] = 10,
     ) -> list[SearchHitResponseSchema]:
         """Search clients and documents, returning up to `limit` ranked hits."""
-        # Example: `q="address proof", limit=10` -> calls `SearchUseCase.execute` and
-        # serializes each `SearchHitDTO` as a `SearchHitResponseSchema`.
         result = await self._search_use_case.execute(query=SearchQuery(text=q, limit=limit))
         return [SearchHitResponseSchema.from_dto(dto=hit) for hit in result.hits]
