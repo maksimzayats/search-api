@@ -1,0 +1,239 @@
+{
+  "pipeline_variant": "default",
+  "ran_on": "2026-12-14",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "reranker_model": "BAAI/bge-reranker-base",
+  "summary_model": "handwritten",
+  "search_settings": {
+    "client_search_enabled": true,
+    "full_text_search_enabled": true,
+    "vector_search_enabled": true,
+    "reranker_enabled": true,
+    "min_client_score": 0.5,
+    "retriever_limit": 20,
+    "rrf_k": 60,
+    "document_candidate_limit": 15,
+    "min_rerank_score": 0.125,
+    "min_vector_only_leader_score": 0.03,
+    "min_full_text_only_leader_score": 0.03,
+    "min_weak_rerank_score": 0.025,
+    "min_weak_rerank_ratio": 0.2
+  },
+  "limit": 3,
+  "git_sha": "cc129a5b3c5fc72b28cd794345a1b5faedcc27ef",
+  "dirty": false,
+  "dataset": "smoke",
+  "corpus_variant": "clean",
+  "documents_without_summary": [
+    "d-dividend",
+    "d-payout"
+  ],
+  "ingest_ms": [
+    31.407999999999998,
+    12.527,
+    13.365,
+    10.659,
+    14.546999999999999,
+    8.658000000000001,
+    9.116000000000001
+  ],
+  "reranker_timeouts": 0,
+  "queries": [
+    {
+      "id": "smoke-q01",
+      "status": 200,
+      "latency_ms": 165.821,
+      "hits": [
+        {
+          "label": "c-john",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoke-q02",
+      "status": 200,
+      "latency_ms": 160.489,
+      "hits": [
+        {
+          "label": "c-john",
+          "type": "client",
+          "score": 0.6428571343421936,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoke-q03",
+      "status": 200,
+      "latency_ms": 144.958,
+      "hits": [
+        {
+          "label": "c-maria",
+          "type": "client",
+          "score": 0.800000011920929,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoke-q04",
+      "status": 200,
+      "latency_ms": 147.351,
+      "hits": [
+        {
+          "label": "c-john",
+          "type": "client",
+          "score": 0.75,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoke-q05",
+      "status": 200,
+      "latency_ms": 161.65099999999998,
+      "hits": [
+        {
+          "label": "d-portfolio",
+          "type": "document",
+          "score": 0.7703069920200585,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoke-q06",
+      "status": 200,
+      "latency_ms": 164.149,
+      "hits": [
+        {
+          "label": "d-meeting",
+          "type": "document",
+          "score": 0.7739381500493868,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoke-q07",
+      "status": 200,
+      "latency_ms": 150.095,
+      "hits": [
+        {
+          "label": "d-passport",
+          "type": "document",
+          "score": 0.8852474754236627,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoke-q08",
+      "status": 200,
+      "latency_ms": 154.408,
+      "hits": [
+        {
+          "label": "d-london-bill",
+          "type": "document",
+          "score": 0.2495592111275744,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoke-q09",
+      "status": 200,
+      "latency_ms": 151.279,
+      "hits": [
+        {
+          "label": "d-london-bill",
+          "type": "document",
+          "score": 0.9756664988058733,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoke-q10",
+      "status": 200,
+      "latency_ms": 160.755,
+      "hits": [
+        {
+          "label": "d-madrid-bill",
+          "type": "document",
+          "score": 0.9277140963458539,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoke-q11",
+      "status": 200,
+      "latency_ms": 149.982,
+      "hits": []
+    },
+    {
+      "id": "smoke-q12",
+      "status": 200,
+      "latency_ms": 162.132,
+      "hits": [
+        {
+          "label": "d-madrid-bill",
+          "type": "document",
+          "score": 0.8823653450085207,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoke-q13",
+      "status": 200,
+      "latency_ms": 160.82,
+      "hits": []
+    },
+    {
+      "id": "smoke-q14",
+      "status": 422,
+      "latency_ms": 0.19699999999999998,
+      "hits": []
+    },
+    {
+      "id": "smoke-q15",
+      "status": 422,
+      "latency_ms": 0.114,
+      "hits": []
+    }
+  ]
+}

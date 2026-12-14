@@ -196,8 +196,8 @@ injection, test style, and migrations are in [docs/development.md](docs/developm
 rules that the architecture tests enforce are in [AGENTS.md](AGENTS.md).
 
 The advisor book tests 235 queries across 45 clients and 230 documents. On clean text,
-search found a wanted record in the first three hits for **82 of 108** positive test
-queries and returned nothing for **7 of 7** negatives. Recall@10 was **0.683** on
-clean text, **0.668** with mild OCR and **0.685** with bad OCR. See
+search found a wanted record in the first three hits for **90 of 108** positive test
+queries and returned nothing for **7 of 7** negatives. Recall@10 was **0.768** on
+clean text and **0.737** with bad OCR. See
 [search quality](EVALS.md) for the failures and [the eval guide](tests/evals/README.md)
 for the benchmark and smoke commands.

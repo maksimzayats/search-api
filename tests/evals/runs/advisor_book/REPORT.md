@@ -1,5 +1,10 @@
 # Advisor book results
 
+See [R1 validation](../../../../EVALS.md#r1-validation) for the 14 December comparison
+of `e57a2f7` and `cc129a5`, including links to all four advisor runs.
+
+## Earlier measurements
+
 Measured on 13 December 2026 with the frozen [judgments](../../datasets/advisor_book/qrels/).
 The default and no-reranker runs used `17c8bbb`. The [summary comparison](#summary-comparison)
 adds two runs at `bc5aac3` with the same search code, harness, book and labels.

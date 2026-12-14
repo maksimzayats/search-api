@@ -12,7 +12,66 @@ graded the clean records. Astra independently graded pooled candidates. They agr
 [same grades](tests/evals/datasets/advisor_book/README.md#labelling) for all parses
 before this measurement.
 
-## R1 advisor dev results (pending independent validation)
+## R1 validation
+
+On clean test queries, R1 found a wanted record in the top three for **90 of 108** searches,
+up from 81. All nine gains came without losing a previous top-three success. With bad OCR,
+R1 recovered six searches and lost one. Both versions returned nothing for all seven test
+negatives on each corpus. Multilingual queries still accounted for nine of the 18 clean failures.
+
+The [harness](tests/evals/README.md) measured main (`e57a2f7`) and R1 (`cc129a5`) separately
+on the same Apple M3 Pro on 14 December 2026. We reused the fresh main run from the first
+validation. Both revisions used local BGE models and recorded summaries. All 746 advisor and
+synthetic requests per revision succeeded with no reranker timeouts. We did not rerun mild OCR.
+
+R1 uses field-weighted BM25, recognizes adjacent swaps in first names and reranks up to 15
+documents individually. The first cut returned hits on two of 30 synthetic negatives.
+The revised cut requires the best document to score at least 0.025 when both retrievers find
+it and 0.03 otherwise. Strong hits start at 0.125. Other hits need at least 0.025 and one
+fifth of the best score. Calibration used advisor and synthetic dev queries.
+
+### Advisor book
+
+Each revision links to its recorded responses. A failure means no grade 2 record in the first
+three hits. Precision averages the fraction of grade 1 or 2 hits over nonempty positive results.
+Latency covers warm positive searches in milliseconds. The extended column rescores the same
+responses with `experiments/decision_model/qrels_extended/{dev,test}.tsv` from `0544751`.
+These add 44 dev and 50 test grade 1 pairs. All other columns use the repository judgments.
+
+| Corpus | Split | Revision | nDCG@10 | R@3 | R@10 | Failed | Precision | Correct empty | p50 | p95 | Extended nDCG@10 |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| clean | dev | [main](tests/evals/runs/advisor_book/clean__default@e57a2f7.json) | 0.6956 | 0.7054 | 0.7254 | 23/112 | 0.6823 | 8/8 | 1652 | 1875 | 0.6887 |
+| clean | dev | [R1](tests/evals/runs/advisor_book/clean__default@cc129a5.json) | 0.7683 | 0.7644 | 0.7964 | 16/112 | 0.7006 | 8/8 | 1350 | 2080 | 0.7607 |
+| clean | test | [main](tests/evals/runs/advisor_book/clean__default@e57a2f7.json) | 0.6701 | 0.6390 | 0.6826 | 27/108 | 0.7398 | 7/7 | 1520 | 1878 | 0.6665 |
+| clean | test | [R1](tests/evals/runs/advisor_book/clean__default@cc129a5.json) | 0.7495 | 0.7133 | 0.7676 | 18/108 | 0.7668 | 7/7 | 1242 | 1827 | 0.7459 |
+| ocr_bad | dev | [main](tests/evals/runs/advisor_book/ocr_bad__default@e57a2f7.json) | 0.6648 | 0.6664 | 0.6951 | 28/112 | 0.6742 | 8/8 | 1655 | 1873 | 0.6597 |
+| ocr_bad | dev | [R1](tests/evals/runs/advisor_book/ocr_bad__default@cc129a5.json) | 0.7656 | 0.7572 | 0.8080 | 18/112 | 0.7069 | 8/8 | 1374 | 2160 | 0.7581 |
+| ocr_bad | test | [main](tests/evals/runs/advisor_book/ocr_bad__default@e57a2f7.json) | 0.6814 | 0.6483 | 0.6819 | 26/108 | 0.7439 | 7/7 | 1543 | 1878 | 0.6784 |
+| ocr_bad | test | [R1](tests/evals/runs/advisor_book/ocr_bad__default@cc129a5.json) | 0.7285 | 0.6909 | 0.7367 | 21/108 | 0.7434 | 7/7 | 1251 | 1805 | 0.7247 |
+
+Two-sided paired t-tests on positive queries’ original nDCG@10 gave p = 0.000407 on clean
+dev and 0.0000193 on bad OCR dev. On test, p = 0.000757 and 0.0284 respectively. The dev
+comparisons are descriptive because dev guided calibration. Across both clean splits, median
+latency fell from 1,619 to 1,309 ms while p95 rose from 1,876 to 2,038 ms.
+
+### Synthetic v1 and smoke
+
+The [five-slice report](tests/evals/runs/synthetic_v1/REPORT@cc129a5.md) lists R1 failures.
+The comparison below pairs each positive query with its response on main. Pooling weights
+queries equally. Holdout precision fell by 0.0225 and both previous false positives cleared.
+
+| Split | Positive queries | Main nDCG@10 | R1 nDCG@10 | Paired p | Main precision | R1 precision | Correct empty on both |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Dev | 149 | 0.7452 | 0.7589 | 0.04975 | 0.6749 | 0.6639 | 18/18 |
+| Holdout | 97 | 0.7294 | 0.7457 | 0.13339 | 0.7263 | 0.7038 | 12/12 |
+| Pooled | 246 | 0.7390 | 0.7537 | 0.01416 | 0.6947 | 0.6795 | 30/30 |
+
+[Main](tests/evals/runs/smoke/clean__default@e57a2f7.json) and
+[R1](tests/evals/runs/smoke/clean__default@cc129a5.json) passed the 15-case smoke check.
+Both scored 0.8750 Recall@3, 0.9167 MRR@3 and 1.0000 precision across 11 returned hits.
+The negative returned nothing and both invalid requests returned HTTP 422.
+
+## Earlier R1 experiments on dev
 
 The [clean](tests/evals/runs/advisor_book/clean__default@8cc14f0.json) and [bad
 OCR](tests/evals/runs/advisor_book/ocr_bad__default@8cc14f0.json) runs used the frozen defaults at
@@ -20,7 +79,7 @@ OCR](tests/evals/runs/advisor_book/ocr_bad__default@8cc14f0.json) runs used the 
 earlier changes. The intermediate runs used the same API fixtures with only the 120 dev queries.
 The last rows use the dev portion of the full runs. Before freezing, the same cut measured .7909
 on clean and .7793 on bad OCR. Reindexing can change ranks, including ties broken by generated
-IDs. The test results below this section predate R1.
+IDs. The “Refitted cut” rows show the earlier cut that failed the synthetic negative check.
 
 Each corpus has 112 positive queries and eight negatives. Latency covers positive queries, in
 milliseconds. The extended rows rescore the same responses with the decision-model experiment’s
@@ -62,14 +121,14 @@ Paired two-sided t-tests on per-query nDCG against the recorded `17c8bbb` baseli
 Paired two-sided t-tests on per-query nDCG against the recorded `17c8bbb` baseline gave p =
 5.02e-05 on clean and p = 2.02e-05 on bad OCR.
 
-These comparisons are descriptive because dev guided the choices. The independent validator will
-compare with a fresh main run. Using MiniLM to reduce 30 documents to ten for BGE lost quality on
+These comparisons are descriptive because dev guided the choices.
+Using MiniLM to reduce 30 documents to ten for BGE lost quality on
 bad OCR compared with BM25 on ten. With 100 chunks per retriever, it reached .7580 on clean and
 .7310 on bad OCR, where one negative also returned a document. Scoring 15 candidates individually
 with BGE avoids padding every passage to the length of the longest one. No paid API calls were
 made.
 
-## Test results
+## Historical test results before R1
 
 The [harness](tests/evals/README.md) ran the API at `17c8bbb` on 13 December 2026 with
 local `bge-small-en-v1.5`, local `bge-reranker-base` and recorded Claude Haiku 5.5 summaries.
@@ -124,7 +183,7 @@ seven queries that should return nothing.
 | ocr_bad | 0.593 | 0.675 | 0.711 | 0.741 | 0.675 | 0.664 | 28/112 | 8/8 | 1735 |
 | clean · `no_reranker` | 0.472 | 0.627 | 0.767 | 0.659 | 0.648 | 0.213 | 31/112 | 0/8 | 14 |
 
-## What fails and why
+## What failed before R1 and why
 
 On clean, **82 of 108** positive test queries found a wanted record in the first three.
 Of the 26 failures, 18 returned nothing, seven returned only related or irrelevant hits
@@ -146,7 +205,7 @@ show the requested records, hits and likely causes.
   Pugh’s university reserve ranked second there. Even its best passage scored 0.023
   on replay for the child’s education query, below the 0.03 floor.
 
-## What noise costs
+## What noise cost before R1
 
 Mild OCR replaces 97 PDF extracts. Bad OCR uses poorer scans and a column-wise
 parse of 53 Office files. The 80 short records and all profiles stay fixed.
