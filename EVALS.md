@@ -12,6 +12,122 @@ graded the clean records. Astra independently graded pooled candidates. They agr
 [same grades](tests/evals/datasets/advisor_book/README.md#labelling) for all parses
 before this measurement.
 
+## R4 dev results pending independent validation
+
+I ran the [API harness](tests/evals/README.md) at `608b2f9` on the M3 Pro on 14 December
+2026, using recorded summaries, warm models and dev requests only. I rescored the dev
+responses from the checked-in R2 runs at `7ef9f1b` for comparison. Main at `06c5b5e` has the
+same application code. The [R4 recordings](tests/evals/runs/r4_dev/) cover 407 requests.
+No reranker timed out. Test and holdout evaluation remain with the validator.
+
+### Quality and search latency
+
+Failures count positive queries without a grade 2 result in the first three hits.
+Precision averages the fraction of grade 1 or 2 hits over nonempty positive results.
+Latency is in milliseconds on positive requests. Each advisor run has 112 positives.
+The three synthetic dev books contribute 149 positives, pooled by query.
+
+| Corpus | Revision | nDCG@10 | R@3 | R@10 | Failed | Precision | Correct empty | p50 | p95 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Clean | R2 | 0.8080 | 0.7821 | 0.8322 | 13 | 0.7101 | 8/8 | 1856 | 3062 |
+| Clean | R4 | 0.8120 | 0.7840 | 0.8347 | 13 | 0.7127 | 8/8 | 1443 | 2895 |
+| Bad OCR | R2 | 0.8038 | 0.7928 | 0.8370 | 13 | 0.6969 | 8/8 | 1810 | 2969 |
+| Bad OCR | R4 | 0.8095 | 0.7947 | 0.8407 | 13 | 0.6912 | 8/8 | 1518 | 2927 |
+| Synthetic | R2 | 0.7796 | 0.8003 | 0.8154 | 25 | 0.6715 | 18/18 | 2028 | 2678 |
+| Synthetic | R4 | 0.7838 | 0.8003 | 0.8177 | 25 | 0.6566 | 18/18 | 1458 | 2519 |
+
+The decision-model experiment’s extended dev judgments change only ranking credit for
+related documents and precision. Two-sided paired t-tests compare per-query nDCG@10
+with R2. These are descriptive because dev guided the choices.
+
+| Corpus | Original p | Extended R2 nDCG@10 | Extended R4 nDCG@10 | Extended R2 precision | Extended R4 precision | Extended p |
+|---|---:|---:|---:|---:|---:|---:|
+| Clean | 0.0327 | 0.8008 | 0.8049 | 0.7149 | 0.7175 | 0.0327 |
+| Bad OCR | 0.0138 | 0.7962 | 0.8026 | 0.6998 | 0.6950 | 0.0078 |
+
+The paired p-value on synthetic dev was 0.0211. The
+[smoke run](tests/evals/runs/r4_dev/smoke/clean__default@608b2f9.json) passed all
+15 checks with Recall@3 of 0.8750, MRR@3 of 0.9167 and precision of 1.0000 on 11 hits.
+
+The gains came outside the two targeted families. On both revisions the 14 semantic
+queries scored 0.6260 on clean and 0.6664 on bad OCR. The 13 near-duplicate queries
+scored 0.7131 and 0.6381 respectively. Bad OCR near-duplicate precision fell from
+0.6286 to 0.5700, a larger drop than the 0.05 tolerance applied to the full split.
+
+### Where the time went
+
+The [stage timings](tests/evals/runs/r4_dev/profile.tsv) cover the same 36 clean positive
+dev queries before and after. I sampled them with Python `Random(42).sample` on main and
+selected those IDs from the complete dev run on R4. Python monitoring timed function
+entry to return, including awaited work. Other time includes loading documents and owners,
+merging, and request overhead. Percentiles are per column and do not add up.
+
+| Stage (ms) | Main p50 | Main p95 | R4 p50 | R4 p95 |
+|---|---:|---:|---:|---:|
+| Query embedding | 3.953 | 5.343 | 3.821 | 5.699 |
+| Client trigram | 5.525 | 9.526 | 5.329 | 12.085 |
+| Full text | 16.421 | 54.681 | 5.516 | 9.950 |
+| Vector | 3.357 | 5.266 | 4.742 | 5.372 |
+| Fusion | 0.056 | 0.073 | 0.051 | 0.069 |
+| Reranking | 1911.577 | 3046.837 | 1213.590 | 2973.047 |
+| Cut | 0.010 | 0.019 | 0.009 | 0.017 |
+| Response serialization | 0.035 | 0.058 | 0.032 | 0.067 |
+| Other | 2.657 | 3.593 | 2.945 | 3.882 |
+| HTTP total | 1968.706 | 3068.281 | 1236.511 | 2992.285 |
+
+R4 stopped early on 44 of 112 clean positives. The eight slowest requests still scored
+all 15 candidates. The full-run and sample percentiles differ because the sample has a
+different mix of searches. The 36 baseline queries ran in sample order and R4 used
+manifest order.
+
+### Lexical scaling
+
+The [SQL probe](tests/evals/runs/r4_dev/scaling.tsv) ran both prepared queries on
+the same Postgres 18 testcontainer after `VACUUM ANALYZE` at each size. Each copy had
+45 clients with distinct emails, 230 documents, recorded clean summaries, 484 chunks from
+the application chunker and fixed 384-dimensional placeholder embeddings. I timed fetching
+up to 20 matches after one warm-up, repeating 12 queries three times per version. The top
+IDs and scores rounded to eight decimals matched throughout. Times exclude embedding,
+trigram search, vector search and reranking.
+
+| Copies | Chunks | Main p50 ms | Main p95 ms | R4 p50 ms | R4 p95 ms |
+|---|---:|---:|---:|---:|---:|
+| 1 | 484 | 5.69 | 19.74 | 0.88 | 1.58 |
+| 10 | 4,840 | 56.94 | 226.80 | 2.71 | 9.26 |
+| 50 | 24,200 | 294.09 | 1228.18 | 12.76 | 50.01 |
+
+For “proof of address” at 50× the median fell from 1,184 to 50 ms. The new SQL sums
+only matching positions in each field. Migration `0005` stores and indexes the count of
+distinct body terms. The 50× plan used an index-only scan with zero heap fetches for
+the average. This still reads one index entry per chunk. Common terms also require
+scoring many matches. Replicating a book preserves the term distribution artificially.
+
+### Calibration and limits
+
+I recorded the complete reranker scores with the SQL rewrite before storing lengths.
+On clean, bad OCR and synthetic dev the original cut gave nDCG@10 of 0.8084, 0.8034 and
+0.7796. Replaying early stopping alone preserved all three scores. Mean pairs per
+positive fell from 14.62 to 11.71, 14.52 to 11.88 and 13.53 to 10.00 respectively.
+Stopping with a 0.15 leader missed two wanted statements on clean dev. The selected
+rule requires a document scoring at least 0.9 or a client with a name match, email
+match or perfect score. It checks at least five pairs and stops only when the last
+three and a majority of all scores are below 0.02. A relevant document can still
+appear late.
+
+Allowing weak hits at 5% of the leader on every query reduced synthetic dev precision
+to 0.6196 in replay. R4 uses 5% only after two strong hits and retains the 0.02 weak
+floor and the R2 admission checks. On 40 additional clean negative probes written from
+the corpus, 38 returned nothing. An employment contract for an inspector and a parking
+unit sale contract matched requests for other document types. Both leaders cleared
+the original floors. All 40 scored the full candidate list.
+
+I tried increasing the weight of earlier fusion ranks and giving extra credit for
+agreement after reranking. Neither reliably improved semantic or near-duplicate ranking.
+A 20% bonus for agreement dropped clean near-duplicate nDCG from 0.7133 to 0.6847 in
+a replay of the returned top ten. Pair batches of two were slower than individual
+scoring on four clean dev queries at six threads. I kept ONNX defaults after a small
+thread sweep, since gains depended on workload. No paid model calls were made.
+
 ## R2 validation
 
 R2 found a wanted record in the top three for **96 of 108** clean test queries, up from

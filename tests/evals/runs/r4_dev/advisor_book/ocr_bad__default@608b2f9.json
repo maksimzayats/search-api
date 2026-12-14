@@ -1,0 +1,5452 @@
+{
+  "pipeline_variant": "default",
+  "ran_on": "2026-12-14",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "reranker_model": "BAAI/bge-reranker-v2-m3-int8",
+  "summary_model": "claude-haiku-5-5",
+  "search_settings": {
+    "client_search_enabled": true,
+    "full_text_search_enabled": true,
+    "vector_search_enabled": true,
+    "reranker_enabled": true,
+    "reranker_early_stop_enabled": true,
+    "min_client_score": 0.5,
+    "retriever_limit": 20,
+    "rrf_k": 60,
+    "document_candidate_limit": 15,
+    "min_rerank_score": 0.15,
+    "min_ambiguous_leader_score": 0.04,
+    "min_agreement_leader_score": 0.04,
+    "min_vector_only_leader_score": 0.045,
+    "min_full_text_only_leader_score": 0.02,
+    "min_weak_rerank_score": 0.02,
+    "min_weak_rerank_ratio": 0.25,
+    "min_multi_hit_rerank_ratio": 0.05
+  },
+  "limit": 10,
+  "git_sha": "608b2f9648e002e0ab62d2956986bb8fdfec0c4d",
+  "dirty": false,
+  "dataset": "advisor_book",
+  "corpus_variant": "ocr_bad",
+  "documents_without_summary": [],
+  "ingest_ms": [
+    27.736,
+    19.389,
+    20.955000000000002,
+    18.733,
+    18.665000000000003,
+    21.198999999999998,
+    19.223,
+    22.66,
+    22.372,
+    24.603,
+    19.369,
+    16.23,
+    19.047,
+    16.27,
+    17.838,
+    17.772,
+    19.203000000000003,
+    20.271,
+    19.730999999999998,
+    21.307,
+    18.59,
+    19.669,
+    20.826,
+    20.979000000000003,
+    21.128999999999998,
+    20.758,
+    19.279999999999998,
+    17.93,
+    20.289,
+    18.368,
+    19.962,
+    18.929000000000002,
+    22.594,
+    20.52,
+    23.281,
+    24.451,
+    21.500999999999998,
+    20.291,
+    22.058999999999997,
+    21.756999999999998,
+    21.495,
+    19.246,
+    22.883,
+    20.444,
+    19.993000000000002,
+    21.998,
+    21.557,
+    21.445,
+    23.288,
+    19.040000000000003,
+    20.747999999999998,
+    21.866,
+    22.2,
+    20.913,
+    19.788,
+    21.971999999999998,
+    23.424,
+    19.148,
+    20.692,
+    24.11,
+    19.862000000000002,
+    20.323999999999998,
+    22.195,
+    23.793000000000003,
+    19.08,
+    21.247,
+    24.86,
+    21.058,
+    19.433,
+    19.145,
+    20.057,
+    23.57,
+    21.834,
+    20.214,
+    24.704,
+    22.109,
+    22.428,
+    20.566000000000003,
+    22.411,
+    22.678,
+    129.835,
+    151.695,
+    178.391,
+    222.1,
+    192.718,
+    184.85999999999999,
+    162.53400000000002,
+    168.588,
+    131.512,
+    212.977,
+    280.04,
+    128.3,
+    168.78099999999998,
+    152.234,
+    119.825,
+    238.425,
+    167.22600000000003,
+    229.56199999999998,
+    59.647,
+    62.967,
+    66.156,
+    61.36,
+    64.501,
+    65.03,
+    65.385,
+    64.868,
+    62.624,
+    64.682,
+    65.693,
+    64.58999999999999,
+    65.708,
+    58.204,
+    63.504000000000005,
+    64.52,
+    62.108999999999995,
+    63.047000000000004,
+    60.612,
+    60.502,
+    64.623,
+    63.24100000000001,
+    61.731,
+    64.506,
+    265.812,
+    271.89799999999997,
+    302.916,
+    270.32,
+    259.863,
+    255.67000000000002,
+    615.262,
+    625.712,
+    621.2379999999999,
+    612.05,
+    621.454,
+    624.463,
+    623.3,
+    620.0989999999999,
+    614.687,
+    617.961,
+    89.85300000000001,
+    92.278,
+    92.82600000000001,
+    96.641,
+    92.09,
+    90.161,
+    96.165,
+    95.437,
+    95.49499999999999,
+    94.94500000000001,
+    137.325,
+    98.283,
+    95.371,
+    90.533,
+    95.751,
+    96.468,
+    93.751,
+    94.958,
+    88.164,
+    89.078,
+    93.406,
+    94.716,
+    96.75699999999999,
+    87.831,
+    88.661,
+    101.381,
+    93.705,
+    96.678,
+    94.419,
+    98.388,
+    96.553,
+    95.92299999999999,
+    92.105,
+    92.659,
+    94.553,
+    92.34,
+    103.74,
+    93.544,
+    87.07,
+    248.228,
+    165.463,
+    143.548,
+    310.722,
+    218.85299999999998,
+    211.97,
+    136.236,
+    47.842999999999996,
+    49.075,
+    50.355999999999995,
+    49.771,
+    48.63,
+    46.228,
+    53.411,
+    44.838,
+    90.632,
+    88.82900000000001,
+    84.831,
+    95.527,
+    91.179,
+    78.917,
+    86.453,
+    86.997,
+    100.50099999999999,
+    103.213,
+    88.652,
+    83.187,
+    93.81,
+    99.41999999999999,
+    89.104,
+    97.97200000000001,
+    97.043,
+    82.628,
+    88.906,
+    83.22,
+    81.532,
+    89.349,
+    83.353,
+    78.579,
+    84.35900000000001,
+    93.151,
+    90.569,
+    86.46,
+    42.846000000000004,
+    48.893,
+    44.409,
+    43.427,
+    48.015,
+    44.047999999999995,
+    47.312,
+    47.017,
+    47.199999999999996,
+    45.074000000000005
+  ],
+  "reranker_timeouts": 0,
+  "queries": [
+    {
+      "id": "advisor_book-q001",
+      "status": 200,
+      "latency_ms": 3349.016,
+      "hits": [
+        {
+          "label": "c-023",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-07",
+          "type": "document",
+          "score": 0.8785262219404575,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-03",
+          "type": "document",
+          "score": 0.8760403474320387,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-06",
+          "type": "document",
+          "score": 0.8651615846399435,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-05",
+          "type": "document",
+          "score": 0.8251791466266863,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-12",
+          "type": "document",
+          "score": 0.7856415870875416,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-01",
+          "type": "document",
+          "score": 0.7653978055087027,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-11",
+          "type": "document",
+          "score": 0.6909196878726785,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-02",
+          "type": "document",
+          "score": 0.6326243204224559,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-08",
+          "type": "document",
+          "score": 0.6186823237715752,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q002",
+      "status": 200,
+      "latency_ms": 869.796,
+      "hits": [
+        {
+          "label": "d-026-bank_letter-note",
+          "type": "document",
+          "score": 0.7173079610445711,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-014-utility_bill-note",
+          "type": "document",
+          "score": 0.7082151358805095,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-020-utility_bill-note",
+          "type": "document",
+          "score": 0.6849077331112731,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-012-utility_bill-note",
+          "type": "document",
+          "score": 0.6470618821448169,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-029-driving_licence-note",
+          "type": "document",
+          "score": 0.5490704912766757,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-034-utility_bill-note",
+          "type": "document",
+          "score": 0.5251719400860545,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-006-utility_bill-note",
+          "type": "document",
+          "score": 0.48267842441753617,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-025-utility_bill-note",
+          "type": "document",
+          "score": 0.38784063470678365,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-035-driving_licence-note",
+          "type": "document",
+          "score": 0.33582379493923503,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-031-utility_bill-note",
+          "type": "document",
+          "score": 0.3038762765628229,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q005",
+      "status": 200,
+      "latency_ms": 1339.9540000000002,
+      "hits": [
+        {
+          "label": "c-005",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-005-passport-note",
+          "type": "document",
+          "score": 0.9578114501391107,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-005-tax_certificate",
+          "type": "document",
+          "score": 0.9477464776721679,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-005-bank_statement",
+          "type": "document",
+          "score": 0.9219406936298821,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-005-travel_insurance",
+          "type": "document",
+          "score": 0.8711122605924416,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-005-pension_statement",
+          "type": "document",
+          "score": 0.6989933335481837,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q006",
+      "status": 200,
+      "latency_ms": 2646.9179999999997,
+      "hits": [
+        {
+          "label": "c-023",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-07",
+          "type": "document",
+          "score": 0.953732418246157,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-03",
+          "type": "document",
+          "score": 0.9522196732990803,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-10",
+          "type": "document",
+          "score": 0.9262910179825662,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-04",
+          "type": "document",
+          "score": 0.8897521583821829,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-09",
+          "type": "document",
+          "score": 0.8889087619997673,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-06",
+          "type": "document",
+          "score": 0.8888696967791756,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-11",
+          "type": "document",
+          "score": 0.8858463449115932,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-utility_bill-note",
+          "type": "document",
+          "score": 0.88026319471141,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-05",
+          "type": "document",
+          "score": 0.8709393973008366,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q007",
+      "status": 200,
+      "latency_ms": 1644.839,
+      "hits": [
+        {
+          "label": "c-024",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-024-mortgage_statement-note",
+          "type": "document",
+          "score": 0.9601628112395477,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-024-loan_schedule",
+          "type": "document",
+          "score": 0.9206660889915005,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-024-tax_voucher",
+          "type": "document",
+          "score": 0.4235027662201769,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-024-email-note",
+          "type": "document",
+          "score": 0.24115436821193503,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-02",
+          "type": "document",
+          "score": 0.08548376164964619,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q009",
+      "status": 200,
+      "latency_ms": 2958.391,
+      "hits": [
+        {
+          "label": "c-027",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-05",
+          "type": "document",
+          "score": 0.8148387065778852,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-04",
+          "type": "document",
+          "score": 0.814804117213276,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-11",
+          "type": "document",
+          "score": 0.767249310099165,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-02",
+          "type": "document",
+          "score": 0.7627362001865005,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-09",
+          "type": "document",
+          "score": 0.7479624391658739,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-07",
+          "type": "document",
+          "score": 0.710331756309553,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-12",
+          "type": "document",
+          "score": 0.70206873266886,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-10",
+          "type": "document",
+          "score": 0.6414182533662645,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-08",
+          "type": "document",
+          "score": 0.5621975532779321,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q010",
+      "status": 200,
+      "latency_ms": 1574.859,
+      "hits": [
+        {
+          "label": "c-026",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-026-bank_letter-note",
+          "type": "document",
+          "score": 0.9864695698715604,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-026-portfolio_export",
+          "type": "document",
+          "score": 0.9764953800471663,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-026-pension_statement",
+          "type": "document",
+          "score": 0.901207247372603,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-026-travel_insurance",
+          "type": "document",
+          "score": 0.7256973719169911,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-026-payslip-note",
+          "type": "document",
+          "score": 0.47009409825768594,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q012",
+      "status": 200,
+      "latency_ms": 1212.2649999999999,
+      "hits": [
+        {
+          "label": "c-017",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-017-bank_statement",
+          "type": "document",
+          "score": 0.9657476794502162,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-017-meeting_note",
+          "type": "document",
+          "score": 0.8936842563503663,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-017-sale_contract",
+          "type": "document",
+          "score": 0.8808051381819516,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-017-contents_insurance",
+          "type": "document",
+          "score": 0.7665257537369822,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q013",
+      "status": 200,
+      "latency_ms": 552.551,
+      "hits": [
+        {
+          "label": "c-045",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-045-sale_contract",
+          "type": "document",
+          "score": 0.7943975386348208,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-045-contents_insurance",
+          "type": "document",
+          "score": 0.6190952481650086,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q014",
+      "status": 200,
+      "latency_ms": 1570.615,
+      "hits": [
+        {
+          "label": "c-014",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-002",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-014-contents_insurance",
+          "type": "document",
+          "score": 0.644173615257764,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-002-driving_licence-note",
+          "type": "document",
+          "score": 0.5684107911585824,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-002-portfolio_export",
+          "type": "document",
+          "score": 0.535437515219398,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-002-travel_insurance",
+          "type": "document",
+          "score": 0.5085743352358626,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-024",
+          "type": "client",
+          "score": 0.5,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-014-meeting_note",
+          "type": "document",
+          "score": 0.4220092405394659,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-014-utility_bill-note",
+          "type": "document",
+          "score": 0.3683964866373486,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-002-bank_statement",
+          "type": "document",
+          "score": 0.2575001891952592,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q016",
+      "status": 200,
+      "latency_ms": 1231.639,
+      "hits": [
+        {
+          "label": "c-010",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-010-passport-note",
+          "type": "document",
+          "score": 0.9621570688994178,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-010-portfolio_export",
+          "type": "document",
+          "score": 0.926017712862942,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-010-bank_statement",
+          "type": "document",
+          "score": 0.9197021694730225,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-010-sale_contract",
+          "type": "document",
+          "score": 0.8106674023095151,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-010-contents_insurance",
+          "type": "document",
+          "score": 0.38616172782752045,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q020",
+      "status": 200,
+      "latency_ms": 1313.283,
+      "hits": [
+        {
+          "label": "c-026",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-026-portfolio_export",
+          "type": "document",
+          "score": 0.5714291367892212,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-026-bank_letter-note",
+          "type": "document",
+          "score": 0.4458647440086017,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-026-pension_statement",
+          "type": "document",
+          "score": 0.23640431758847255,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-026-travel_insurance",
+          "type": "document",
+          "score": 0.14980915712180654,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q022",
+      "status": 200,
+      "latency_ms": 2443.653,
+      "hits": [
+        {
+          "label": "c-027",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-012",
+          "type": "client",
+          "score": 0.75,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-07",
+          "type": "document",
+          "score": 0.5730157967250298,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-02",
+          "type": "document",
+          "score": 0.5286908941750199,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-portfolio_export",
+          "type": "document",
+          "score": 0.5247818052969546,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-10",
+          "type": "document",
+          "score": 0.5230471820087224,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-023",
+          "type": "client",
+          "score": 0.5,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-024",
+          "type": "client",
+          "score": 0.5,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-025",
+          "type": "client",
+          "score": 0.5,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-026",
+          "type": "client",
+          "score": 0.5,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q023",
+      "status": 200,
+      "latency_ms": 684.4200000000001,
+      "hits": [
+        {
+          "label": "c-004",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-004-bank_statement",
+          "type": "document",
+          "score": 0.5177627971914601,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-004-contents_insurance",
+          "type": "document",
+          "score": 0.5030054572346806,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-013",
+          "type": "client",
+          "score": 0.5,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-004-sale_contract",
+          "type": "document",
+          "score": 0.36691003206267314,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q027",
+      "status": 200,
+      "latency_ms": 2117.209,
+      "hits": [
+        {
+          "label": "c-023",
+          "type": "client",
+          "score": 0.8,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-10",
+          "type": "document",
+          "score": 0.940336526247941,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-03",
+          "type": "document",
+          "score": 0.930442965743803,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-11",
+          "type": "document",
+          "score": 0.9220178870241903,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-05",
+          "type": "document",
+          "score": 0.882001050453555,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-utility_bill-note",
+          "type": "document",
+          "score": 0.8688376309928242,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-08",
+          "type": "document",
+          "score": 0.8620268112257873,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-tax_voucher",
+          "type": "document",
+          "score": 0.7978615942694702,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-024-mortgage_statement-note",
+          "type": "document",
+          "score": 0.7722981571334137,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q031",
+      "status": 200,
+      "latency_ms": 1235.326,
+      "hits": [
+        {
+          "label": "c-016",
+          "type": "client",
+          "score": 0.7142857313156128,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-016-pension_statement",
+          "type": "document",
+          "score": 0.9166881597717397,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-016-utility_bill-note",
+          "type": "document",
+          "score": 0.7999136791170304,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-016-loan_schedule",
+          "type": "document",
+          "score": 0.7813428027018816,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-016-bank_statement",
+          "type": "document",
+          "score": 0.6974156380364633,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q034",
+      "status": 200,
+      "latency_ms": 2775.576,
+      "hits": [
+        {
+          "label": "c-027",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-027-portfolio_export",
+          "type": "document",
+          "score": 0.49138310752161385,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-08",
+          "type": "document",
+          "score": 0.38079394252054366,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-11",
+          "type": "document",
+          "score": 0.3019863650094361,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-10",
+          "type": "document",
+          "score": 0.27813548997286885,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-06",
+          "type": "document",
+          "score": 0.2487513690938365,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-02",
+          "type": "document",
+          "score": 0.23098563270749578,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-05",
+          "type": "document",
+          "score": 0.12862687700443967,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-04",
+          "type": "document",
+          "score": 0.11110724881321393,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-07",
+          "type": "document",
+          "score": 0.10023174156625539,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q035",
+      "status": 200,
+      "latency_ms": 2989.461,
+      "hits": [
+        {
+          "label": "c-023",
+          "type": "client",
+          "score": 0.6428571343421936,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-06",
+          "type": "document",
+          "score": 0.8553482245067334,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-07",
+          "type": "document",
+          "score": 0.8459873770482719,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-12",
+          "type": "document",
+          "score": 0.7256030948774054,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-01",
+          "type": "document",
+          "score": 0.6994385740599315,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-05",
+          "type": "document",
+          "score": 0.6661182778631115,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-03",
+          "type": "document",
+          "score": 0.6634403108455929,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-10",
+          "type": "document",
+          "score": 0.5203252666442756,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-09",
+          "type": "document",
+          "score": 0.48947748397343427,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-022-termination_letter",
+          "type": "document",
+          "score": 0.048077192522868774,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q036",
+      "status": 200,
+      "latency_ms": 876.696,
+      "hits": [
+        {
+          "label": "d-023-utility_bill-note",
+          "type": "document",
+          "score": 0.9519928974712041,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-008-utility_bill-note",
+          "type": "document",
+          "score": 0.9348339307112219,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-018-utility_bill-note",
+          "type": "document",
+          "score": 0.8920112668251091,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-031-utility_bill-note",
+          "type": "document",
+          "score": 0.8884136143843129,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-012-utility_bill-note",
+          "type": "document",
+          "score": 0.8346699150837157,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-utility_bill-note",
+          "type": "document",
+          "score": 0.7865279267022565,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-003-utility_bill-note",
+          "type": "document",
+          "score": 0.7595760763330978,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-034-utility_bill-note",
+          "type": "document",
+          "score": 0.4980646151851274,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-043-utility_bill-note",
+          "type": "document",
+          "score": 0.32187098800653396,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-016-utility_bill-note",
+          "type": "document",
+          "score": 0.10286570541426486,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q039",
+      "status": 200,
+      "latency_ms": 2954.611,
+      "hits": [
+        {
+          "label": "c-027",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-12",
+          "type": "document",
+          "score": 0.859962349283775,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-09",
+          "type": "document",
+          "score": 0.8541113304501512,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-04",
+          "type": "document",
+          "score": 0.8510679963047145,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-02",
+          "type": "document",
+          "score": 0.77846970607316,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-07",
+          "type": "document",
+          "score": 0.7574807596737497,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-05",
+          "type": "document",
+          "score": 0.7529917190137778,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-11",
+          "type": "document",
+          "score": 0.6795664357105075,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-10",
+          "type": "document",
+          "score": 0.6698960299728742,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-08",
+          "type": "document",
+          "score": 0.6247598021879796,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q040",
+      "status": 200,
+      "latency_ms": 998.004,
+      "hits": [
+        {
+          "label": "c-003",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-003-bank_statement",
+          "type": "document",
+          "score": 0.4678063843073252,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q042",
+      "status": 200,
+      "latency_ms": 900.309,
+      "hits": [
+        {
+          "label": "c-024",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-024-loan_schedule",
+          "type": "document",
+          "score": 0.29806330144211896,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q043",
+      "status": 200,
+      "latency_ms": 880.068,
+      "hits": [
+        {
+          "label": "c-029",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-029-tenancy_agreement",
+          "type": "document",
+          "score": 0.03373761081396527,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q045",
+      "status": 200,
+      "latency_ms": 518.963,
+      "hits": [
+        {
+          "label": "c-015",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-015-bank_statement",
+          "type": "document",
+          "score": 0.8246290749266807,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q046",
+      "status": 200,
+      "latency_ms": 503.25699999999995,
+      "hits": [
+        {
+          "label": "c-032",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-032-email-note",
+          "type": "document",
+          "score": 0.4168824540019131,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-032-pension_statement",
+          "type": "document",
+          "score": 0.28452702965762,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q052",
+      "status": 200,
+      "latency_ms": 583.9029999999999,
+      "hits": [
+        {
+          "label": "c-003",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q053",
+      "status": 200,
+      "latency_ms": 629.9879999999999,
+      "hits": [
+        {
+          "label": "c-010",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q054",
+      "status": 200,
+      "latency_ms": 577.456,
+      "hits": [
+        {
+          "label": "c-027",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q056",
+      "status": 200,
+      "latency_ms": 425.269,
+      "hits": [
+        {
+          "label": "c-026",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q057",
+      "status": 200,
+      "latency_ms": 617.435,
+      "hits": [
+        {
+          "label": "c-016",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-016-meeting_note",
+          "type": "document",
+          "score": 0.10806399344057781,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q058",
+      "status": 200,
+      "latency_ms": 1360.59,
+      "hits": [
+        {
+          "label": "c-022",
+          "type": "client",
+          "score": 0.6538461446762085,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q059",
+      "status": 200,
+      "latency_ms": 557.257,
+      "hits": [
+        {
+          "label": "c-028",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-034",
+          "type": "client",
+          "score": 0.7272727489471436,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q063",
+      "status": 200,
+      "latency_ms": 1602.1680000000001,
+      "hits": [
+        {
+          "label": "d-023-investment_policy",
+          "type": "document",
+          "score": 0.20228821685642145,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-001-pension_statement",
+          "type": "document",
+          "score": 0.10156644766222929,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-016-pension_statement",
+          "type": "document",
+          "score": 0.07522662696370117,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-032-pension_statement",
+          "type": "document",
+          "score": 0.061269699164516384,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q064",
+      "status": 200,
+      "latency_ms": 1306.144,
+      "hits": [
+        {
+          "label": "d-008-meeting_note",
+          "type": "document",
+          "score": 0.09245361738859331,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q067",
+      "status": 200,
+      "latency_ms": 1361.564,
+      "hits": [
+        {
+          "label": "d-032-passport-note",
+          "type": "document",
+          "score": 0.8701689392649111,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-015-passport-note",
+          "type": "document",
+          "score": 0.24451936786226486,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-010-passport-note",
+          "type": "document",
+          "score": 0.2033872070457895,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-005-passport-note",
+          "type": "document",
+          "score": 0.05145760993308465,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-041-passport-note",
+          "type": "document",
+          "score": 0.04612035789492125,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-021-passport-note",
+          "type": "document",
+          "score": 0.04453940313699582,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q068",
+      "status": 200,
+      "latency_ms": 976.179,
+      "hits": [
+        {
+          "label": "d-005-passport-note",
+          "type": "document",
+          "score": 0.06756586984768552,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-030-passport-note",
+          "type": "document",
+          "score": 0.030536040015796247,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q075",
+      "status": 200,
+      "latency_ms": 1663.9740000000002,
+      "hits": [
+        {
+          "label": "d-001-utility_bill-note",
+          "type": "document",
+          "score": 0.7436698319857414,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-016-utility_bill-note",
+          "type": "document",
+          "score": 0.22568885994374835,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-003-utility_bill-note",
+          "type": "document",
+          "score": 0.06735952509362621,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q076",
+      "status": 200,
+      "latency_ms": 1641.262,
+      "hits": []
+    },
+    {
+      "id": "advisor_book-q078",
+      "status": 200,
+      "latency_ms": 1832.619,
+      "hits": [
+        {
+          "label": "d-002-driving_licence-note",
+          "type": "document",
+          "score": 0.04870075639918562,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-035-driving_licence-note",
+          "type": "document",
+          "score": 0.025837679955851976,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q082",
+      "status": 200,
+      "latency_ms": 1599.663,
+      "hits": [
+        {
+          "label": "d-019-meeting_note",
+          "type": "document",
+          "score": 0.8912262212179819,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q085",
+      "status": 200,
+      "latency_ms": 528.671,
+      "hits": [
+        {
+          "label": "d-017-email-note",
+          "type": "document",
+          "score": 0.9184539807310821,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-017-sale_contract",
+          "type": "document",
+          "score": 0.7177290204099724,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q086",
+      "status": 200,
+      "latency_ms": 1313.919,
+      "hits": [
+        {
+          "label": "d-008-utility_bill-note",
+          "type": "document",
+          "score": 0.9236758785863289,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-025-utility_bill-note",
+          "type": "document",
+          "score": 0.15900639439333242,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-020-utility_bill-note",
+          "type": "document",
+          "score": 0.09864044697463496,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q087",
+      "status": 200,
+      "latency_ms": 2047.2800000000002,
+      "hits": [
+        {
+          "label": "d-004-email-note",
+          "type": "document",
+          "score": 0.6326084865717923,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-031-meeting_note",
+          "type": "document",
+          "score": 0.5764562319644084,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-010-sale_contract",
+          "type": "document",
+          "score": 0.4588218589100775,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-004-sale_contract",
+          "type": "document",
+          "score": 0.12495242296377353,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-031-sale_contract",
+          "type": "document",
+          "score": 0.07264276122172858,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-014-sale_contract",
+          "type": "document",
+          "score": 0.03388736082693947,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q088",
+      "status": 200,
+      "latency_ms": 837.244,
+      "hits": [
+        {
+          "label": "d-023-utility_bill-note",
+          "type": "document",
+          "score": 0.9609903012173714,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-008-utility_bill-note",
+          "type": "document",
+          "score": 0.9524269297624183,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-018-utility_bill-note",
+          "type": "document",
+          "score": 0.9318767298488078,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-003-utility_bill-note",
+          "type": "document",
+          "score": 0.8949697848227464,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-031-utility_bill-note",
+          "type": "document",
+          "score": 0.8843379850110792,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-012-utility_bill-note",
+          "type": "document",
+          "score": 0.8462694304591956,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-utility_bill-note",
+          "type": "document",
+          "score": 0.8255482640560723,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-043-utility_bill-note",
+          "type": "document",
+          "score": 0.7885971502650506,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-001-utility_bill-note",
+          "type": "document",
+          "score": 0.7779453167149163,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-016-utility_bill-note",
+          "type": "document",
+          "score": 0.7247141703736774,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q090",
+      "status": 200,
+      "latency_ms": 1525.701,
+      "hits": [
+        {
+          "label": "d-002-driving_licence-note",
+          "type": "document",
+          "score": 0.8192833475771032,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-029-driving_licence-note",
+          "type": "document",
+          "score": 0.7689195942375736,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-035-driving_licence-note",
+          "type": "document",
+          "score": 0.4197757224558115,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q092",
+      "status": 200,
+      "latency_ms": 247.498,
+      "hits": [
+        {
+          "label": "d-022-council_tax-note",
+          "type": "document",
+          "score": 0.9147217105968014,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-028-council_tax-note",
+          "type": "document",
+          "score": 0.3629918908955724,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q093",
+      "status": 200,
+      "latency_ms": 1796.5729999999999,
+      "hits": [
+        {
+          "label": "d-023-meeting_note",
+          "type": "document",
+          "score": 0.8440173833099768,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-029-email-note",
+          "type": "document",
+          "score": 0.5450181102213401,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-019-meeting_note",
+          "type": "document",
+          "score": 0.11070197392320405,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q094",
+      "status": 200,
+      "latency_ms": 1685.117,
+      "hits": []
+    },
+    {
+      "id": "advisor_book-q096",
+      "status": 200,
+      "latency_ms": 2799.426,
+      "hits": [
+        {
+          "label": "d-024-mortgage_statement-note",
+          "type": "document",
+          "score": 0.9766265245678535,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-06",
+          "type": "document",
+          "score": 0.44065042338114424,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-12",
+          "type": "document",
+          "score": 0.4351658802966693,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-07",
+          "type": "document",
+          "score": 0.3229644547418099,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-03",
+          "type": "document",
+          "score": 0.28461798124902826,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-05",
+          "type": "document",
+          "score": 0.2610639157881043,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-08",
+          "type": "document",
+          "score": 0.25508835644887,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-11",
+          "type": "document",
+          "score": 0.1488099265584444,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q097",
+      "status": 200,
+      "latency_ms": 867.921,
+      "hits": [
+        {
+          "label": "d-020-utility_bill-note",
+          "type": "document",
+          "score": 0.9830008393208505,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-utility_bill-note",
+          "type": "document",
+          "score": 0.9664112914953898,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-014-utility_bill-note",
+          "type": "document",
+          "score": 0.9588056304498037,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-002-email-note",
+          "type": "document",
+          "score": 0.7945164192735596,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-12",
+          "type": "document",
+          "score": 0.16418196602856008,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-001-utility_bill-note",
+          "type": "document",
+          "score": 0.09438285773047314,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-003-utility_bill-note",
+          "type": "document",
+          "score": 0.053085464216711654,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q099",
+      "status": 200,
+      "latency_ms": 1683.509,
+      "hits": [
+        {
+          "label": "d-023-utility_bill-note",
+          "type": "document",
+          "score": 0.996462080370072,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-12",
+          "type": "document",
+          "score": 0.3132781453332224,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-10",
+          "type": "document",
+          "score": 0.20515725709433358,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-03",
+          "type": "document",
+          "score": 0.18188145829461078,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-08",
+          "type": "document",
+          "score": 0.1382609915764132,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-utility_bill-note",
+          "type": "document",
+          "score": 0.08959551499661433,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-024-mortgage_statement-note",
+          "type": "document",
+          "score": 0.0674120718900759,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q100",
+      "status": 200,
+      "latency_ms": 818.94,
+      "hits": [
+        {
+          "label": "d-005-passport-note",
+          "type": "document",
+          "score": 0.9975833065325284,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-005",
+          "type": "client",
+          "score": 0.5,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-005-travel_insurance",
+          "type": "document",
+          "score": 0.3139201674443666,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-005-bank_statement",
+          "type": "document",
+          "score": 0.051061638120949326,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q103",
+      "status": 200,
+      "latency_ms": 538.6339999999999,
+      "hits": [
+        {
+          "label": "d-022-council_tax-note",
+          "type": "document",
+          "score": 0.9922912110613766,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-022",
+          "type": "client",
+          "score": 0.5,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q105",
+      "status": 200,
+      "latency_ms": 1307.42,
+      "hits": [
+        {
+          "label": "d-004-meeting_note",
+          "type": "document",
+          "score": 0.37231145289458667,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q107",
+      "status": 200,
+      "latency_ms": 1658.807,
+      "hits": [
+        {
+          "label": "d-029-driving_licence-note",
+          "type": "document",
+          "score": 0.9897143447069997,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-029",
+          "type": "client",
+          "score": 0.6000000238418579,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-028-investment_policy",
+          "type": "document",
+          "score": 0.2396779391537003,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-029-contents_insurance",
+          "type": "document",
+          "score": 0.18814728823420296,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-015-passport-note",
+          "type": "document",
+          "score": 0.10545103047632295,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-029-tenancy_agreement",
+          "type": "document",
+          "score": 0.09088520982406885,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-002-driving_licence-note",
+          "type": "document",
+          "score": 0.07684021423613133,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q108",
+      "status": 200,
+      "latency_ms": 2682.508,
+      "hits": [
+        {
+          "label": "d-027-utility_bill-note",
+          "type": "document",
+          "score": 0.9968279565078765,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-027",
+          "type": "client",
+          "score": 0.5333333611488342,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-12",
+          "type": "document",
+          "score": 0.5126452437392608,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-020-utility_bill-note",
+          "type": "document",
+          "score": 0.10229154915022368,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-09",
+          "type": "document",
+          "score": 0.10124230992753452,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-02",
+          "type": "document",
+          "score": 0.09135991391471474,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-10",
+          "type": "document",
+          "score": 0.0810608883237124,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-08",
+          "type": "document",
+          "score": 0.08067189660988866,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-06",
+          "type": "document",
+          "score": 0.06956700281141591,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-11",
+          "type": "document",
+          "score": 0.06572935227649651,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q109",
+      "status": 200,
+      "latency_ms": 658.492,
+      "hits": [
+        {
+          "label": "d-039-will-note",
+          "type": "document",
+          "score": 0.9989819879782691,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-039",
+          "type": "client",
+          "score": 0.7727272510528564,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-039-contents_insurance",
+          "type": "document",
+          "score": 0.32802775812868157,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-039-pension_statement",
+          "type": "document",
+          "score": 0.257580585064548,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q111",
+      "status": 200,
+      "latency_ms": 1514.675,
+      "hits": [
+        {
+          "label": "c-001",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-014",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-014-utility_bill-note",
+          "type": "document",
+          "score": 0.8648422764139012,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-001-contents_insurance",
+          "type": "document",
+          "score": 0.8334546803878982,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-014-sale_contract",
+          "type": "document",
+          "score": 0.8208320941169964,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-001-utility_bill-note",
+          "type": "document",
+          "score": 0.7521925590276132,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-001-tax_certificate",
+          "type": "document",
+          "score": 0.7433084856809232,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-014-contents_insurance",
+          "type": "document",
+          "score": 0.7061049845506787,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-001-pension_statement",
+          "type": "document",
+          "score": 0.6788630457387266,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-001-bank_statement",
+          "type": "document",
+          "score": 0.6500206989826528,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q112",
+      "status": 200,
+      "latency_ms": 555.4259999999999,
+      "hits": [
+        {
+          "label": "c-029",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-024",
+          "type": "client",
+          "score": 0.6000000238418579,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-044",
+          "type": "client",
+          "score": 0.6000000238418579,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-028",
+          "type": "client",
+          "score": 0.6000000238418579,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-023",
+          "type": "client",
+          "score": 0.6000000238418579,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-029-contents_insurance",
+          "type": "document",
+          "score": 0.4479329797305526,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-029-driving_licence-note",
+          "type": "document",
+          "score": 0.3227067277237936,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-029-tenancy_agreement",
+          "type": "document",
+          "score": 0.14503076226580047,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q113",
+      "status": 200,
+      "latency_ms": 1023.9780000000001,
+      "hits": [
+        {
+          "label": "c-025",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-004",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-004-meeting_note",
+          "type": "document",
+          "score": 0.6728785552507781,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-025-utility_bill-note",
+          "type": "document",
+          "score": 0.3025197894205514,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-004-bank_statement",
+          "type": "document",
+          "score": 0.2798743798216467,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-025-loan_schedule",
+          "type": "document",
+          "score": 0.2688271766155518,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q114",
+      "status": 200,
+      "latency_ms": 1768.507,
+      "hits": [
+        {
+          "label": "c-008",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-025",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-023",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-025-tax_certificate",
+          "type": "document",
+          "score": 0.9436875693453474,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-025-tax_voucher",
+          "type": "document",
+          "score": 0.8963587121650569,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-investment_policy",
+          "type": "document",
+          "score": 0.8944000135841269,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-025-utility_bill-note",
+          "type": "document",
+          "score": 0.8633584382822479,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-026-travel_insurance",
+          "type": "document",
+          "score": 0.8432513934614598,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-026-bank_letter-note",
+          "type": "document",
+          "score": 0.5400876709089921,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-meeting_note",
+          "type": "document",
+          "score": 0.4142543687081448,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q115",
+      "status": 200,
+      "latency_ms": 1856.908,
+      "hits": [
+        {
+          "label": "c-026",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-028",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-015",
+          "type": "client",
+          "score": 0.875,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-039-pension_statement",
+          "type": "document",
+          "score": 0.4633724513181878,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-008-meeting_note",
+          "type": "document",
+          "score": 0.3646552130959543,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-015-email-note",
+          "type": "document",
+          "score": 0.33249207526271096,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-026-payslip-note",
+          "type": "document",
+          "score": 0.3291953622588677,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-001-pension_statement",
+          "type": "document",
+          "score": 0.2987443174704618,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-032-pension_statement",
+          "type": "document",
+          "score": 0.1571175764812335,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-018-pension_statement",
+          "type": "document",
+          "score": 0.15685067528318822,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q116",
+      "status": 200,
+      "latency_ms": 1802.408,
+      "hits": [
+        {
+          "label": "c-007",
+          "type": "client",
+          "score": 1.0,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-033-investment_policy",
+          "type": "document",
+          "score": 0.7631773925455768,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-007-investment_policy",
+          "type": "document",
+          "score": 0.7496154909765129,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-042-investment_policy",
+          "type": "document",
+          "score": 0.7277380779232135,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-044-investment_policy",
+          "type": "document",
+          "score": 0.7072031573861606,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-investment_policy",
+          "type": "document",
+          "score": 0.6844567029524998,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-011-bank_statement",
+          "type": "document",
+          "score": 0.6760020740276426,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-028-investment_policy",
+          "type": "document",
+          "score": 0.6296452139227978,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-009-email-note",
+          "type": "document",
+          "score": 0.5251982277866767,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-024-mortgage_statement-note",
+          "type": "document",
+          "score": 0.5021366840547408,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q120",
+      "status": 200,
+      "latency_ms": 2778.172,
+      "hits": [
+        {
+          "label": "d-023-utility_bill-note",
+          "type": "document",
+          "score": 0.9760498167356024,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-024-mortgage_statement-note",
+          "type": "document",
+          "score": 0.9138252635591914,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-09",
+          "type": "document",
+          "score": 0.8709118452253922,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-10",
+          "type": "document",
+          "score": 0.8440036661345885,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-05",
+          "type": "document",
+          "score": 0.8430207634999727,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-08",
+          "type": "document",
+          "score": 0.8331526737214459,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-03",
+          "type": "document",
+          "score": 0.7777315705411952,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-01",
+          "type": "document",
+          "score": 0.6984820820169862,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-024-tax_voucher",
+          "type": "document",
+          "score": 0.6554944311980498,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-10",
+          "type": "document",
+          "score": 0.24117092631640272,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q122",
+      "status": 200,
+      "latency_ms": 1737.395,
+      "hits": [
+        {
+          "label": "d-045-contents_insurance",
+          "type": "document",
+          "score": 0.05988587875954631,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-008-contents_insurance",
+          "type": "document",
+          "score": 0.02486577806967916,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q123",
+      "status": 200,
+      "latency_ms": 1357.3029999999999,
+      "hits": [
+        {
+          "label": "d-005-travel_insurance",
+          "type": "document",
+          "score": 0.48081910778391296,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q124",
+      "status": 200,
+      "latency_ms": 1380.359,
+      "hits": [
+        {
+          "label": "d-003-travel_insurance",
+          "type": "document",
+          "score": 0.5033456398032732,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-026-travel_insurance",
+          "type": "document",
+          "score": 0.37558759912515066,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-002-travel_insurance",
+          "type": "document",
+          "score": 0.25776639935679074,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q127",
+      "status": 200,
+      "latency_ms": 1156.337,
+      "hits": []
+    },
+    {
+      "id": "advisor_book-q128",
+      "status": 200,
+      "latency_ms": 1653.005,
+      "hits": [
+        {
+          "label": "d-016-pension_statement",
+          "type": "document",
+          "score": 0.053027176983984056,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q129",
+      "status": 200,
+      "latency_ms": 1469.7910000000002,
+      "hits": [
+        {
+          "label": "d-026-pension_statement",
+          "type": "document",
+          "score": 0.069678289680418,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-021-pension_statement",
+          "type": "document",
+          "score": 0.06416760904948508,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-016-pension_statement",
+          "type": "document",
+          "score": 0.05778952379760577,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-012-pension_statement",
+          "type": "document",
+          "score": 0.04419394559065193,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-001-pension_statement",
+          "type": "document",
+          "score": 0.038010805425518567,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-005-pension_statement",
+          "type": "document",
+          "score": 0.03027871509134984,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-039-pension_statement",
+          "type": "document",
+          "score": 0.029928985588996187,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-032-pension_statement",
+          "type": "document",
+          "score": 0.02542961257439849,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-036-pension_statement",
+          "type": "document",
+          "score": 0.024941309180548706,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q130",
+      "status": 200,
+      "latency_ms": 1521.452,
+      "hits": [
+        {
+          "label": "d-036-pension_statement",
+          "type": "document",
+          "score": 0.503485730955076,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q131",
+      "status": 200,
+      "latency_ms": 488.49399999999997,
+      "hits": [
+        {
+          "label": "d-026-payslip-note",
+          "type": "document",
+          "score": 0.9831862191160317,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-026-pension_statement",
+          "type": "document",
+          "score": 0.781417070086746,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q134",
+      "status": 200,
+      "latency_ms": 1841.661,
+      "hits": []
+    },
+    {
+      "id": "advisor_book-q138",
+      "status": 200,
+      "latency_ms": 1376.3799999999999,
+      "hits": [
+        {
+          "label": "d-003-travel_insurance",
+          "type": "document",
+          "score": 0.967295037145228,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q140",
+      "status": 200,
+      "latency_ms": 1342.861,
+      "hits": [
+        {
+          "label": "d-023-tax_voucher",
+          "type": "document",
+          "score": 0.9839671219013864,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q142",
+      "status": 200,
+      "latency_ms": 1153.211,
+      "hits": [
+        {
+          "label": "d-019-employment_contract",
+          "type": "document",
+          "score": 0.9927598230956188,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q144",
+      "status": 200,
+      "latency_ms": 1465.595,
+      "hits": [
+        {
+          "label": "d-016-utility_bill-note",
+          "type": "document",
+          "score": 0.9948043089023418,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-016-bank_statement",
+          "type": "document",
+          "score": 0.7776347225507672,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q148",
+      "status": 200,
+      "latency_ms": 625.36,
+      "hits": [
+        {
+          "label": "d-010-sale_receipt-note",
+          "type": "document",
+          "score": 0.9860246564222839,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-010-sale_contract",
+          "type": "document",
+          "score": 0.9682264328264769,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q149",
+      "status": 200,
+      "latency_ms": 2140.622,
+      "hits": [
+        {
+          "label": "d-024-loan_schedule",
+          "type": "document",
+          "score": 0.9437475818296451,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-020-loan_schedule",
+          "type": "document",
+          "score": 0.7043557641955547,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-043-loan_schedule",
+          "type": "document",
+          "score": 0.6991735408599487,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-037-loan_schedule",
+          "type": "document",
+          "score": 0.4088347289061542,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-025-loan_schedule",
+          "type": "document",
+          "score": 0.39153933278070646,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-030-loan_schedule",
+          "type": "document",
+          "score": 0.3793285228083723,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-016-loan_schedule",
+          "type": "document",
+          "score": 0.12055380613008802,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q151",
+      "status": 200,
+      "latency_ms": 769.098,
+      "hits": [
+        {
+          "label": "d-023-bank_statement-2025-05",
+          "type": "document",
+          "score": 0.9185435584491758,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q153",
+      "status": 200,
+      "latency_ms": 2587.798,
+      "hits": [
+        {
+          "label": "d-023-bank_statement-2025-12",
+          "type": "document",
+          "score": 0.9857899835126777,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-tax_voucher",
+          "type": "document",
+          "score": 0.9144675415503947,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-11",
+          "type": "document",
+          "score": 0.7684022796126673,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-10",
+          "type": "document",
+          "score": 0.7411537923186566,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-03",
+          "type": "document",
+          "score": 0.7006431253255415,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-024-mortgage_statement-note",
+          "type": "document",
+          "score": 0.6343755581221041,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-05",
+          "type": "document",
+          "score": 0.6127254940484939,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-08",
+          "type": "document",
+          "score": 0.5748790771102185,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-01",
+          "type": "document",
+          "score": 0.5635295421548623,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-investment_policy",
+          "type": "document",
+          "score": 0.31759854217807515,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q154",
+      "status": 200,
+      "latency_ms": 2322.189,
+      "hits": [
+        {
+          "label": "d-023-bank_statement-2025-02",
+          "type": "document",
+          "score": 0.9862119255103801,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-tax_voucher",
+          "type": "document",
+          "score": 0.9427953422929151,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-03",
+          "type": "document",
+          "score": 0.6943525133327618,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-11",
+          "type": "document",
+          "score": 0.5655078911919966,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-10",
+          "type": "document",
+          "score": 0.5480048143601987,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-01",
+          "type": "document",
+          "score": 0.5067303045599194,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-05",
+          "type": "document",
+          "score": 0.4354927343511882,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-08",
+          "type": "document",
+          "score": 0.42693910474676516,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-09",
+          "type": "document",
+          "score": 0.35744687783725104,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-024-mortgage_statement-note",
+          "type": "document",
+          "score": 0.24530667646956264,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q155",
+      "status": 200,
+      "latency_ms": 2927.4559999999997,
+      "hits": [
+        {
+          "label": "d-027-bank_statement-2025-08",
+          "type": "document",
+          "score": 0.9995703070413251,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-07",
+          "type": "document",
+          "score": 0.9840175572856928,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-09",
+          "type": "document",
+          "score": 0.980371848719548,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-10",
+          "type": "document",
+          "score": 0.9757270649099664,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-04",
+          "type": "document",
+          "score": 0.9620616184727503,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-11",
+          "type": "document",
+          "score": 0.956875911101736,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-05",
+          "type": "document",
+          "score": 0.9541932035750895,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-06",
+          "type": "document",
+          "score": 0.9533902665119277,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-12",
+          "type": "document",
+          "score": 0.9522886697495176,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-027-bank_statement-2025-03",
+          "type": "document",
+          "score": 0.9369164002200071,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q156",
+      "status": 200,
+      "latency_ms": 1981.546,
+      "hits": [
+        {
+          "label": "d-027-bank_statement-2025-04",
+          "type": "document",
+          "score": 0.9941549126550295,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-04",
+          "type": "document",
+          "score": 0.988427405411754,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-004-bank_statement",
+          "type": "document",
+          "score": 0.47280917518696625,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-038-tax_voucher",
+          "type": "document",
+          "score": 0.09868380519933156,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-034-tax_voucher",
+          "type": "document",
+          "score": 0.0688006228229466,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q158",
+      "status": 200,
+      "latency_ms": 2705.6879999999996,
+      "hits": [
+        {
+          "label": "d-023-bank_statement-2025-12",
+          "type": "document",
+          "score": 0.8764510107241612,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-07",
+          "type": "document",
+          "score": 0.2526127343833649,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-tax_voucher",
+          "type": "document",
+          "score": 0.15653548643516926,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-10",
+          "type": "document",
+          "score": 0.12128033655475941,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-11",
+          "type": "document",
+          "score": 0.1056504831069217,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-08",
+          "type": "document",
+          "score": 0.10140161347261133,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-03",
+          "type": "document",
+          "score": 0.08535691763856366,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-09",
+          "type": "document",
+          "score": 0.07811484787737409,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-01",
+          "type": "document",
+          "score": 0.07718145513339059,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-06",
+          "type": "document",
+          "score": 0.0754797911704247,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q159",
+      "status": 200,
+      "latency_ms": 2252.704,
+      "hits": [
+        {
+          "label": "d-023-bank_statement-2025-05",
+          "type": "document",
+          "score": 0.8632690983462877,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q160",
+      "status": 200,
+      "latency_ms": 2025.5510000000002,
+      "hits": []
+    },
+    {
+      "id": "advisor_book-q161",
+      "status": 200,
+      "latency_ms": 1912.648,
+      "hits": [
+        {
+          "label": "d-024-mortgage_statement-note",
+          "type": "document",
+          "score": 0.17818128353248655,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-02",
+          "type": "document",
+          "score": 0.11226030681315705,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q162",
+      "status": 200,
+      "latency_ms": 1428.535,
+      "hits": [
+        {
+          "label": "d-023-bank_statement-2025-04",
+          "type": "document",
+          "score": 0.6818686836661213,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q163",
+      "status": 200,
+      "latency_ms": 2525.472,
+      "hits": [
+        {
+          "label": "d-023-bank_statement-2025-05",
+          "type": "document",
+          "score": 0.9967819804091731,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-023-bank_statement-2025-04",
+          "type": "document",
+          "score": 0.9951456632621966,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-007-bank_statement",
+          "type": "document",
+          "score": 0.8451375690768135,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-018-bank_statement",
+          "type": "document",
+          "score": 0.6108157302056701,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-017-bank_statement",
+          "type": "document",
+          "score": 0.4906246476154467,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-004-bank_statement",
+          "type": "document",
+          "score": 0.2241836392218192,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-008-bank_statement",
+          "type": "document",
+          "score": 0.16213410731288913,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-010-bank_statement",
+          "type": "document",
+          "score": 0.14407686327127586,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-003-bank_statement",
+          "type": "document",
+          "score": 0.13273031613544736,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-011-bank_statement",
+          "type": "document",
+          "score": 0.10266561296372265,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q164",
+      "status": 200,
+      "latency_ms": 2398.311,
+      "hits": []
+    },
+    {
+      "id": "advisor_book-q165",
+      "status": 200,
+      "latency_ms": 1415.08,
+      "hits": [
+        {
+          "label": "d-040-loan_schedule",
+          "type": "document",
+          "score": 0.04664462355528457,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-032-contents_insurance",
+          "type": "document",
+          "score": 0.04183436233812079,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q166",
+      "status": 200,
+      "latency_ms": 2219.567,
+      "hits": []
+    },
+    {
+      "id": "advisor_book-q169",
+      "status": 200,
+      "latency_ms": 1731.4650000000001,
+      "hits": [
+        {
+          "label": "d-023-investment_policy",
+          "type": "document",
+          "score": 0.8029524400560738,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q170",
+      "status": 200,
+      "latency_ms": 1761.136,
+      "hits": [
+        {
+          "label": "d-023-investment_policy",
+          "type": "document",
+          "score": 0.021482661396661728,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q177",
+      "status": 200,
+      "latency_ms": 1637.95,
+      "hits": [
+        {
+          "label": "d-033-investment_policy",
+          "type": "document",
+          "score": 0.9738171613727195,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-007-investment_policy",
+          "type": "document",
+          "score": 0.9723370737315554,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-044-investment_policy",
+          "type": "document",
+          "score": 0.9692877452755241,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-028-investment_policy",
+          "type": "document",
+          "score": 0.9613842626253886,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-investment_policy",
+          "type": "document",
+          "score": 0.9488459212303852,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-042-investment_policy",
+          "type": "document",
+          "score": 0.9302720368353788,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q182",
+      "status": 200,
+      "latency_ms": 1731.2240000000002,
+      "hits": [
+        {
+          "label": "d-022-termination_letter",
+          "type": "document",
+          "score": 0.46207432492520445,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q187",
+      "status": 200,
+      "latency_ms": 2429.288,
+      "hits": [
+        {
+          "label": "d-027-portfolio_export",
+          "type": "document",
+          "score": 0.7041934515186936,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q188",
+      "status": 200,
+      "latency_ms": 2474.43,
+      "hits": [
+        {
+          "label": "d-034-portfolio_export",
+          "type": "document",
+          "score": 0.929953461933786,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-041-portfolio_export",
+          "type": "document",
+          "score": 0.8890321422965398,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-044-investment_policy",
+          "type": "document",
+          "score": 0.5450145222854921,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-035-tax_voucher",
+          "type": "document",
+          "score": 0.46807116136852606,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-033-investment_policy",
+          "type": "document",
+          "score": 0.3739470277216709,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-038-tax_voucher",
+          "type": "document",
+          "score": 0.3383671881638342,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-044-tax_voucher",
+          "type": "document",
+          "score": 0.33055177977667544,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-040-tax_voucher",
+          "type": "document",
+          "score": 0.30930276233453524,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-033-tax_voucher",
+          "type": "document",
+          "score": 0.20832160816273768,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-013-portfolio_export",
+          "type": "document",
+          "score": 0.1700628764385486,
+          "matched_by": [
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q189",
+      "status": 200,
+      "latency_ms": 821.6719999999999,
+      "hits": [
+        {
+          "label": "d-026-portfolio_export",
+          "type": "document",
+          "score": 0.990504317601008,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-026-pension_statement",
+          "type": "document",
+          "score": 0.5957356434749519,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-022-termination_letter",
+          "type": "document",
+          "score": 0.41210595602902705,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q191",
+      "status": 200,
+      "latency_ms": 2071.21,
+      "hits": [
+        {
+          "label": "d-044-tax_voucher",
+          "type": "document",
+          "score": 0.5064818454695759,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-040-tax_voucher",
+          "type": "document",
+          "score": 0.48122587211881745,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-038-tax_voucher",
+          "type": "document",
+          "score": 0.3607144968735819,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-tax_voucher",
+          "type": "document",
+          "score": 0.3476604102170017,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-030-tax_voucher",
+          "type": "document",
+          "score": 0.33561519501966786,
+          "matched_by": [
+            "full_text"
+          ]
+        },
+        {
+          "label": "d-027-tax_voucher",
+          "type": "document",
+          "score": 0.3328625035026576,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-025-tax_voucher",
+          "type": "document",
+          "score": 0.31560931431479633,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-024-tax_voucher",
+          "type": "document",
+          "score": 0.3135082751138175,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-043-tax_voucher",
+          "type": "document",
+          "score": 0.3127726779241713,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-033-tax_voucher",
+          "type": "document",
+          "score": 0.28397622193612115,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q192",
+      "status": 200,
+      "latency_ms": 3069.5009999999997,
+      "hits": [
+        {
+          "label": "d-023-tax_voucher",
+          "type": "document",
+          "score": 0.9966766230830465,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q195",
+      "status": 200,
+      "latency_ms": 638.2529999999999,
+      "hits": [
+        {
+          "label": "d-038-reference_letter",
+          "type": "document",
+          "score": 0.9769353321996713,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q197",
+      "status": 200,
+      "latency_ms": 513.381,
+      "hits": [
+        {
+          "label": "d-019-payslip-note",
+          "type": "document",
+          "score": 0.9883934463685118,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-019-employment_contract",
+          "type": "document",
+          "score": 0.909990075406938,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-019",
+          "type": "client",
+          "score": 0.5384615659713745,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q200",
+      "status": 200,
+      "latency_ms": 491.801,
+      "hits": [
+        {
+          "label": "d-012-bank_statement",
+          "type": "document",
+          "score": 0.9920716994050401,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-002-bank_statement",
+          "type": "document",
+          "score": 0.7975620238891878,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-002",
+          "type": "client",
+          "score": 0.5769230723381042,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "c-012",
+          "type": "client",
+          "score": 0.5384615659713745,
+          "matched_by": [
+            "trigram"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q203",
+      "status": 200,
+      "latency_ms": 1310.17,
+      "hits": [
+        {
+          "label": "d-005-tax_certificate",
+          "type": "document",
+          "score": 0.9985159723496095,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-005-pension_statement",
+          "type": "document",
+          "score": 0.8345787267482297,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-020-tax_certificate",
+          "type": "document",
+          "score": 0.3878205258276838,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-005-travel_insurance",
+          "type": "document",
+          "score": 0.3489594734814277,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-005-bank_statement",
+          "type": "document",
+          "score": 0.053152078541953744,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q207",
+      "status": 200,
+      "latency_ms": 1841.052,
+      "hits": [
+        {
+          "label": "d-007-meeting_note",
+          "type": "document",
+          "score": 0.8840203384705392,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-014-sale_contract",
+          "type": "document",
+          "score": 0.24694764459885402,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-017-sale_contract",
+          "type": "document",
+          "score": 0.19584360347095486,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-004-sale_contract",
+          "type": "document",
+          "score": 0.17466262905867586,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-007-sale_contract",
+          "type": "document",
+          "score": 0.1177440315976324,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q209",
+      "status": 200,
+      "latency_ms": 1952.806,
+      "hits": []
+    },
+    {
+      "id": "advisor_book-q211",
+      "status": 200,
+      "latency_ms": 876.178,
+      "hits": [
+        {
+          "label": "d-036-pension_statement",
+          "type": "document",
+          "score": 0.9851238056697548,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q214",
+      "status": 200,
+      "latency_ms": 458.28999999999996,
+      "hits": [
+        {
+          "label": "d-041-travel_insurance",
+          "type": "document",
+          "score": 0.9876183321716924,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q217",
+      "status": 200,
+      "latency_ms": 1960.938,
+      "hits": [
+        {
+          "label": "c-028",
+          "type": "client",
+          "score": 0.6499999761581421,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-012-pension_statement",
+          "type": "document",
+          "score": 0.6380690911040636,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-001-pension_statement",
+          "type": "document",
+          "score": 0.625692035703703,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-032-pension_statement",
+          "type": "document",
+          "score": 0.6237857571877884,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-021-pension_statement",
+          "type": "document",
+          "score": 0.602222716600142,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "c-007",
+          "type": "client",
+          "score": 0.5789473652839661,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-036-pension_statement",
+          "type": "document",
+          "score": 0.5424636185183236,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-039-pension_statement",
+          "type": "document",
+          "score": 0.5361744531046044,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-016-pension_statement",
+          "type": "document",
+          "score": 0.5301160733539783,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-026-pension_statement",
+          "type": "document",
+          "score": 0.5000428212805536,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q220",
+      "status": 200,
+      "latency_ms": 1915.543,
+      "hits": [
+        {
+          "label": "d-033-investment_policy",
+          "type": "document",
+          "score": 0.886450769587325,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-042-investment_policy",
+          "type": "document",
+          "score": 0.785609122564353,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-044-investment_policy",
+          "type": "document",
+          "score": 0.7377830028834005,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-034-portfolio_export",
+          "type": "document",
+          "score": 0.7317305759360356,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "d-007-investment_policy",
+          "type": "document",
+          "score": 0.6606580573647335,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-023-investment_policy",
+          "type": "document",
+          "score": 0.6561508746520975,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-028-investment_policy",
+          "type": "document",
+          "score": 0.6321563601527015,
+          "matched_by": [
+            "full_text",
+            "vector"
+          ]
+        },
+        {
+          "label": "d-041-portfolio_export",
+          "type": "document",
+          "score": 0.6197043138497028,
+          "matched_by": [
+            "vector"
+          ]
+        },
+        {
+          "label": "c-007",
+          "type": "client",
+          "score": 0.5,
+          "matched_by": [
+            "trigram"
+          ]
+        },
+        {
+          "label": "d-025-tax_voucher",
+          "type": "document",
+          "score": 0.4562439463178213,
+          "matched_by": [
+            "full_text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advisor_book-q221",
+      "status": 200,
+      "latency_ms": 2323.026,
+      "hits": []
+    },
+    {
+      "id": "advisor_book-q222",
+      "status": 200,
+      "latency_ms": 1453.87,
+      "hits": []
+    },
+    {
+      "id": "advisor_book-q227",
+      "status": 200,
+      "latency_ms": 2211.7749999999996,
+      "hits": []
+    },
+    {
+      "id": "advisor_book-q228",
+      "status": 200,
+      "latency_ms": 1765.475,
+      "hits": []
+    },
+    {
+      "id": "advisor_book-q230",
+      "status": 200,
+      "latency_ms": 1149.125,
+      "hits": []
+    },
+    {
+      "id": "advisor_book-q231",
+      "status": 200,
+      "latency_ms": 2137.581,
+      "hits": []
+    },
+    {
+      "id": "advisor_book-q234",
+      "status": 200,
+      "latency_ms": 1202.63,
+      "hits": []
+    },
+    {
+      "id": "advisor_book-q235",
+      "status": 200,
+      "latency_ms": 2258.72,
+      "hits": []
+    }
+  ]
+}

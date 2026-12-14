@@ -1,0 +1,217 @@
+version	copies	query	elapsed_ms	returned	best_score
+main	1	proof of address	19.655	20	3.354701
+main	1	john doe	4.264	20	10.42332
+main	1	bank statement	17.802	20	4.826035
+main	1	tax voucher	4.571	20	9.531756
+main	1	utility bill	5.727	20	9.648875
+main	1	pension	5.82	20	3.78727
+main	1	2025	19.921	20	1.306913
+main	1	sale contract	6.433	20	7.7509
+main	1	notincorpus	0.861	0	-
+main	1	translator	1.938	17	6.541705
+main	1	passport	1.028	7	8.521281
+main	1	loan schedule	16.326	20	5.690042
+main	1	proof of address	18.549	20	3.354701
+main	1	john doe	3.848	20	10.42332
+main	1	bank statement	16.728	20	4.826035
+main	1	tax voucher	4.09	20	9.531756
+main	1	utility bill	5.271	20	9.648875
+main	1	pension	5.837	20	3.78727
+main	1	2025	19.374	20	1.306913
+main	1	sale contract	6.302	20	7.7509
+main	1	notincorpus	0.782	0	-
+main	1	translator	1.876	17	6.541705
+main	1	passport	0.985	7	8.521281
+main	1	loan schedule	16.489	20	5.690042
+main	1	proof of address	18.484	20	3.354701
+main	1	john doe	3.45	20	10.42332
+main	1	bank statement	17.87	20	4.826035
+main	1	tax voucher	4.043	20	9.531756
+main	1	utility bill	5.169	20	9.648875
+main	1	pension	5.659	20	3.78727
+main	1	2025	19.742	20	1.306913
+main	1	sale contract	6.549	20	7.7509
+main	1	notincorpus	0.763	0	-
+main	1	translator	2.045	17	6.541705
+main	1	passport	1.038	7	8.521281
+main	1	loan schedule	17.327	20	5.690042
+r4	1	proof of address	1.775	20	3.354701
+r4	1	john doe	1.252	20	10.42332
+r4	1	bank statement	1.578	20	4.826035
+r4	1	tax voucher	1.293	20	9.531756
+r4	1	utility bill	1.128	20	9.648875
+r4	1	pension	0.868	20	3.78727
+r4	1	2025	1.341	20	1.306913
+r4	1	sale contract	0.854	20	7.7509
+r4	1	notincorpus	0.527	0	-
+r4	1	translator	0.658	17	6.541705
+r4	1	passport	0.657	7	8.521281
+r4	1	loan schedule	1.141	20	5.690042
+r4	1	proof of address	1.293	20	3.354701
+r4	1	john doe	0.907	20	10.42332
+r4	1	bank statement	1.273	20	4.826035
+r4	1	tax voucher	0.858	20	9.531756
+r4	1	utility bill	0.81	20	9.648875
+r4	1	pension	0.888	20	3.78727
+r4	1	2025	1.282	20	1.306913
+r4	1	sale contract	0.861	20	7.7509
+r4	1	notincorpus	0.519	0	-
+r4	1	translator	0.657	17	6.541705
+r4	1	passport	0.567	7	8.521281
+r4	1	loan schedule	1.031	20	5.690042
+r4	1	proof of address	1.304	20	3.354701
+r4	1	john doe	0.915	20	10.42332
+r4	1	bank statement	1.223	20	4.826035
+r4	1	tax voucher	0.856	20	9.531756
+r4	1	utility bill	0.858	20	9.648875
+r4	1	pension	0.853	20	3.78727
+r4	1	2025	1.124	20	1.306913
+r4	1	sale contract	0.786	20	7.7509
+r4	1	notincorpus	0.471	0	-
+r4	1	translator	0.543	17	6.541705
+r4	1	passport	0.483	7	8.521281
+r4	1	loan schedule	0.99	20	5.690042
+main	10	proof of address	222.828	20	3.35639
+main	10	john doe	30.816	20	10.474985
+main	10	bank statement	194.924	20	4.834951
+main	10	tax voucher	40.052	20	9.576745
+main	10	utility bill	53.794	20	9.686711
+main	10	pension	59.873	20	3.796429
+main	10	2025	227.903	20	1.306674
+main	10	sale contract	65.485	20	7.779766
+main	10	notincorpus	3.964	0	-
+main	10	translator	13.497	20	6.589348
+main	10	passport	5.589	20	8.643948
+main	10	loan schedule	186.889	20	5.702049
+main	10	proof of address	217.052	20	3.35639
+main	10	john doe	29.712	20	10.474985
+main	10	bank statement	191.339	20	4.834951
+main	10	tax voucher	39.813	20	9.576745
+main	10	utility bill	53.349	20	9.686711
+main	10	pension	60.025	20	3.796429
+main	10	2025	226.796	20	1.306674
+main	10	sale contract	64.113	20	7.779766
+main	10	notincorpus	4.001	0	-
+main	10	translator	13.62	20	6.589348
+main	10	passport	5.707	20	8.643948
+main	10	loan schedule	193.212	20	5.702049
+main	10	proof of address	219.268	20	3.35639
+main	10	john doe	29.48	20	10.474985
+main	10	bank statement	190.687	20	4.834951
+main	10	tax voucher	40.021	20	9.576745
+main	10	utility bill	54.005	20	9.686711
+main	10	pension	61.208	20	3.796429
+main	10	2025	226.545	20	1.306674
+main	10	sale contract	64.77	20	7.779766
+main	10	notincorpus	3.764	0	-
+main	10	translator	13.547	20	6.589348
+main	10	passport	5.475	20	8.643948
+main	10	loan schedule	187.205	20	5.702049
+r4	10	proof of address	9.49	20	3.35639
+r4	10	john doe	2.966	20	10.474985
+r4	10	bank statement	7.725	20	4.834951
+r4	10	tax voucher	2.715	20	9.576745
+r4	10	utility bill	2.716	20	9.686711
+r4	10	pension	2.478	20	3.796429
+r4	10	2025	8.082	20	1.306674
+r4	10	sale contract	2.717	20	7.779766
+r4	10	notincorpus	0.445	0	-
+r4	10	translator	1.065	20	6.589348
+r4	10	passport	0.785	20	8.643948
+r4	10	loan schedule	6.508	20	5.702049
+r4	10	proof of address	9.26	20	3.35639
+r4	10	john doe	2.703	20	10.474985
+r4	10	bank statement	7.331	20	4.834951
+r4	10	tax voucher	2.53	20	9.576745
+r4	10	utility bill	2.499	20	9.686711
+r4	10	pension	2.481	20	3.796429
+r4	10	2025	8.005	20	1.306674
+r4	10	sale contract	2.891	20	7.779766
+r4	10	notincorpus	0.586	0	-
+r4	10	translator	1.187	20	6.589348
+r4	10	passport	0.85	20	8.643948
+r4	10	loan schedule	6.225	20	5.702049
+r4	10	proof of address	9.049	20	3.35639
+r4	10	john doe	2.66	20	10.474985
+r4	10	bank statement	7.239	20	4.834951
+r4	10	tax voucher	2.509	20	9.576745
+r4	10	utility bill	2.508	20	9.686711
+r4	10	pension	2.47	20	3.796429
+r4	10	2025	7.868	20	1.306674
+r4	10	sale contract	2.825	20	7.779766
+r4	10	notincorpus	0.611	0	-
+r4	10	translator	1.077	20	6.589348
+r4	10	passport	0.935	20	8.643948
+r4	10	loan schedule	6.529	20	5.702049
+main	50	proof of address	1184.496	20	3.35654
+main	50	john doe	184.112	20	10.479624
+main	50	bank statement	1039.384	20	4.835747
+main	50	tax voucher	206.379	20	9.580784
+main	50	utility bill	278.258	20	9.6901
+main	50	pension	307.517	20	3.797247
+main	50	2025	1228.181	20	1.306653
+main	50	sale contract	336.966	20	7.782351
+main	50	notincorpus	22.661	0	-
+main	50	translator	88.216	20	6.593648
+main	50	passport	32.584	20	8.65524
+main	50	loan schedule	1007.015	20	5.703122
+main	50	proof of address	1178.966	20	3.35654
+main	50	john doe	183.384	20	10.479624
+main	50	bank statement	1034.472	20	4.835747
+main	50	tax voucher	205.725	20	9.580784
+main	50	utility bill	280.62	20	9.6901
+main	50	pension	310.143	20	3.797247
+main	50	2025	1229.026	20	1.306653
+main	50	sale contract	333.71	20	7.782351
+main	50	notincorpus	21.804	0	-
+main	50	translator	84.82	20	6.593648
+main	50	passport	31.474	20	8.65524
+main	50	loan schedule	1007.853	20	5.703122
+main	50	proof of address	1187.734	20	3.35654
+main	50	john doe	180.592	20	10.479624
+main	50	bank statement	1035.992	20	4.835747
+main	50	tax voucher	206.314	20	9.580784
+main	50	utility bill	280.665	20	9.6901
+main	50	pension	311.57	20	3.797247
+main	50	2025	1226.864	20	1.306653
+main	50	sale contract	331.93	20	7.782351
+main	50	notincorpus	22.57	0	-
+main	50	translator	87.017	20	6.593648
+main	50	passport	32.23	20	8.65524
+main	50	loan schedule	1006.173	20	5.703122
+r4	50	proof of address	49.675	20	3.35654
+r4	50	john doe	12.889	20	10.479624
+r4	50	bank statement	41.952	20	4.835747
+r4	50	tax voucher	13.096	20	9.580784
+r4	50	utility bill	13.199	20	9.6901
+r4	50	pension	12.246	20	3.797247
+r4	50	2025	42.096	20	1.306653
+r4	50	sale contract	13.712	20	7.782351
+r4	50	notincorpus	1.157	0	-
+r4	50	translator	4.077	20	6.593648
+r4	50	passport	2.536	20	8.65524
+r4	50	loan schedule	32.625	20	5.703122
+r4	50	proof of address	50.008	20	3.35654
+r4	50	john doe	12.45	20	10.479624
+r4	50	bank statement	39.414	20	4.835747
+r4	50	tax voucher	12.268	20	9.580784
+r4	50	utility bill	12.631	20	9.6901
+r4	50	pension	12.181	20	3.797247
+r4	50	2025	42.127	20	1.306653
+r4	50	sale contract	13.955	20	7.782351
+r4	50	notincorpus	1.302	0	-
+r4	50	translator	4.09	20	6.593648
+r4	50	passport	2.571	20	8.65524
+r4	50	loan schedule	32.747	20	5.703122
+r4	50	proof of address	50.03	20	3.35654
+r4	50	john doe	12.447	20	10.479624
+r4	50	bank statement	38.656	20	4.835747
+r4	50	tax voucher	12.049	20	9.580784
+r4	50	utility bill	12.348	20	9.6901
+r4	50	pension	12.007	20	3.797247
+r4	50	2025	41.565	20	1.306653
+r4	50	sale contract	13.595	20	7.782351
+r4	50	notincorpus	1.294	0	-
+r4	50	translator	3.971	20	6.593648
+r4	50	passport	2.547	20	8.65524
+r4	50	loan schedule	32.773	20	5.703122
