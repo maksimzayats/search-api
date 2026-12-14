@@ -9,6 +9,7 @@ from fastapi import status
 from search_api.core.clients.entities.client_entity import ClientEntity
 from search_api.core.clients.entities.document_chunk_entity import DocumentChunkEntity
 from search_api.core.clients.entities.document_entity import DocumentEntity
+from search_api.core.search.dtos.rerank_stop_dto import RerankStopDTO
 from search_api.core.search.field_types import RerankScore, RerankText
 from search_api.core.search.gateways.reranker_gateway import RerankerGateway
 from search_api.core.shared.field_types import (
@@ -78,11 +79,17 @@ class FakeRerankerGateway(RerankerGateway):
         *,
         query: SearchText,
         passages: list[RerankText],
+        early_stop: RerankStopDTO | None = None,
     ) -> list[RerankScore] | None:
-        self.received_passages.extend(passages)
         if self.timed_out:
             return None
-        return [self._score(passage=passage) for passage in passages]
+        scores = []
+        for passage in passages:
+            self.received_passages.append(passage)
+            scores.append(self._score(passage=passage))
+            if early_stop is not None and early_stop.reached(scores=scores):
+                break
+        return scores
 
     def _score(self, *, passage: RerankText) -> RerankScore:
         for title, score in self.scores_by_title.items():
@@ -334,6 +341,52 @@ async def test_document_found_by_both_retrievers_ranks_higher(
     assert [hit["matched_by"] for hit in hits] == [["full_text", "vector"], ["vector"]]
     assert hits[0]["score"] == pytest.approx((1 / (K + 1) + 1 / (K + 2)) * (K + 1) / 2)
     assert hits[1]["score"] == pytest.approx(0.5)
+
+
+@pytest.fixture
+async def ranked_documents(stored_data: StoredData) -> None:
+    """Seven documents in known vector order for the early stop checks."""
+    john = await stored_data.add_client()
+    for rank in range(7):
+        await _add_document(
+            stored_data=stored_data,
+            client=john,
+            title=f"Record {rank}",
+            summary=None,
+            content="Account details",
+            embedding=unit_vector(weights={ADDRESS_AXIS: 1.0, OTHER_AXIS: float(rank)}),
+        )
+
+
+@pytest.mark.usefixtures("ranked_documents")
+@pytest.mark.parametrize(
+    ("query", "leader", "expected_pairs"),
+    [
+        pytest.param("address proof", 0.95, 5, id="confident-document"),
+        pytest.param("address proof", 0.4, 7, id="uncertain-document"),
+        pytest.param("John Doe", 0.4, 5, id="named-client"),
+    ],
+)
+async def test_search_stops_after_a_confident_hit_and_consecutive_misses(
+    *,
+    search_gateways: SearchGatewayFactory,
+    api_client_factory: ApiClientFactory,
+    query: str,
+    leader: float,
+    expected_pairs: int,
+) -> None:
+    search_gateways.override_settings(full_text_search_enabled=False)
+    _, reranker = search_gateways.configure(
+        query_embedding=unit_vector(weights={ADDRESS_AXIS: 1.0}),
+        scores_by_title={"Record 0": leader},
+    )
+
+    async with api_client_factory.create() as api_client:
+        response = await api_client.get("/search", params={"q": query})
+
+    assert response.status_code == status.HTTP_200_OK
+    assert _titles(hits=response.json()) == ["Record 0"]
+    assert len(reranker.received_passages) == expected_pairs
 
 
 async def test_nonsense_query_returns_empty_list(

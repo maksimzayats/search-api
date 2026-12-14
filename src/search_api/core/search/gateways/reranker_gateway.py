@@ -2,6 +2,7 @@
 
 from abc import abstractmethod
 
+from search_api.core.search.dtos.rerank_stop_dto import RerankStopDTO
 from search_api.core.search.field_types import RerankScore, RerankText
 from search_api.core.shared.field_types import SearchText
 from search_api.foundation.gateway import Gateway
@@ -31,8 +32,12 @@ class RerankerGateway(Gateway):
         *,
         query: SearchText,
         passages: list[RerankText],
+        early_stop: RerankStopDTO | None = None,
     ) -> list[RerankScore] | None:
-        """Return one score from 0 to 1 per passage, in the same order.
+        """Return scores from 0 to 1 in passage order.
+
+        Without early_stop, return one score per passage. With early_stop, the
+        gateway may return a prefix once the stopping conditions are met.
 
         Return `None` if the reranker does not answer in time. The caller then keeps its own
         order. Never raise for a timeout.

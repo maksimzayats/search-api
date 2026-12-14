@@ -42,6 +42,10 @@ class SearchSettings(BaseSettings, Settings):
             "Off: documents keep the RRF order and score, and nothing is dropped."
         ),
     )
+    reranker_early_stop_enabled: bool = Field(
+        default=True,
+        description="Allow the reranker to stop after a confident hit and consecutive misses.",
+    )
     min_client_score: float = Field(
         default=0.5,
         ge=0,

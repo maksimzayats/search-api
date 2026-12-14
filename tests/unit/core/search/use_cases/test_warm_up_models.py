@@ -3,6 +3,7 @@ from dataclasses import dataclass
 import pytest
 from diwire import Container
 
+from search_api.core.search.dtos.rerank_stop_dto import RerankStopDTO
 from search_api.core.search.field_types import RerankScore, RerankText
 from search_api.core.search.gateways.reranker_gateway import RerankerGateway
 from search_api.core.search.settings.search_settings import SearchSettings
@@ -46,6 +47,7 @@ class FakeRerankerGateway(RerankerGateway):
         *,
         query: SearchText,
         passages: list[RerankText],
+        early_stop: RerankStopDTO | None = None,
     ) -> list[RerankScore] | None:
         raise NotImplementedError
 

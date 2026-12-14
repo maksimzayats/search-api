@@ -13,6 +13,7 @@ from search_api.core.clients.repositories.document_chunk_repository import (
 from search_api.core.clients.repositories.document_repository import DocumentRepository
 from search_api.core.clients.services.document_passage_service import DocumentPassageService
 from search_api.core.search.dtos.document_candidate_dto import DocumentCandidateDTO
+from search_api.core.search.dtos.rerank_stop_dto import RerankStopDTO
 from search_api.core.search.dtos.search_hit_client_dto import SearchHitClientDTO
 from search_api.core.search.dtos.search_hit_document_dto import SearchHitDocumentDTO
 from search_api.core.search.dtos.search_hit_dto import SearchHitDTO
@@ -41,6 +42,7 @@ from search_api.foundation.use_case import UseCase
 
 # A snippet is the start of the best chunk, cut at a word border near this length.
 SNIPPET_MAX_LENGTH = 300
+CONFIDENT_DOCUMENT_SCORE = 0.9
 
 
 @dataclass(frozen=True, kw_only=True, slots=True)
@@ -119,7 +121,11 @@ class SearchUseCase(UseCase):
 
         client_hits = [self._client_hit(match=match) for match in client_matches]
         # Reranking also runs outside the DB transaction (can take 2-6 s on CPU).
-        document_hits = await self._rank_document_hits(text=query.text, candidates=candidates)
+        document_hits = await self._rank_document_hits(
+            text=query.text,
+            candidates=candidates,
+            early_stop=self._early_stop(client_matches=client_matches),
+        )
         hits = self._merge(
             client_hits=client_hits,
             document_hits=document_hits,
@@ -296,11 +302,23 @@ class SearchUseCase(UseCase):
             ranked_lists[SearchRetrieverEnum.VECTOR] = vector_chunks
         return ranked_lists
 
+    def _early_stop(self, *, client_matches: list[ClientMatchDTO]) -> RerankStopDTO | None:
+        """Require a confident document unless the search already found the person."""
+        floor = min(self._settings.min_weak_rerank_score, self._settings.min_rerank_score)
+        if not self._settings.reranker_early_stop_enabled or floor == 0:
+            return None
+        found_client = any(match.is_name_query or match.score == 1 for match in client_matches)
+        return RerankStopDTO(
+            min_leader_score=0.0 if found_client else CONFIDENT_DOCUMENT_SCORE,
+            min_hit_score=floor,
+        )
+
     async def _rank_document_hits(
         self,
         *,
         text: SearchText,
         candidates: list[DocumentCandidateDTO],
+        early_stop: RerankStopDTO | None,
     ) -> list[SearchHitDTO]:
         """Score candidates with the reranker and drop weak matches, or fall back to RRF.
 
@@ -313,7 +331,7 @@ class SearchUseCase(UseCase):
             `[0.07, 0.04]` (no strong match) -> returns both. If reranker returns `None`
             (off or timed out) -> returns both with `normalized_rrf_score`.
         """
-        rerank_scores = await self._rerank(text=text, candidates=candidates)
+        rerank_scores = await self._rerank(text=text, candidates=candidates, early_stop=early_stop)
         if rerank_scores is None:
             return [
                 self._document_hit(
@@ -321,14 +339,19 @@ class SearchUseCase(UseCase):
                 )
                 for candidate in candidates
             ]
+        # Only the scored prefix participates in the cut. On timeout the full
+        # candidate list above still gets its original fusion scores.
+        scored_candidates = candidates[: len(rerank_scores)]
         keeps = self._rerank_cut_service.keeps(
             scores=rerank_scores,
-            matched_by=[candidate.fused_document.matched_by for candidate in candidates],
+            matched_by=[candidate.fused_document.matched_by for candidate in scored_candidates],
             settings=self._settings,
         )
         return [
             self._document_hit(candidate=candidate, score=rerank_score)
-            for candidate, rerank_score, keep in zip(candidates, rerank_scores, keeps, strict=True)
+            for candidate, rerank_score, keep in zip(
+                scored_candidates, rerank_scores, keeps, strict=True
+            )
             if keep
         ]
 
@@ -337,6 +360,7 @@ class SearchUseCase(UseCase):
         *,
         text: SearchText,
         candidates: list[DocumentCandidateDTO],
+        early_stop: RerankStopDTO | None,
     ) -> list[RerankScore] | None:
         """Build `title + summary + best_chunk` passages and score them via `RerankerGateway`.
 
@@ -347,6 +371,7 @@ class SearchUseCase(UseCase):
             return None
         return await self._reranker_gateway.rerank(
             query=text,
+            early_stop=early_stop,
             passages=[
                 self._document_passage_service.build(
                     title=candidate.document.title,

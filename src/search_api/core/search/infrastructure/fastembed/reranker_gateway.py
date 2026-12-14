@@ -7,6 +7,7 @@ from dataclasses import dataclass
 
 from diwire import AsyncProvider, Injected
 
+from search_api.core.search.dtos.rerank_stop_dto import RerankStopDTO
 from search_api.core.search.field_types import RerankScore, RerankText
 from search_api.core.search.gateways.reranker_gateway import RerankerGateway
 from search_api.core.search.infrastructure.fastembed.reranker_model import FastembedRerankerModel
@@ -40,8 +41,9 @@ class FastembedRerankerGateway(RerankerGateway):
         *,
         query: SearchText,
         passages: list[RerankText],
+        early_stop: RerankStopDTO | None = None,
     ) -> list[RerankScore] | None:
-        """Return one score from 0 to 1 per passage, or None after the timeout.
+        """Score passages in order until early_stop, or return None after the timeout.
 
         Example:
             `passages=[]` -> `[]` (does not load the model).
@@ -53,9 +55,13 @@ class FastembedRerankerGateway(RerankerGateway):
             return []
         model = await self._model()  # The same model every time; loaded on the first call.
         try:
-            logits = await asyncio.wait_for(
+            return await asyncio.wait_for(
                 asyncio.to_thread(
-                    self._predict_logits, model=model, query=query, passages=passages
+                    self._predict_scores,
+                    model=model,
+                    query=query,
+                    passages=passages,
+                    early_stop=early_stop,
                 ),
                 timeout=self._settings.timeout_seconds,
             )
@@ -66,20 +72,22 @@ class FastembedRerankerGateway(RerankerGateway):
                 self._settings.timeout_seconds,
             )
             return None
-        return [self._sigmoid(logit=logit) for logit in logits]
 
-    def _predict_logits(
+    def _predict_scores(
         self,
         *,
         model: FastembedRerankerModel,
         query: SearchText,
         passages: list[RerankText],
-    ) -> list[float]:
-        """Run the blocking cross-encoder and return one raw logit per passage."""
-        # A single long passage otherwise pads every other pair to its token count.
-        return [
-            float(logit) for logit in model.rerank(query=query, documents=passages, batch_size=1)
-        ]
+        early_stop: RerankStopDTO | None,
+    ) -> list[RerankScore]:
+        """Score one pair at a time without padding or running unused pairs."""
+        scores = []
+        for logit in model.rerank(query=query, documents=passages, batch_size=1):
+            scores.append(self._sigmoid(logit=float(logit)))
+            if early_stop is not None and early_stop.reached(scores=scores):
+                break
+        return scores
 
     def _sigmoid(self, *, logit: float) -> RerankScore:
         """Map an unbounded logit to `(0, 1)` without floating-point overflow.
