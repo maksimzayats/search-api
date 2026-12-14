@@ -8,10 +8,6 @@ class ClientEmailAlreadyExistsError(Error):
     """Raised when another client already has this email (case-insensitive).
 
     Mapped to HTTP 409 Conflict in `ClientsController.create_client`.
-
-    Example:
-        Creating `"JOHN.DOE@neviswealth.com"` when `"john.doe@neviswealth.com"` exists ->
-        raises `ClientEmailAlreadyExistsError(email="JOHN.DOE@neviswealth.com")`.
     """
 
     def __init__(self, *, email: Email) -> None:

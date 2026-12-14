@@ -25,10 +25,6 @@ class FastembedRerankerModelResource(Resource[FastembedRerankerModel]):
 
     The first load downloads the model files (about 588 MB for `BAAI/bge-reranker-v2-m3-int8`).
     Loading reads them from disk: blocking work, so it runs in a worker thread.
-
-    Example:
-        If `BAAI/bge-reranker-v2-m3-int8` fails to download or load, logs a warning and loads
-        `BAAI/bge-reranker-base` instead.
     """
 
     _reranker_settings: Injected[RerankerSettings]

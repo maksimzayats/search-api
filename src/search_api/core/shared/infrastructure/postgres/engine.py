@@ -19,10 +19,6 @@ class PostgresEngineResource(Resource[PostgresEngine]):
     """Create the Postgres engine on first use, and dispose it when the container closes.
 
     Creating the engine opens no socket; asyncpg connects lazily on the first query.
-
-    Example:
-        `PostgresSettings(url="postgresql+asyncpg://.../search_api", pool_size=5)` ->
-        `AsyncEngine` with `pool_pre_ping=True` (detects dropped DB connections before use).
     """
 
     _settings: Injected[PostgresSettings]

@@ -17,11 +17,6 @@ class ClientModel(PostgresModel):
     """Row of the `clients` table. Maps to `ClientEntity` in `PostgresClientRepository`.
 
     Enforces case-insensitive email uniqueness via `uq_clients_email_lower`.
-
-    Example:
-        Row `(id=8d0c1a52-..., first_name="John", last_name="Doe",
-        email="john.doe@neviswealth.com", description="Retired engineer.",
-        social_links=["https://www.linkedin.com/in/johndoe"])`.
     """
 
     __tablename__ = "clients"

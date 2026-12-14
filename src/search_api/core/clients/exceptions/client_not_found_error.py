@@ -8,10 +8,6 @@ class ClientNotFoundError(Error):
     """Raised when a client with the given ID does not exist.
 
     Mapped to HTTP 404 Not Found in `ClientsController`.
-
-    Example:
-        `GET /clients/00000000-...` for an unknown ID -> raises
-        `ClientNotFoundError(client_id=UUID("00000000-..."))`.
     """
 
     def __init__(self, *, client_id: ClientId) -> None:

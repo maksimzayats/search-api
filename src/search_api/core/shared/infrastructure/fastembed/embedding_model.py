@@ -28,11 +28,6 @@ class FastembedEmbeddingModelResource(Resource[FastembedEmbeddingModel]):
 
     The first load downloads the model files (about 487 MB). Loading reads them from disk:
     blocking work, so it runs in a thread and does not stop the event loop.
-
-    Example:
-        The first `await self._model()` in `FastembedEmbeddingGateway` downloads
-        `intfloat/multilingual-e5-small` into `cache_dir`, loads it and returns the
-        shared `TextEmbedding` instance. Later calls return the same instance.
     """
 
     _settings: Injected[FastembedSettings]
@@ -42,24 +37,29 @@ class FastembedEmbeddingModelResource(Resource[FastembedEmbeddingModel]):
         return await asyncio.to_thread(self._load)
 
     def _load(self) -> FastembedEmbeddingModel:
-        """Register E5-small once per process, even when two containers start together."""
-        # Fastembed ships E5-large but needs the pooling recipe for the small checkpoint.
-        with _REGISTRATION_LOCK:
-            registered = TextEmbedding.list_supported_models()
-            if not any(entry["model"] == EMBEDDING_MODEL_NAME for entry in registered):
-                TextEmbedding.add_custom_model(
-                    model=EMBEDDING_MODEL_NAME,
-                    sources=ModelSource(hf=EMBEDDING_MODEL_NAME),
-                    model_file="onnx/model.onnx",
-                    pooling=PoolingType.MEAN,
-                    normalization=True,
-                    dim=384,
-                )
+        self._register_model()
         return TextEmbedding(
             model_name=EMBEDDING_MODEL_NAME,
             cache_dir=self._settings.cache_dir,
             threads=self._settings.threads,
         )
+
+    def _register_model(self) -> None:
+        """Register E5-small once per process, even when two containers start together."""
+        with _REGISTRATION_LOCK:
+            registered = TextEmbedding.list_supported_models()
+            if any(entry["model"] == EMBEDDING_MODEL_NAME for entry in registered):
+                return
+
+            # Fastembed ships E5-large but needs the pooling recipe for the small checkpoint.
+            TextEmbedding.add_custom_model(
+                model=EMBEDDING_MODEL_NAME,
+                sources=ModelSource(hf=EMBEDDING_MODEL_NAME),
+                model_file="onnx/model.onnx",
+                pooling=PoolingType.MEAN,
+                normalization=True,
+                dim=384,
+            )
 
     async def __aexit__(
         self,

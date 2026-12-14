@@ -15,12 +15,7 @@ from search_api.foundation.transaction import Transaction
 
 @dataclass(kw_only=True, slots=True)
 class PostgresTransactionFactory(TransactionFactory):
-    """Open one SQLAlchemy `AsyncSession` and transaction block per `begin()` call.
-
-    Example:
-        Two repository writes inside one `async with factory.begin() as tx:` (adding a
-        document and its chunks) commit together or roll back together if either fails.
-    """
+    """Open one SQLAlchemy `AsyncSession` and transaction block per `begin()` call."""
 
     _engine: Injected[AsyncProvider[PostgresEngine]]
 

@@ -22,10 +22,6 @@ class DocumentChunkModel(PostgresModel):
       powers full-text search.
     - HNSW index (`vector_cosine_ops`) on `embedding` powers approximate nearest-neighbor
       vector search.
-
-    Example:
-        Inserting `content="Electricity bill for 12 Baker Street."` lets Postgres generate
-        `content_tsv = '12':4 'baker':5 'bill':2 'electr':1 'street':6` automatically.
     """
 
     __tablename__ = "document_chunks"

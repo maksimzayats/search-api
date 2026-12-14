@@ -17,12 +17,6 @@ NAMING_CONVENTION = {
 
 
 class PostgresModel(DeclarativeBase, Model):
-    """Base class of all ORM models. Its metadata lists every table for Alembic.
-
-    Example:
-        `DocumentModel(PostgresModel)` registers the `documents` table on
-        `PostgresModel.metadata`, and its FK to `clients.id` automatically gets the name
-        `"fk_documents_client_id_clients"`.
-    """
+    """Base class of all ORM models. Its metadata lists every table for Alembic."""
 
     metadata = MetaData(naming_convention=NAMING_CONVENTION)

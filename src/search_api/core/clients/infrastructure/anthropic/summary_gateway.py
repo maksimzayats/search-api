@@ -4,6 +4,7 @@ import logging
 from dataclasses import dataclass
 
 from anthropic import AnthropicError
+from anthropic.types import Message
 from diwire import AsyncProvider, Injected
 
 from search_api.core.clients.field_types import DocumentContent, DocumentSummary, DocumentTitle
@@ -38,11 +39,6 @@ class AnthropicSummaryGateway(SummaryGateway):
 
     Returns `None`, and the document is stored without a summary, when no API key is set, when
     the API call fails, or when the model refuses or stops early.
-
-    Example:
-        `summarize(title="Scan 2026-11-03", content="Iberdrola electricity bill...")` ->
-        `"October 2026 electricity bill from Iberdrola; usable as proof of address."`
-        (or `None` if `ANTHROPIC_API_KEY` is unset or Anthropic returns an error).
     """
 
     _settings: Injected[SummarySettings]
@@ -55,32 +51,33 @@ class AnthropicSummaryGateway(SummaryGateway):
         title: DocumentTitle,
         content: DocumentContent,
     ) -> DocumentSummary:
-        """Return 1-2 sentences: what the document is and what an advisor uses it for.
-
-        Example:
-            With API key + valid bill -> `"Electricity bill for 12 Baker Street; usable as
-            proof of address."`. On an API error (for example a timeout) or an early stop
-            (`stop_reason != "end_turn"`: a refusal or a cut-off reply) -> logs a warning and
-            returns `None`. A blank reply also returns `None`.
-        """
+        """Return 1-2 sentences: what the document is and what an advisor uses it for."""
         if self._anthropic_settings.api_key is None:
             return None
-        client = await self._client()  # The same client every time; created on the first call.
+        client = await self._client()
         try:
-            message = await client.messages.create(
-                model=self._settings.model,
-                max_tokens=SUMMARY_MAX_TOKENS,
-                system=SYSTEM_PROMPT,
-                thinking={"type": "disabled"},
-                output_config={"effort": "low"},
-                messages=[
-                    {"role": "user", "content": self._prompt(title=title, content=content)},
-                ],
-            )
+            message = await self._request_summary(client=client, title=title, content=content)
         except AnthropicError as error:
             # Only the error type: messages can quote request details. The key is never logged.
             logger.warning("Document summary failed: %s", type(error).__name__)
             return None
+        return self._completed_summary(message=message)
+
+    async def _request_summary(
+        self, *, client: AnthropicClient, title: DocumentTitle, content: DocumentContent
+    ) -> Message:
+        return await client.messages.create(
+            model=self._settings.model,
+            max_tokens=SUMMARY_MAX_TOKENS,
+            system=SYSTEM_PROMPT,
+            thinking={"type": "disabled"},
+            output_config={"effort": "low"},
+            messages=[
+                {"role": "user", "content": self._prompt(title=title, content=content)},
+            ],
+        )
+
+    def _completed_summary(self, *, message: Message) -> DocumentSummary:
         # Reject truncated ("max_tokens") or refused completions instead of storing half a line.
         if message.stop_reason != "end_turn":
             logger.warning("Document summary stopped early: %s", message.stop_reason)
@@ -89,10 +86,5 @@ class AnthropicSummaryGateway(SummaryGateway):
         return text.strip() or None
 
     def _prompt(self, *, title: DocumentTitle, content: DocumentContent) -> str:
-        r"""Wrap the untrusted document text in `<document>` tags to separate data from prompt.
-
-        Example:
-            `title="Utility bill"`, `content="96.15 EUR."` ->
-            `"Title: Utility bill\n\n<document>\n96.15 EUR.\n</document>"`.
-        """
+        """Wrap the untrusted document text in `<document>` tags to separate data from prompt."""
         return f"Title: {title}\n\n<document>\n{content}\n</document>"

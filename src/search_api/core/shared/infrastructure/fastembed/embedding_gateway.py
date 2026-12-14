@@ -23,10 +23,6 @@ class FastembedEmbeddingGateway(EmbeddingGateway):
 
     The model computes in a worker thread, so requests do not block the event loop.
     onnxruntime sessions are safe to call from several threads at once.
-
-    Example:
-        `embed_passages(texts=["Utility bill..."])` -> `[(0.012, -0.034, ...)]` (384 floats).
-        `embed_query(text="address proof")` -> embeds `"query: address proof"`.
     """
 
     _model: Injected[AsyncProvider[FastembedEmbeddingModel]]
@@ -40,12 +36,7 @@ class FastembedEmbeddingGateway(EmbeddingGateway):
         return EMBEDDING_MODEL_NAME
 
     async def embed_passages(self, *, texts: list[EmbeddingText]) -> list[Embedding]:
-        r"""Return one normalized 384-dimension embedding per text, in the same order.
-
-        Example:
-            `texts=["Utility bill...\n\nElectricity bill for 12 Baker Street."]` ->
-            `[(0.012, -0.034, ...)]`. Empty list `[]` returns `[]` without loading the model.
-        """
+        """Return one normalized 384-dimension embedding per text, in the same order."""
         if not texts:
             return []
         model = await self._model()  # The same model every time; loaded on the first call.
@@ -54,12 +45,7 @@ class FastembedEmbeddingGateway(EmbeddingGateway):
         )
 
     async def embed_query(self, *, text: EmbeddingText) -> Embedding:
-        """Return the embedding of a search query, with the E5 query prefix prepended.
-
-        Example:
-            `text="address proof"` -> embeds `"query: address proof"` and
-            returns its 384-float unit tuple.
-        """
+        """Return the embedding of a search query, with the E5 query prefix prepended."""
         model = await self._model()
         embeddings = await asyncio.to_thread(
             self._embed,
@@ -78,4 +64,8 @@ class FastembedEmbeddingGateway(EmbeddingGateway):
 
         fastembed already normalizes the mean-pooled E5 vectors to unit length (norm = 1.0).
         """
-        return [tuple(float(component) for component in vector) for vector in model.embed(texts)]
+        embeddings = []
+        for vector in model.embed(texts):
+            embedding = tuple(float(component) for component in vector)
+            embeddings.append(embedding)
+        return embeddings

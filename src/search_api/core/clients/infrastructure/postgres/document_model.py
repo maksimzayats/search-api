@@ -18,11 +18,6 @@ class DocumentModel(PostgresModel):
     """Row of the `documents` table. Maps to `DocumentEntity` in `PostgresDocumentRepository`.
 
     Deleting a client cascades to all of its documents (`ondelete="CASCADE"`).
-
-    Example:
-        Row `(id=5b7e9c1d-..., client_id=8d0c1a52-..., title="Utility bill, March 2026",
-        content="Electricity bill...", summary="Usable as proof of address.",
-        created_at=2026-03-14T09:30:00+00:00)`.
     """
 
     __tablename__ = "documents"

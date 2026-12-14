@@ -30,10 +30,6 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     uvicorn accepts connections only after the startup part finishes, so no request waits for
     a model download. Closing the container in `finally` disposes the Postgres pool and
     Anthropic client even if startup fails partway through.
-
-    Example:
-        Startup logs `"Loaded intfloat/multilingual-e5-small and the reranker in 12.4 s. The API is
-        ready."`, yields to serve HTTP requests, then awaits `container.aclose()` on SIGTERM.
     """
     try:
         logger.info("Loading the local models. The first start downloads about 1.1 GB.")
