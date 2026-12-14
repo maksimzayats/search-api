@@ -16,7 +16,7 @@ class WarmUpModelsResult(Result):
     """Output of loading the local models: which models are loaded now.
 
     Example:
-        `WarmUpModelsResult(embedding_model="BAAI/bge-small-en-v1.5", reranker_loaded=True)`.
+        `WarmUpModelsResult(embedding_model="intfloat/multilingual-e5-small", reranker_loaded=True)`
     """
 
     embedding_model: EmbeddingModelName
@@ -28,12 +28,12 @@ class WarmUpModelsUseCase(UseCase):
     """Load the embedding model and the reranker, so that no request waits for them.
 
     Called from the FastAPI `lifespan` at startup. On the first run, loading also downloads
-    the models (about 1.2 GB). The reranker loads only when `reranker_enabled` is True.
+    the models (about 1.1 GB). The reranker loads only when `reranker_enabled` is True.
     The use case has no input, so it takes no command.
 
     Example:
-        With default settings -> downloads/loads `BAAI/bge-small-en-v1.5` and
-        `BAAI/bge-reranker-base`, returning `WarmUpModelsResult(..., reranker_loaded=True)`.
+        With default settings -> downloads/loads `intfloat/multilingual-e5-small` and
+        `BAAI/bge-reranker-v2-m3-int8`, returning `WarmUpModelsResult(..., reranker_loaded=True)`
     """
 
     _settings: Injected[SearchSettings]
@@ -45,7 +45,7 @@ class WarmUpModelsUseCase(UseCase):
 
         Example:
             `reranker_enabled=False` -> loads only the embedding model and returns
-            `WarmUpModelsResult(embedding_model="BAAI/bge-small-en-v1.5",
+            `WarmUpModelsResult(embedding_model="intfloat/multilingual-e5-small",
             reranker_loaded=False)`.
         """
         await self._embedding_gateway.warm_up()

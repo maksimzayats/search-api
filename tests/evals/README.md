@@ -7,7 +7,7 @@ uv run pytest -m eval -s -q
 ```
 
 Allow about 21 minutes for the three advisor variants on an Apple M3 Pro and about
-15 minutes for the five synthetic books. The first run downloads about 1.2 GB of weights.
+15 minutes for the five synthetic books. The first run downloads about 1.1 GB of weights.
 The embedding model and reranker run locally. Recorded summaries need no API key.
 If Docker uses a per-user socket, first run
 `export DOCKER_HOST="$(docker context inspect --format '{{.Endpoints.docker.Host}}')"`.

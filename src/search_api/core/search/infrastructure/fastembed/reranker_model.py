@@ -23,12 +23,12 @@ type FastembedRerankerModel = TextCrossEncoder
 class FastembedRerankerModelResource(Resource[FastembedRerankerModel]):
     """Load the reranker once, on first use; fall back to a secondary model if loading fails.
 
-    The first load downloads the model files (about 1 GB for `BAAI/bge-reranker-base`).
+    The first load downloads the model files (about 588 MB for `BAAI/bge-reranker-v2-m3-int8`).
     Loading reads them from disk: blocking work, so it runs in a worker thread.
 
     Example:
-        If `BAAI/bge-reranker-base` fails to download or load, logs a warning and loads
-        `BAAI/bge-reranker-v2-m3-int8` instead.
+        If `BAAI/bge-reranker-v2-m3-int8` fails to download or load, logs a warning and loads
+        `BAAI/bge-reranker-base` instead.
     """
 
     _reranker_settings: Injected[RerankerSettings]

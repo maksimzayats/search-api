@@ -85,7 +85,7 @@ class SearchUseCase(UseCase):
         `SearchQuery(text="NevisWealth")` -> `[Client hit: john.doe@neviswealth.com (1.0)]`.
         `SearchQuery(text="address proof")` -> `[Document hit: Iberdrola utility bill (0.365)]`.
         `SearchQuery(text="xyzzy qwerty")` -> `[]` (every score is under
-        `min_weak_rerank_score=0.025`).
+        `min_weak_rerank_score=0.02`).
     """
 
     _settings: Injected[SearchSettings]
@@ -289,6 +289,7 @@ class SearchUseCase(UseCase):
         if query_embedding is not None:
             vector_chunks = await self._document_chunk_repository.search_by_vector(
                 embedding=query_embedding,
+                embedding_model=self._embedding_gateway.model_name(),
                 limit=self._settings.retriever_limit,
                 transaction=transaction,
             )
@@ -303,8 +304,8 @@ class SearchUseCase(UseCase):
     ) -> list[SearchHitDTO]:
         """Score candidates with the reranker and drop weak matches, or fall back to RRF.
 
-        `RerankCutService` checks which retrievers found the leader before
-        comparing weak scores with the best score.
+        `RerankCutService` checks the leader and its margin over the runner-up
+        before comparing weak scores with the best score.
 
         Example:
             Candidates `[utility_bill, passport]` with rerank scores `[0.25, 0.008]` ->

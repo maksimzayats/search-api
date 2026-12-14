@@ -9,7 +9,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from search_api.core.shared.infrastructure.postgres.postgres_model import PostgresModel
 
-# Length of the vectors of BAAI/bge-small-en-v1.5. Another model needs a migration.
+# Length of the vectors of intfloat/multilingual-e5-small. Changing dimensions needs a migration.
 EMBEDDING_DIMENSIONS = 384
 
 

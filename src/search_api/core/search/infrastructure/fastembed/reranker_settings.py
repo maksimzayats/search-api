@@ -24,12 +24,12 @@ class RerankerSettings(BaseSettings, Settings):
     )
 
     model: str = Field(
-        default="BAAI/bge-reranker-base",
+        default="BAAI/bge-reranker-v2-m3-int8",
         min_length=1,
-        description="fastembed cross-encoder model (about 1 GB, English).",
+        description="fastembed cross-encoder model (about 588 MB, multilingual INT8).",
     )
     fallback_model: str | None = Field(
-        default="BAAI/bge-reranker-v2-m3-int8",
+        default="BAAI/bge-reranker-base",
         description=(
             "Model to load if `model` fails to load (unknown name, download error). "
             "None: no fallback, the error stops the search request."

@@ -78,6 +78,18 @@ async def test_address_proof_keeps_only_the_utility_bill(
 
 
 @pytest.mark.slow
+async def test_french_query_ranks_an_english_utility_bill_first(gateway: RerankerGateway) -> None:
+    passages = [PASSPORT, UTILITY_BILL, PORTFOLIO_REVIEW]
+
+    scores = await gateway.rerank(query="facture d'électricité", passages=passages)
+
+    assert scores is not None
+    passport, bill, portfolio = scores
+    assert bill > max(passport, portfolio)
+    assert bill >= SearchSettings.model_construct().min_weak_rerank_score
+
+
+@pytest.mark.slow
 async def test_nonsense_scores_below_the_cut(
     gateway: RerankerGateway,
 ) -> None:

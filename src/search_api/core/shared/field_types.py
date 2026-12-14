@@ -28,7 +28,7 @@ type EmbeddingModelName = Annotated[
     str,
     Field(
         description="Name of the model that computed an embedding.",
-        examples=["BAAI/bge-small-en-v1.5"],
+        examples=["intfloat/multilingual-e5-small"],
     ),
 ]
 type EmbeddingText = Annotated[

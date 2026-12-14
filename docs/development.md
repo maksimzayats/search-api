@@ -32,7 +32,7 @@ Tests need a running Docker: they start one Postgres testcontainer per test sess
 
 ```sh
 uv run pytest          # tests, including the role check (see below)
-uv run pytest -m slow  # tests with the real local models, skipped by default (about 1.2 GB)
+uv run pytest -m slow  # tests with the real local models, skipped by default (about 1.1 GB)
 uv run pytest -m eval -s -q  # the search benchmark, skipped by default (about 15 min)
 uv run ruff check .    # style
 uv run mypy src tests tools  # types

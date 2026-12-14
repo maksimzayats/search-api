@@ -24,7 +24,7 @@ docker compose up --build --wait
 ```
 
 `--wait` returns when the API is ready. On the first start the API downloads two local models
-(about 1.2 GB), so that start takes a few minutes. Later starts take about 15 seconds. To watch
+(about 1.1 GB), so that start takes a few minutes. Later starts take about 15 seconds. To watch
 the start, run `docker compose logs -f api`.
 
 Swagger UI: <http://127.0.0.1:8000/docs>. Every field has a description and an example.
@@ -101,7 +101,15 @@ has these fields:
 paragraph and sentence borders, with a small overlap. It asks Claude (`claude-haiku-5-5`) for one
 or two sentences: what the document is and what an advisor can use it for, for example "usable
 as proof of address". Then it embeds "title + summary + chunk" for every chunk with the local
-model `BAAI/bge-small-en-v1.5`, and stores the document and its chunks in Postgres.
+model [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) (MIT)
+and stores the document and its chunks in Postgres. E5 uses the prefix `passage: ` for
+chunks and `query: ` for searches in every language.
+
+**Upgrading from BGE.** Re-ingest documents into a fresh index before switching traffic.
+Both models use 384 dimensions, so the schema stays the same. The coordinates have different
+meanings. Vector search skips chunks marked with a different model, while full-text search
+still includes them. Rebuilding the HNSW index alone cannot regenerate embeddings.
+If your `.env` pins R1 models or thresholds, update those entries from `.env.example`.
 
 **Searching.**
 
@@ -117,11 +125,11 @@ model `BAAI/bge-small-en-v1.5`, and stores the document and its chunks in Postgr
    lexemes. The second retriever uses pgvector cosine similarity to the query embedding.
 3. **Fusion:** reciprocal rank fusion (k = 60) merges the two lists per document, so a document
    that both retrievers find ranks higher. The top 15 documents go on.
-4. **Reranking:** the local cross-encoder `BAAI/bge-reranker-base` scores each pair of query
-   and "title + summary + best chunk". To return any documents, the leader needs 0.03
-   if one retriever found it or 0.025 if both found it.
-   After that, documents scoring at least 0.125 stay. Weaker hits need at least 0.025
-   and at least a fifth of the best score.
+4. **Reranking:** the local cross-encoder `BAAI/bge-reranker-v2-m3-int8` scores each pair of query
+   and "title + summary + best chunk". The best document needs a score of at least 0.02.
+   When another document scores at least half as much, the best needs at least 0.04.
+   After that, hits scoring at least 0.15 stay. Weaker hits need at least 0.02 and
+   a quarter of the best score.
 5. Clients and documents are merged, sorted by score, and cut at `limit`. One exception: if
    every word of the query matches a client's name or email, that client comes before the
    client's own documents, whatever their scores.
@@ -141,11 +149,10 @@ summary.
   rank, so the two kinds of score never need to be compared.
 - **A reranker as the precision filter.** The cross-encoder reads the query and the passage
   together, which is more accurate than comparing two embeddings, and its score can drop weak
-  matches. Four fastembed rerankers were compared on a small set of advisor documents.
-  `bge-reranker-base` was the only one that scored nonsense queries near 0 and real matches
-  clearly higher. The others were 4-5 times faster but could not separate the two with one
-  threshold. The cut has two levels: a strong match always stays, and a weak match stays only
-  when the query has no much stronger one. The benchmark shows what this cut still loses.
+  matches. The multilingual [BGE reranker](https://huggingface.co/BAAI/bge-reranker-v2-m3)
+  (Apache 2.0) runs with [INT8 ONNX weights](https://huggingface.co/onnx-community/bge-reranker-v2-m3-ONNX).
+  The fallback [BGE base](https://huggingface.co/BAAI/bge-reranker-base) (MIT) uses a
+  different score distribution. The default cut was calibrated for the primary model.
 - **Trigram search for clients, not embeddings.** Names and emails carry little meaning for an
   embedding, but they have typos and parts ("NevisWealth" inside an email).
   `word_similarity` handles both.
@@ -172,7 +179,7 @@ summary.
   clients, not for millions of rows.
 - BM25 computes corpus size and average chunk length at query time. This scans the chunk
   table once per search. The GIN indexes filter candidates for term frequency scoring.
-- At most 15 documents per search, and the models are English-only.
+- At most 15 documents per search, by default. Client search still relies on word similarity.
 - The reranker can discard the right document when it scores a weak match like noise.
   It also accounts for most of the CPU time per search.
 - No authentication, no update or delete endpoints, no pagination.
@@ -188,7 +195,7 @@ each retriever and the reranker on or off and set the thresholds.
 ```sh
 uv sync
 uv run pytest && uv run ruff format --check . && uv run ruff check . && uv run mypy src tests tools
-uv run pytest -m slow    # also the tests with the real models (downloads about 1.2 GB)
+uv run pytest -m slow    # also the tests with the real models (downloads about 1.1 GB)
 ```
 
 Tests need a running Docker: they start a Postgres container. The code structure, dependency
@@ -196,7 +203,7 @@ injection, test style, and migrations are in [docs/development.md](docs/developm
 rules that the architecture tests enforce are in [AGENTS.md](AGENTS.md).
 
 The advisor book tests 235 queries across 45 clients and 230 documents. On clean text,
-search found a wanted record in the first three hits for **90 of 108** positive test
+R1 found a wanted record in the first three hits for **90 of 108** positive test
 queries and returned nothing for **7 of 7** negatives. Recall@10 was **0.768** on
 clean text and **0.737** with bad OCR. See
 [search quality](EVALS.md) for the failures and [the eval guide](tests/evals/README.md)

@@ -373,10 +373,15 @@ async def test_nonsense_query_returns_empty_list(
         ),
         pytest.param(
             {UTILITY_BILL_TITLE: 0.028, PASSPORT_TITLE: 0.025},
+            [],
+            id="ambiguous-leader-even-with-agreement",
+        ),
+        pytest.param(
+            {UTILITY_BILL_TITLE: 0.04, PASSPORT_TITLE: 0.025},
             [UTILITY_BILL_TITLE, PASSPORT_TITLE],
             id="weak-leader-found-by-both-retrievers",
         ),
-        pytest.param({UTILITY_BILL_TITLE: 0.024}, [], id="agreement-below-floor"),
+        pytest.param({UTILITY_BILL_TITLE: 0.019}, [], id="agreement-below-floor"),
         pytest.param({PORTFOLIO_TITLE: 0.02, PASSPORT_TITLE: 0.01}, [], id="nothing-answers"),
     ],
 )

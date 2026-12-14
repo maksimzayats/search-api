@@ -32,11 +32,11 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     Anthropic client even if startup fails partway through.
 
     Example:
-        Startup logs `"Loaded BAAI/bge-small-en-v1.5 and the reranker in 12.4 s. The API is
+        Startup logs `"Loaded intfloat/multilingual-e5-small and the reranker in 12.4 s. The API is
         ready."`, yields to serve HTTP requests, then awaits `container.aclose()` on SIGTERM.
     """
     try:
-        logger.info("Loading the local models. The first start downloads about 1.2 GB.")
+        logger.info("Loading the local models. The first start downloads about 1.1 GB.")
         started = time.monotonic()
         result = await container.resolve(WarmUpModelsUseCase).execute()
         logger.info(

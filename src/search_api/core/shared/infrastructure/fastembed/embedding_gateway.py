@@ -12,22 +12,21 @@ from search_api.core.shared.infrastructure.fastembed.embedding_model import (
     FastembedEmbeddingModel,
 )
 
-# Instruction for short retrieval queries, from the bge-small-en-v1.5 model card. Passages get
-# no instruction. fastembed does not add it, so this gateway does.
-QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages: "
+# E5 uses English task prefixes for every language.
+QUERY_PREFIX = "query: "
+PASSAGE_PREFIX = "passage: "
 
 
 @dataclass(kw_only=True, slots=True)
 class FastembedEmbeddingGateway(EmbeddingGateway):
-    """Embeddings from BAAI/bge-small-en-v1.5, run locally on the CPU with fastembed.
+    """Embeddings from intfloat/multilingual-e5-small, run locally on the CPU with fastembed.
 
     The model computes in a worker thread, so requests do not block the event loop.
     onnxruntime sessions are safe to call from several threads at once.
 
     Example:
         `embed_passages(texts=["Utility bill..."])` -> `[(0.012, -0.034, ...)]` (384 floats).
-        `embed_query(text="address proof")` -> embeds
-        `"Represent this sentence for searching relevant passages: address proof"`.
+        `embed_query(text="address proof")` -> embeds `"query: address proof"`.
     """
 
     _model: Injected[AsyncProvider[FastembedEmbeddingModel]]
@@ -50,21 +49,22 @@ class FastembedEmbeddingGateway(EmbeddingGateway):
         if not texts:
             return []
         model = await self._model()  # The same model every time; loaded on the first call.
-        return await asyncio.to_thread(self._embed, model=model, texts=texts)
+        return await asyncio.to_thread(
+            self._embed, model=model, texts=[PASSAGE_PREFIX + text for text in texts]
+        )
 
     async def embed_query(self, *, text: EmbeddingText) -> Embedding:
-        """Return the embedding of a search query, with the bge query instruction prepended.
+        """Return the embedding of a search query, with the E5 query prefix prepended.
 
         Example:
-            `text="address proof"` -> runs the model on
-            `"Represent this sentence for searching relevant passages: address proof"` and
+            `text="address proof"` -> embeds `"query: address proof"` and
             returns its 384-float unit tuple.
         """
         model = await self._model()
         embeddings = await asyncio.to_thread(
             self._embed,
             model=model,
-            texts=[QUERY_INSTRUCTION + text],
+            texts=[QUERY_PREFIX + text],
         )
         return embeddings[0]
 
@@ -76,6 +76,6 @@ class FastembedEmbeddingGateway(EmbeddingGateway):
     ) -> list[Embedding]:
         """Run the blocking model and convert numpy arrays to plain Python float tuples.
 
-        fastembed already normalizes bge vectors to unit length (norm = 1.0).
+        fastembed already normalizes the mean-pooled E5 vectors to unit length (norm = 1.0).
         """
         return [tuple(float(component) for component in vector) for vector in model.embed(texts)]

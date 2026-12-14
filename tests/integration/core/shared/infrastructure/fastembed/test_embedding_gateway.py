@@ -44,13 +44,21 @@ async def test_passages_get_normalized_384_dimension_vectors(
 
 
 @pytest.mark.slow
-async def test_query_with_summary_words_is_closest_to_the_utility_bill(
+@pytest.mark.parametrize(
+    "text",
+    [
+        pytest.param("address proof", id="summary-words"),
+        pytest.param("facture d'électricité", id="french-query-english-passage"),
+    ],
+)
+async def test_query_is_closest_to_the_utility_bill(
     embedding_gateway: EmbeddingGateway,
+    text: str,
 ) -> None:
     bill, review = await embedding_gateway.embed_passages(
         texts=[UTILITY_BILL, PORTFOLIO_REVIEW],
     )
 
-    query = await embedding_gateway.embed_query(text="address proof")
+    query = await embedding_gateway.embed_query(text=text)
 
     assert _cosine(first=query, second=bill) > _cosine(first=query, second=review)

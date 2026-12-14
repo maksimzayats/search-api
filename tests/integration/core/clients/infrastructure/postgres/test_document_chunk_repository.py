@@ -120,6 +120,7 @@ async def test_embedding_search_orders_by_cosine_similarity(
     async with transaction_factory.begin() as transaction:
         matches = await chunk_repository.search_by_vector(
             embedding=unit_vector(weights={0: 1.0}),
+            embedding_model="fake-embedding-model",
             limit=2,
             transaction=transaction,
         )
@@ -203,3 +204,22 @@ async def test_title_counts_twice_and_description_counts_less_than_body(
         ]
 
     assert title[0].score > body[0].score > description[0].score > 0
+
+
+async def test_vector_search_skips_chunks_from_a_previous_model(
+    chunk_repository: DocumentChunkRepository,
+    stored_data: StoredData,
+    transaction_factory: TransactionFactory,
+) -> None:
+    embedding = unit_vector(weights={0: 1.0})
+    await _add_chunks(stored_data=stored_data, contents_and_embeddings=[("Bill.", embedding)])
+
+    async with transaction_factory.begin() as transaction:
+        matches = await chunk_repository.search_by_vector(
+            embedding=embedding,
+            embedding_model="different-model-same-dimensions",
+            limit=10,
+            transaction=transaction,
+        )
+
+    assert matches == []

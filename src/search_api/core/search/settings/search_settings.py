@@ -67,39 +67,44 @@ class SearchSettings(BaseSettings, Settings):
         description="Number of documents after fusion that go to the reranker.",
     )
     min_rerank_score: float = Field(
-        default=0.125,
+        default=0.15,
+        ge=0,
+        le=1,
+        description="Reranker score from which a document is always a hit.",
+    )
+    min_ambiguous_leader_score: float = Field(
+        default=0.04,
         ge=0,
         le=1,
         description=(
-            "Reranker score from which a document is always a hit. bge-reranker-base gives a "
-            "utility bill with the summary 'usable as proof of address' 0.25 for 'address "
-            "proof', a passport 0.008, and nonsense 0.000."
+            "Minimum best score when another document scores at least half as much. "
+            "Set to zero to disable the extra check."
         ),
     )
     min_vector_only_leader_score: float = Field(
-        default=0.03,
+        default=0.02,
         ge=0,
         le=1,
         description="Minimum best score to return documents when vector alone found the leader.",
     )
     min_full_text_only_leader_score: float = Field(
-        default=0.03,
+        default=0.02,
         ge=0,
         le=1,
         description="Minimum best score when full-text search alone found the leader.",
     )
     min_weak_rerank_score: float = Field(
-        default=0.025,
+        default=0.02,
         ge=0,
         le=1,
         description=(
             "Lowest reranker score of a weak document hit. A document between this score and "
             "min_rerank_score is a hit only if it is also close to the best document (see "
-            "min_weak_rerank_ratio). This floor also applies when both retrievers agree."
+            "min_weak_rerank_ratio). This floor applies to every weak hit."
         ),
     )
     min_weak_rerank_ratio: float = Field(
-        default=0.2,
+        default=0.25,
         ge=0,
         le=1,
         description=(

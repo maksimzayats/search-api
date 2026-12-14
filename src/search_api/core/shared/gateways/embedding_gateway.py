@@ -28,7 +28,7 @@ class EmbeddingGateway(Gateway):
         """Return the name of the model, stored next to every embedding.
 
         Example:
-            `gateway.model_name()` -> `"BAAI/bge-small-en-v1.5"`.
+            `gateway.model_name()` -> `"intfloat/multilingual-e5-small"`.
         """
 
     @abstractmethod

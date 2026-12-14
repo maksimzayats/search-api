@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 
 @dataclass(kw_only=True, slots=True)
 class FastembedRerankerGateway(RerankerGateway):
-    """Scores from a local cross-encoder (`BAAI/bge-reranker-base`), run on the CPU.
+    """Scores from a local cross-encoder (`BAAI/bge-reranker-v2-m3-int8`), run on the CPU.
 
     The model computes in a worker thread, so requests do not block the event loop. The
     model outputs raw logits in `(-inf, +inf)`; `_sigmoid` maps each logit to `(0, 1)`.

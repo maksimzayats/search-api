@@ -12,10 +12,10 @@ from search_api.foundation.service import Service
 class RerankCutService(Service):
     """Check whether the query has an answer before filtering the remaining hits.
 
-    Both retrievers can find the same unrelated document, especially in a small
-    book. Apply the weak score floor even when they agree. A leader from a
-    single retriever must also clear that retriever's threshold.
-    Strong scores bypass this check, including when the cut is disabled.
+    M3 can give several unrelated documents similar weak scores. Require a
+    stronger leader when another document scores at least half as much.
+    A single retriever can also have a stricter floor. Strong hits bypass
+    both checks, including when the cut is disabled.
     """
 
     def keeps(
@@ -28,24 +28,32 @@ class RerankCutService(Service):
         """Return one flag per candidate in fusion order, which also breaks ties.
 
         Example:
-            Scores [0.028, 0.025] keep both documents if both retrievers found the
-            leader. With only a vector match on the leader, neither stays.
+            Scores [0.03, 0.01] keep the clear leader. Scores [0.03, 0.02] keep
+            neither because the two low scores are too close.
         """
         if not scores:
             return []
         leader = max(range(len(scores)), key=scores.__getitem__)
         best = scores[leader]
         minimum = self._minimum_leader_score(matched_by=matched_by[leader], settings=settings)
+        if self._has_close_runner_up(scores=scores, leader=leader):
+            minimum = max(minimum, settings.min_ambiguous_leader_score)
         if best < min(settings.min_rerank_score, minimum):
             return [False] * len(scores)
 
         weak_cut = max(settings.min_weak_rerank_score, settings.min_weak_rerank_ratio * best)
         return [score >= settings.min_rerank_score or score >= weak_cut for score in scores]
 
+    def _has_close_runner_up(self, *, scores: list[RerankScore], leader: int) -> bool:
+        """Count ties as close, regardless of which candidate appeared first."""
+        return any(
+            score >= scores[leader] / 2 for index, score in enumerate(scores) if index != leader
+        )
+
     def _minimum_leader_score(
         self, *, matched_by: MatchedBy, settings: SearchSettings
     ) -> RerankScore:
-        """Require more confidence when only one retriever found the best document."""
+        """Apply the configured floor for the retrievers that found the leader."""
         if SearchRetrieverEnum.FULL_TEXT not in matched_by:
             return settings.min_vector_only_leader_score
         if SearchRetrieverEnum.VECTOR not in matched_by:

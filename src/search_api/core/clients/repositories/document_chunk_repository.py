@@ -4,7 +4,7 @@ from abc import abstractmethod
 
 from search_api.core.clients.dtos.document_chunk_match_dto import DocumentChunkMatchDTO
 from search_api.core.clients.entities.document_chunk_entity import DocumentChunkEntity
-from search_api.core.shared.field_types import Embedding, SearchText
+from search_api.core.shared.field_types import Embedding, EmbeddingModelName, SearchText
 from search_api.foundation.repository import Repository
 from search_api.foundation.transaction import Transaction
 
@@ -13,8 +13,8 @@ class DocumentChunkRepository(Repository):
     """Port for document chunk storage. Every method runs inside the given transaction.
 
     Example:
-        `search_by_vector(embedding=query_vec, limit=20, transaction=tx)` -> top 20 chunks
-        ranked by cosine similarity.
+        `search_by_vector(embedding=query_vec, embedding_model=name, limit=20, transaction=tx)` ->
+        top 20 chunks ranked by cosine similarity.
     """
 
     __slots__ = ()
@@ -56,13 +56,14 @@ class DocumentChunkRepository(Repository):
         self,
         *,
         embedding: Embedding,
+        embedding_model: EmbeddingModelName,
         limit: int,
         transaction: Transaction,
     ) -> list[DocumentChunkMatchDTO]:
         """Return the chunks whose embeddings are closest to the given one (cosine), best first.
 
-        The score is the cosine similarity (`1 - cosine_distance`). The list is never empty
-        while chunks exist, so a later reranker step filters out weak matches.
+        The score is the cosine similarity (`1 - cosine_distance`). Only compare embeddings
+        from the same model, even when an older model had the same dimensions.
 
         Example:
             `embedding=embed_query("address proof")`, `limit=20` -> utility bill chunk ranks

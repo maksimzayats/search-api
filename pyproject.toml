@@ -39,7 +39,7 @@ ignore_missing_imports = true
 # Slow tests are skipped by default. Run them with: uv run pytest -m slow
 addopts = "-vv --strict-config --strict-markers --import-mode=importlib -m 'not slow and not eval'"
 markers = [
-    "slow: needs the real local models (downloads about 1.2 GB on the first run)",
+    "slow: needs the real local models (downloads about 1.1 GB on the first run)",
     "eval: search quality on the real pipeline (about 15 minutes)",
 ]
 testpaths = ["tests"]

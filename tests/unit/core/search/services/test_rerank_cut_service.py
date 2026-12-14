@@ -14,13 +14,18 @@ BOTH = (SearchRetrieverEnum.FULL_TEXT, SearchRetrieverEnum.VECTOR)
 @pytest.mark.parametrize(
     ("scores", "expected"),
     [
-        pytest.param([0.9, 0.2, 0.125], [True, True, True], id="strong-scores-always-stay"),
-        pytest.param([0.9, 0.124, 0.05], [True, False, False], id="weak-far-from-a-strong-best"),
+        pytest.param([0.9, 0.2, 0.15], [True, True, True], id="strong-scores-always-stay"),
+        pytest.param([0.9, 0.149, 0.05], [True, False, False], id="weak-far-from-a-strong-best"),
         pytest.param([0.3, 0.09, 0.05], [True, True, False], id="weak-close-to-the-best"),
         pytest.param([0.07, 0.04, 0.01], [True, True, False], id="weak-only"),
-        pytest.param([0.03], [True], id="at-the-vector-only-cut"),
-        pytest.param([0.029], [False], id="just-under-the-vector-only-cut"),
-        pytest.param([0.02, 0.001, 0.0], [False, False, False], id="nothing-answers"),
+        pytest.param([0.02], [True], id="at-the-vector-only-cut"),
+        pytest.param([0.019], [False], id="just-under-the-vector-only-cut"),
+        pytest.param([0.019, 0.001, 0.0], [False, False, False], id="nothing-answers"),
+        pytest.param([0.03, 0.014], [True, False], id="clear-leader"),
+        pytest.param([0.015, 0.03], [False, False], id="runner-up-at-half"),
+        pytest.param([0.03, 0.03], [False, False], id="weak-tie"),
+        pytest.param([0.04, 0.04], [True, True], id="tie-at-ambiguous-cut"),
+        pytest.param([0.4, 0.1, 0.099], [True, True, False], id="quarter-of-best"),
         pytest.param([], [], id="no-candidates"),
     ],
 )
@@ -44,7 +49,7 @@ def test_weak_level_is_off_when_its_cut_equals_the_strong_cut(
     keeps = rerank_cut_service.keeps(
         scores=[0.09, 0.07],
         matched_by=[BOTH, BOTH],
-        settings=SearchSettings.model_construct(min_weak_rerank_score=0.125),
+        settings=SearchSettings.model_construct(min_weak_rerank_score=0.15),
     )
 
     assert keeps == [False, False]
@@ -71,9 +76,12 @@ def test_position_in_the_list_does_not_matter(rerank_cut_service: RerankCutServi
 def test_the_best_score_decides_whether_the_search_has_an_answer(
     rerank_cut_service: RerankCutService, leader: MatchedBy, expected: list[bool]
 ) -> None:
-    scores = [0.025, 0.028]
+    settings = SearchSettings.model_construct(
+        min_vector_only_leader_score=0.05, min_full_text_only_leader_score=0.05
+    )
+    scores = [0.025, 0.045]
 
-    keeps = rerank_cut_service.keeps(scores=scores, matched_by=[BOTH, leader], settings=SETTINGS)
+    keeps = rerank_cut_service.keeps(scores=scores, matched_by=[BOTH, leader], settings=settings)
 
     assert keeps == expected
 
@@ -81,7 +89,7 @@ def test_the_best_score_decides_whether_the_search_has_an_answer(
 def test_full_text_leader_at_the_threshold_admits_close_scores(
     rerank_cut_service: RerankCutService,
 ) -> None:
-    scores = [0.03, 0.025, 0.024]
+    scores = [0.04, 0.02, 0.019]
 
     keeps = rerank_cut_service.keeps(
         scores=scores, matched_by=[FULL_TEXT, VECTOR, BOTH], settings=SETTINGS
@@ -93,16 +101,40 @@ def test_full_text_leader_at_the_threshold_admits_close_scores(
 def test_zero_cut_disables_the_leader_check(rerank_cut_service: RerankCutService) -> None:
     settings = SearchSettings.model_construct(min_rerank_score=0.0)
 
-    keeps = rerank_cut_service.keeps(scores=[0.001], matched_by=[VECTOR], settings=settings)
+    keeps = rerank_cut_service.keeps(
+        scores=[0.001, 0.001], matched_by=[VECTOR, BOTH], settings=settings
+    )
 
-    assert keeps == [True]
+    assert keeps == [True, True]
 
 
 def test_agreement_does_not_rescue_an_unrelated_leader(
     rerank_cut_service: RerankCutService,
 ) -> None:
-    scores = [0.0202, 0.001]
+    scores = [0.033, 0.021]
 
     keeps = rerank_cut_service.keeps(scores=scores, matched_by=[BOTH, BOTH], settings=SETTINGS)
+
+    assert keeps == [False, False]
+
+
+def test_ambiguous_leader_check_can_be_disabled(rerank_cut_service: RerankCutService) -> None:
+    settings = SearchSettings.model_construct(min_ambiguous_leader_score=0.0)
+
+    keeps = rerank_cut_service.keeps(
+        scores=[0.03, 0.02], matched_by=[BOTH, BOTH], settings=settings
+    )
+
+    assert keeps == [True, True]
+
+
+def test_single_retriever_floor_also_applies_to_a_close_pair(
+    rerank_cut_service: RerankCutService,
+) -> None:
+    settings = SearchSettings.model_construct(min_vector_only_leader_score=0.06)
+
+    keeps = rerank_cut_service.keeps(
+        scores=[0.05, 0.04], matched_by=[VECTOR, FULL_TEXT], settings=settings
+    )
 
     assert keeps == [False, False]

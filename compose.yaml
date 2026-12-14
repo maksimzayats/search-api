@@ -40,13 +40,13 @@ services:
       SEARCH_API_POSTGRES_URL: postgresql+asyncpg://search_api:search_api@postgres:5432/search_api
       SEARCH_API_FASTEMBED_CACHE_DIR: /models
     volumes:
-      # The models (about 1.2 GB) download once, on the first start.
+      # The models (about 1.1 GB) download once, on the first start.
       - model-cache:/models
     ports:
       - "127.0.0.1:8000:8000"
     healthcheck:
       # Healthy once the app has loaded its models and takes requests. The first start
-      # downloads the models (about 1.2 GB), so it may take a few minutes.
+      # downloads the models (about 1.1 GB), so it may take a few minutes.
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/openapi.json')"]
       interval: 10s
       timeout: 5s
