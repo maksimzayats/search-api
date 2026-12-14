@@ -24,6 +24,17 @@ for these summaries, though the API still runs without one and can then miss the
 utility bill for `address proof`. We store the document, overlapping text chunks and
 their embeddings in Postgres. Search makes no LLM call.
 
+**The summary prompt is tuned to the domain on purpose.** We know the users are wealth
+advisors, so the [prompt](src/search_api/core/clients/infrastructure/anthropic/summary_gateway.py)
+asks what an advisor can use the document for and lists typical uses: proof of address,
+proof of identity, income, source of wealth, risk profile. One of them matches the
+`address proof` example in the task, so we checked that it matters. With the list, Haiku
+called the October Iberdrola bill proof of address in 3 of 3 runs, and the reranker scored
+it 0.21 to 0.54 for `address proof`. Without the list, it described the bill as household
+running costs for budgeting in 3 of 3 runs. The score then dropped below 0.001, and
+search missed the bill. Local models do not make this inference on their own: the bare bill
+text scores about 0.00003.
+
 **Clients.** Postgres `pg_trgm` compares the query with each name, email and description.
 Matching short character sequences handles typos and parts of an email address.
 
