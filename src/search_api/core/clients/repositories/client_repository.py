@@ -11,31 +11,17 @@ from search_api.foundation.transaction import Transaction
 
 
 class ClientRepository(Repository):
-    """Port for client storage. Every method runs inside the given transaction.
-
-    Example:
-        `search_by_trigram(text="NevisWealth", min_score=0.5, limit=10, transaction=tx)` ->
-        `[ClientMatchDTO(client=john, matched_field=EMAIL, score=1.0)]`.
-    """
+    """Port for client storage. Every method runs inside the given transaction."""
 
     __slots__ = ()
 
     @abstractmethod
     async def add(self, *, client: ClientEntity, transaction: Transaction) -> ClientEntity:
-        """Store a new client and return it.
-
-        Example:
-            `add(client=ClientEntity(first_name="John", email="john.doe@neviswealth.com", ...))`
-            -> inserts row and returns `client`, or raises `ClientEmailAlreadyExistsError`.
-        """
+        """Store a new client and return it."""
 
     @abstractmethod
     async def get(self, *, client_id: ClientId, transaction: Transaction) -> ClientEntity | None:
-        """Return the client with the given ID, or None.
-
-        Example:
-            `get(client_id=john_id, transaction=tx)` -> `ClientEntity(...)` or `None`.
-        """
+        """Return the client with the given ID, or None."""
 
     @abstractmethod
     async def get_many(
@@ -44,11 +30,7 @@ class ClientRepository(Repository):
         client_ids: list[ClientId],
         transaction: Transaction,
     ) -> list[ClientEntity]:
-        """Return the clients with the given IDs, in any order. Unknown IDs are skipped.
-
-        Example:
-            `get_many(client_ids=[john_id, missing_id], transaction=tx)` -> `[john_entity]`.
-        """
+        """Return the clients with the given IDs, in any order. Unknown IDs are skipped."""
 
     @abstractmethod
     async def search_by_trigram(
@@ -68,9 +50,4 @@ class ClientRepository(Repository):
         match comes before an email match, an email match before a description match, and
         then the lower ID first. `is_name_query` is true on a match when every word of the
         text matches that client's name or email.
-
-        Example:
-            `text="NevisWelth"`, `min_score=0.5` -> matches `john.doe@neviswealth.com` with
-            `matched_field=EMAIL` and `score=0.64`.
-            `text="jurgen bottcher"` -> matches Jürgen Böttcher with `score=1.0`.
         """

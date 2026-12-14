@@ -24,23 +24,13 @@ class PostgresDocumentRepository(DocumentRepository):
 
     Maps between `DocumentEntity` and `DocumentModel`, translating missing-client FK errors
     into `ClientNotFoundError`.
-
-    Example:
-        `add(document=utility_bill, transaction=tx)` -> inserts into `documents` and returns
-        `utility_bill`, or raises `ClientNotFoundError` if `client_id` was deleted.
     """
 
     async def add(self, *, document: DocumentEntity, transaction: Transaction) -> DocumentEntity:
         """Store a new document and return it.
 
-        Example:
-            Existing `client_id` -> inserts row and returns `document`.
-            Deleted/unknown `client_id` -> catches `fk_documents_client_id_clients` and raises
-            `ClientNotFoundError`.
-
         Raises:
             ClientNotFoundError: If the document's client does not exist.
-
         """
         session = postgres_session(transaction=transaction)
         session.add(self._to_model(document=document))
@@ -58,12 +48,7 @@ class PostgresDocumentRepository(DocumentRepository):
         document_id: DocumentId,
         transaction: Transaction,
     ) -> DocumentEntity | None:
-        """Return the document with the given ID, or None.
-
-        Example:
-            `get(document_id=bill_id, transaction=tx)` ->
-            `DocumentEntity(title="Utility bill", ...)` or `None`.
-        """
+        """Return the document with the given ID, or None."""
         session = postgres_session(transaction=transaction)
         model = await session.get(DocumentModel, document_id)
         if model is None:
@@ -76,12 +61,7 @@ class PostgresDocumentRepository(DocumentRepository):
         document_ids: list[DocumentId],
         transaction: Transaction,
     ) -> list[DocumentEntity]:
-        """Return the documents with the given IDs, in any order. Unknown IDs are skipped.
-
-        Example:
-            `get_many(document_ids=[], transaction=tx)` -> `[]` (no DB round-trip).
-            `get_many(document_ids=[bill_id, missing_id], transaction=tx)` -> `[bill_entity]`.
-        """
+        """Return the documents with the given IDs, in any order. Unknown IDs are skipped."""
         if not document_ids:
             return []
         session = postgres_session(transaction=transaction)

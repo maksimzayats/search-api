@@ -1,6 +1,7 @@
 """Postgres implementation of `ClientRepository` using SQLAlchemy and `pg_trgm`."""
 
 from dataclasses import dataclass
+from operator import itemgetter
 
 from sqlalchemy import ColumnElement, Float, Row, Select, case, false, func, select, type_coerce
 from sqlalchemy.exc import IntegrityError
@@ -29,27 +30,13 @@ TRANSPOSED_NAME_SCORE = 0.8
 
 @dataclass(kw_only=True, slots=True)
 class PostgresClientRepository(ClientRepository):
-    """Client repository on the Postgres `clients` table.
-
-    Maps between `ClientEntity` (core) and `ClientModel` (ORM) and translates unique-email
-    database errors into `ClientEmailAlreadyExistsError`.
-
-    Example:
-        `search_by_trigram(text="NevisWealth", min_score=0.5, limit=10, transaction=tx)` ->
-        `[ClientMatchDTO(client=john, matched_field=EMAIL, score=1.0)]`.
-    """
+    """Store clients and search their profiles with Postgres trigrams."""
 
     async def add(self, *, client: ClientEntity, transaction: Transaction) -> ClientEntity:
         """Store a new client and return it.
 
-        Example:
-            Unique email `"john.doe@neviswealth.com"` -> inserts row and returns `client`.
-            Second client with `"JOHN.DOE@neviswealth.com"` -> catches `uq_clients_email_lower`
-            and raises `ClientEmailAlreadyExistsError`.
-
         Raises:
             ClientEmailAlreadyExistsError: If another client has the same email (any case).
-
         """
         session = postgres_session(transaction=transaction)
         session.add(self._to_model(client=client))
@@ -62,11 +49,7 @@ class PostgresClientRepository(ClientRepository):
         return client
 
     async def get(self, *, client_id: ClientId, transaction: Transaction) -> ClientEntity | None:
-        """Return the client with the given ID, or None.
-
-        Example:
-            `get(client_id=john_id, transaction=tx)` -> `ClientEntity(first_name="John", ...)`.
-        """
+        """Return the client with the given ID, or None."""
         session = postgres_session(transaction=transaction)
         model = await session.get(ClientModel, client_id)
         if model is None:
@@ -79,12 +62,7 @@ class PostgresClientRepository(ClientRepository):
         client_ids: list[ClientId],
         transaction: Transaction,
     ) -> list[ClientEntity]:
-        """Return the clients with the given IDs, in any order. Unknown IDs are skipped.
-
-        Example:
-            `get_many(client_ids=[], transaction=tx)` -> `[]` (no DB round-trip).
-            `get_many(client_ids=[john_id, unknown_id], transaction=tx)` -> `[john_entity]`.
-        """
+        """Return the clients with the given IDs, in any order. Unknown IDs are skipped."""
         if not client_ids:
             return []
         session = postgres_session(transaction=transaction)
@@ -100,25 +78,7 @@ class PostgresClientRepository(ClientRepository):
         limit: int,
         transaction: Transaction,
     ) -> list[ClientMatchDTO]:
-        """Return clients whose name, email, or description matches the text, best first.
-
-        Uses pg_trgm `word_similarity(query, field)`: similarity between the query and the
-        most similar contiguous word/substring of the field, from 0 to 1, case-insensitive.
-        Both sides go through `unaccent` first, so `"jurgen bottcher"` finds Jürgen Böttcher.
-        A two-word name with an exact surname scores at least 0.8 for one adjacent swap
-        in a given name of at least four characters.
-        No index is used (every client is scored), which is fast for an advisor's client book.
-
-        Order: best score first. On equal scores the better name match comes first, then the
-        better email match, then the lower ID. So a client who is only mentioned in another
-        client's description comes after the client with that name.
-
-        Example:
-            Query `"NevisWealth"` against John Doe (`john.doe@neviswealth.com`,
-            `"Retired engineer"`): `name_score=0.0`, `email_score=1.0`, `description_score=0.0`
-            -> `ClientMatchDTO(client=john, matched_field=EMAIL, score=1.0)`.
-            Typo `"NevisWelth"` -> `email_score=0.64` (>= `0.5`, still returned).
-        """
+        """Score every profile in the advisor's book, ignoring case and accents."""
         session = postgres_session(transaction=transaction)
         statement = self._trigram_statement(text=text, min_score=min_score, limit=limit)
         rows = await session.execute(statement)
@@ -127,39 +87,29 @@ class PostgresClientRepository(ClientRepository):
     def _trigram_statement(
         self, *, text: SearchText, min_score: ClientMatchScore, limit: int
     ) -> Select[ClientModel, float, float, float, bool]:
-        """Build the query of `search_by_trigram`: one row per matching client, best first.
+        """Rank by the best field, breaking ties by name, email and finally ID.
 
-        Columns: the client, `name_score`, `email_score`, `description_score`, and
-        `is_name_query`.
+        Separately, check whether all query words identify the person. A search
+        for "Gallagher passport" can find Gallagher without putting the client
+        above the passport.
         """
         query = func.unaccent(text)
         # Concatenate first and last name so queries like "Jon Doe" match across the boundary.
         name = func.unaccent(ClientModel.first_name + " " + ClientModel.last_name)
         email = func.unaccent(ClientModel.email)
         transposed = self._transposed_name(text=text, name=name)
-        name_score = type_coerce(
-            func.greatest(
-                func.word_similarity(query, name),
-                case((transposed, TRANSPOSED_NAME_SCORE), else_=0.0),
-            ),
-            Float,
-        ).label("name_score")
+        name_score = self._name_score(query=query, name=name, transposed=transposed)
         email_score = type_coerce(func.word_similarity(query, email), Float).label("email_score")
-        # A NULL description would give a NULL score. "" gives 0.0, so every row has three
-        # floats for `_client_match_from_row` to compare.
-        description_score = type_coerce(
-            func.word_similarity(query, func.unaccent(func.coalesce(ClientModel.description, ""))),
-            Float,
-        ).label("description_score")
-        is_name_query = (
-            transposed
-            | self._every_word_matches(query=query, field=name + " " + email, min_score=min_score)
-        ).label("is_name_query")
+        description_score = self._description_score(query=query)
+
+        matches_person = self._every_word_matches(
+            query=query, field=name + " " + email, min_score=min_score
+        )
+        is_name_query = (transposed | matches_person).label("is_name_query")
         best_score = func.greatest(name_score, email_score, description_score)
         return (
             select(ClientModel, name_score, email_score, description_score, is_name_query)
             .where(best_score >= min_score)
-            # The ID is the last key, so the order of equal matches is the same on every call.
             .order_by(best_score.desc(), name_score.desc(), email_score.desc(), ClientModel.id)
             .limit(limit)
         )
@@ -175,12 +125,35 @@ class PostgresClientRepository(ClientRepository):
         words = text.lower().split(maxsplit=NAME_PARTS)
         if len(words) != NAME_PARTS or len(words[0]) < MIN_TRANSPOSED_LENGTH:
             return false()
-        first, last = words
-        variants = [
-            first[:index] + first[index : index + 2][::-1] + first[index + 2 :] + " " + last
-            for index in range(len(first) - 1)
-        ]
-        return func.lower(name).in_([func.unaccent(variant) for variant in variants])
+        first_name, last_name = words
+        variants = []
+        for index in range(len(first_name) - 1):
+            swapped = self._swap_adjacent_letters(first_name=first_name, index=index)
+            variants.append(func.unaccent(f"{swapped} {last_name}"))
+        return func.lower(name).in_(variants)
+
+    def _swap_adjacent_letters(self, *, first_name: str, index: int) -> str:
+        before = first_name[:index]
+        swapped = first_name[index + 1] + first_name[index]
+        after = first_name[index + 2 :]
+        return before + swapped + after
+
+    def _name_score(
+        self,
+        *,
+        query: ColumnElement[str],
+        name: ColumnElement[str],
+        transposed: ColumnElement[bool],
+    ) -> ColumnElement[float]:
+        similarity = func.word_similarity(query, name)
+        swap_score = case((transposed, TRANSPOSED_NAME_SCORE), else_=0.0)
+        return type_coerce(func.greatest(similarity, swap_score), Float).label("name_score")
+
+    def _description_score(self, *, query: ColumnElement[str]) -> ColumnElement[float]:
+        # An empty description scores zero so all three scores are comparable.
+        description = func.unaccent(func.coalesce(ClientModel.description, ""))
+        similarity = func.word_similarity(query, description)
+        return type_coerce(similarity, Float).label("description_score")
 
     def _every_word_matches(
         self,
@@ -189,17 +162,9 @@ class PostgresClientRepository(ClientRepository):
         field: ColumnElement[str],
         min_score: ClientMatchScore,
     ) -> ColumnElement[bool]:
-        """Return SQL that is true when every word of the query is similar to a part of the field.
-
-        It tells a query for a person (`"aya ben saleem"`) from a query that also asks for
-        something else (`"gallagher passport"`): `"passport"` matches no name and no email.
-
-        Example:
-            Query `"gallagher passport"`, field `"Thomas Gallagher tg@example.ie"` ->
-            `"gallagher"` scores 1.0 and `"passport"` 0.0 -> false.
-        """
         word = func.regexp_split_to_table(func.btrim(query), r"\s+").column_valued("word")
-        every_word = select(func.bool_and(func.word_similarity(word, field) >= min_score))
+        matches = func.word_similarity(word, field) >= min_score
+        every_word = select(func.bool_and(matches))
         # bool_and of no rows is NULL. A query always has a word, but the port promises a bool.
         return func.coalesce(every_word.scalar_subquery(), False)
 
@@ -209,10 +174,6 @@ class PostgresClientRepository(ClientRepository):
         """Pick the winning field of a `_trigram_statement` row and clamp the score to 0..1.
 
         On a tie, priority is `NAME` > `EMAIL` > `DESCRIPTION` (Python's `max` keeps the first).
-
-        Example:
-            `name_score=0.8, email_score=0.8, description_score=0.1` ->
-            `ClientMatchDTO(client=..., matched_field=NAME, score=0.8, ...)`.
         """
         model, name_score, email_score, description_score, is_name_query = row
         field_scores = [
@@ -220,7 +181,7 @@ class PostgresClientRepository(ClientRepository):
             (ClientMatchedFieldEnum.EMAIL, email_score),
             (ClientMatchedFieldEnum.DESCRIPTION, description_score),
         ]
-        matched_field, score = max(field_scores, key=lambda field_score: field_score[1])
+        matched_field, score = max(field_scores, key=itemgetter(1))
         return ClientMatchDTO(
             client=self._to_entity(model=model),
             matched_field=matched_field,

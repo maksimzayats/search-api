@@ -18,8 +18,11 @@ from search_api.core.shared.field_types import Embedding, EmbeddingModelName, Se
 from search_api.core.shared.infrastructure.postgres.transaction import postgres_session
 from search_api.foundation.transaction import Transaction
 
-# The GIN filters cover three independently maintained fields. Use the same
-# normalized lexemes for candidate selection and scoring, including punctuation.
+# Each query term can match the chunk body, the document header or the owner's profile.
+# Use each field's GIN index, then add the weighted counts for each (term, chunk) pair.
+# This counts a chunk only once when measuring how rare the term is across the book.
+# BM25 uses distinct body terms for length so a long profile cannot penalize every
+# document the client owns. Fetch the text only for the winning chunks.
 FULL_TEXT_SEARCH = sql_text("""
     WITH terms AS (
         SELECT lexeme, CAST(array_to_tsvector(ARRAY[lexeme])::text AS tsquery) AS term
@@ -69,10 +72,6 @@ class PostgresDocumentChunkRepository(DocumentChunkRepository):
 
     Provides bulk chunk inserts plus the two document retrievers (`search_by_full_text` and
     `search_by_vector`) whose ranked lists are merged by `RankFusionService`.
-
-    Example:
-        `search_by_full_text(text="utility bill", limit=20, transaction=tx)` -> top 20 chunks
-        matching `'util' | 'bill'`, ordered by BM25.
     """
 
     async def add_many(
@@ -81,12 +80,7 @@ class PostgresDocumentChunkRepository(DocumentChunkRepository):
         chunks: list[DocumentChunkEntity],
         transaction: Transaction,
     ) -> None:
-        """Store new chunks. Their document must exist, or be added in the same transaction.
-
-        Example:
-            `add_many(chunks=[chunk_0, chunk_1], transaction=tx)` -> flushes both rows into
-            `document_chunks` immediately so FK/unique errors surface before commit.
-        """
+        """Store new chunks. Their document must exist, or be added in the same transaction."""
         session = postgres_session(transaction=transaction)
         session.add_all([self._to_model(chunk=chunk) for chunk in chunks])
         await session.flush()  # Flush here, so a constraint violation fails here, not at commit.
@@ -98,13 +92,7 @@ class PostgresDocumentChunkRepository(DocumentChunkRepository):
         limit: int,
         transaction: Transaction,
     ) -> list[DocumentChunkMatchDTO]:
-        """Rank chunks by BM25 over the body, document header and client profile.
-
-        The unit of retrieval and of document frequency is a chunk. Count a term
-        just once per matching chunk for IDF, even when it occurs in several fields.
-        Use the number of distinct body lexemes as a cheap length estimate. This
-        keeps a long owner description from penalizing every document they own.
-        """
+        """Return the highest scoring chunks for any query term."""
         session = postgres_session(transaction=transaction)
         rows = await session.execute(FULL_TEXT_SEARCH, {"query": text, "limit": limit})
         return [self._chunk_match_from_row(row=row) for row in rows]
@@ -117,16 +105,7 @@ class PostgresDocumentChunkRepository(DocumentChunkRepository):
         limit: int,
         transaction: Transaction,
     ) -> list[DocumentChunkMatchDTO]:
-        """Return the chunks whose embeddings are closest to the given one (cosine), best first.
-
-        Ordered by cosine distance only, so Postgres can use the HNSW index (adding a second
-        sort key would force a sequential scan). Returned score is cosine similarity:
-        `1 - distance`.
-
-        Example:
-            `embedding=embed_query("address proof")` against a chunk with cosine distance
-            `0.22` -> `DocumentChunkMatchDTO(..., score=0.78)`.
-        """
+        """Return cosine similarity for the nearest chunks from the same model."""
         session = postgres_session(transaction=transaction)
         distance = DocumentChunkModel.embedding.cosine_distance(list(embedding))
         similarity = type_coerce(1 - distance, Float)
@@ -140,6 +119,7 @@ class PostgresDocumentChunkRepository(DocumentChunkRepository):
                 similarity.label("score"),
             )
             .where(DocumentChunkModel.embedding_model == embedding_model)
+            # A second sort key would prevent Postgres from using the HNSW index.
             .order_by(distance)
             .limit(limit)
         )
