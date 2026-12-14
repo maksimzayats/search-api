@@ -103,9 +103,8 @@ query-time model calls only, excluding ingest and hosting.
 | 100 hybrid candidates → Perplexity Decider v1.2 (cut .20) | .895 | 7 | 7 | 771 | $1.02 |
 | Whole book → Perplexity Decider v1.2 (cut .375) | .967 | 0 | 7 | 1035 | $4.48 |
 
-The local row comes from [EVALS.md, R4](EVALS.md#r4-validation). The others come from
-“Simpler search test” in `experiments/decision_model/REPORT.md` on the separate
-`exp/decision-model` branch (`0544751`).
+The local row comes from [EVALS.md, R4](EVALS.md#r4-validation). The other three rows
+come from a separate offline experiment.
 
 Perplexity graded the hybrid shortlist faster than local search and missed fewer
 answers in this run. Grading the whole book took 53 requests per search, and the cost

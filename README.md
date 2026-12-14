@@ -6,10 +6,11 @@ words or by their meaning. The task is in [TASK.md](TASK.md).
 
 See [SOLUTION.md](SOLUTION.md) for the search pipeline, benchmark results and why searches run locally.
 
-Both examples from the task work:
+The two examples from the task use different parts of the search pipeline.
 
-- `NevisWealth` returns the client with the email `john.doe@neviswealth.com`.
-- `address proof` finds a utility bill even though the bill never mentions proof of address.
+- `NevisWealth` matches the email `john.doe@neviswealth.com` locally.
+- `address proof` finds the utility bill through the summary Claude Haiku writes at upload.
+  The bill itself never mentions proof of address.
 
 Stack: Python 3.14, FastAPI, PostgreSQL 18 with pgvector, pg_trgm, and unaccent, local models
 through fastembed (CPU), and Claude Haiku through the Anthropic API for document summaries.
@@ -61,7 +62,8 @@ curl -s -X POST 'http://127.0.0.1:8000/clients/<client id>/documents' \
 #              as proof of the client's residential address and as evidence of recent utility payments.",
 #  "created_at": "2026-12-14T19:03:11.603404Z"}
 
-# 3. Search.
+# 3. Search. For the address proof example, check that the upload returned a non-null
+# summary describing the bill as proof of address.
 curl -s 'http://127.0.0.1:8000/search?q=NevisWealth'
 # [{"type": "client", "score": 1.0, "matched_by": ["trigram"], "matched_field": "email",
 #   "client": {"id": "...", "first_name": "John", "last_name": "Doe",
@@ -118,12 +120,6 @@ model [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-sm
 and stores the document and its chunks in Postgres. E5 uses the prefix `passage: ` for
 chunks and `query: ` for searches in every language.
 
-**Upgrading from BGE.** Re-ingest documents into a fresh index before switching traffic.
-Both models use 384 dimensions, so the schema stays the same. The coordinates have different
-meanings. Vector search skips chunks marked with a different model, while full-text search
-still includes them. Rebuilding the HNSW index alone cannot regenerate embeddings.
-If your `.env` pins R1 models or thresholds, update those entries from `.env.example`.
-
 **Searching.**
 
 1. **Clients:** pg_trgm `word_similarity` between the query and the name, the email, and the
@@ -142,18 +138,10 @@ If your `.env` pins R1 models or thresholds, update those entries from `.env.exa
    query embedding.
 3. **Fusion:** reciprocal rank fusion (k = 60) merges the two lists per document, so a document
    that both retrievers find ranks higher. The top 15 documents go on.
-4. **Reranking:** the local cross-encoder `BAAI/bge-reranker-v2-m3-int8` scores each pair of query
-   and "title + summary + best chunk". After at least five pairs it can stop if the last
-   three and a majority of scores are below 0.02. This requires a document scoring 0.9
-   or more, a client matched by name or email, or a perfect client score. The remaining
-   candidates can still include relevant records. Set
-   `SEARCH_API_SEARCH_RERANKER_EARLY_STOP_ENABLED=false` to score the whole list.
-   The best document needs 0.045 if only vector search
-   found it, 0.04 if both retrievers found it, or 0.02 for full-text search alone.
-   When another document scores at least half as much, the best needs at least 0.04.
-   After that, hits scoring at least 0.15 stay. Weaker hits need at least 0.02 and
-   a quarter of the best score. When two or more documents reach 0.15, the required
-   share drops to 5%.
+4. **Reranking.** The local INT8 `bge-reranker-v2-m3` scores each document’s title,
+   summary and best chunk against the query. It can stop after a confident match
+   followed by several misses. The [relevance filter](src/search_api/core/search/services/rerank_cut_service.py)
+   sets a higher [minimum score](.env.example) when only vector search found the top document.
 5. Clients and documents are merged, sorted by score, and cut at `limit`. One exception: if
    every word of the query matches a client's name or email, that client comes before the
    client's own documents, whatever their scores.
@@ -164,10 +152,8 @@ all use that context.
 
 ## Design choices
 
-- **Meaning is added once, when a document arrives, not on every search.** Claude reads each
-  document once and writes what it is for. Searches then need no LLM call: they are fast, cost
-  nothing per query, give the same answer every time, and work while the Anthropic API is
-  down. The trade-off: results depend on how the summary is worded.
+- **Summaries at upload.** Search uses the stored summary and makes no paid API calls.
+  It still works when Anthropic is down. Results depend on the wording of the summary.
 - **Hybrid retrieval.** Full-text search finds exact words such as names, numbers, and
   "utility bill". Vector search finds meaning. Reciprocal rank fusion merges the two lists by
   rank, so the two kinds of score never need to be compared.
@@ -186,8 +172,9 @@ all use that context.
 - **Local models, loaded at startup.** Embeddings and reranking run on the CPU inside the API.
   The API loads both models before it accepts requests, so no request waits for a download.
 - **It degrades instead of failing.** Without an API key, or if Claude fails, the document is
-  stored with `summary: null`. If the reranker takes longer than 15 seconds, documents keep the
-  fusion order. If the reranker model does not load, a fallback model loads.
+  stored with `summary: null`. If reranking times out (15 seconds by default), the API
+  returns documents in fused order without filtering for relevance. Unrelated documents
+  can appear. If the primary reranker fails to load, the API tries a fallback model.
 - **REST.** `201 Created` with a `Location` header that you can GET, `404` for a missing
   client or document, `409` for a duplicate email, `422` for invalid input.
 - **Explicit code, checked by tests.** Every class has one role (use case, repository, gateway,
@@ -227,9 +214,9 @@ injection, test style, and migrations are in [docs/development.md](docs/developm
 rules that the architecture tests enforce are in [AGENTS.md](AGENTS.md).
 
 The advisor book tests 235 queries across 45 clients and 230 documents. On clean text,
-R4 found a wanted record in the first three hits for **96 of 108** positive test
-queries and returned nothing for **7 of 7** negatives on retest. Recall@10 was **0.816** on
-clean text and **0.789** with bad OCR. See the
+the current pipeline found a wanted record in the first three hits for **96 of 108** positive
+test queries and returned nothing for **7 of 7** negatives on retest. Recall@10 was **0.816**
+on clean text and **0.789** with bad OCR. See the
 [results](EVALS.md#r4-validation), [calibration caveat](EVALS.md#r2-validation) and
 [the eval guide](tests/evals/README.md)
 for the benchmark and smoke commands.
