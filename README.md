@@ -122,7 +122,11 @@ If your `.env` pins R1 models or thresholds, update those entries from `.env.exa
 2. **Document retrieval.** Postgres ranks chunks using BM25 over the title, summary, body
    and owner profile. Title occurrences count twice, owner notes count a quarter and other
    fields count once. Rare terms get more weight. The length estimate counts distinct body
-   lexemes. The second retriever uses pgvector cosine similarity to the query embedding.
+   lexemes. Migration `0005` stores that count on each chunk, including existing rows.
+   GIN indexes find occurrences of the query terms in each field. For one term at a time,
+   Postgres `ts_rank_cd` sums the position weights. BM25 counts each matching chunk once
+   for document frequency. The second retriever uses pgvector cosine similarity to the
+   query embedding.
 3. **Fusion:** reciprocal rank fusion (k = 60) merges the two lists per document, so a document
    that both retrievers find ranks higher. The top 15 documents go on.
 4. **Reranking:** the local cross-encoder `BAAI/bge-reranker-v2-m3-int8` scores each pair of query
@@ -178,8 +182,8 @@ summary.
 
 - Client search scores every client (no trigram index). This is fine for one advisor's book of
   clients, not for millions of rows.
-- BM25 computes corpus size and average chunk length at query time. This scans the chunk
-  table once per search. The GIN indexes filter candidates for term frequency scoring.
+- BM25 computes corpus size and average chunk length at query time. Postgres can scan the
+  length index alone, but the aggregate still scales with the number of chunks.
 - At most 15 documents per search, by default. Client search still relies on word similarity.
 - The reranker can discard the right document when it scores a weak match like noise.
   It also accounts for most of the CPU time per search.

@@ -16,7 +16,8 @@ EMBEDDING_DIMENSIONS = 384
 class DocumentChunkModel(PostgresModel):
     """Row of the `document_chunks` table. Maps to `DocumentChunkEntity`.
 
-    Two indexes serve hybrid document retrieval:
+    Three indexes serve hybrid document retrieval:
+    - A B-tree on body_length supports index-only scans for corpus statistics.
     - GIN index on `content_tsv` (a persisted generated column computed from `content`)
       powers full-text search.
     - HNSW index (`vector_cosine_ops`) on `embedding` powers approximate nearest-neighbor
@@ -50,6 +51,11 @@ class DocumentChunkModel(PostgresModel):
     content_tsv: Mapped[str] = mapped_column(
         TSVECTOR,
         Computed("advisor_terms(content)", persisted=True),
+    )
+    body_length: Mapped[int] = mapped_column(
+        Integer,
+        Computed("length(advisor_terms(content))", persisted=True),
+        index=True,
     )
     embedding: Mapped[list[float]] = mapped_column(VECTOR(EMBEDDING_DIMENSIONS))
     embedding_model: Mapped[str] = mapped_column(String(200))

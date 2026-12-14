@@ -24,49 +24,42 @@ FULL_TEXT_SEARCH = sql_text("""
     WITH terms AS (
         SELECT lexeme, CAST(array_to_tsvector(ARRAY[lexeme])::text AS tsquery) AS term
         FROM unnest(advisor_terms(:query))
-    ), matching AS (
-        SELECT chunks.id FROM terms JOIN document_chunks chunks ON chunks.content_tsv @@ term
-        UNION
-        SELECT chunks.id FROM terms JOIN documents ON header_tsv @@ term
+    ), matches AS (
+        -- For a single lexeme each position is a cover, so ts_rank_cd sums
+        -- its weights. A title counts twice and an owner note a quarter.
+        SELECT chunks.id, lexeme, ts_rank_cd('{1,1,1,1}', content_tsv, term) AS occurrences
+        FROM terms JOIN document_chunks chunks ON content_tsv @@ term
+        UNION ALL
+        SELECT chunks.id, lexeme, 2 * ts_rank_cd('{0.5,0.5,0.5,1}', header_tsv, term)
+        FROM terms JOIN documents ON header_tsv @@ term
         JOIN document_chunks chunks ON chunks.document_id = documents.id
-        UNION
-        SELECT chunks.id FROM terms JOIN clients ON profile_tsv @@ term
+        UNION ALL
+        SELECT chunks.id, lexeme, ts_rank_cd('{1,0.25,1,1}', profile_tsv, term)
+        FROM terms JOIN clients ON profile_tsv @@ term
         JOIN documents ON documents.client_id = clients.id
         JOIN document_chunks chunks ON chunks.document_id = documents.id
     ), corpus AS (
-        SELECT count(*) AS total, avg(length(content_tsv)) AS average_length
+        SELECT count(*) AS total, greatest(avg(body_length), 1)::float8 AS average_length
         FROM document_chunks
-    ), passages AS MATERIALIZED (
-        -- Filter before expanding vectors. Otherwise the planner can unnest
-        -- all chunks, including those with no matching terms.
-        SELECT chunks.id, length(content_tsv) AS body_length,
-               header_tsv || content_tsv || profile_tsv AS passage
-        FROM matching
-        JOIN document_chunks chunks ON chunks.id = matching.id
-        JOIN documents ON documents.id = chunks.document_id
-        JOIN clients ON clients.id = documents.client_id
     ), frequencies AS (
-        SELECT passages.id, body_length,
-               count(*) OVER (PARTITION BY terms.lexeme) AS frequency,
-               -- Title counts twice, owner notes a quarter, other occurrences once.
-               cardinality(weights) + cardinality(array_positions(weights, 'A'))
-                 - 0.75 * cardinality(array_positions(weights, 'C')) AS occurrences
-        FROM passages
-        CROSS JOIN LATERAL unnest(passage) AS token
-        JOIN terms ON terms.lexeme = token.lexeme
+        SELECT id, count(*) OVER (PARTITION BY lexeme) AS frequency,
+               sum(occurrences)::float8 AS occurrences
+        FROM matches
+        GROUP BY lexeme, id
     ), scores AS (
         -- BM25 with k1 = 1.2 and b = 0.75. A stop-word-only body can have length zero.
-        SELECT id, sum(
-            ln((total + 1.0) / (frequency + 0.5)) * occurrences * 2.2
-            / (occurrences + 1.2 * (0.25 + 0.75 * body_length / greatest(average_length, 1)))
-        )::float8 AS score
-        FROM frequencies CROSS JOIN corpus
-        GROUP BY id
+        SELECT id, document_id, chunk_index, sum(
+            ln((total + 1.0::float8) / (frequency + 0.5::float8)) * occurrences * 2.2
+            / (occurrences + 1.2 * (0.25 + 0.75::float8 * body_length / average_length))
+        ) AS score
+        FROM frequencies JOIN document_chunks USING (id) CROSS JOIN corpus
+        GROUP BY id, document_id, chunk_index
+        ORDER BY score DESC, document_id, chunk_index
+        LIMIT :limit
     )
-    SELECT chunks.id, document_id, client_id, chunk_index, content, score
+    SELECT chunks.id, chunks.document_id, client_id, chunks.chunk_index, content, score
     FROM scores JOIN document_chunks chunks USING (id)
-    ORDER BY score DESC, document_id, chunk_index
-    LIMIT :limit
+    ORDER BY score DESC, chunks.document_id, chunks.chunk_index
 """)
 
 

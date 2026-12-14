@@ -1,4 +1,5 @@
 from datetime import UTC, datetime
+from math import log
 from uuid import UUID, uuid4
 
 import pytest
@@ -204,6 +205,33 @@ async def test_title_counts_twice_and_description_counts_less_than_body(
         ]
 
     assert title[0].score > body[0].score > description[0].score > 0
+
+
+async def test_bm25_combines_occurrences_but_counts_each_matching_chunk_once(
+    chunk_repository: DocumentChunkRepository,
+    stored_data: StoredData,
+    transaction_factory: TransactionFactory,
+) -> None:
+    embedding = unit_vector(weights={0: 1.0})
+    repeated, short = await _add_chunks(
+        stored_data=stored_data,
+        contents_and_embeddings=[("Notes notes dated March", embedding), ("January", embedding)],
+        summary="Notes",
+        description="Notes",
+    )
+
+    async with transaction_factory.begin() as transaction:
+        matches = await chunk_repository.search_by_full_text(
+            text="notes notes", limit=2, transaction=transaction
+        )
+
+    # Title (2), summary (1) and description (0.25) match both chunks.
+    # Distinct body lengths are 3 and 1. The longer body repeats the term twice.
+    inverse_frequency = log(3 / 2.5)
+    short_score = inverse_frequency * 3.25 * 2.2 / (3.25 + 1.2 * (0.25 + 0.75 / 2))
+    repeated_score = inverse_frequency * 5.25 * 2.2 / (5.25 + 1.2 * (0.25 + 0.75 * 3 / 2))
+    assert [match.chunk_id for match in matches] == [short, repeated]
+    assert [match.score for match in matches] == pytest.approx([short_score, repeated_score])
 
 
 async def test_vector_search_skips_chunks_from_a_previous_model(
