@@ -285,6 +285,54 @@ OCR-damaged text. Five synthetic books and 15 smoke cases add more checks.
 
 </details>
 
+## Optional: LLM decision mode
+
+`main` makes no LLM call when you search. The branch
+[`exp/llm-search`](../../tree/exp/llm-search) adds one: an LLM judges the best hybrid
+candidates and decides what to show.
+
+Next: try it in about 5 minutes.
+
+1. Switch to the branch:
+
+   ```sh
+   git checkout exp/llm-search
+   ```
+
+2. In `.env`, set `OPENROUTER_API_KEY` to your OpenRouter key and add
+   `SEARCH_API_SEARCH_DECIDER_ENABLED=true`.
+3. Start it as usual:
+
+   ```sh
+   docker compose up --build --wait
+   ```
+
+Note: in this mode the query and the passages of up to 100 documents go to OpenRouter on
+every search.
+
+| | Local (`main`) | LLM decision (`exp/llm-search`) |
+|---|---|---|
+| LLM calls per search | 0 | about 10 (10 documents per call, in parallel) |
+| Cost | $0 | about $0.80 per 1,000 searches |
+| nDCG@10, held-out test, extended judgments | .798 | .895 (offline trial) |
+
+<details>
+<summary>How it works and what to keep in mind</summary>
+
+1. Query cleanup, client search and client promotion stay as on `main`.
+2. BM25 and vector search each fetch up to 400 chunks. Rank fusion keeps up to 100 documents.
+3. Perplexity Decider v1.2 on OpenRouter grades each title, summary and best excerpt: 2 is what
+   the advisor came for, 1 is related, 0 is noise. A document stays if its expected grade is at
+   least 0.2 of the maximum. Its score is 75% grade and 25% fusion rank.
+4. If OpenRouter fails or takes longer than 4 seconds, the search falls back to local ranking.
+   After 2,000 decider calls in a day, it uses local ranking until the next day.
+
+The .895 comes from an offline trial that also judged clients and used a fixed candidate list,
+so it is not a measurement of this branch as deployed. The comparison table is in
+[SOLUTION.md](SOLUTION.md).
+
+</details>
+
 ## Development
 
 1. Install:
