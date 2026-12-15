@@ -37,8 +37,8 @@ flowchart LR
 
 **Index once.** Claude Haiku summarises each document at ingest, including what an advisor
 could use it for. Full meaning-based search requires an Anthropic API key for these summaries.
-The API still runs without one, but can then miss the utility bill for `address proof`. We
-store the document, overlapping text chunks and their embeddings in Postgres.
+The API still runs without one, but can then miss the utility bill for `address proof`. The API
+stores the document, overlapping text chunks and their embeddings in Postgres.
 
 **Clean the query.** Unicode NFKC, then emoji, exclamation marks and double quotes are
 removed. They lowered the reranker score of the right document, and one emoji was enough
@@ -50,7 +50,7 @@ to lose the utility bill. None of the 525 benchmark queries change.
 the owner's notes. The vector search finds the same idea in different words or languages.
 
 **Rank fusion.** RRF combines the two document lists by position. Agreement helps a document
-rise even though the scores use different scales. We keep the best chunk per document.
+rise even though the scores use different scales. Only the best chunk per document goes on.
 
 **Rerank and filter.** The cross-encoder reads the query alongside each title, summary and
 best chunk. It can stop after a confident match and a run of misses. A vector-only match needs
@@ -66,7 +66,7 @@ ranked list.
 The users are wealth advisors. So the [prompt](src/search_api/core/clients/infrastructure/anthropic/summary_gateway.py)
 asks what an advisor can use the document for, and lists typical uses: proof of address, proof
 of identity, income, source of wealth, risk profile. One of them matches the task's
-`address proof` example, so we checked that it matters.
+`address proof` example, so I checked that it matters.
 
 | Prompt | Haiku calls the October Iberdrola bill proof of address | Reranker score for `address proof` |
 |---|---:|---:|
@@ -76,14 +76,14 @@ of identity, income, source of wealth, risk profile. One of them matches the tas
 
 Local models do not make this inference on their own.
 
-## How we measured
+## How I measured
 
 - [advisor_book](tests/evals/datasets/advisor_book/README.md): 45 fictional clients, 230 documents,
   120 dev and 115 test queries, on clean and OCR-damaged text.
 - Also five synthetic books and 15 smoke cases.
-- We tuned on dev. One independent validator per change checked the test results.
+- I tuned on dev. One independent validator per change checked the test results.
 
-**Note:** LLMs graded relevance, so the results still need validation with advisors. We reused the
+**Note:** LLMs graded relevance, so the results still need validation with advisors. I reused the
 test set across rounds. In R2, feedback revealed the approximate scores of two false hits,
 and two calibration probes repeated test wording. Treat the negative results as
 [retests](EVALS.md#r2-threshold-analysis).
@@ -150,7 +150,7 @@ cover query-time model calls only, excluding ingest and hosting.
 
 </details>
 
-## What we left out
+## What I left out
 
 - **LLM index cards at ingest.** Neither version's dev gains held up on test.
 - **Lexical retrieval alone before Perplexity.** It missed candidates the grader needed and scored .770 on clean test.
