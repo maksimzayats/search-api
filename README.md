@@ -6,6 +6,8 @@ The task is in [TASK.md](TASK.md).
 
 **Next:** Run it in about 5 minutes: follow [Quick start](#quick-start) below.
 
+- Live demo with about 300 fictional clients: <https://search.zayats.ai>, and its Swagger UI at
+  <https://search.zayats.ai/docs>. Sign-in required; the login comes with the submission.
 - How search works and how well: [SOLUTION.md](SOLUTION.md)
 - The story of how it was built and measured: [docs/research](docs/research/index.md)
 
