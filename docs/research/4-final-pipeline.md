@@ -7,7 +7,7 @@
 ## The domain-tuned summary prompt is what finds the utility bill
 
 The summary prompt asks what an advisor can use the document for and lists typical uses, such
-as proof of address. We measured whether that list matters. Without it, search missed the bill.
+as proof of address. I checked whether that list matters. Without it, search missed the bill.
 
 | Prompt | Runs that call the bill proof of address | Reranker score for `address proof` |
 |---|---:|---:|
@@ -20,7 +20,7 @@ as proof of address. We measured whether that list matters. Without it, search m
 <details>
 <summary>Is this tuning to the test?</summary>
 
-- The list is domain knowledge: proof of address, identity, income, source of wealth, risk profile.
+- I decided the list is domain knowledge, not fitting: proof of address, identity, income, source of wealth, risk profile.
   Every advisor stores documents for these reasons.
 - It was in the prompt from the first commit, before any benchmark existed.
 - Without the list, Haiku described the bill as household running costs for budgeting.
@@ -37,7 +37,7 @@ as proof of address. We measured whether that list matters. Without it, search m
 ## Query cleanup: one emoji used to make the answer disappear
 
 The reranker reads raw text, so punctuation and emoji lowered the right document's score.
-A small deterministic cleanup fixed it. None of the 525 benchmark queries changed.
+I chose a small deterministic cleanup over an LLM rewrite. None of the 525 benchmark queries changed.
 
 | Query | Score before | Score after |
 |---|---:|---:|
@@ -55,7 +55,7 @@ A small deterministic cleanup fixed it. None of the 525 benchmark queries change
 - Removes emoji, invisible characters, `!`, double and angle quotes.
 - Keeps case, accents, emails, commas and full stops. They did not hurt.
 - A query of only emoji or punctuation returns `[]` without running the models.
-- Rewriting queries with an LLM was considered and not added.
+- I considered rewriting queries with an LLM and did not add it.
 
 </details>
 
@@ -112,7 +112,7 @@ The merged pipeline improved every benchmark and kept every no-answer query empt
 <details>
 <summary>Final check after a readability refactor</summary>
 
-- On 15 December the code was refactored for readability, with no intended behaviour change.
+- On 15 December Astra refactored the code for readability, with no intended behaviour change.
 - The full benchmark (981 requests, 29 minutes) gave the same quality on every test split.
   Bad OCR dev rose slightly (.806 → .809) because fresh IDs break ties differently.
 - Median latencies were somewhat higher on that run (clean test p50 1,429 ms vs 1,300 ms).

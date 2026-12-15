@@ -32,7 +32,7 @@ flowchart LR
 
 ## Version 1 (9 Dec): hybrid search plus an LLM summary written once at upload
 
-The first pipeline was ready on 9 December. Claude Haiku writes a short summary of each
+I had the first pipeline running on 9 December. Claude Haiku writes a short summary of each
 document at upload. Search combines keyword search, vector search and a local reranker.
 
 ```mermaid
@@ -58,17 +58,18 @@ flowchart LR
 - Reranker: `bge-reranker-base`, local, on the top 10 documents.
 - Full text: Postgres `ts_rank_cd` over chunk text only.
 - Clients: `pg_trgm` word similarity over name, email and notes.
-- Strict architecture rules from day one: one role per class, explicit dependency injection,
+- I set strict architecture rules from day one: one role per class, explicit dependency injection,
   keyword-only parameters, tests on a real Postgres, no mocks. Architecture tests enforce them.
 
 </details>
 
 <a id="benchmarks"></a>
 
-## We built our own benchmarks, because no public dataset fits
+## I built my own benchmarks, because no public dataset fits
 
-Agents checked 35 public datasets. None is an advisor's client file with search queries.
-So we built three benchmarks of growing realism.
+Fable and Astra searched for public datasets; one report listed 35 candidates. None is an
+advisor's client file with search queries. So I built three benchmarks of growing realism,
+with agents writing and grading the data.
 
 | Benchmark | Clients | Documents | Queries | What it tests |
 |---|---:|---:|---:|---|

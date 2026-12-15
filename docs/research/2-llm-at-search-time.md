@@ -6,8 +6,9 @@
 
 ## An LLM grader at search time scores .895 to .967, but every search then costs money and sends data out
 
-We tested a "decision model": an LLM grades candidate records for each query. It beats any
-local pipeline we built. It also adds a paid call, a provider, and client data leaving the server.
+I proposed a "decision model": an LLM grades candidate records for each query. Astra ran the
+experiment. It beats every local pipeline I built. It also adds a paid call, a provider, and
+client data leaving the server.
 
 | Setup (clean test, extended judgments) | nDCG@10 | Failed / 108 | Empty / 7 | p50 | $ per 1,000 searches |
 |---|---:|---:|---:|---:|---:|
@@ -46,7 +47,7 @@ local pipeline we built. It also adds a paid call, a provider, and client data l
 
 ## Most of the gap was plumbing, not model quality
 
-Three agents (Fable, Astra, Neon) studied why local search lost. The main cause: the reranker
+I asked three agents (Fable, Astra, Neon) to study why local search lost. The main cause: the reranker
 saw only about 10 candidates. Even perfect ordering of those 10 caps dev nDCG near .74.
 
 | Candidates the reranker sees | Best possible dev nDCG@10 |
@@ -74,7 +75,7 @@ saw only about 10 candidates. Even perfect ordering of those 10 caps dev nDCG ne
 
 ## A local LLM grader: a better order, but no gain once results are filtered
 
-We asked whether a model on the laptop could replace the cloud grader. The best local setup
+I asked whether a model on the laptop could replace the cloud grader. Astra screened the options. The best local setup
 ranked dev at .857 when it always returned ten hits. With a filter that empties no-answer
 queries, it scored .803: a tie with the merged pipeline.
 
@@ -88,13 +89,13 @@ queries, it scored .803: a tie with the merged pipeline.
 <sub>Source: local LLM screen report (internal).</sub>
 
 <details>
-<summary>What we learned</summary>
+<summary>What I learned</summary>
 
 - A shortlist of 20 holds most of the answers: perfect ordering of those 20 would reach .911.
 - The hard part is deciding which hits to hide, not the order.
 - A 4B model always grading ten candidates is too slow for a 1 to 2 second budget.
 - The blend was trained on dev labels, so even the .857 is optimistic.
-- The first attempt ran out of laptop memory and was stopped; Astra redid it with memory limits.
+- I stopped the first attempt (Neon) when the laptop ran out of memory; Astra redid it with memory limits.
 - No paid API calls. Model downloads were about 4.7 GB.
 
 </details>

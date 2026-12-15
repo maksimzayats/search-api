@@ -1,4 +1,4 @@
-# How we built and measured this search API
+# How I built and measured this search API
 
 A short research story: search for a wealth advisor's clients and documents, built and
 measured between 9 and 15 December 2026.

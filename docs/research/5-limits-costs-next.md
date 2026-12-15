@@ -23,7 +23,7 @@ not as a forecast for real advisors.
 <details>
 <summary>The R2 hint leak, in full</summary>
 
-- After R2's first failure, the feedback to the worker described false-hit scores of about .02
+- After R2's first failure, the orchestrating agent's feedback to the worker described false-hit scores of about .02
   to .04, without naming queries.
 - Two of the worker's 40 calibration probes repeated test query wording.
 - The revised floor (.045) is also supported by dev data alone, and test nDCG was identical with
@@ -78,7 +78,7 @@ for the index cards. Search itself has no per-query fee.
 ## Next: teach the local reranker what the LLM grader knows
 
 The LLM grader and the local models disagree mainly on which hits to keep. The cheapest next
-step is to distil the grader's decisions into the local reranker, offline, once.
+step I see is to distil the grader's decisions into the local reranker, offline, once.
 
 1. Fine-tune the local reranker on LLM-graded query and passage pairs from new books, never test.
 2. Or train a small "show or hide" classifier on top of the shortlist of 20.

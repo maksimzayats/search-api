@@ -6,8 +6,8 @@
 
 ## The night pipeline: one change, one independent validator, merge only on a held-out gain
 
-The night task: get as close to the LLM grader as possible with no LLM call per search.
-Each round had two agents. A hypothesis worker changed the code and tuned on dev only. A
+I set the night task: get as close to the LLM grader as possible with no LLM call per search.
+An orchestrating agent wrote the gate and ran the loop. Each round had two agents. A hypothesis worker changed the code and tuned on dev only. A
 fresh validator, who did not write the change, measured test and applied a fixed gate.
 
 ```mermaid
@@ -155,9 +155,9 @@ of misses, and it stores chunk lengths so BM25 stops recomputing them. Quality s
 
 ## R3 and R5: LLM index cards won on dev and lost on test
 
-At upload, Haiku wrote a structured "index card" per document: its type, what it proves, key
-facts, and keywords in other languages. Dev improved. Held-out bad OCR test got slightly worse,
-so the validator rejected both versions.
+Index cards were my idea, and I was wrong about them. At upload, Haiku wrote a structured card
+per document: its type, what it proves, key facts, and keywords in other languages. Dev improved.
+Held-out bad OCR test got slightly worse, so an independent validator rejected both versions.
 
 | | Dev clean | Dev bad OCR | Test clean | Test bad OCR |
 |---|---:|---:|---:|---:|
