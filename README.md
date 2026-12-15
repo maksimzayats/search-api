@@ -1,89 +1,128 @@
 # Search API
 
-A small REST API that lets a wealth advisor search across clients and their documents. It
-finds clients by name, email, or description, with typos allowed, and finds documents by their
-words or by their meaning. The task is in [TASK.md](TASK.md).
+A REST API that lets a wealth advisor search clients and their documents. It finds clients
+by name, email or description, with typos allowed, and documents by their words or meaning.
+The task is in [TASK.md](TASK.md).
 
-See [SOLUTION.md](SOLUTION.md) for the search pipeline, benchmark results and why searches run locally.
+👉 Run it in about 5 minutes: follow [Quick start](#-quick-start) below.
 
-The two examples from the task use different parts of the search pipeline.
+- How search works and how well: [SOLUTION.md](SOLUTION.md)
+- The story of how it was built and measured: [docs/research](docs/research/index.md)
 
-- `NevisWealth` matches the email `john.doe@neviswealth.com` locally.
-- `address proof` finds the utility bill through the summary Claude Haiku writes at upload.
-  The bill itself never mentions proof of address.
+## 🚀 Quick start
 
-Stack: Python 3.14, FastAPI, PostgreSQL 18 with pgvector, pg_trgm, and unaccent, local models
-through fastembed (CPU), and Claude Haiku through the Anthropic API for document summaries.
+You need Docker Compose 2.24+ and Docker Engine 25+, and an Anthropic API key for document
+summaries.
 
-## Quick start
+1. Copy the settings file:
 
-Use Docker Compose 2.24+ for the [optional `env_file`](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/)
-and Docker Engine 25+ for the [health check’s `start_interval`](https://docs.docker.com/reference/dockerfile/#healthcheck).
-Set an **Anthropic API key** for document summaries. At upload, the API sends the document
-title and text to Claude Haiku. Searches run locally.
+   ```sh
+   cp -n .env.example .env
+   ```
 
-Copy `.env.example` to `.env`, uncomment `ANTHROPIC_API_KEY` and set it to your key.
+2. In `.env`, uncomment `ANTHROPIC_API_KEY` and set it to your key.
+3. Start Postgres, the migrations and the API (first start: a few minutes, it downloads about 1.1 GB of models):
 
-```sh
-cp -n .env.example .env
-# In .env, uncomment ANTHROPIC_API_KEY and set it to your key.
-docker compose up --build --wait
-```
+   ```sh
+   docker compose up --build --wait
+   ```
 
-Without a key the API still runs, but documents get no summary. Meaning-based search
-is weaker and `address proof` can miss the utility bill below. If you add a key later,
-run `docker compose up --wait` and upload the document again to generate its summary.
+4. Open Swagger UI: <http://127.0.0.1:8000/docs>. Every field has a description and an example.
+5. Try the two task examples: [step by step below](#-try-the-two-task-examples).
+6. Stop it when done (data and models stay in Docker volumes):
 
-`--wait` returns when the API is ready. On the first start the API downloads two local models
-(about 1.1 GB), so startup can take a few minutes. Later starts reuse the cached models.
-To watch startup, run `docker compose logs -f api` in another terminal.
+   ```sh
+   docker compose down
+   ```
 
-Swagger UI: <http://127.0.0.1:8000/docs>. Every field has a description and an example.
+⚠️ Without a key the API still runs, but documents get no summary. Meaning-based search is
+weaker, and `address proof` can miss the utility bill. If you add a key later, run
+`docker compose up --wait` and upload the document again.
 
-Try the two examples from the task. The responses below are abbreviated from one
-live run. Summary wording and document scores can vary between uploads.
+<details>
+<summary>Why these Docker versions, and how to watch startup</summary>
+
+- Compose 2.24+ supports the [optional `env_file`](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/).
+- Engine 25+ supports the [health check's `start_interval`](https://docs.docker.com/reference/dockerfile/#healthcheck).
+- `--wait` returns when the API is ready. Later starts reuse the cached models.
+- To watch startup, run `docker compose logs -f api` in another terminal.
+- At upload, the API sends the document title and text to Claude Haiku. Searches run locally.
+
+</details>
+
+## 🧪 Try the two task examples
+
+1. Create a client:
+
+   ```sh
+   curl -si -X POST http://127.0.0.1:8000/clients -H 'content-type: application/json' \
+     -d '{"first_name": "John", "last_name": "Doe", "email": "john.doe@neviswealth.com"}'
+   ```
+
+2. Add a document to that client. Use the id from step 1:
+
+   ```sh
+   curl -s -X POST 'http://127.0.0.1:8000/clients/<client id>/documents' \
+     -H 'content-type: application/json' \
+     -d '{"title": "Scan 2026-11-03", "content": "Attached is the latest utility bill from Iberdrola for the flat at Calle de Serrano 41, Madrid. Electricity for October 2026, 96.15 EUR."}'
+   ```
+
+   Check that the response has a non-null `summary` that calls the bill proof of address.
+3. Search:
+
+   ```sh
+   curl -s 'http://127.0.0.1:8000/search?q=NevisWealth'
+   curl -s 'http://127.0.0.1:8000/search?q=address%20proof'
+   curl -s 'http://127.0.0.1:8000/search?q=xyzzy%20qwerty'
+   ```
+
+✅ Expected: `NevisWealth` finds John Doe through his email, `address proof` finds the bill,
+and `xyzzy qwerty` returns `[]`.
+
+<details>
+<summary>Example responses from one live run (abbreviated)</summary>
+
+Summary wording and document scores can vary between uploads.
 
 ```sh
 # 1. Create a client.
-curl -si -X POST http://127.0.0.1:8000/clients -H 'content-type: application/json' \
-  -d '{"first_name": "John", "last_name": "Doe", "email": "john.doe@neviswealth.com"}'
 # HTTP/1.1 201 Created
 # location: /clients/413dc259-46e3-43a9-bff0-53f839144d65
 # {"id": "413dc259-...", "first_name": "John", "last_name": "Doe",
 #  "email": "john.doe@neviswealth.com", "social_links": []}
 
-# 2. Add a document to the client (use the id from step 1).
-curl -s -X POST 'http://127.0.0.1:8000/clients/<client id>/documents' \
-  -H 'content-type: application/json' \
-  -d '{"title": "Scan 2026-11-03", "content": "Attached is the latest utility bill from Iberdrola for the flat at Calle de Serrano 41, Madrid. Electricity for October 2026, 96.15 EUR."}'
+# 2. Add a document.
 # {"id": "...", "client_id": "...", "title": "Scan 2026-11-03", "content": "...",
 #  "summary": "This is an electricity bill from Iberdrola for the flat at Calle de Serrano 41,
 #              Madrid, covering October 2026 with a charge of 96.15 EUR. The advisor can use it
 #              as proof of the client's residential address and as evidence of recent utility payments.",
 #  "created_at": "2026-12-14T19:03:11.603404Z"}
 
-# 3. Search. For the address proof example, check that the upload returned a non-null
-# summary describing the bill as proof of address.
-curl -s 'http://127.0.0.1:8000/search?q=NevisWealth'
+# 3. Search.
+# q=NevisWealth
 # [{"type": "client", "score": 1.0, "matched_by": ["trigram"], "matched_field": "email",
 #   "client": {"id": "...", "first_name": "John", "last_name": "Doe",
 #              "email": "john.doe@neviswealth.com"},
 #   "document": null}]
-
-curl -s 'http://127.0.0.1:8000/search?q=address%20proof'
+#
+# q=address proof
 # [{"type": "document", "score": 0.33960956872605946, "matched_by": ["full_text", "vector"],
 #   "matched_field": null,
 #   "client": {...the owner of the document...},
 #   "document": {"id": "...", "title": "Scan 2026-11-03", "created_at": "...", "summary": "...",
 #                "snippet": "Attached is the latest utility bill from Iberdrola ..."}}]
-
-curl -s 'http://127.0.0.1:8000/search?q=xyzzy%20qwerty'
+#
+# q=xyzzy qwerty
 # []
 ```
 
-To stop: `docker compose down`. The data and the models stay in Docker volumes.
+- `NevisWealth` matches the email `john.doe@neviswealth.com` locally.
+- `address proof` finds the bill through the summary Claude Haiku writes at upload.
+  The bill itself never mentions proof of address.
 
-## API
+</details>
+
+## 📡 API
 
 | Method and path | What it does | Status codes |
 |---|---|---|
@@ -93,37 +132,57 @@ To stop: `docker compose down`. The data and the models stay in Docker volumes.
 | `GET /clients/{id}/documents/{document_id}` | Read a document with its summary | 200, 404 |
 | `GET /search?q=...&limit=10` | Search clients and documents | 200, 422 |
 
-422 means that the request does not match the schema: for example a bad email, an empty or
-blank `q`, blank document content, or a malformed ID. The request and response bodies of
-`/clients` and `/clients/{id}/documents` are the ones from TASK.md; the document response adds
-`summary`.
+`GET /search` returns one JSON array, best match first, at most `limit` hits (1 to 50).
 
-`GET /search` returns one JSON array, best match first, at most `limit` hits (1 to 50). Each hit
-has these fields:
+<details>
+<summary>Search hit fields and what 422 means</summary>
 
 | Field | Meaning |
 |---|---|
 | `type` | `client` or `document` |
-| `score` | Relevance from 0 to 1. Clients and documents use different scores (see below), so compare scores within one type |
+| `score` | Relevance from 0 to 1. Clients and documents use different scores, so compare scores within one type |
 | `matched_by` | The retrievers that found the hit: `trigram`, `full_text`, `vector` |
 | `matched_field` | For clients: `name`, `email`, or `description`. Null for documents |
 | `client` | The matched client, or the owner of the matched document |
 | `document` | `id`, `title`, `created_at`, `summary`, and a `snippet` of the best part. Null for clients |
 
-## How it works
+422 means the request does not match the schema: for example a bad email, an empty or blank
+`q`, blank document content, or a malformed ID. The request and response bodies of `/clients`
+and `/clients/{id}/documents` are the ones from TASK.md; the document response adds `summary`.
 
-**Adding a document.** The API splits the text into chunks of about 1200 characters, at
-paragraph and sentence borders, with a small overlap. It asks Claude (`claude-haiku-5-5`) for one
-or two sentences: what the document is and what an advisor can use it for, for example "usable
-as proof of address". Then it embeds "title + summary + chunk" for every chunk with the local
-model [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) (MIT)
-and stores the document and its chunks in Postgres. E5 uses the prefix `passage: ` for
-chunks and `query: ` for searches in every language.
+</details>
 
-**Searching.** First the query is cleaned: Unicode NFKC, and emoji, exclamation marks and
-double quotes are removed, because they lowered the reranker score of the right document
-(`address proof!!!` dropped from 0.23 to 0.03, and one emoji removed the hit). Case,
-accents, emails and other punctuation stay.
+## ⚙️ How it works
+
+Stack: Python 3.14, FastAPI, PostgreSQL 18 with pgvector, pg_trgm and unaccent, local models
+through fastembed (CPU), and Claude Haiku through the Anthropic API for document summaries.
+
+1. **Upload:** Claude Haiku writes a one or two sentence summary; the text is chunked and embedded locally.
+2. **Clean the query:** Unicode NFKC; emoji, `!` and double quotes removed.
+3. **Find clients:** trigram similarity on name, email and description.
+4. **Find documents:** BM25 over title, summary, body and owner profile, plus vector search; rank fusion.
+5. **Rerank and merge:** a local cross-encoder scores up to 15 documents, weak hits are cut, clients and documents merge.
+
+<details>
+<summary>Adding a document, in detail</summary>
+
+The API splits the text into chunks of about 1200 characters, at paragraph and sentence borders,
+with a small overlap. It asks Claude (`claude-haiku-5-5`) for one or two sentences: what the
+document is and what an advisor can use it for, for example "usable as proof of address". Then
+it embeds "title + summary + chunk" for every chunk with the local model
+[multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) (MIT) and stores
+the document and its chunks in Postgres. E5 uses the prefix `passage: ` for chunks and `query: `
+for searches in every language.
+
+</details>
+
+<details>
+<summary>Searching, in detail</summary>
+
+First the query is cleaned: Unicode NFKC, and emoji, exclamation marks and double quotes are
+removed, because they lowered the reranker score of the right document (`address proof!!!`
+dropped from 0.23 to 0.03, and one emoji removed the hit). Case, accents, emails and other
+punctuation stay.
 
 1. **Clients:** pg_trgm `word_similarity` between the query and the name, the email, and the
    description. The best field wins. `NevisWealth` matches `john.doe@neviswealth.com` at 1.0,
@@ -141,7 +200,7 @@ accents, emails and other punctuation stay.
    query embedding.
 3. **Fusion:** reciprocal rank fusion (k = 60) merges the two lists per document, so a document
    that both retrievers find ranks higher. The top 15 documents go on.
-4. **Reranking.** The local INT8 `bge-reranker-v2-m3` scores each document’s title,
+4. **Reranking.** The local INT8 `bge-reranker-v2-m3` scores each document's title,
    summary and best chunk against the query. It can stop after a confident match
    followed by several misses. The [relevance filter](src/search_api/core/search/services/rerank_cut_service.py)
    sets a higher [minimum score](.env.example) when only vector search found the top document.
@@ -149,11 +208,14 @@ accents, emails and other punctuation stay.
    every word of the query matches a client's name or email, that client comes before the
    client's own documents, whatever their scores.
 
-The bill mentions electricity and a Madrid flat. Haiku’s summary adds “proof of the
-client's residential address”. Full-text search, the embedding model and the reranker
+The bill mentions electricity and a Madrid flat. Haiku's summary adds "proof of the
+client's residential address". Full-text search, the embedding model and the reranker
 all use that context.
 
-## Design choices
+</details>
+
+<details>
+<summary>Design choices (9)</summary>
 
 - **Summaries at upload.** Search uses the stored summary and makes no paid API calls.
   It still works when Anthropic is down. Results depend on the wording of the summary.
@@ -187,39 +249,67 @@ all use that context.
   modules, flat functions, the API documentation, and the test style. Tests run on a real
   Postgres and replace only external systems (Claude and the models), never the database.
 
-## Known limits
+</details>
 
-- Client search scores every client (no trigram index). This is fine for one advisor's book of
-  clients, not for millions of rows.
-- BM25 computes corpus size and average chunk length at query time. Postgres can scan the
-  length index alone, but the aggregate still scales with the number of chunks.
-- At most 15 documents per search, by default. Client search still relies on word similarity.
-- The reranker can discard the right document when it scores a weak match like noise.
-  It also accounts for most of the CPU time per search.
+## ⚠️ Known limits
+
+- Client search scores every client (no trigram index): fine for one advisor's book, not for millions of rows.
+- At most 15 documents per search, by default.
+- The reranker can discard the right document when it scores a weak match like noise. It also takes most of the CPU time per search.
 - No authentication, no update or delete endpoints, no pagination.
 
-## Configuration
+<details>
+<summary>More on the limits</summary>
+
+- BM25 computes corpus size and average chunk length at query time. Postgres can scan the
+  length index alone, but the aggregate still scales with the number of chunks.
+- Client search still relies on word similarity.
+
+</details>
+
+## 📊 How good is it
+
+On the held-out advisor book queries (clean text), the right record is in the first three
+hits for **96 of 108** searches, and **7 of 7** no-answer searches return nothing on retest.
+Recall@10 is **0.816** on clean text and **0.789** with bad OCR.
+
+- Results: [EVALS.md, R4 validation](EVALS.md#r4-validation)
+- Calibration caveat: [EVALS.md, R2 validation](EVALS.md#r2-validation)
+- Run the benchmark yourself: [the eval guide](tests/evals/README.md)
+
+<details>
+<summary>What the benchmark covers</summary>
+
+The advisor book tests 235 queries across 45 clients and 230 documents, on clean and
+OCR-damaged text. Five synthetic books and 15 smoke cases add more checks.
+
+</details>
+
+## 🛠 Development
+
+1. Install:
+
+   ```sh
+   uv sync
+   ```
+
+2. Run the full check (needs a running Docker; tests start a Postgres container):
+
+   ```sh
+   uv run pytest && uv run ruff format --check . && uv run ruff check . && uv run mypy src tests tools
+   ```
+
+3. Optional, the tests with the real models (downloads about 1.1 GB):
+
+   ```sh
+   uv run pytest -m slow
+   ```
+
+- Code structure, dependency injection, test style and migrations: [docs/development.md](docs/development.md)
+- Rules that the architecture tests enforce: [AGENTS.md](AGENTS.md)
+
+## 🔧 Configuration
 
 `.env.example` lists every setting with its default: the Anthropic key and model, the Postgres
 URL, the model cache folder, the reranker, and the `SEARCH_API_SEARCH_*` switches that turn
 each retriever and the reranker on or off and set the thresholds.
-
-## Development
-
-```sh
-uv sync
-uv run pytest && uv run ruff format --check . && uv run ruff check . && uv run mypy src tests tools
-uv run pytest -m slow    # also the tests with the real models (downloads about 1.1 GB)
-```
-
-Tests need a running Docker: they start a Postgres container. The code structure, dependency
-injection, test style, and migrations are in [docs/development.md](docs/development.md). The
-rules that the architecture tests enforce are in [AGENTS.md](AGENTS.md).
-
-The advisor book tests 235 queries across 45 clients and 230 documents. On clean text,
-the current pipeline found a wanted record in the first three hits for **96 of 108** positive
-test queries and returned nothing for **7 of 7** negatives on retest. Recall@10 was **0.816**
-on clean text and **0.789** with bad OCR. See the
-[results](EVALS.md#r4-validation), [calibration caveat](EVALS.md#r2-validation) and
-[the eval guide](tests/evals/README.md)
-for the benchmark and smoke commands.
