@@ -18,6 +18,9 @@ from search_api.core.shared.field_types import Embedding, EmbeddingModelName, Se
 from search_api.core.shared.infrastructure.postgres.transaction import postgres_session
 from search_api.foundation.transaction import Transaction
 
+DEFAULT_HNSW_BREADTH = 40
+MAX_HNSW_BREADTH = 1000
+
 # Each query term can match the chunk body, the document header or the owner's profile.
 # Use each field's GIN index, then add the weighted counts for each (term, chunk) pair.
 # This counts a chunk only once when measuring how rare the term is across the book.
@@ -107,6 +110,13 @@ class PostgresDocumentChunkRepository(DocumentChunkRepository):
     ) -> list[DocumentChunkMatchDTO]:
         """Return cosine similarity for the nearest chunks from the same model."""
         session = postgres_session(transaction=transaction)
+        # pgvector's default HNSW search breadth can stop a wide query at 40 chunks.
+        # Limit the change to this transaction, including on shared databases.
+        if limit > DEFAULT_HNSW_BREADTH:
+            await session.execute(
+                sql_text("SELECT set_config('hnsw.ef_search', :breadth, true)"),
+                {"breadth": str(min(limit, MAX_HNSW_BREADTH))},
+            )
         distance = DocumentChunkModel.embedding.cosine_distance(list(embedding))
         similarity = type_coerce(1 - distance, Float)
         statement = (

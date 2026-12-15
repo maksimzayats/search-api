@@ -46,7 +46,9 @@ type SearchScore = Annotated[
             "the field, ignoring accents). For a two-word name with an exact surname, "
             "swapping two adjacent letters in a first name of at least four characters "
             "scores at least 0.8. "
-            "Documents: the reranker score (sigmoid of the cross-encoder logit), or the "
+            "In decision mode documents score 75% normalized expected grade plus 25% "
+            "inverse square root of fusion rank. Local documents use "
+            "the reranker score (sigmoid of the cross-encoder logit), or the "
             "normalized rank fusion score if the reranker is off or timed out. The two kinds "
             "are not calibrated against each other."
         ),

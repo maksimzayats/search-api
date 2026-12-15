@@ -11,6 +11,7 @@ from search_api.core.clients.entities.document_chunk_entity import DocumentChunk
 from search_api.core.clients.entities.document_entity import DocumentEntity
 from search_api.core.search.dtos.rerank_stop_dto import RerankStopDTO
 from search_api.core.search.field_types import RerankScore, RerankText
+from search_api.core.search.gateways.decider_gateway import DeciderGateway
 from search_api.core.search.gateways.reranker_gateway import RerankerGateway
 from search_api.core.shared.field_types import (
     Embedding,
@@ -104,6 +105,18 @@ class FakeRerankerGateway(RerankerGateway):
         return 0.0
 
 
+@dataclass(kw_only=True, slots=True)
+class FakeDeciderGateway(DeciderGateway):
+    scores: list[float] | None
+    queries: list[str] = field(default_factory=list)
+    passages: list[str] = field(default_factory=list)
+
+    async def decide(self, *, query: SearchText, passages: list[RerankText]) -> list[float] | None:
+        self.queries.append(query)
+        self.passages.extend(passages)
+        return self.scores
+
+
 @dataclass(frozen=True, slots=True, kw_only=True)
 class SearchGatewayFactory:
     """Register the fake embedding and reranker gateways, and search settings, on the container."""
@@ -112,6 +125,11 @@ class SearchGatewayFactory:
 
     def override_settings(self, **overrides: object) -> None:
         self.container.add_instance(default_search_settings(**overrides))
+
+    def configure_decider(self, *, scores: list[float] | None) -> FakeDeciderGateway:
+        decider = FakeDeciderGateway(scores=scores)
+        self.container.add_instance(decider, provides=DeciderGateway)
+        return decider
 
     def configure(
         self,
@@ -754,3 +772,75 @@ async def test_invalid_query_returns_422(
 
     assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
     assert embedding_gateway.received_queries == []
+
+
+@pytest.mark.usefixtures("john_with_documents")
+async def test_decisions_gate_before_blending_and_preserve_retrievers(
+    search_gateways: SearchGatewayFactory,
+    api_client_factory: ApiClientFactory,
+) -> None:
+    search_gateways.override_settings(decider_enabled=True, full_text_search_enabled=False)
+    _, reranker = search_gateways.configure(
+        query_embedding=unit_vector(weights={ADDRESS_AXIS: 1.0})
+    )
+    decider = search_gateways.configure_decider(scores=[0.199, 0.20, 0.9])
+
+    async with api_client_factory.create() as api_client:
+        response = await api_client.get("/search", params={"q": '"address  proof!"'})
+
+    assert response.status_code == status.HTTP_200_OK
+    assert decider.queries == ["address proof"]
+    assert UTILITY_BILL_SUMMARY in decider.passages[0]
+    assert reranker.received_passages == []
+    hits = response.json()
+    assert _titles(hits=hits) == [PORTFOLIO_TITLE, PASSPORT_TITLE]
+    assert hits[0]["matched_by"] == ["vector"]
+    assert hits[0]["score"] == pytest.approx(0.75 * 0.9 + 0.25 / 3**0.5)
+    assert hits[1]["score"] == pytest.approx(0.75 * 0.20 + 0.25 / 2**0.5)
+
+
+@pytest.mark.usefixtures("john_with_documents")
+async def test_empty_decision_keeps_trigram_clients_without_local_reranking(
+    search_gateways: SearchGatewayFactory,
+    api_client_factory: ApiClientFactory,
+) -> None:
+    search_gateways.override_settings(decider_enabled=True)
+    _, reranker = search_gateways.configure()
+    search_gateways.configure_decider(scores=[0.0, 0.0, 0.0])
+
+    async with api_client_factory.create() as api_client:
+        response = await api_client.get("/search", params={"q": "NevisWealth"})
+
+    assert response.status_code == status.HTTP_200_OK
+    assert reranker.received_passages == []
+    (hit,) = response.json()
+    assert hit["matched_by"] == ["trigram"]
+    assert hit["score"] == 1
+    assert hit["client"]["email"] == "john.doe@neviswealth.com"
+
+
+@pytest.mark.usefixtures("john_with_documents")
+async def test_decider_failure_restores_local_depth_and_reranker(
+    search_gateways: SearchGatewayFactory,
+    api_client_factory: ApiClientFactory,
+) -> None:
+    search_gateways.override_settings(decider_enabled=True, document_candidate_limit=1)
+    _, reranker = search_gateways.configure(
+        query_embedding=unit_vector(weights={ADDRESS_AXIS: 1.0}),
+        scores_by_title={UTILITY_BILL_TITLE: 0.82},
+    )
+    decider = search_gateways.configure_decider(scores=None)
+
+    async with api_client_factory.create() as api_client:
+        response = await api_client.get("/search", params={"q": "address proof"})
+
+    assert response.status_code == status.HTTP_200_OK
+    assert [passage.splitlines()[0] for passage in decider.passages] == [
+        UTILITY_BILL_TITLE,
+        PASSPORT_TITLE,
+        PORTFOLIO_TITLE,
+    ]
+    assert reranker.received_passages == decider.passages[:1]
+    (hit,) = response.json()
+    assert hit["document"]["title"] == UTILITY_BILL_TITLE
+    assert hit["score"] == pytest.approx(0.82)

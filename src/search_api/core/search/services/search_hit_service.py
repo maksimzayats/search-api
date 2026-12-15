@@ -15,11 +15,23 @@ from search_api.core.search.field_types import SearchScore, Snippet
 from search_api.foundation.service import Service
 
 SNIPPET_MAX_LENGTH = 300
+DECISION_THRESHOLD = 0.20
 
 
 @dataclass(kw_only=True, slots=True)
 class SearchHitService(Service):
     """Keep the score we show separate from the score that decides position."""
+
+    def decision_hits(
+        self, *, candidates: list[DocumentCandidateDTO], scores: list[SearchScore]
+    ) -> list[SearchHitDTO]:
+        """Gate on normalized grade alone, then blend with one-based fusion rank."""
+        hits = []
+        for rank, (candidate, grade) in enumerate(zip(candidates, scores, strict=True), start=1):
+            if grade >= DECISION_THRESHOLD:
+                score = 0.75 * grade + 0.25 / rank**0.5
+                hits.append(self.document_hit(candidate=candidate, score=score))
+        return hits
 
     def fusion_hits(self, *, candidates: list[DocumentCandidateDTO]) -> list[SearchHitDTO]:
         """Use the normalized fusion scores when the reranker is unavailable."""

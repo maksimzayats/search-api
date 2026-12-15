@@ -32,6 +32,7 @@ from search_api.core.clients.use_cases.add_client_document import AddClientDocum
 from search_api.core.clients.use_cases.create_client import CreateClientUseCase
 from search_api.core.clients.use_cases.get_client import GetClientUseCase
 from search_api.core.clients.use_cases.get_client_document import GetClientDocumentUseCase
+from search_api.core.search.gateways.decider_gateway import DeciderGateway
 from search_api.core.search.gateways.reranker_gateway import RerankerGateway
 from search_api.core.search.infrastructure.fastembed.reranker_gateway import (
     FastembedRerankerGateway,
@@ -41,6 +42,13 @@ from search_api.core.search.infrastructure.fastembed.reranker_model import (
     FastembedRerankerModelResource,
 )
 from search_api.core.search.infrastructure.fastembed.reranker_settings import RerankerSettings
+from search_api.core.search.infrastructure.openrouter.client import (
+    OpenRouterClient,
+    OpenRouterClientResource,
+)
+from search_api.core.search.infrastructure.openrouter.decider_gateway import (
+    OpenRouterDeciderGateway,
+)
 from search_api.core.search.services.query_cleanup_service import QueryCleanupService
 from search_api.core.search.services.rank_fusion_service import RankFusionService
 from search_api.core.search.services.rerank_cut_service import RerankCutService
@@ -93,6 +101,7 @@ def create_container() -> Container:
     container.add(RerankerSettings, dependencies={})
     container.add(SearchSettings, dependencies={})
     container.add_context_manager(PostgresEngineResource, provides=PostgresEngine)
+    container.add_context_manager(OpenRouterClientResource, provides=OpenRouterClient)
     container.add_context_manager(AnthropicClientResource, provides=AnthropicClient)
     container.add_context_manager(
         FastembedEmbeddingModelResource,
@@ -107,6 +116,7 @@ def create_container() -> Container:
     container.add(PostgresDocumentChunkRepository, provides=DocumentChunkRepository)
     container.add(AnthropicSummaryGateway, provides=SummaryGateway)
     container.add(FastembedEmbeddingGateway, provides=EmbeddingGateway)
+    container.add(OpenRouterDeciderGateway, provides=DeciderGateway)
     container.add(FastembedRerankerGateway, provides=RerankerGateway)
 
     # Services.

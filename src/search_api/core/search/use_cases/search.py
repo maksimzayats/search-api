@@ -18,6 +18,7 @@ from search_api.core.search.dtos.rerank_stop_dto import RerankStopDTO
 from search_api.core.search.dtos.search_hit_dto import SearchHitDTO
 from search_api.core.search.enums.search_retriever_enum import SearchRetrieverEnum
 from search_api.core.search.field_types import RerankScore, SearchLimit
+from search_api.core.search.gateways.decider_gateway import DeciderGateway
 from search_api.core.search.gateways.reranker_gateway import RerankerGateway
 from search_api.core.search.services.query_cleanup_service import QueryCleanupService
 from search_api.core.search.services.rank_fusion_service import (
@@ -36,6 +37,8 @@ from search_api.foundation.transaction import Transaction
 from search_api.foundation.use_case import UseCase
 
 CONFIDENT_DOCUMENT_SCORE = 0.9
+DECISION_CHUNKS = 400
+DECISION_DOCUMENTS = 100
 
 
 @dataclass(frozen=True, kw_only=True, slots=True)
@@ -63,6 +66,7 @@ class SearchUseCase(UseCase):
     _document_repository: Injected[DocumentRepository]
     _document_chunk_repository: Injected[DocumentChunkRepository]
     _embedding_gateway: Injected[EmbeddingGateway]
+    _decider_gateway: Injected[DeciderGateway]
     _reranker_gateway: Injected[RerankerGateway]
     _rank_fusion_service: Injected[RankFusionService]
     _rerank_cut_service: Injected[RerankCutService]
@@ -82,18 +86,51 @@ class SearchUseCase(UseCase):
                 text=text, limit=query.limit, transaction=transaction
             )
             candidates = await self._find_document_candidates(
-                text=text, query_embedding=query_embedding, transaction=transaction
+                text=text,
+                query_embedding=query_embedding,
+                wide=self._settings.decider_enabled,
+                transaction=transaction,
             )
 
-        document_hits = await self._rank_document_hits(
+        document_hits = await self._rank_documents(
             text=text,
+            query_embedding=query_embedding,
             candidates=candidates,
-            early_stop=self._early_stop(client_matches=client_matches),
+            client_matches=client_matches,
         )
         hits = self._search_hit_service.merge(
             client_matches=client_matches, document_hits=document_hits
         )
         return SearchResult(hits=hits[: query.limit])
+
+    async def _rank_documents(
+        self,
+        *,
+        text: SearchText,
+        query_embedding: Embedding | None,
+        candidates: list[DocumentCandidateDTO],
+        client_matches: list[ClientMatchDTO],
+    ) -> list[SearchHitDTO]:
+        if not candidates:
+            return []
+        if self._settings.decider_enabled:
+            scores = await self._decider_gateway.decide(
+                query=text,
+                passages=[self._passage(candidate=candidate) for candidate in candidates],
+            )
+            if scores is not None:
+                return self._search_hit_service.decision_hits(candidates=candidates, scores=scores)
+            # Wider retrieval can change RRF order and the winning chunk. Repeat the
+            # original retrieval at local depth before running the local cross-encoder.
+            async with self._transaction_factory.begin() as transaction:
+                candidates = await self._find_document_candidates(
+                    text=text, query_embedding=query_embedding, wide=False, transaction=transaction
+                )
+        return await self._rank_document_hits(
+            text=text,
+            candidates=candidates,
+            early_stop=self._early_stop(client_matches=client_matches),
+        )
 
     async def _embed_query(self, *, text: SearchText) -> Embedding | None:
         """Return the 384-float query embedding, or None when vector search is disabled."""
@@ -123,17 +160,19 @@ class SearchUseCase(UseCase):
         *,
         text: SearchText,
         query_embedding: Embedding | None,
+        wide: bool,
         transaction: Transaction,
     ) -> list[DocumentCandidateDTO]:
         ranked_lists = await self._retrieve_chunks(
             text=text,
             query_embedding=query_embedding,
+            limit=DECISION_CHUNKS if wide else self._settings.retriever_limit,
             transaction=transaction,
         )
         fused_documents = self._rank_fusion_service.fuse(
             ranked_lists=ranked_lists,
             k=self._settings.rrf_k,
-            limit=self._settings.document_candidate_limit,
+            limit=DECISION_DOCUMENTS if wide else self._settings.document_candidate_limit,
         )
         return await self._load_candidates(fused_documents=fused_documents, transaction=transaction)
 
@@ -142,6 +181,7 @@ class SearchUseCase(UseCase):
         *,
         text: SearchText,
         query_embedding: Embedding | None,
+        limit: int,
         transaction: Transaction,
     ) -> RankedChunkLists:
         """Query each active document retriever and return its ranked chunk list."""
@@ -149,7 +189,7 @@ class SearchUseCase(UseCase):
         if self._settings.full_text_search_enabled:
             full_text_chunks = await self._document_chunk_repository.search_by_full_text(
                 text=text,
-                limit=self._settings.retriever_limit,
+                limit=limit,
                 transaction=transaction,
             )
             ranked_lists[SearchRetrieverEnum.FULL_TEXT] = full_text_chunks
@@ -157,7 +197,7 @@ class SearchUseCase(UseCase):
             vector_chunks = await self._document_chunk_repository.search_by_vector(
                 embedding=query_embedding,
                 embedding_model=self._embedding_gateway.model_name(),
-                limit=self._settings.retriever_limit,
+                limit=limit,
                 transaction=transaction,
             )
             ranked_lists[SearchRetrieverEnum.VECTOR] = vector_chunks

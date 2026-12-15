@@ -1,6 +1,6 @@
 """Environment configuration for search feature flags, retrieval limits, and score cutoffs."""
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from search_api.foundation.settings import Settings
@@ -34,6 +34,13 @@ class SearchSettings(BaseSettings, Settings):
     vector_search_enabled: bool = Field(
         default=True,
         description="Retrieve document chunks by embedding similarity (pgvector).",
+    )
+    decider_enabled: bool = Field(
+        default=False,
+        description="Send document passages to OpenRouter for relevance decisions.",
+    )
+    openrouter_api_key: SecretStr | None = Field(
+        default=None, validation_alias="OPENROUTER_API_KEY"
     )
     reranker_enabled: bool = Field(
         default=True,
