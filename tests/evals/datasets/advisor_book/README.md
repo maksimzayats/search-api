@@ -179,6 +179,8 @@ score 0, including pairs outside the pool. We froze [dev](qrels/dev.tsv) (112 po
 
 </details>
 
+<a id="the-writers-labels"></a>
+
 <details>
 <summary>The writer's six labelling rules</summary>
 
