@@ -17,30 +17,62 @@ sources:
 
 # Advisor book
 
-A fictional private-client book for testing search across people and their paperwork.
-Load `clients.jsonl` once and **one complete corpus at a time**. Each JSONL row has a stable
-`_id`. A document's `metadata.client_id` references the client register. The title stays
-constant across parses. Use `text` as the document body. The ids, metadata and
+A fictional private-client book for testing search across people and their paperwork:
+45 clients, 230 documents, 235 queries, in three parses (clean, mild OCR, bad OCR).
+
+👉 Run it (about 21 min for all three parses):
+
+```sh
+uv run pytest -m eval -s -q tests/evals/test_advisor_book.py
+```
+
+| Fact | Value |
+|---|---|
+| Clients / households | 45 / 43 |
+| Documents per parse | 230 (80 short records, 150 long files) |
+| Parses | [clean](corpus/clean.jsonl), [ocr_mild](corpus/ocr_mild.jsonl), [ocr_bad](corpus/ocr_bad.jsonl) |
+| Queries | 235: 120 dev, 115 test ([queries.jsonl](queries.jsonl)) |
+| Judgments | frozen at `17c8bbb`: [dev](qrels/dev.tsv) (112 positives, 8 negatives), [test](qrels/test.tsv) (108 positives, 7 negatives) |
+| Languages | English 196, German 14, French 6, Portuguese 5, Polish 5, Italian 4 |
+
+## 📥 How to load it
+
+1. Load `clients.jsonl` once.
+2. Load **one complete corpus at a time**. A document's `metadata.client_id` references the client register.
+3. Use `text` as the document body. The title stays constant across parses.
+4. When splitting, keep couples, their documents and all parses of a document together.
+
+<details>
+<summary>Clients, households and email addresses</summary>
+
+Each JSONL row has a stable `_id`. The ids, metadata and
 [working inventory](../../../../tools/advisor_book/INVENTORY.md) are for bookkeeping only.
 
 There are 30 authored European profiles and 15 identities adapted from Elasticsearch.
 John Doe and Joanna Hartwell share household `h-023`. João and Inês share `h-025`. The two Küsters
-belong to different households. Keep couples, their documents and all parses of a document
-together when splitting. Reserve household `h-023` for dev under the TASK.md rule.
-The [queries](queries.jsonl) and [final labels](#labelling) apply to all three parses.
+belong to different households. Reserve household `h-023` for dev under the TASK.md rule.
+The [queries](queries.jsonl) and [final labels](#-labelling) apply to all three parses.
 
 The 30 authored profiles use 15 personal addresses at public mail providers and 15
 work addresses on fictional business domains, including the TASK.md address. All local
 parts are invented. The mailboxes occur in the register and inventory. The short email
 records contain message bodies only.
 
-During the contact review we replaced the spouse’s placeholder name with Joanna Hartwell.
+During the contact review we replaced the spouse's placeholder name with Joanna Hartwell.
 We edited the corresponding name and transfer references in both frozen OCR variants
 of five PDFs without rerunning Vision. The February and September statements, investment
 policy, bindery loan schedule and income voucher retain their original recognition errors.
 We regenerated the clean extracts and updated the hashes for the revised files.
 
-## Coverage
+</details>
+
+## 📚 Coverage
+
+Level 1 = short records, level 2 = ordered extraction of long files, level 3 = noisy extraction.
+All 80 notes are byte-identical across the three files.
+
+<details>
+<summary>Coverage tables: parses, languages and document families</summary>
 
 | File | Short records (L1) | Ordered extraction (L2) | Noisy extraction (L3) | Total |
 |---|---:|---:|---:|---:|
@@ -68,18 +100,29 @@ three files. The 53 Office files are byte-identical in clean and mild.
 | DOCX | 10 tenancy agreements, 10 pension statements, 8 sales contracts, 8 interest certificates, 4 employment agreements, 2 references and 1 advisory termination |
 | XLSX | 10 portfolio exports with settled positions, cash and totals |
 
+The level describes the parse in the row. Unchanged rows retain their original level and
+`parse: clean`. Level 3 adds no new ids. The 53 Office files are byte-identical in clean and mild.
+
 John Doe and Jon O'Neill each have twelve statements for 2025. Each month carries the
 previous closing balance and includes a distinguishing event. The ten loan tables cover
 120 payments each. Those tables and the six investment policies run to five pages each.
 
-## Queries
+</details>
 
-[queries.jsonl](queries.jsonl) holds 235 queries. Claude Fable 5.2 (`claude-fable-5-2`) wrote
-them on 13 December 2026 after reading the register and the whole clean corpus, without
-reading the search code and without running a search. The first two are the TASK.md
-examples and one negative is the README example. Each query is what a busy advisor types:
-short, mostly lower case, with typos and missing accents where they are natural. No query
-copies a run of four words from a document, except two fund names. `description` queries
+## 🔎 Queries
+
+[queries.jsonl](queries.jsonl) holds 235 queries, written like a busy advisor types: short,
+mostly lower case, with typos and missing accents where they are natural.
+
+- The first two are the TASK.md examples; one negative is the README example. All three are dev only.
+- 15 query types, from `exact_name` to `negative` (nothing in the book answers it).
+
+<details>
+<summary>Who wrote the queries, and the 15 types</summary>
+
+Claude Fable 5.2 (`claude-fable-5-2`) wrote them on 13 December 2026 after reading the register
+and the whole clean corpus, without reading the search code and without running a search. No
+query copies a run of four words from a document, except two fund names. `description` queries
 repeat two or three words of the client note on purpose.
 
 | Type | Level 1 | Level 2 | What it asks for |
@@ -110,24 +153,34 @@ have long documents among its labels (`address proof` lists every bank statement
 assigned after adjudication. The two TASK.md queries and the README negative have
 `dev_only: true`.
 
-## Labelling
+</details>
 
-Claude Fable 5.2 wrote the queries and graded the clean book. GPT-6.3 Astra
-[graded](annotations/labels-by-astra.jsonl) the [candidate pool](annotations/pool.jsonl)
-independently against the clean records, blind to the writer's grades, query notes, ranks
-and summaries. We counted a record omitted by Fable as 0. The models agreed on **3,805 of
-4,102 pairs (92.8%, unweighted Cohen’s κ = 0.83)**, including 2,927 shared zeros.
+## 🏷 Labelling
 
-Gemini 4 Neon judged the [297 disputes](annotations/disputed.jsonl). We kept the agreed
-grades and used [Neon’s grade and reason](annotations/adjudication-by-neon.jsonl) for
-each dispute. Neon sided with Fable on 191 pairs, Astra on 99 and neither on 7.
-The [audit](annotations/adjudication-summary.json) shows all three grades.
-The [final labels](annotations/final.jsonl) contain 644 wanted records (grade 2) and
-455 related records (grade 1), counted across queries. Unlisted pairs score 0, including
-pairs outside the pool. We froze [dev](qrels/dev.tsv) (112 positives, 8 negatives)
-and [test](qrels/test.tsv) (108 positives, 7 negatives) at `17c8bbb`.
+Three models judged relevance. Grade 2 = what the advisor came for, grade 1 = related, unlisted = noise.
 
-### The writer's labels
+1. Claude Fable 5.2 wrote the queries and graded the clean book.
+2. GPT-6.3 Astra [graded](annotations/labels-by-astra.jsonl) the [candidate pool](annotations/pool.jsonl)
+   blind to the writer's grades, query notes, ranks and summaries.
+3. They agreed on **3,805 of 4,102 pairs (92.8%, unweighted Cohen's κ = 0.83)**, including 2,927 shared zeros.
+4. Gemini 4 Neon judged the [297 disputes](annotations/disputed.jsonl): it sided with Fable on 191,
+   Astra on 99 and neither on 7.
+5. The [final labels](annotations/final.jsonl) hold 644 wanted (grade 2) and 455 related (grade 1)
+   records, counted across queries.
+
+<details>
+<summary>How disputes and missing pairs were handled</summary>
+
+We counted a record omitted by Fable as 0. We kept the agreed grades and used
+[Neon's grade and reason](annotations/adjudication-by-neon.jsonl) for each dispute.
+The [audit](annotations/adjudication-summary.json) shows all three grades. Unlisted pairs
+score 0, including pairs outside the pool. We froze [dev](qrels/dev.tsv) (112 positives,
+8 negatives) and [test](qrels/test.tsv) (108 positives, 7 negatives) at `17c8bbb`.
+
+</details>
+
+<details>
+<summary>The writer's six labelling rules</summary>
 
 [annotations/generator.jsonl](annotations/generator.jsonl) has one line per query with the
 writer's grades and the reason. Grade 2 is what the advisor came for, grade 1 is a fair
@@ -148,7 +201,10 @@ text and follow the [synthetic v1 rules](../synthetic_v1/SPEC.md) with these add
 6. A negative is something an advisor could ask but nobody in the book has. A name close to
    a real client is not a negative. The real client is labelled.
 
-### Six clarifications for future labellers
+</details>
+
+<details>
+<summary>Six clarifications for future labellers</summary>
 
 Apply these clarifications to the [blind instructions](annotations/blind-input.md).
 
@@ -171,7 +227,10 @@ Apply these clarifications to the [blind instructions](annotations/blind-input.m
    the same account 1. Also give 1 to the adjacent statement when its closing balance
    equals the requested opening balance.
 
-### Pool for blind review
+</details>
+
+<details>
+<summary>Rebuild the pool for blind review</summary>
 
 [Blind instructions](annotations/blind-input.md) accompany [the pool](annotations/pool.jsonl).
 Each row contains only a query ID, text and sorted candidate IDs. The candidates combine
@@ -180,19 +239,26 @@ bad OCR. For `exact_name`, `partial`, `typo`, `email_domain` and `description`, 
 all clients too. Search uses the default pipeline and the recorded summaries. Identical
 document titles and text share one Claude recording across variants.
 
-To rebuild, start Docker and run the following from the repository root. The first
-command writes unscored observations to `tests/evals/runs/local/advisor_book/`. The
-second writes the pool and reports sizes, search hits absent from the writer's labels
-and the subset supplied exclusively by search.
+1. Start Docker.
+2. Write unscored observations to `tests/evals/runs/local/advisor_book/`:
 
-```sh
-uv run pytest -m eval -s -q tests/evals/collect_advisor_book.py
-uv run python -m tools.advisor_book.pool "$(git rev-parse HEAD)"
-```
+   ```sh
+   uv run pytest -m eval -s -q tests/evals/collect_advisor_book.py
+   ```
 
-### Assigning splits after adjudication
+3. Write the pool and report sizes, search hits absent from the writer's labels and the
+   subset supplied only by search:
 
-To reproduce the split outside the frozen dataset, use a scratch directory.
+   ```sh
+   uv run python -m tools.advisor_book.pool "$(git rev-parse HEAD)"
+   ```
+
+</details>
+
+<details>
+<summary>Reproduce the split after adjudication</summary>
+
+Use a scratch directory:
 
 ```sh
 uv run python -m tools.advisor_book.split tests/evals/datasets/advisor_book/annotations/final.jsonl --output /tmp/advisor-trial
@@ -206,13 +272,21 @@ It places the remaining families, including negatives, by the type of their firs
 balancing each type in family hash order after reserved and shared families.
 Only grades 1 and 2 appear in the TSVs.
 
-## Rebuild from the checkout
+</details>
 
-Use Python 3.14, uv and Poppler (`pdftotext` on PATH). From the repository root run
+## 🛠 Rebuild from the checkout
 
-```sh
-uv run --locked --group dataset python -m tools.advisor_book
-```
+1. Install Python 3.14, uv and Poppler (`pdftotext` on PATH).
+2. From the repository root, run:
+
+   ```sh
+   uv run --locked --group dataset python -m tools.advisor_book
+   ```
+
+No original archives, credentials, model downloads or running API are needed.
+
+<details>
+<summary>What the build does and where the sources come from</summary>
 
 This renders all 150 files into the ignored `tools/advisor_book/build/`, extracts
 clean text, simulates Office errors, verifies the PDF and frozen OCR hashes and rewrites
@@ -238,15 +312,18 @@ and data row with openpyxl. The bad Office parse repeats column headers, reads d
 and converts typed dates and recognized standalone table dates to Excel serial days.
 Dates embedded in sentences stay literal. ZIP timestamps and Office core dates are frozen.
 
-### Fresh scans on macOS
+</details>
 
-For a fresh OCR run also install Swift with the macOS SDK, Poppler's `pdftoppm` and
-ImageMagick's `magick`. Start with an empty local build directory to bypass cached scans.
-This command replaces the released OCR text and its hashes.
+<details>
+<summary>Fresh scans on macOS (replaces the released OCR text)</summary>
 
-```sh
-uv run --locked --group dataset python -m tools.advisor_book --ocr
-```
+1. Also install Swift with the macOS SDK, Poppler's `pdftoppm` and ImageMagick's `magick`.
+2. Start with an empty local build directory to bypass cached scans.
+3. Run:
+
+   ```sh
+   uv run --locked --group dataset python -m tools.advisor_book --ocr
+   ```
 
 Each page is rasterized twice in grayscale, rotated clockwise on white, optionally blurred,
 then JPEG encoded once. ImageMagick uses seed 615. The supplied Swift helper runs Vision
@@ -262,7 +339,16 @@ The release used macOS 27.2.1, Poppler 26.12.0 and ImageMagick 7.1.2-37. Reuse t
 locked Python environment and matching system tools for byte comparisons. Vision results
 can change with OS and hardware. The committed OCR text defines the dataset.
 
-## Review and limits
+</details>
+
+## ⚠️ Review and limits
+
+- All people, amounts and scenarios are fictional. Never contact the addresses or mailboxes.
+- English dominates (196 of 230 documents).
+- Synthetic scans omit folds, shadows, handwriting and phone-camera perspective.
+
+<details>
+<summary>The manual review and all limits</summary>
 
 A manual check sampled 20 authored documents with Python 3.14 `Random(615).sample` from
 the clean rows with `metadata.source == "own"` in file order. It covered eleven short
@@ -283,6 +369,8 @@ a matching March electricity note and clearer terms for the proposed partnership
   changes accents. Check evidence in each variant before judging a miss.
 * The notes use document categories from the GOV.UK and Wise checklists as inspiration.
   The records do not establish eligibility, tax treatment or legal validity.
+
+</details>
 
 See [source credits and changes](sources/ATTRIBUTION.md). `LicenseRef-Project` marks
 original project material without granting a new license. The external portions retain

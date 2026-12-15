@@ -7,11 +7,30 @@ sources: [own]
 
 # Smoke
 
-These examples come from the project README and controller tests. The summaries are
-handwritten. Two payment records deliberately have null summaries. The twelve positive
-queries use grade 2 for every relevant record. The three remaining cases cover one empty
-result and two invalid requests. Extra query metadata preserves the expected HTTP
-`status` and the `require_hit` assertions for the product examples.
+The 15 smallest checks of the search pipeline, at limit 3.
 
-This small dev fixture checks the pipeline at limit 3. It cannot estimate quality on a
-large book. See [synthetic_v1](../synthetic_v1/) for the conversion command.
+👉 Run it:
+
+```sh
+uv run pytest -m slow -s -q tests/evals/test_smoke.py
+```
+
+| Cases | What they check |
+|---:|---|
+| 12 | Positive queries, including the two product examples, which must return a hit |
+| 1 | A query that must return nothing |
+| 2 | Invalid requests that must return HTTP 422 |
+
+⚠️ This small dev fixture cannot estimate quality on a large book.
+
+<details>
+<summary>Where the data comes from</summary>
+
+- The examples come from the project README and controller tests.
+- The summaries are handwritten. Two payment records deliberately have null summaries.
+- The twelve positive queries use grade 2 for every relevant record.
+- Extra query metadata keeps the expected HTTP `status` and the `require_hit` assertions for
+  the product examples.
+- See [synthetic_v1](../synthetic_v1/) for the conversion command that rebuilds this folder.
+
+</details>

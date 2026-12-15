@@ -1,5 +1,10 @@
 # Advisor book credits
 
+| Source | License | Used for |
+|---|---|---|
+| [Sinabis GmbH](#sinabis-gmbh) 1M Synthetic PDF and DOCX | CC BY 4.0 | 18 personal statements and seven Office documents, edited |
+| [Elasticsearch](#elasticsearch) v7.5.0 accounts.json | Apache 2.0 | Names, employers, emails and street lines of the last 15 clients |
+
 ## Sinabis GmbH
 
 Adapted from [Sinabis 1M Synthetic PDF](https://huggingface.co/datasets/sinabis-group/sinabis-1m-synthetic-pdf/tree/92c46bb9a008cfb77cbfc9382fbf2ecfd434ded8)
