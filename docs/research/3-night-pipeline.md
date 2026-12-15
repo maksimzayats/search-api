@@ -4,7 +4,7 @@
 
 <a id="night-pipeline"></a>
 
-## 🔁 The night pipeline: one change, one independent validator, merge only on a held-out gain
+## The night pipeline: one change, one independent validator, merge only on a held-out gain
 
 The night task: get as close to the LLM grader as possible with no LLM call per search.
 Each round had two agents. A hypothesis worker changed the code and tuned on dev only. A
@@ -45,18 +45,18 @@ flowchart LR
 
 <a id="rounds"></a>
 
-## 🏁 Five rounds: three merged, two rejected
+## Five rounds: three merged, two rejected
 
 R1, R2 and R4 passed and were merged. R3 and R5 (LLM index cards) improved dev but not test.
 
 | Round | Idea | Verdict | Test nDCG clean / bad OCR | Test failures clean / bad OCR |
 |---|---|---|---:|---:|
 | Start | Version 1 with summaries | | .670 / .681 | 27 / 26 |
-| R1 | Field-weighted BM25, 15 candidates, new cut | ✅ merged | .750 / .729 | 18 / 21 |
-| R2 | Multilingual embedder and reranker | ✅ merged | .795 / .776 | 12 / 14 |
-| R3 | LLM index cards at upload | ❌ rejected | .808 / .772 | 11 / 16 |
-| R4 | Speed: stored lengths, early stopping | ✅ merged | .803 / .780 | 12 / 14 |
-| R5 | Simpler index cards | ❌ rejected | .804 / .778 | 12 / 15 |
+| R1 | Field-weighted BM25, 15 candidates, new cut | merged | .750 / .729 | 18 / 21 |
+| R2 | Multilingual embedder and reranker | merged | .795 / .776 | 12 / 14 |
+| R3 | LLM index cards at upload | rejected | .808 / .772 | 11 / 16 |
+| R4 | Speed: stored lengths, early stopping | merged | .803 / .780 | 12 / 14 |
+| R5 | Simpler index cards | rejected | .804 / .778 | 12 / 15 |
 
 R3 is compared with R2; R5 with R4. Source: [EVALS.md, R1](../../EVALS.md#r1-validation); [EVALS.md, R2](../../EVALS.md#r2-validation); [EVALS.md, R4](../../EVALS.md#r4-validation); R3 validator report (internal); R5 validator report (internal).
 
@@ -72,7 +72,7 @@ R3 is compared with R2; R5 with R4. Source: [EVALS.md, R1](../../EVALS.md#r1-val
 
 <a id="r1"></a>
 
-## ✅ R1: smarter keyword ranking and a wider shortlist added .08 on test
+## R1: smarter keyword ranking and a wider shortlist added .08 on test
 
 BM25 now reads the title, summary, chunk text and owner profile, and rare words count more.
 The reranker sees 15 documents instead of 10. Clean test failures fell from 27 to 18.
@@ -100,7 +100,7 @@ The reranker sees 15 documents instead of 10. Clean test failures fell from 27 t
 
 <a id="r2"></a>
 
-## ✅ R2: multilingual models cut clean multilingual failures from 9 to 4 of 15
+## R2: multilingual models cut clean multilingual failures from 9 to 4 of 15
 
 R2 swapped in `multilingual-e5-small` for embeddings and an INT8 `bge-reranker-v2-m3` reranker.
 Test rose to .795 on clean. The price was speed: median latency went up by about half a second.
@@ -126,7 +126,7 @@ Test rose to .795 on clean. The price was speed: median latency went up by about
 
 <a id="r4"></a>
 
-## ⚡ R4: median search 23% faster, keyword search 23x faster at 50x the data
+## R4: median search 23% faster, keyword search 23x faster at 50x the data
 
 The reranker took almost all the time. R4 stops reranking after a confident answer and a run
 of misses, and it stores chunk lengths so BM25 stops recomputing them. Quality stayed level.
@@ -153,7 +153,7 @@ of misses, and it stores chunk lengths so BM25 stops recomputing them. Quality s
 
 <a id="index-cards"></a>
 
-## ❌ R3 and R5: LLM index cards won on dev and lost on test
+## R3 and R5: LLM index cards won on dev and lost on test
 
 At upload, Haiku wrote a structured "index card" per document: its type, what it proves, key
 facts, and keywords in other languages. Dev improved. Held-out bad OCR test got slightly worse,
@@ -185,4 +185,4 @@ None of these differences is statistically significant (all p ≥ .14). Source: 
 
 ---
 
-👉 Next: [Summary prompt, query cleanup and the final pipeline](4-final-pipeline.md)
+**Next:** [Summary prompt, query cleanup and the final pipeline](4-final-pipeline.md)

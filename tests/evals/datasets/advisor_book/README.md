@@ -20,7 +20,7 @@ sources:
 A fictional private-client book for testing search across people and their paperwork:
 45 clients, 230 documents, 235 queries, in three parses (clean, mild OCR, bad OCR).
 
-👉 Run it (about 21 min for all three parses):
+**Next:** Run it (about 21 min for all three parses):
 
 ```sh
 uv run pytest -m eval -s -q tests/evals/test_advisor_book.py
@@ -35,7 +35,7 @@ uv run pytest -m eval -s -q tests/evals/test_advisor_book.py
 | Judgments | frozen at `17c8bbb`: [dev](qrels/dev.tsv) (112 positives, 8 negatives), [test](qrels/test.tsv) (108 positives, 7 negatives) |
 | Languages | English 196, German 14, French 6, Portuguese 5, Polish 5, Italian 4 |
 
-## 📥 How to load it
+## How to load it
 
 1. Load `clients.jsonl` once.
 2. Load **one complete corpus at a time**. A document's `metadata.client_id` references the client register.
@@ -51,7 +51,7 @@ Each JSONL row has a stable `_id`. The ids, metadata and
 There are 30 authored European profiles and 15 identities adapted from Elasticsearch.
 John Doe and Joanna Hartwell share household `h-023`. João and Inês share `h-025`. The two Küsters
 belong to different households. Reserve household `h-023` for dev under the TASK.md rule.
-The [queries](queries.jsonl) and [final labels](#-labelling) apply to all three parses.
+The [queries](queries.jsonl) and [final labels](#labelling) apply to all three parses.
 
 The 30 authored profiles use 15 personal addresses at public mail providers and 15
 work addresses on fictional business domains, including the TASK.md address. All local
@@ -66,7 +66,7 @@ We regenerated the clean extracts and updated the hashes for the revised files.
 
 </details>
 
-## 📚 Coverage
+## Coverage
 
 Level 1 = short records, level 2 = ordered extraction of long files, level 3 = noisy extraction.
 All 80 notes are byte-identical across the three files.
@@ -109,7 +109,7 @@ previous closing balance and includes a distinguishing event. The ten loan table
 
 </details>
 
-## 🔎 Queries
+## Queries
 
 [queries.jsonl](queries.jsonl) holds 235 queries, written like a busy advisor types: short,
 mostly lower case, with typos and missing accents where they are natural.
@@ -155,7 +155,7 @@ assigned after adjudication. The two TASK.md queries and the README negative hav
 
 </details>
 
-## 🏷 Labelling
+## Labelling
 
 Three models judged relevance. Grade 2 = what the advisor came for, grade 1 = related, unlisted = noise.
 
@@ -276,7 +276,7 @@ Only grades 1 and 2 appear in the TSVs.
 
 </details>
 
-## 🛠 Rebuild from the checkout
+## Rebuild from the checkout
 
 1. Install Python 3.14, uv and Poppler (`pdftotext` on PATH).
 2. From the repository root, run:
@@ -343,7 +343,7 @@ can change with OS and hardware. The committed OCR text defines the dataset.
 
 </details>
 
-## ⚠️ Review and limits
+## Review and limits
 
 - All people, amounts and scenarios are fictional. Never contact the addresses or mailboxes.
 - English dominates (196 of 230 documents).

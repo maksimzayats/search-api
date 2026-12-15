@@ -3,13 +3,13 @@
 How the code is organized and checked. The rules, each with its architecture test, are in
 [AGENTS.md](../AGENTS.md).
 
-👉 Before every commit, run the full check (Docker must be running):
+**Next:** Before every commit, run the full check (Docker must be running):
 
 ```sh
 uv run pytest && uv run ruff format --check . && uv run ruff check . && uv run mypy src tests tools
 ```
 
-## 🚀 Run the API from the checkout
+## Run the API from the checkout
 
 1. Install:
 
@@ -29,7 +29,7 @@ uv run pytest && uv run ruff format --check . && uv run ruff check . && uv run m
    uv run python -m search_api
    ```
 
-## 🧪 Checks
+## Checks
 
 | Command | What it runs |
 |---|---|
@@ -43,7 +43,7 @@ Tests need a running Docker: they start one Postgres testcontainer per test sess
 The benchmark is described in the [eval guide](../tests/evals/README.md) and its results in
 [EVALS.md](../EVALS.md).
 
-## 🗄 Database migrations
+## Database migrations
 
 Alembic lives in `alembic.ini` and `migrations/`. After you change an ORM model:
 
@@ -65,7 +65,7 @@ Alembic lives in `alembic.ini` and `migrations/`. After you change an ORM model:
    uv run alembic check
    ```
 
-## 🧱 Structure
+## Structure
 
 Every class inherits exactly one **role** from `src/search_api/foundation/`, and its name ends
 with that role's name: `CreateClientUseCase(UseCase)`, `ClientsController(Controller)`,
@@ -97,7 +97,7 @@ Only `*/infrastructure/postgres/` and `migrations/` import SQLAlchemy. ORM class
 
 </details>
 
-## 🔌 Dependency injection
+## Dependency injection
 
 [diwire](https://pypi.org/project/diwire/) builds every object. Classes declare their
 dependencies as `Injected[...]` dataclass fields. No auto-registration: an unregistered class
@@ -114,7 +114,7 @@ fails to resolve. Rules (`tests/architecture/test_dependency_injection.py`):
 5. Only the composition root `search_api/__main__.py` calls `container.resolve` and, in the app
    lifespan at shutdown, `container.aclose()`, which closes these resources.
 
-## ✅ Tests
+## Tests
 
 Repository and HTTP tests run on a real Postgres: one `pgvector/pgvector:pg18` testcontainer
 per test session, migrated once with Alembic, with all tables emptied before each test. Fakes
@@ -149,7 +149,7 @@ Both use the fixtures in `tests/conftest.py`.
 
 </details>
 
-## 🏷 Field types
+## Field types
 
 Entities, DTOs, commands, and HTTP schemas do not use plain `str` or `list[str]`. Each field
 uses a type alias from `core/<scope>/field_types.py`:

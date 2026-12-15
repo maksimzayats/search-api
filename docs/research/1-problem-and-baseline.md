@@ -4,7 +4,7 @@
 
 <a id="problem"></a>
 
-## 🎯 The task: find the right client or document from a few typed words
+## The task: find the right client or document from a few typed words
 
 An advisor types part of an email (`NevisWealth`) or what a document proves (`address proof`).
 Good search puts the right person or document in the top three. It returns nothing when
@@ -30,7 +30,7 @@ flowchart LR
 
 <a id="first-version"></a>
 
-## 🧱 Version 1 (9 Dec): hybrid search plus an LLM summary written once at upload
+## Version 1 (9 Dec): hybrid search plus an LLM summary written once at upload
 
 The first pipeline was ready on 9 December. Claude Haiku writes a short summary of each
 document at upload. Search combines keyword search, vector search and a local reranker.
@@ -65,7 +65,7 @@ flowchart LR
 
 <a id="benchmarks"></a>
 
-## 🧪 We built our own benchmarks, because no public dataset fits
+## We built our own benchmarks, because no public dataset fits
 
 Agents checked 35 public datasets. None is an advisor's client file with search queries.
 So we built three benchmarks of growing realism.
@@ -104,7 +104,7 @@ So we built three benchmarks of growing realism.
 
 <a id="baseline"></a>
 
-## 📉 The first honest measurement: .671, with 26 of 108 test queries missing the top three
+## The first honest measurement: .671, with 26 of 108 test queries missing the top three
 
 The weak spots were other languages and paraphrased needs. The reranker's score cut also
 threw away right answers to keep noise out.
@@ -132,4 +132,4 @@ threw away right answers to keep noise out.
 
 ---
 
-👉 Next: [What an LLM at search time buys, and why local search lost](2-llm-at-search-time.md)
+**Next:** [What an LLM at search time buys, and why local search lost](2-llm-at-search-time.md)

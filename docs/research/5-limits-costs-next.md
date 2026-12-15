@@ -4,7 +4,7 @@
 
 <a id="limits"></a>
 
-## ⚠️ What these numbers cannot tell you
+## What these numbers cannot tell you
 
 This is one synthetic book of invented clients, judged by LLMs. The test set was reused
 across five rounds and the LLM experiment. Treat the results as strong evidence of direction,
@@ -46,7 +46,7 @@ not as a forecast for real advisors.
 
 <a id="costs"></a>
 
-## 💸 All paid API calls for all experiments: about $26
+## All paid API calls for all experiments: about $26
 
 Most of the spend went to the LLM grader experiment. The night pipeline made paid calls only
 for the index cards. Search itself has no per-query fee.
@@ -75,7 +75,7 @@ for the index cards. Search itself has no per-query fee.
 
 <a id="next"></a>
 
-## 👉 Next: teach the local reranker what the LLM grader knows
+## Next: teach the local reranker what the LLM grader knows
 
 The LLM grader and the local models disagree mainly on which hits to keep. The cheapest next
 step is to distil the grader's decisions into the local reranker, offline, once.
@@ -101,7 +101,7 @@ step is to distil the grader's decisions into the local reranker, offline, once.
 
 <a id="timeline"></a>
 
-## 🗓 Six days from skeleton to final check
+## Six days from skeleton to final check
 
 | When (UTC) | What happened |
 |---|---|
@@ -117,4 +117,4 @@ step is to distil the grader's decisions into the local reranker, offline, once.
 
 ---
 
-👉 Next: [Back to the overview](index.md)
+**Next:** [Back to the overview](index.md)

@@ -4,7 +4,7 @@
 
 <a id="llm-at-search-time"></a>
 
-## 🤖 An LLM grader at search time scores .895 to .967, but every search then costs money and sends data out
+## An LLM grader at search time scores .895 to .967, but every search then costs money and sends data out
 
 We tested a "decision model": an LLM grades candidate records for each query. It beats any
 local pipeline we built. It also adds a paid call, a provider, and client data leaving the server.
@@ -44,7 +44,7 @@ local pipeline we built. It also adds a paid call, a provider, and client data l
 
 <a id="why-local-lost"></a>
 
-## 🔍 Most of the gap was plumbing, not model quality
+## Most of the gap was plumbing, not model quality
 
 Three agents (Fable, Astra, Neon) studied why local search lost. The main cause: the reranker
 saw only about 10 candidates. Even perfect ordering of those 10 caps dev nDCG near .74.
@@ -72,7 +72,7 @@ saw only about 10 candidates. Even perfect ordering of those 10 caps dev nDCG ne
 
 <a id="local-llm"></a>
 
-## 🧠 A local LLM grader: a better order, but no gain once results are filtered
+## A local LLM grader: a better order, but no gain once results are filtered
 
 We asked whether a model on the laptop could replace the cloud grader. The best local setup
 ranked dev at .857 when it always returned ten hits. With a filter that empties no-answer
@@ -101,4 +101,4 @@ queries, it scored .803: a tie with the merged pipeline.
 
 ---
 
-👉 Next: [The night improvement pipeline, round by round](3-night-pipeline.md)
+**Next:** [The night improvement pipeline, round by round](3-night-pipeline.md)

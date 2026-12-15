@@ -4,12 +4,12 @@ A REST API that lets a wealth advisor search clients and their documents. It fin
 by name, email or description, with typos allowed, and documents by their words or meaning.
 The task is in [TASK.md](TASK.md).
 
-👉 Run it in about 5 minutes: follow [Quick start](#-quick-start) below.
+**Next:** Run it in about 5 minutes: follow [Quick start](#quick-start) below.
 
 - How search works and how well: [SOLUTION.md](SOLUTION.md)
 - The story of how it was built and measured: [docs/research](docs/research/index.md)
 
-## 🚀 Quick start
+## Quick start
 
 You need Docker Compose 2.24+ and Docker Engine 25+, and an Anthropic API key for document
 summaries.
@@ -28,14 +28,14 @@ summaries.
    ```
 
 4. Open Swagger UI: <http://127.0.0.1:8000/docs>. Every field has a description and an example.
-5. Try the two task examples: [step by step below](#-try-the-two-task-examples).
+5. Try the two task examples: [step by step below](#try-the-two-task-examples).
 6. Stop it when done (data and models stay in Docker volumes):
 
    ```sh
    docker compose down
    ```
 
-⚠️ Without a key the API still runs, but documents get no summary. Meaning-based search is
+**Note:** Without a key the API still runs, but documents get no summary. Meaning-based search is
 weaker, and `address proof` can miss the utility bill. If you add a key later, run
 `docker compose up --wait` and upload the document again.
 
@@ -50,7 +50,7 @@ weaker, and `address proof` can miss the utility bill. If you add a key later, r
 
 </details>
 
-## 🧪 Try the two task examples
+## Try the two task examples
 
 1. Create a client:
 
@@ -76,7 +76,7 @@ weaker, and `address proof` can miss the utility bill. If you add a key later, r
    curl -s 'http://127.0.0.1:8000/search?q=xyzzy%20qwerty'
    ```
 
-✅ Expected: `NevisWealth` finds John Doe through his email, `address proof` finds the bill,
+**Expected:** `NevisWealth` finds John Doe through his email, `address proof` finds the bill,
 and `xyzzy qwerty` returns `[]`.
 
 <details>
@@ -122,7 +122,7 @@ Summary wording and document scores can vary between uploads.
 
 </details>
 
-## 📡 API
+## API
 
 | Method and path | What it does | Status codes |
 |---|---|---|
@@ -152,7 +152,7 @@ and `/clients/{id}/documents` are the ones from TASK.md; the document response a
 
 </details>
 
-## ⚙️ How it works
+## How it works
 
 Stack: Python 3.14, FastAPI, PostgreSQL 18 with pgvector, pg_trgm and unaccent, local models
 through fastembed (CPU), and Claude Haiku through the Anthropic API for document summaries.
@@ -251,7 +251,7 @@ all use that context.
 
 </details>
 
-## ⚠️ Known limits
+## Known limits
 
 - Client search scores every client (no trigram index): fine for one advisor's book, not for millions of rows.
 - At most 15 documents per search, by default.
@@ -267,7 +267,7 @@ all use that context.
 
 </details>
 
-## 📊 How good is it
+## How good is it
 
 On the held-out advisor book queries (clean text), the right record is in the first three
 hits for **96 of 108** searches, and **7 of 7** no-answer searches return nothing on retest.
@@ -285,7 +285,7 @@ OCR-damaged text. Five synthetic books and 15 smoke cases add more checks.
 
 </details>
 
-## 🛠 Development
+## Development
 
 1. Install:
 
@@ -308,7 +308,7 @@ OCR-damaged text. Five synthetic books and 15 smoke cases add more checks.
 - Code structure, dependency injection, test style and migrations: [docs/development.md](docs/development.md)
 - Rules that the architecture tests enforce: [AGENTS.md](AGENTS.md)
 
-## 🔧 Configuration
+## Configuration
 
 `.env.example` lists every setting with its default: the Anthropic key and model, the Postgres
 URL, the model cache folder, the reranker, and the `SEARCH_API_SEARCH_*` switches that turn

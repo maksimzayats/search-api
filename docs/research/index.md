@@ -3,11 +3,11 @@
 A short research story: search for a wealth advisor's clients and documents, built and
 measured between 9 and 15 December 2026.
 
-👉 Start with the result below (2 minutes), then open the part you care about.
+**Next:** Start with the result below (2 minutes), then open the part you care about.
 
 <a id="tldr"></a>
 
-## ✅ Local search went from .670 to .803 on held-out queries, with no LLM call per search
+## Local search went from .670 to .803 on held-out queries, with no LLM call per search
 
 The final pipeline finds the right record in the top three for 96 of 108 held-out queries.
 It answers in about 1.3 seconds on a laptop CPU. An LLM writes one summary per document at
@@ -43,7 +43,7 @@ xychart-beta
 
 </details>
 
-## 🗺 The story in five parts
+## The story in five parts
 
 | Part | Finding | Read time |
 |---|---|---|
@@ -53,7 +53,7 @@ xychart-beta
 | 4. [Final pipeline](4-final-pipeline.md) | Domain-tuned summaries and query cleanup; results on every benchmark | 4 min |
 | 5. [Limits, costs, next](5-limits-costs-next.md) | Reused test set, LLM-made labels, about $26 of API spend, what to try next | 4 min |
 
-## 🔁 The method in one picture
+## The method in one picture
 
 ```mermaid
 flowchart LR
@@ -76,4 +76,4 @@ flowchart LR
 
 </details>
 
-👉 Next: [Part 1, the problem and the baseline](1-problem-and-baseline.md)
+**Next:** [Part 1, the problem and the baseline](1-problem-and-baseline.md)

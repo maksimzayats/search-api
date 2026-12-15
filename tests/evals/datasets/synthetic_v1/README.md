@@ -9,13 +9,13 @@ sources: [own]
 
 Five independent books of invented clients for a European wealth advisor.
 
-👉 Run all five books (about 15 min), one fresh database per book:
+**Next:** Run all five books (about 15 min), one fresh database per book:
 
 ```sh
 uv run pytest -m eval -s -q tests/evals/test_synthetic_v1.py
 ```
 
-⚠️ Always index one slice at a time. The same short query may have different answers in
+**Note:** Always index one slice at a time. The same short query may have different answers in
 another book.
 
 | Slice | Split | Writer | Clients | Documents | Non-English | Over 2,500 chars | Queries |
@@ -47,7 +47,7 @@ Claude Haiku 5.5 wrote the summaries on 11 December 2026. All 155 are replayed.
 </details>
 
 <details>
-<summary>⚠️ Limits</summary>
+<summary>Limits</summary>
 
 - These are small books with model-written judgments. No advisor reviewed them.
 - The two held-out books were frozen in 3f21308 before tuning, but share the writing spec and

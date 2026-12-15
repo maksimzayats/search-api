@@ -9,7 +9,7 @@ sources: [own]
 
 The 15 smallest checks of the search pipeline, at limit 3.
 
-👉 Run it:
+**Next:** Run it:
 
 ```sh
 uv run pytest -m slow -s -q tests/evals/test_smoke.py
@@ -21,7 +21,7 @@ uv run pytest -m slow -s -q tests/evals/test_smoke.py
 | 1 | A query that must return nothing |
 | 2 | Invalid requests that must return HTTP 422 |
 
-⚠️ This small dev fixture cannot estimate quality on a large book.
+**Note:** This small dev fixture cannot estimate quality on a large book.
 
 <details>
 <summary>Where the data comes from</summary>

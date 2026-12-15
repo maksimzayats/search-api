@@ -1,6 +1,6 @@
 # Search evals
 
-👉 Quick check first: run the 15 smoke cases with the real local models:
+**Next:** Quick check first: run the 15 smoke cases with the real local models:
 
 ```sh
 uv run pytest -m slow -s -q tests/evals/test_smoke.py
@@ -8,7 +8,7 @@ uv run pytest -m slow -s -q tests/evals/test_smoke.py
 
 Published results are in [EVALS.md](../../EVALS.md).
 
-## 🚀 Run the full benchmark
+## Run the full benchmark
 
 1. Start Docker.
 2. If Docker uses a per-user socket, point the tests at it:
@@ -27,7 +27,7 @@ The three advisor variants take about 21 minutes and the five synthetic books ab
 The first run downloads about 1.1 GB of weights. The embedding model and reranker run
 locally. Recorded summaries need no API key.
 
-## 🧭 Commands
+## Commands
 
 | Command | What it runs |
 |---|---|
@@ -41,7 +41,7 @@ The normal test suite excludes `slow` and `eval`. The benchmark checks transport
 integrity and reports every failure without a quality threshold. Smoke also requires hits for
 the product examples, empty results for negatives and no reranker timeout.
 
-## 📁 Runs and reports
+## Runs and reports
 
 - Scratch runs go to `runs/local/<dataset>/<corpus>__<pipeline>@<short_sha>.json`.
 - To capture a run for review, set `SEARCH_API_BENCHMARK_OUTPUT=tests/evals/runs`.
@@ -93,7 +93,7 @@ SEARCH_API_BENCHMARK_VARIANT=no_summaries uv run pytest -m eval -s -q
 </details>
 
 <details>
-<summary>⚠️ Recording new summaries (paid API calls)</summary>
+<summary>Recording new summaries (paid API calls)</summary>
 
 Only explicit recording uses the live gateway. It needs `ANTHROPIC_API_KEY`, makes 155 paid
 requests across the five synthetic books and replaces each successful book's recording:
@@ -107,7 +107,7 @@ Running the same command without the file path also records all three advisor va
 
 </details>
 
-## 📏 Scoring
+## Scoring
 
 - A wanted result (grade 2) in the top three is `ok`, below that is `low`, absent is `miss`.
 - A negative with hits is `false_hits`.
@@ -130,7 +130,7 @@ requests.
 
 </details>
 
-## ➕ Adding a dataset
+## Adding a dataset
 
 1. Create `datasets/<name>/README.md` with license, languages, size, sources, construction
    and limitations. Keep builders under `tools/<name>/`.

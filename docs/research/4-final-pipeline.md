@@ -4,7 +4,7 @@
 
 <a id="summary-prompt"></a>
 
-## 📝 The domain-tuned summary prompt is what finds the utility bill
+## The domain-tuned summary prompt is what finds the utility bill
 
 The summary prompt asks what an advisor can use the document for and lists typical uses, such
 as proof of address. We measured whether that list matters. Without it, search missed the bill.
@@ -34,7 +34,7 @@ as proof of address. We measured whether that list matters. Without it, search m
 
 <a id="query-cleanup"></a>
 
-## 🧹 Query cleanup: one emoji used to make the answer disappear
+## Query cleanup: one emoji used to make the answer disappear
 
 The reranker reads raw text, so punctuation and emoji lowered the right document's score.
 A small deterministic cleanup fixed it. None of the 525 benchmark queries changed.
@@ -44,7 +44,7 @@ A small deterministic cleanup fixed it. None of the 525 benchmark queries change
 | `address proof` | .230 | .230 |
 | `address proof!!!` | .031 | .230 |
 | `"address proof"` | .134 | .230 |
-| `address proof 🏠` | no result | .230 |
+| `address proof` plus a house emoji | no result | .230 |
 
 <sub>Source: query cleanup probe, 14 Dec (working notes); [SOLUTION.md](../../SOLUTION.md).</sub>
 
@@ -61,7 +61,7 @@ A small deterministic cleanup fixed it. None of the 525 benchmark queries change
 
 <a id="final-pipeline"></a>
 
-## 🗺 The final pipeline: five steps, no LLM at search time
+## The final pipeline: five steps, no LLM at search time
 
 ```mermaid
 flowchart LR
@@ -95,7 +95,7 @@ flowchart LR
 
 <a id="results"></a>
 
-## 📊 Final results on every benchmark
+## Final results on every benchmark
 
 The merged pipeline improved every benchmark and kept every no-answer query empty.
 
@@ -122,4 +122,4 @@ The merged pipeline improved every benchmark and kept every no-answer query empt
 
 ---
 
-👉 Next: [Limits, costs, next steps and timeline](5-limits-costs-next.md)
+**Next:** [Limits, costs, next steps and timeline](5-limits-costs-next.md)

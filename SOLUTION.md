@@ -1,16 +1,16 @@
 # Searching an advisor's client book
 
-✅ Local search finds a wanted record in the first three hits for 96 of 108 held-out queries
+**Result:** local search finds a wanted record in the first three hits for 96 of 108 held-out queries
 (nDCG@10 .803, up from .670), in about 1.3 s, with no LLM call at search time.
 
-👉 To try it, follow the [README quick start](README.md#-quick-start). For how it was built
+**Next:** To try it, follow the [README quick start](README.md#quick-start). For how it was built
 and measured, read [the research story](docs/research/index.md).
 
 An advisor may remember part of an email (`NevisWealth`) or what a document proves
 (`address proof` for a utility bill). Good search puts the right person or document
 in the first three hits, keeps unrelated records out and returns `[]` when nothing fits.
 
-## 🗺 How search works
+## How search works
 
 ```mermaid
 flowchart LR
@@ -61,7 +61,7 @@ ranked list.
 
 </details>
 
-## 📝 The summary prompt is tuned to the domain, on purpose
+## The summary prompt is tuned to the domain, on purpose
 
 The users are wealth advisors. So the [prompt](src/search_api/core/clients/infrastructure/anthropic/summary_gateway.py)
 asks what an advisor can use the document for, and lists typical uses: proof of address, proof
@@ -76,14 +76,14 @@ of identity, income, source of wealth, risk profile. One of them matches the tas
 
 Local models do not make this inference on their own.
 
-## 🧪 How we measured
+## How we measured
 
 - [advisor_book](tests/evals/datasets/advisor_book/README.md): 45 fictional clients, 230 documents,
   120 dev and 115 test queries, on clean and OCR-damaged text.
 - Also five synthetic books and 15 smoke cases.
 - We tuned on dev. One independent validator per change checked the test results.
 
-⚠️ LLMs graded relevance, so the results still need validation with advisors. We reused the
+**Note:** LLMs graded relevance, so the results still need validation with advisors. We reused the
 test set across rounds. In R2, feedback revealed the approximate scores of two false hits,
 and two calibration probes repeated test wording. Treat the negative results as
 [retests](EVALS.md#r2-threshold-analysis).
@@ -96,7 +96,7 @@ Paraphrases and queries about a single household stayed in the same split. The
 
 </details>
 
-## 📊 Results on the advisor book
+## Results on the advisor book
 
 Each pair shows **clean / bad OCR** on test.
 
@@ -107,7 +107,7 @@ Each pair shows **clean / bad OCR** on test.
 | R2 · Multilingual models, cut by retriever | .7947 / .7759 | 12 / 14 | .7823 / .7689 | 7 / 7 | 1747 / 1699 |
 | **R4 · Stored chunk lengths, early stopping** | **.8027 / .7801** | **12 / 14** | .7698 / .7494 | 7 / 7 | **1300 / 1315** |
 
-⚠️ R4 kept more supporting hits at a small cost in precision. Early stopping skipped five
+**Note:** R4 kept more supporting hits at a small cost in precision. Early stopping skipped five
 wanted documents on one bad OCR table lookup, though one answer still made the top three.
 
 <details>
@@ -123,7 +123,7 @@ wanted documents on one bad OCR table lookup, though one answer still made the t
 
 </details>
 
-## 🤖 What a query-time LLM buys
+## What a query-time LLM buys
 
 Asking a model to grade each candidate beats local search, but adds a per-search fee and sends
 client data to a provider. This clean test comparison uses **extended judgments** that credit
@@ -150,14 +150,14 @@ cover query-time model calls only, excluding ingest and hosting.
 
 </details>
 
-## ❌ What we left out
+## What we left out
 
 - **LLM index cards at ingest.** Neither version's dev gains held up on test.
 - **Lexical retrieval alone before Perplexity.** It missed candidates the grader needed and scored .770 on clean test.
 - **A wider local shortlist.** Clean dev nDCG@10 fell from .857 to .803 after filtering, near main's .805 on extended judgments.
 - **Qwen3-Reranker-4B.** A small M3 Pro trial took 5.75 seconds at the median.
 
-## 👉 Next steps
+## Next steps
 
 1. Distil LLM grades into the local reranker by fine-tuning it offline on labelled query and passage pairs.
 2. Or train a separate "show or hide" classifier.
