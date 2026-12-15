@@ -58,11 +58,11 @@ work addresses on fictional business domains, including the TASK.md address. All
 parts are invented. The mailboxes occur in the register and inventory. The short email
 records contain message bodies only.
 
-During the contact review we replaced the spouse's placeholder name with Joanna Hartwell.
-We edited the corresponding name and transfer references in both frozen OCR variants
+During the contact review the spouse's placeholder name was replaced with Joanna Hartwell.
+The corresponding name and transfer references were edited in both frozen OCR variants
 of five PDFs without rerunning Vision. The February and September statements, investment
 policy, bindery loan schedule and income voucher retain their original recognition errors.
-We regenerated the clean extracts and updated the hashes for the revised files.
+The clean extracts were regenerated and the hashes updated for the revised files.
 
 </details>
 
@@ -171,11 +171,11 @@ Three models judged relevance. Grade 2 = what the advisor came for, grade 1 = re
 <details>
 <summary>How disputes and missing pairs were handled</summary>
 
-We counted a record omitted by Fable as 0. We kept the agreed grades and used
-[Neon's grade and reason](annotations/adjudication-by-neon.jsonl) for each dispute.
+A record omitted by Fable counts as 0. The agreed grades stand, and
+[Neon's grade and reason](annotations/adjudication-by-neon.jsonl) decides each dispute.
 The [audit](annotations/adjudication-summary.json) shows all three grades. Unlisted pairs
-score 0, including pairs outside the pool. We froze [dev](qrels/dev.tsv) (112 positives,
-8 negatives) and [test](qrels/test.tsv) (108 positives, 7 negatives) at `17c8bbb`.
+score 0, including pairs outside the pool. [Dev](qrels/dev.tsv) (112 positives,
+8 negatives) and [test](qrels/test.tsv) (108 positives, 7 negatives) were frozen at `17c8bbb`.
 
 </details>
 
